@@ -7,6 +7,7 @@ import {
   postProductToChannelRequest,
   getChannelStatusRequest,
   publishProductRequest,
+  importLinkRequest,
   getImportSettingsRequest,
   updateImportSettingsRequest,
 } from '@/shared/config/api/product/product.request';
@@ -130,6 +131,26 @@ export const useUpdateImportSettings = () => {
     },
     onError: (error) => {
       toast.error(extractError(error) || 'Saqlab bo‘lmadi');
+    },
+  });
+};
+
+export const useImportLink = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: importLinkRequest,
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+      toast.success(
+        `«${data.name}» — ${data.price.toLocaleString('ru-RU')} so‘m. Kutishda: tekshirib tasdiqlang.`,
+        { duration: 7000 },
+      );
+      if (data.warnings?.length) {
+        toast.warning(`Tekshiring: ${data.warnings.join('; ')}`, { duration: 12000 });
+      }
+    },
+    onError: (error) => {
+      toast.error(extractError(error) || 'Havoladan mahsulot olinmadi', { duration: 10000 });
     },
   });
 };

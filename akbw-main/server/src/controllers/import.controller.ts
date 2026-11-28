@@ -10,6 +10,7 @@ import {
     updateImportSettings,
 } from "../services/import.service.js";
 import { ChannelError, publishProduct as postToChannel } from "../services/channel.service.js";
+import { importFromLink } from "../services/link-import.service.js";
 
 const fail = (res: Response, e: unknown, next: NextFunction) => {
     if (e instanceof ImportError) return res.status(e.code).json({ ok: false, message: e.message });
@@ -51,7 +52,17 @@ export const previewPrice = async (req: Request, res: Response, next: NextFuncti
 export const importOne = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const r = await importProduct(req.body, publicBase(req));
-        return res.status(201).json({ ok: true, ...r, message: "Qoralama yaratildi — admin panelda tekshirib chop eting" });
+        return res.status(201).json({ ok: true, ...r, message: "Mahsulot «Kutishda» bo'limiga qo'shildi — admin panelda tekshirib tasdiqlang" });
+    } catch (e) {
+        return fail(res, e, next);
+    }
+};
+
+/** Admin panel: faqat havola beriladi — server sahifani o'zi ochib "Kutishda" mahsulot yaratadi */
+export const importLink = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const r = await importFromLink(req.body, publicBase(req));
+        return res.status(201).json({ ok: true, ...r, message: "Mahsulot «Kutishda» bo'limiga qo'shildi — tekshirib tasdiqlang" });
     } catch (e) {
         return fail(res, e, next);
     }

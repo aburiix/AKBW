@@ -18,7 +18,7 @@ interface BulkViewProps {
 const STATUS: Record<string, { label: string; cls: string }> = {
   pending: { label: "Navbatda", cls: "text-zinc-400" },
   working: { label: "Ishlanmoqda…", cls: "text-blue-500" },
-  ok: { label: "Qoralama", cls: "text-emerald-600 dark:text-emerald-400" },
+  ok: { label: "Kutishda", cls: "text-emerald-600 dark:text-emerald-400" },
   error: { label: "Xato", cls: "text-red-500" },
   skipped: { label: "O'tkazildi", cls: "text-zinc-400" },
 };
@@ -116,7 +116,7 @@ export function BulkView({ settings, loaded, onBack }: BulkViewProps) {
             </label>
             <p className="text-[11px] leading-snug text-zinc-500">
               Har bir havola fon tabida ochiladi, nom, narx, tavsif va rasmlar avtomatik olinadi. Narx kurs + kargo + ustama
-              bilan, matn AI bilan tayyorlanadi. Hammasi <b>qoralama</b> bo'lib tushadi — admin panelda tekshirib chop etasiz.
+              bilan, matn AI bilan tayyorlanadi. Hammasi <b>«Kutishda»</b> bo'limiga tushadi — admin panelda tekshirib tasdiqlaysiz.
               1688/Taobao uchun avval shu brauzerda saytga kiring.
             </p>
             <Button size="sm" disabled={!urls.length} onClick={() => void start()} fullWidth>

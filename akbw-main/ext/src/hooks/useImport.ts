@@ -81,7 +81,7 @@ export function useImport() {
         const warn = r.warnings?.length ? ` Tekshiring: ${r.warnings.join("; ")}.` : "";
         return {
           ok: true,
-          message: `Qoralama #${r.id} yaratildi: ${r.name} — ${r.price.toLocaleString("ru-RU")} söm.${warn} Admin panelda chop eting.`,
+          message: `#${r.id} «Kutishda»: ${r.name} — ${r.price.toLocaleString("ru-RU")} söm.${warn} Admin panelda tasdiqlang.`,
           data: r,
         };
       } catch (error) {

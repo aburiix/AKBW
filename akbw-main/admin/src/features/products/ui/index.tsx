@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   Settings2,
   ExternalLink,
+  Link2,
 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
@@ -33,8 +34,10 @@ import { cn } from '@/shared/lib/utils';
 import { useLocale } from 'next-intl';
 import { useDebounce } from '@/shared/lib/hooks';
 
-import { useProducts, useDeleteProduct, useChannelStatus, usePostToChannel, usePublishProduct } from '../lib/hooks';
+import { useProducts, useDeleteProduct, useChannelStatus, usePostToChannel } from '../lib/hooks';
 import ImportSettingsModal from './import-settings-modal';
+import LinkImportModal from './link-import-modal';
+import ApproveModal from './approve-modal';
 import { useCategories } from '../../categories/lib/hooks';
 import type { IProduct } from '@/shared/config/api/product/product.model';
 import Loading from '@/widgets/loading/ui';
@@ -75,7 +78,8 @@ export default function Products() {
   const deleteMutation = useDeleteProduct();
   const { data: channelStatus } = useChannelStatus();
   const postToChannel = usePostToChannel();
-  const publish = usePublishProduct();
+  const [linkOpen, setLinkOpen] = useState(false);
+  const [approving, setApproving] = useState<IProduct | null>(null);
 
   const [open, setOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<IProduct | null>(null);
@@ -165,6 +169,14 @@ export default function Products() {
           Import
         </Button>
         <Button
+          variant="outline"
+          onClick={() => setLinkOpen(true)}
+          className="rounded-2xl border-gray-100 px-5 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 cursor-pointer"
+        >
+          <Link2 size={16} />
+          Link orqali qo‘shish
+        </Button>
+        <Button
           onClick={() => {
             setEditingProduct(null);
             setViewOnly(false);
@@ -179,13 +191,22 @@ export default function Products() {
       </div>
 
       <ImportSettingsModal isOpen={importSettingsOpen} onClose={() => setImportSettingsOpen(false)} />
+      <LinkImportModal
+        isOpen={linkOpen}
+        onClose={() => setLinkOpen(false)}
+        onDone={() => {
+          setStatusFilter('DRAFT');
+          setPage(1);
+        }}
+      />
+      <ApproveModal product={approving} onClose={() => setApproving(null)} />
 
-      {/* Holat bo'yicha: qoralamalar — kengaytma/ommaviy importdan kelgan, hali saytda ko'rinmaydi */}
+      {/* Holat bo'yicha: «Kutishda» — kengaytma/ommaviy importdan kelgan, hali saytda ko'rinmaydi */}
       <div className="flex gap-2">
         {([
           ['ALL', 'Hammasi'],
           ['PUBLISHED', 'Sotuvda'],
-          ['DRAFT', 'Qoralamalar'],
+          ['DRAFT', 'Kutishda'],
         ] as const).map(([key, label]) => (
           <button
             key={key}
@@ -376,7 +397,7 @@ export default function Products() {
                           product.status === 'DRAFT' ? 'bg-amber-500' : 'bg-green-500',
                         )}
                       />
-                      {product.status === 'DRAFT' ? 'Qoralama' : 'Sotuvda'}
+                      {product.status === 'DRAFT' ? 'Kutishda' : 'Sotuvda'}
                     </div>
                     {product.source_price ? (
                       <p className="mt-1 text-[10px] text-gray-400 font-bold">
@@ -421,26 +442,13 @@ export default function Products() {
                           </span>
                         </DropdownMenuItem>
                         {product.status === 'DRAFT' && (
-                          <>
-                            <DropdownMenuItem
-                              onClick={() => publish.mutate({ id: product.id })}
-                              disabled={publish.isPending}
-                              className="rounded-xl gap-3 px-3 py-2 cursor-pointer text-green-600"
-                            >
-                              <CheckCircle2 size={16} />
-                              <span className="text-xs font-bold uppercase tracking-wider">Chop etish</span>
-                            </DropdownMenuItem>
-                            {channelStatus?.enabled && (
-                              <DropdownMenuItem
-                                onClick={() => publish.mutate({ id: product.id, postToChannel: true })}
-                                disabled={publish.isPending}
-                                className="rounded-xl gap-3 px-3 py-2 cursor-pointer text-green-600"
-                              >
-                                <Send size={16} />
-                                <span className="text-xs font-bold uppercase tracking-wider">Chop etish + kanal</span>
-                              </DropdownMenuItem>
-                            )}
-                          </>
+                          <DropdownMenuItem
+                            onClick={() => setApproving(product)}
+                            className="rounded-xl gap-3 px-3 py-2 cursor-pointer text-green-600"
+                          >
+                            <CheckCircle2 size={16} />
+                            <span className="text-xs font-bold uppercase tracking-wider">Tasdiqlash</span>
+                          </DropdownMenuItem>
                         )}
                         {product.actual_product_link && (
                           <DropdownMenuItem

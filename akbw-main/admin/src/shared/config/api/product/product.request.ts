@@ -44,7 +44,26 @@ export const publishProductRequest = async (
   id: number,
   post_to_channel = false,
 ): Promise<{ ok: boolean; message: string; channel?: { ok: boolean; error?: string } }> => {
-  return (await httpClient.post(`/import/publish/${id}`, { post_to_channel })).data;
+  return (await httpClient.post(`/import/publish/${id}`, { post_to_channel }, { timeout: 60_000 })).data;
+};
+
+export interface ILinkImportResult {
+  ok: boolean;
+  id: number;
+  name: string;
+  price: number;
+  images: number;
+  warnings: string[];
+  message: string;
+  source?: string;
+}
+
+/** Havola orqali qo'shish: server sahifani ochadi, AI moslaydi → "Kutishda" (1 daqiqagacha) */
+export const importLinkRequest = async (data: {
+  url: string;
+  categories?: number[];
+}): Promise<ILinkImportResult> => {
+  return (await httpClient.post('/import/link', data, { timeout: 180_000 })).data;
 };
 
 export const getImportSettingsRequest = async (): Promise<{

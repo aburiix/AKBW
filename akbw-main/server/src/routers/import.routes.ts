@@ -2,7 +2,7 @@ import { Router } from "express";
 import Joi from "joi";
 import { checkAdmins } from "../middleware/admin.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
-import { getSettings, importOne, previewPrice, publish, putSettings } from "../controllers/import.controller.js";
+import { getSettings, importLink, importOne, previewPrice, publish, putSettings } from "../controllers/import.controller.js";
 
 const router = Router();
 
@@ -35,6 +35,12 @@ router.get("/settings", checkAdmins, getSettings);
 router.put("/settings", checkAdmins, validate(settingsSchema), putSettings);
 router.post("/price", checkAdmins, validate(Joi.object({ price: Joi.alternatives(Joi.string(), Joi.number()).required(), weight_kg: Joi.number().allow(null) })), previewPrice);
 router.post("/product", checkAdmins, validate(importSchema), importOne);
+router.post(
+    "/link",
+    checkAdmins,
+    validate(Joi.object({ url: Joi.string().uri({ scheme: ["http", "https"] }).max(2000).required(), categories: Joi.array().items(Joi.number().integer()) })),
+    importLink,
+);
 router.post("/publish/:id", checkAdmins, validate(Joi.object({ post_to_channel: Joi.boolean() })), publish);
 
 export default router;

@@ -97,7 +97,7 @@ export function computePrice(src: { amount: number; currency: Currency }, weight
 const PRIVATE_V4 = [/^10\./, /^127\./, /^169\.254\./, /^172\.(1[6-9]|2\d|3[01])\./, /^192\.168\./, /^0\./, /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./];
 
 /** Ichki tarmoq manzillariga so'rov yuborilmasin (SSRF himoyasi) */
-async function assertPublicUrl(raw: string): Promise<URL> {
+export async function assertPublicUrl(raw: string): Promise<URL> {
     let u: URL;
     try {
         u = new URL(raw);
