@@ -11,6 +11,9 @@ export const CATALOG_ENDPOINTS = {
 } as const;
 
 export const ADMIN_LOGIN_ENDPOINT = "/api/admin/login";
+/** Server tomonda import: narx formulasi + AI + rasmlarni ko'chirish → qoralama */
+export const IMPORT_ENDPOINT = "/api/import/product";
+export const PRICE_PREVIEW_ENDPOINT = "/api/import/price";
 
 /** Free exchange-rate API (updates daily, CORS-enabled). */
 export const EXCHANGE_API_BASE = "https://open.er-api.com/v6/latest";

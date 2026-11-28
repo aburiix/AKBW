@@ -9,6 +9,7 @@ import {
 import BaseError from "../errors/base.errors.js";
 import type { Prisma } from "../generated/prisma/client/index.js";
 import { ChannelError, isChannelEnabled, publishProduct, removeProductPost, updateProductPost } from "../services/channel.service.js";
+import { isAdminRequest } from "../utils/optionalAdmin.util.js";
 
 const localizeCategory = (c: any, lang: string) => ({
     ...c,
@@ -48,6 +49,14 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
         const languageCode = (req as any).languageCode || 'uz';
 
         const where: any = { AND: [] };
+
+        // Qoralamalar faqat adminga (admin panel ?status=DRAFT yoki ?status=ALL bilan so'raydi)
+        const wantStatus = String((req.query as any).status ?? "").toUpperCase();
+        if (wantStatus && wantStatus !== "PUBLISHED" && (await isAdminRequest(req))) {
+            if (wantStatus === "DRAFT") where.AND.push({ status: "DRAFT" });
+        } else {
+            where.AND.push({ status: "PUBLISHED" });
+        }
 
         if (q) {
             where.AND.push({
@@ -195,7 +204,8 @@ export const getProductById = async (req: Request, res: Response, next: NextFunc
             }
         });
 
-        if (!product) {
+        // qoralama mahsulot sahifasi faqat adminga ochiladi
+        if (!product || (product.status === "DRAFT" && !(await isAdminRequest(req)))) {
             return res.status(404).json({ message: "Product not found" });
         }
         return res.status(200).json(localizeProduct(product, languageCode));
@@ -645,6 +655,7 @@ export const recommendedAll = async (req: Request, res: Response, next: NextFunc
 
         const newestProducts = await prisma.products.findMany({
             where: {
+                status: "PUBLISHED",
                 createdAt: {
                     gte: thirtyDaysAgo,
                     lte: now,
@@ -683,6 +694,7 @@ export const recommendedAll = async (req: Request, res: Response, next: NextFunc
 
         const mostSoldProducts = await prisma.products.findMany({
             where: {
+                status: "PUBLISHED",
                 id: { in: topSoldIds }
             },
             include: {

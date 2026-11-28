@@ -62,6 +62,11 @@ export interface IProduct {
   /** Telegram kanaldagi post (yuborilgan bo'lsa) */
   channel_message_id?: number | null;
   channel_posted_at?: string | null;
+  /** DRAFT — importdan kelgan qoralama (saytda ko'rinmaydi) */
+  status?: 'DRAFT' | 'PUBLISHED';
+  source_price?: number | null;
+  source_currency?: string | null;
+  actual_product_link?: string;
 }
 
 export interface IProductListResponse {
@@ -81,4 +86,19 @@ export interface IProductFilters {
   categoryId?: string;
   sortBy?: string;
   sortOrder?: 'asc' | 'desc';
+  /** ALL — hammasi (qoralamalar ham), DRAFT — faqat qoralamalar */
+  status?: 'ALL' | 'DRAFT' | 'PUBLISHED';
+}
+
+/** Import sozlamalari (narx formulasi va AI) */
+export interface IImportSettings {
+  cny_rate: number;
+  usd_rate: number;
+  cargo_per_kg: number;
+  default_weight: number;
+  markup_percent: number;
+  round_to: number;
+  max_images: number;
+  ai_enabled: boolean;
+  style_notes: string;
 }

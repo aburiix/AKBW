@@ -1,6 +1,7 @@
 import type { ContentResponse, PopupRequest } from "@/types/messages";
 import type { PageCandidates } from "@/types/product";
 import { pingTab, sendToTab } from "@/services/messaging";
+import { getBulkJob, runBulk, startBulk, stopBulk } from "./bulk";
 
 const EMPTY_CANDIDATES: PageCandidates = {
   title: [],
@@ -57,8 +58,21 @@ chrome.runtime.onMessage.addListener(
             } satisfies ContentResponse);
           });
         return true; // keep the channel open for the async response
+      case "BULK_START":
+        void startBulk(message.urls, message.categoryIds)
+          .then(() => sendResponse({ ok: true }))
+          .catch((e: unknown) => sendResponse({ ok: false, message: e instanceof Error ? e.message : String(e) }));
+        return true;
+      case "BULK_STOP":
+        void stopBulk().then(() => sendResponse({ ok: true }));
+        return true;
       default:
         return false;
     }
   },
 );
+
+// Xizmat ishchisi uyg'onganda tugallanmagan ommaviy importni davom ettirish
+void getBulkJob().then((job) => {
+  if (job?.running) void runBulk();
+});

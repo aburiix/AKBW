@@ -13,6 +13,9 @@ import {
   Eye,
   ArrowUpDown,
   Send,
+  CheckCircle2,
+  Settings2,
+  ExternalLink,
 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
@@ -30,7 +33,8 @@ import { cn } from '@/shared/lib/utils';
 import { useLocale } from 'next-intl';
 import { useDebounce } from '@/shared/lib/hooks';
 
-import { useProducts, useDeleteProduct, useChannelStatus, usePostToChannel } from '../lib/hooks';
+import { useProducts, useDeleteProduct, useChannelStatus, usePostToChannel, usePublishProduct } from '../lib/hooks';
+import ImportSettingsModal from './import-settings-modal';
 import { useCategories } from '../../categories/lib/hooks';
 import type { IProduct } from '@/shared/config/api/product/product.model';
 import Loading from '@/widgets/loading/ui';
@@ -50,6 +54,9 @@ export default function Products() {
   const [sortBy, setSortBy] = useState<string>('createdAt');
   const [limit, setLimit] = useState<number>(10);
   const [page, setPage] = useState<number>(1);
+  // Hammasi / Sotuvda / Qoralamalar (importdan kelgan, hali tekshirilmagan)
+  const [statusFilter, setStatusFilter] = useState<'ALL' | 'PUBLISHED' | 'DRAFT'>('ALL');
+  const [importSettingsOpen, setImportSettingsOpen] = useState(false);
 
   // Debounce search query to prevent too many requests
   const debouncedSearchQuery = useDebounce(searchQuery, 1000);
@@ -61,12 +68,14 @@ export default function Products() {
     categoryId: selectedCategoryId === 'all' ? undefined : selectedCategoryId,
     sortBy,
     sortOrder,
+    status: statusFilter,
   });
 
   const { data: categories = [] } = useCategories();
   const deleteMutation = useDeleteProduct();
   const { data: channelStatus } = useChannelStatus();
   const postToChannel = usePostToChannel();
+  const publish = usePublishProduct();
 
   const [open, setOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<IProduct | null>(null);
@@ -146,6 +155,15 @@ export default function Products() {
             Barcha mahsulotlarni boshqarish
           </p>
         </div>
+        <div className="flex items-center gap-3">
+        <Button
+          variant="outline"
+          onClick={() => setImportSettingsOpen(true)}
+          className="rounded-2xl border-gray-100 px-5 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 cursor-pointer"
+        >
+          <Settings2 size={16} />
+          Import
+        </Button>
         <Button
           onClick={() => {
             setEditingProduct(null);
@@ -157,6 +175,32 @@ export default function Products() {
           <Plus size={18} />
           Mahsulot qo‘shish
         </Button>
+        </div>
+      </div>
+
+      <ImportSettingsModal isOpen={importSettingsOpen} onClose={() => setImportSettingsOpen(false)} />
+
+      {/* Holat bo'yicha: qoralamalar — kengaytma/ommaviy importdan kelgan, hali saytda ko'rinmaydi */}
+      <div className="flex gap-2">
+        {([
+          ['ALL', 'Hammasi'],
+          ['PUBLISHED', 'Sotuvda'],
+          ['DRAFT', 'Qoralamalar'],
+        ] as const).map(([key, label]) => (
+          <button
+            key={key}
+            onClick={() => {
+              setStatusFilter(key);
+              setPage(1);
+            }}
+            className={cn(
+              'rounded-full px-5 py-2.5 text-[10px] font-black uppercase tracking-widest transition-colors cursor-pointer',
+              statusFilter === key ? 'bg-black text-white' : 'bg-white border border-gray-100 text-gray-500 hover:text-black',
+            )}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       <AddProductModal
@@ -323,17 +367,22 @@ export default function Products() {
                     <div
                       className={cn(
                         'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest',
-                        'bg-green-50 text-green-600',
+                        product.status === 'DRAFT' ? 'bg-amber-50 text-amber-600' : 'bg-green-50 text-green-600',
                       )}
                     >
                       <span
                         className={cn(
                           'w-1.5 h-1.5 rounded-full',
-                          'bg-green-500',
+                          product.status === 'DRAFT' ? 'bg-amber-500' : 'bg-green-500',
                         )}
                       />
-                      Sotuvda
+                      {product.status === 'DRAFT' ? 'Qoralama' : 'Sotuvda'}
                     </div>
+                    {product.source_price ? (
+                      <p className="mt-1 text-[10px] text-gray-400 font-bold">
+                        Asl: {product.source_price} {product.source_currency === 'CNY' ? '¥' : product.source_currency}
+                      </p>
+                    ) : null}
                   </td>
                   <td className="px-6 py-4 text-right">
                     <DropdownMenu>
@@ -371,7 +420,38 @@ export default function Products() {
                             Tahrirlash
                           </span>
                         </DropdownMenuItem>
-                        {channelStatus?.enabled && (
+                        {product.status === 'DRAFT' && (
+                          <>
+                            <DropdownMenuItem
+                              onClick={() => publish.mutate({ id: product.id })}
+                              disabled={publish.isPending}
+                              className="rounded-xl gap-3 px-3 py-2 cursor-pointer text-green-600"
+                            >
+                              <CheckCircle2 size={16} />
+                              <span className="text-xs font-bold uppercase tracking-wider">Chop etish</span>
+                            </DropdownMenuItem>
+                            {channelStatus?.enabled && (
+                              <DropdownMenuItem
+                                onClick={() => publish.mutate({ id: product.id, postToChannel: true })}
+                                disabled={publish.isPending}
+                                className="rounded-xl gap-3 px-3 py-2 cursor-pointer text-green-600"
+                              >
+                                <Send size={16} />
+                                <span className="text-xs font-bold uppercase tracking-wider">Chop etish + kanal</span>
+                              </DropdownMenuItem>
+                            )}
+                          </>
+                        )}
+                        {product.actual_product_link && (
+                          <DropdownMenuItem
+                            onClick={() => window.open(product.actual_product_link, '_blank', 'noopener,noreferrer')}
+                            className="rounded-xl gap-3 px-3 py-2 cursor-pointer"
+                          >
+                            <ExternalLink size={16} className="text-gray-400" />
+                            <span className="text-xs font-bold uppercase tracking-wider">Asl sahifa</span>
+                          </DropdownMenuItem>
+                        )}
+                        {channelStatus?.enabled && product.status !== 'DRAFT' && (
                           <DropdownMenuItem
                             onClick={() => postToChannel.mutate(product.id)}
                             disabled={postToChannel.isPending}

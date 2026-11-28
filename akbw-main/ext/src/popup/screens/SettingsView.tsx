@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { AppSettings } from "@/types/settings";
 import { Icon } from "@/components/Icon";
 import { Button } from "@/components/Button";
@@ -8,7 +8,9 @@ import { Toggle } from "@/components/Toggle";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { PanelCloseButton } from "@/components/PanelCloseButton";
 import { useToasts } from "@/hooks/useToasts";
-import { storage } from "@/storage";
+import { storage, onStorageChanged } from "@/storage";
+import { adminLogin } from "@/services/api";
+import { toErrorMessage } from "@/utils/errors";
 import { DARK_MODE_OPTIONS, LANGUAGE_OPTIONS } from "@/constants";
 
 interface SettingsViewProps {
@@ -73,16 +75,9 @@ export function SettingsView({ settings, update, onBack }: SettingsViewProps) {
             hint="Import so'rovlari shu manzilga jo'natiladi."
             onChange={(event) => update({ backendUrl: event.target.value })}
           />
-          <TextField
-            label="JWT Token"
-            type="password"
-            icon="key"
-            value={settings.token}
-            placeholder="Bearer token (ixtiyoriy)"
-            hint="Bo'sh qoldirilsa, token .env (ADMIN_LOGIN/ADMIN_PASSWORD) orqali avtomatik olinadi."
-            onChange={(event) => update({ token: event.target.value })}
-          />
         </SettingsSection>
+
+        <AdminAccount backendUrl={settings.backendUrl} />
 
         <SettingsSection title="Import">
           <SelectField
@@ -156,5 +151,85 @@ export function SettingsView({ settings, update, onBack }: SettingsViewProps) {
         onClose={() => setConfirmReset(false)}
       />
     </div>
+  );
+}
+
+/**
+ * Admin hisobi: telefon + parol bilan bir marta kirish. Parol saqlanmaydi —
+ * faqat server bergan vaqtinchalik token (JWT) chrome.storage'da turadi.
+ */
+function AdminAccount({ backendUrl }: { backendUrl: string }) {
+  const { notify } = useToasts();
+  const [signedIn, setSignedIn] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    void storage.getAuthToken().then((t) => setSignedIn(!!t.trim()));
+    return onStorageChanged((changes) => {
+      if ("authToken" in changes) setSignedIn(!!String(changes.authToken.newValue ?? "").trim());
+    });
+  }, []);
+
+  const signIn = async (): Promise<void> => {
+    setBusy(true);
+    try {
+      const token = await adminLogin(backendUrl.trim().replace(/\/+$/, ""), phone.trim(), password);
+      await storage.setAuthToken(token);
+      setPassword("");
+      notify("success", "Kirdingiz. Endi import qilish mumkin.");
+    } catch (error) {
+      notify("error", toErrorMessage(error));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const signOut = async (): Promise<void> => {
+    await storage.clearAuthToken();
+    notify("info", "Hisobdan chiqildi.");
+  };
+
+  return (
+    <SettingsSection title="Admin hisobi">
+      {signedIn ? (
+        <>
+          <p className="text-[12px] text-emerald-600 dark:text-emerald-400">Kirilgan ✓ — import qilish mumkin.</p>
+          <Button variant="secondary" size="sm" onClick={() => void signOut()}>
+            Chiqish
+          </Button>
+        </>
+      ) : (
+        <form
+          className="space-y-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void signIn();
+          }}
+        >
+          <TextField
+            label="Telefon"
+            icon="key"
+            value={phone}
+            placeholder="+998 90 123 45 67"
+            autoComplete="username"
+            onChange={(event) => setPhone(event.target.value)}
+          />
+          <TextField
+            label="Parol"
+            type="password"
+            icon="key"
+            value={password}
+            autoComplete="current-password"
+            hint="Parol kengaytmada saqlanmaydi — faqat kirish tokeni."
+            onChange={(event) => setPassword(event.target.value)}
+          />
+          <Button type="submit" size="sm" disabled={busy || !phone.trim() || !password}>
+            {busy ? "Kirilmoqda…" : "Kirish"}
+          </Button>
+        </form>
+      )}
+    </SettingsSection>
   );
 }

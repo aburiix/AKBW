@@ -147,6 +147,7 @@ function mainPhoto(p: FullProduct) {
 export async function publishProduct(id: number): Promise<{ message_id: number; updated: boolean }> {
     if (!isChannelEnabled()) throw new ChannelError("Telegram kanal hali sozlanmagan.", 503);
     const p = await loadProduct(id);
+    if (p.status === "DRAFT") throw new ChannelError("Qoralama mahsulot kanalga yuborilmaydi — avval chop eting.");
     if (p.channel_message_id) {
         await updateProductPost(id, p);
         return { message_id: p.channel_message_id, updated: true };

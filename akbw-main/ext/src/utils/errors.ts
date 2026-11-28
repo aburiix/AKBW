@@ -30,7 +30,7 @@ const ERROR_MESSAGES: Record<AppErrorCode, string> = {
 };
 
 export function toErrorMessage(error: unknown): string {
-  if (error instanceof ApiError) return error.message;
+  if (error instanceof ApiError) return error.message || ERROR_MESSAGES[error.code];
   if (error instanceof Error && error.message) return error.message;
   return ERROR_MESSAGES.UNKNOWN;
 }

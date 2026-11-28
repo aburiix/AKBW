@@ -325,8 +325,9 @@ export const reviewOrder = async (
     }
 
     const productIds = items.map((i: IOrderItem) => i.productId);
+    // qoralama (tekshirilmagan) mahsulotga buyurtma berilmaydi
     const products = await prisma.products.findMany({
-      where: { id: { in: productIds } },
+      where: { id: { in: productIds }, status: "PUBLISHED" },
     });
 
     let grouped = new Map<string, GroupedItems>();

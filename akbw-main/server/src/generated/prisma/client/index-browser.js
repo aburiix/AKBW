@@ -180,6 +180,9 @@ exports.Prisma.ProductsScalarFieldEnum = {
   volume_y: 'volume_y',
   volume_z: 'volume_z',
   discount: 'discount',
+  status: 'status',
+  source_price: 'source_price',
+  source_currency: 'source_currency',
   channel_message_id: 'channel_message_id',
   channel_posted_at: 'channel_posted_at',
   createdAt: 'createdAt',
@@ -427,6 +430,20 @@ exports.Prisma.ShipmentScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.ImportSettingsScalarFieldEnum = {
+  id: 'id',
+  cny_rate: 'cny_rate',
+  usd_rate: 'usd_rate',
+  cargo_per_kg: 'cargo_per_kg',
+  default_weight: 'default_weight',
+  markup_percent: 'markup_percent',
+  round_to: 'round_to',
+  max_images: 'max_images',
+  ai_enabled: 'ai_enabled',
+  style_notes: 'style_notes',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.TryOnScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -494,6 +511,11 @@ exports.FulfillmentType = exports.$Enums.FulfillmentType = {
   FACTORY: 'FACTORY'
 };
 
+exports.ProductStatus = exports.$Enums.ProductStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED'
+};
+
 exports.OrderState = exports.$Enums.OrderState = {
   PENDING: 'PENDING',
   PAID: 'PAID',
@@ -555,6 +577,7 @@ exports.Prisma.ModelName = {
   Adresses: 'Adresses',
   SenderConfig: 'SenderConfig',
   Shipment: 'Shipment',
+  ImportSettings: 'ImportSettings',
   TryOn: 'TryOn',
   AssistantThread: 'AssistantThread',
   AssistantMessage: 'AssistantMessage',

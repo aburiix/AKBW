@@ -41,6 +41,7 @@ interface MainViewProps {
   loaded: boolean;
   onOpenSettings: () => void;
   onOpenHistory: () => void;
+  onOpenBulk: () => void;
 }
 
 const TEXT_FIELDS: Array<{
@@ -73,6 +74,7 @@ export function MainView({
   loaded,
   onOpenSettings,
   onOpenHistory,
+  onOpenBulk,
 }: MainViewProps) {
   const { data, setField, clear } = useProductData(
     tab,
@@ -295,6 +297,15 @@ export function MainView({
           title="Qayta yuklash"
         >
           <Icon name="refresh" size={16} />
+        </button>
+        <button
+          type="button"
+          onClick={onOpenBulk}
+          className="rounded-lg p-2 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+          aria-label="Ommaviy import"
+          title="Ommaviy import (havolalar ro'yxati)"
+        >
+          <Icon name="layers" size={16} />
         </button>
         <button
           type="button"

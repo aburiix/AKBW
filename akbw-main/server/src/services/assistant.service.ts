@@ -145,7 +145,7 @@ async function searchProducts(input: any, lang: Lang): Promise<ProductCard[]> {
   if (Number.isFinite(Number(input.min_price)) && input.min_price) price.gte = Number(input.min_price);
   if (Object.keys(price).length) AND.push({ price });
   const rows = await prisma.products.findMany({
-    where: { AND },
+    where: { AND: [...AND, { status: "PUBLISHED" }] },
     take: limit,
     orderBy: { createdAt: "desc" },
     include: {
@@ -167,8 +167,8 @@ async function searchProducts(input: any, lang: Lang): Promise<ProductCard[]> {
 async function getProduct(input: any, lang: Lang) {
   const id = Number(input.product_id);
   if (!Number.isInteger(id)) return { error: "product_id noto'g'ri" };
-  const p = await prisma.products.findUnique({
-    where: { id },
+  const p = await prisma.products.findFirst({
+    where: { id, status: "PUBLISHED" },
     include: {
       translations: true,
       sizes: { include: { translations: true } },
@@ -207,8 +207,8 @@ async function recommendSize(input: any, lang: Lang) {
   let available: string[] = [];
   let productName: string | undefined;
   if (Number.isInteger(Number(input.product_id))) {
-    const p = await prisma.products.findUnique({
-      where: { id: Number(input.product_id) },
+    const p = await prisma.products.findFirst({
+      where: { id: Number(input.product_id), status: "PUBLISHED" },
       include: { sizes: { include: { translations: true } }, translations: true },
     });
     if (p) {

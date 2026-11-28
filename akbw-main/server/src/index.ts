@@ -40,6 +40,7 @@ import BaseError from "./errors/base.errors.js";
 import botRoutes from "./routers/bot.routes.js";
 import tryonRoutes from "./routers/tryon.routes.js";
 import assistantRoutes from "./routers/assistant.routes.js";
+import importRoutes from "./routers/import.routes.js";
 import path from "path";
 import { safeErr } from "./utils/safeErr.util.js";
 
@@ -136,6 +137,7 @@ app.use("/api/coupon", couponRoutes);
 app.use("/api/bot", botRoutes);
 app.use("/api/tryon", tryonRoutes);
 app.use("/api/assistant", assistantRoutes);
+app.use("/api/import", importRoutes);
 
 // 404 handler
 app.use((req: Request, res: Response) => {

@@ -6,9 +6,13 @@ import {
   deleteProductRequest,
   postProductToChannelRequest,
   getChannelStatusRequest,
+  publishProductRequest,
+  getImportSettingsRequest,
+  updateImportSettingsRequest,
 } from '@/shared/config/api/product/product.request';
 import type {
   ICreateProduct,
+  IImportSettings,
   IProductFilters,
 } from '@/shared/config/api/product/product.model';
 import { toast } from 'sonner';
@@ -92,6 +96,40 @@ export const usePostToChannel = () => {
     },
     onError: (error) => {
       toast.error(extractError(error) || 'Kanalga yuborib bo‘lmadi');
+    },
+  });
+};
+
+/** Qoralamani chop etish — yetishmagan maydonlar bo'lsa server sababini aytadi */
+export const usePublishProduct = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, postToChannel }: { id: number; postToChannel?: boolean }) =>
+      publishProductRequest(id, !!postToChannel),
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+      toast.success(data?.message || 'Mahsulot chop etildi');
+      reportChannel(data?.channel, 'Telegram kanalga yuborildi');
+    },
+    onError: (error) => {
+      toast.error(extractError(error) || 'Chop etib bo‘lmadi');
+    },
+  });
+};
+
+export const useImportSettings = (enabled = true) =>
+  useQuery({ queryKey: ['import-settings'], queryFn: getImportSettingsRequest, enabled });
+
+export const useUpdateImportSettings = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: Partial<IImportSettings>) => updateImportSettingsRequest(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['import-settings'] });
+      toast.success('Import sozlamalari saqlandi');
+    },
+    onError: (error) => {
+      toast.error(extractError(error) || 'Saqlab bo‘lmadi');
     },
   });
 };

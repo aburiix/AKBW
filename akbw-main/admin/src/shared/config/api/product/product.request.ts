@@ -15,6 +15,7 @@ import {
   ICategory,
   IProductListResponse,
   IProductFilters,
+  IImportSettings,
 } from './product.model';
 
 export const createProductRequest = async (product: ICreateProduct) => {
@@ -36,6 +37,27 @@ export const postProductToChannelRequest = async (
   id: number,
 ): Promise<{ ok: boolean; message: string; updated: boolean }> => {
   return (await httpClient.post(`${ENDP_PRODUCT}/${id}/channel`)).data;
+};
+
+/** Qoralamani chop etish (+ ixtiyoriy Telegram kanalga yuborish) */
+export const publishProductRequest = async (
+  id: number,
+  post_to_channel = false,
+): Promise<{ ok: boolean; message: string; channel?: { ok: boolean; error?: string } }> => {
+  return (await httpClient.post(`/import/publish/${id}`, { post_to_channel })).data;
+};
+
+export const getImportSettingsRequest = async (): Promise<{
+  settings: IImportSettings;
+  ai_available: boolean;
+}> => {
+  return (await httpClient.get('/import/settings')).data;
+};
+
+export const updateImportSettingsRequest = async (
+  data: Partial<IImportSettings>,
+): Promise<{ settings: IImportSettings; ai_available: boolean }> => {
+  return (await httpClient.put('/import/settings', data)).data;
 };
 
 export const getChannelStatusRequest = async (): Promise<{ enabled: boolean }> => {
