@@ -263,24 +263,29 @@ const norm = (s: string) =>
 
 /** Asosiy rang nomlari: inglizcha / xitoycha → o'zbekcha (sayt rangli doirachani shu nom bo'yicha chizadi) */
 const COLOR_UZ: [RegExp, string][] = [
-    [/light ?blue|sky ?blue|baby ?blue|浅蓝|天蓝|淡蓝/i, "Och ko'k"],
-    [/navy|dark ?blue|深蓝|藏青|藏蓝/i, "To'q ko'k"],
-    [/blue|蓝/i, "Ko'k"],
+    // nomlar bazadagi standart ranglar bilan bir xil (yangi alifbo)
+    [/multi ?colou?r|rainbow|彩色|多色/i, "Köp rangli"],
+    [/silver|银/i, "Kumuşrang"],
+    [/gold|金/i, "Tilla rang"],
+    [/light ?blue|sky ?blue|baby ?blue|浅蓝|天蓝|淡蓝/i, "Oç kök"],
+    [/navy|dark ?blue|深蓝|藏青|藏蓝/i, "Töq kök"],
+    [/blue|蓝/i, "Kök"],
     [/black|黑/i, "Qora"],
     [/off[- ]?white|cream|ivory|米白|奶白/i, "Qaymoq"],
     [/white|白/i, "Oq"],
+    [/dark ?gr[ae]y|charcoal|深灰/i, "Töq kulrang"],
     [/gr[ae]y|灰/i, "Kulrang"],
     [/khaki|卡其/i, "Xaki"],
     [/beige|apricot|camel|米色|杏/i, "Bej"],
     [/brown|coffee|chocolate|咖啡|棕|褐/i, "Jigarrang"],
     [/wine|burgundy|maroon|酒红|枣红/i, "Bordo"],
-    [/pink|rose|粉/i, "Pushti"],
+    [/pink|rose|粉/i, "Puşti"],
     [/red|红/i, "Qizil"],
     [/olive|army ?green|军绿/i, "Zaytun"],
-    [/green|绿/i, "Yashil"],
+    [/green|绿/i, "Yaşil"],
     [/yellow|黄/i, "Sariq"],
-    [/purple|violet|lavender|紫/i, "Binafsha"],
-    [/orange|橙|橘/i, "To'q sariq"],
+    [/purple|violet|lavender|紫/i, "Binafşa"],
+    [/orange|橙|橘/i, "Töq sariq"],
 ];
 
 /** "Light blue [fleece style]" → "Och ko'k (fleece style)"; noma'lum rang — asl nomi */
@@ -296,9 +301,14 @@ export function colorNameUz(raw: string): string {
 /** O'lchamni yagona ko'rinishga: "Xl" → "XL", "2xl" → "2XL", "均码" → "Yagona o'lcham" */
 export function sizeName(raw: string): string {
     const t = raw.trim();
-    if (/均码|free ?size|one ?size/i.test(t)) return "Yagona o'lcham";
-    const m = /^(\d?)(x{0,4})(s|m|l)$/i.exec(t.replace(/\s+/g, ""));
-    if (m) return `${m[1] ?? ""}${m[2]!.toUpperCase()}${m[3]!.toUpperCase()}`;
+    if (/均码|free ?size|one ?size/i.test(t)) return "Yagona ölçam";
+    const m = /^(\d?)(x{0,5})(s|m|l)$/i.exec(t.replace(/\s+/g, ""));
+    if (m) {
+        const [, digit = "", xs = "", base = ""] = m;
+        // XXL → 2XL, XXXL → 3XL (bazadagi standart ko'rinish); XXS / XS o'zgarmaydi
+        if (base.toUpperCase() === "L" && !digit && xs.length >= 2) return `${xs.length}XL`;
+        return `${digit}${xs.toUpperCase()}${base.toUpperCase()}`;
+    }
     return t.toUpperCase().slice(0, 30);
 }
 

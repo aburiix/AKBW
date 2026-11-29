@@ -46,6 +46,14 @@ const MAP: Record<string, string> = {
   navy: '#1f2d4a',
   qaymoq: '#efe6d2',
   "och ko'k": '#a9c7e8',
+  "to'q kulrang": '#55524c',
+  'dark grey': '#55524c',
+  kumushrang: '#c4c6c9',
+  silver: '#c4c6c9',
+  'tilla rang': '#c9a24a',
+  gold: '#c9a24a',
+  "ko'p rangli": 'conic-gradient(#b23a30, #e2c25a, #3f6b4a, #2f4a7a, #6b4e8f, #b23a30)',
+  multicolor: 'conic-gradient(#b23a30, #e2c25a, #3f6b4a, #2f4a7a, #6b4e8f, #b23a30)',
   'light blue': '#a9c7e8',
   xaki: '#a89a6e',
   khaki: '#a89a6e',
@@ -61,10 +69,15 @@ const MAP: Record<string, string> = {
 
 export function colorToCss(name?: string | null): string {
   if (!name) return 'transparent';
+  // yangi alifbo (Ö Ğ Ş Ç) → lug'at kaliti (o' g' sh ch): "Oç kök" → "och ko'k"
   const key = name
     .trim()
     .toLowerCase()
-    .replace(/[‘’`ʻʼ]/g, "'");
+    .replace(/[‘’`ʻʼ]/g, "'")
+    .replace(/ö/g, "o'")
+    .replace(/ğ/g, "g'")
+    .replace(/ş/g, 'sh')
+    .replace(/ç/g, 'ch');
   // importdan kelgan "Och ko'k (fleece style)" kabi nomlar — qavs ichidagi izohsiz asosiy rang
   const base = key.replace(/\s*[([（【].*$/, '').trim();
   return MAP[key] ?? MAP[base] ?? name;

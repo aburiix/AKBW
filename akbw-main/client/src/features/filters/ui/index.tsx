@@ -331,7 +331,7 @@ export default function FilterPage() {
                 )}
               >
                 <span
-                  style={{ backgroundColor: colorToCss(color.name) }}
+                  style={{ background: colorToCss(color.name) }}
                   className="size-8 rounded-full border border-line-2 grid place-items-center"
                 >
                   {on && (

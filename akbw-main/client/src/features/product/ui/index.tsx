@@ -329,7 +329,7 @@ export default function Product({ id }: ProductProps) {
                         )}
                       >
                         <span
-                          style={{ backgroundColor: colorToCss(color.name) }}
+                          style={{ background: colorToCss(color.name) }}
                           className="size-9 rounded-full border border-line-2 grid place-items-center"
                         >
                           {selectedColor === color.id && (
