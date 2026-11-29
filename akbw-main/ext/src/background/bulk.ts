@@ -148,13 +148,26 @@ async function processOne(url: string, categoryIds: number[]): Promise<BulkItem>
     const title = c?.title[0]?.value ?? "";
     const price = c?.price[0]?.value ?? "";
     const description = c?.description[0]?.value ?? "";
-    const images = (c?.images ?? []).slice(0, MAX_IMAGES);
+    // 1688: mahsulotning o'z galereyasi; boshqa saytlar: sahifadagi eng katta rasmlar
+    const images = (c?.extra?.gallery?.length ? c.extra.gallery : c?.images ?? []).slice(0, MAX_IMAGES);
     const missing = [!title && "nom", !price && "narx", !images.length && "rasm"].filter(Boolean);
     if (missing.length) {
       return { url, status: "error", message: `Sahifadan topilmadi: ${missing.join(", ")} — bu havolani qo'lda import qiling` };
     }
     const settings = await storage.getSettings();
-    const r = await importRaw({ url, title, price, description, images, categories: categoryIds }, settings);
+    const r = await importRaw(
+      {
+        url,
+        title,
+        price,
+        description,
+        images,
+        categories: categoryIds,
+        ...(c?.extra?.skuText ? { sku_text: c.extra.skuText } : {}),
+        ...(c?.extra?.weightKg ? { weight_kg: c.extra.weightKg } : {}),
+      },
+      settings,
+    );
     const warn = r.warnings?.length ? ` (${r.warnings.length} ta ogohlantirish)` : "";
     return { url, status: "ok", productId: r.id, message: `#${r.id} ${r.name} — ${r.price.toLocaleString("ru-RU")} söm${warn}` };
   } finally {

@@ -20,7 +20,7 @@ const UA =
 type Extracted = { title: string; price: string; description: string; images: string[]; sku_text: string };
 
 async function fetchPage(url: string): Promise<{ html: string; finalUrl: string }> {
-    let current = await assertPublicUrl(url);
+    let current = await assertPublicUrl(url, "sayt");
     // qayta yo'naltirishlarni qo'lda kuzatamiz — har bir manzil ichki tarmoqqa olib bormasligi tekshiriladi
     for (let hop = 0; hop < 5; hop++) {
         const res = await fetch(current, {
@@ -34,7 +34,7 @@ async function fetchPage(url: string): Promise<{ html: string; finalUrl: string 
         }).catch(() => null);
         if (!res) throw new ImportError("Sahifani ochib bo'lmadi (tarmoq yoki vaqt tugadi)", 502);
         if (res.status >= 300 && res.status < 400 && res.headers.get("location")) {
-            current = await assertPublicUrl(new URL(res.headers.get("location")!, current).toString());
+            current = await assertPublicUrl(new URL(res.headers.get("location")!, current).toString(), "sayt");
             continue;
         }
         if (res.status === 403 || res.status === 429 || res.status === 503)

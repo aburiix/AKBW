@@ -8,6 +8,16 @@ export interface PageCandidates {
   price: TextCandidate[];
   description: TextCandidate[];
   images: string[];
+  /** Saytga maxsus o'quvchi topgan qo'shimcha ma'lumot (hozir: 1688) */
+  extra?: {
+    source: string;
+    offerId?: string;
+    /** rang/o'lcham variantlari matni — server AI shundan aniqlaydi */
+    skuText?: string;
+    weightKg?: number | null;
+    /** mahsulotning o'z galereyasi (avtomatik tanlanadi) */
+    gallery?: string[];
+  };
 }
 
 export interface CatalogItem {

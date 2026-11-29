@@ -97,17 +97,23 @@ export function computePrice(src: { amount: number; currency: Currency }, weight
 const PRIVATE_V4 = [/^10\./, /^127\./, /^169\.254\./, /^172\.(1[6-9]|2\d|3[01])\./, /^192\.168\./, /^0\./, /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./];
 
 /** Ichki tarmoq manzillariga so'rov yuborilmasin (SSRF himoyasi) */
-export async function assertPublicUrl(raw: string): Promise<URL> {
+export async function assertPublicUrl(raw: string, what: "rasm" | "sayt" = "rasm"): Promise<URL> {
     let u: URL;
     try {
         u = new URL(raw);
     } catch {
-        throw new ImportError("Rasm havolasi noto'g'ri");
+        throw new ImportError(what === "sayt" ? "Havola noto'g'ri" : "Rasm havolasi noto'g'ri");
     }
-    if (u.protocol !== "https:" && u.protocol !== "http:") throw new ImportError("Rasm havolasi http(s) bo'lishi kerak");
+    if (u.protocol !== "https:" && u.protocol !== "http:") throw new ImportError(`${what === "sayt" ? "Havola" : "Rasm havolasi"} http(s) bo'lishi kerak`);
     const host = u.hostname.replace(/^\[|\]$/g, "");
     const addrs = isIP(host) ? [host] : (await lookup(host, { all: true }).catch(() => [])).map((a) => a.address);
-    if (!addrs.length) throw new ImportError(`Rasm serveri topilmadi: ${host}`);
+    if (!addrs.length)
+        throw new ImportError(
+            what === "sayt"
+                ? `Server bu saytga ulana olmadi (${host}). 1688/Taobao kabi saytlar uchun Chrome kengaytmasidan foydalaning.`
+                : `Rasm serveri topilmadi: ${host}`,
+            422,
+        );
     for (const a of addrs) {
         if (isIP(a) === 4 && PRIVATE_V4.some((r) => r.test(a))) throw new ImportError("Ichki tarmoq manzili taqiqlangan");
         if (isIP(a) === 6 && (/^(::1|fc|fd|fe80)/i.test(a) || a === "::")) throw new ImportError("Ichki tarmoq manzili taqiqlangan");

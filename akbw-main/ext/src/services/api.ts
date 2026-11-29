@@ -206,6 +206,7 @@ export interface RawImport {
   price: string;
   images: string[];
   sku_text?: string;
+  weight_kg?: number;
   categories?: number[];
   sizes?: number[];
   colors?: number[];

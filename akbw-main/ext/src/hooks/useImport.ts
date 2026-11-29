@@ -22,6 +22,9 @@ export interface ImportDraft {
   colorIds: number[];
   discount?: number;
   url: string;
+  /** rang/o'lcham variantlari matni (1688) */
+  skuText?: string;
+  weightKg?: number | null;
 }
 
 const INTERVAL_MS = 250;
@@ -72,6 +75,8 @@ export function useImport() {
             categories: draft.categoryIds,
             sizes: draft.sizeIds,
             colors: draft.colorIds,
+            ...(draft.skuText ? { sku_text: draft.skuText } : {}),
+            ...(draft.weightKg ? { weight_kg: draft.weightKg } : {}),
           },
           settings,
         );
