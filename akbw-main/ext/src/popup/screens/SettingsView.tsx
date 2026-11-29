@@ -175,7 +175,14 @@ function AdminAccount({ backendUrl }: { backendUrl: string }) {
   const signIn = async (): Promise<void> => {
     setBusy(true);
     try {
-      const token = await adminLogin(backendUrl.trim().replace(/\/+$/, ""), phone.trim(), password);
+      // telefonni yagona ko'rinishga keltiramiz: "90 566 11 07" / "998905661107" → "+998905661107"
+      let digits = phone.replace(/\D/g, "");
+      if (digits.length === 9) digits = `998${digits}`;
+      if (digits.length !== 12 || !digits.startsWith("998")) {
+        notify("error", "Telefon raqami noto'g'ri: +998 bilan 12 ta raqam bo'lishi kerak (masalan +998 90 123 45 67).");
+        return;
+      }
+      const token = await adminLogin(backendUrl.trim().replace(/\/+$/, ""), `+${digits}`, password);
       await storage.setAuthToken(token);
       setPassword("");
       notify("success", "Kirdingiz. Endi import qilish mumkin.");

@@ -181,10 +181,10 @@ export function MainView({
       return;
     }
     const t = window.setTimeout(() => {
-      void previewPrice(raw, settings).then(setPricePreview);
+      void previewPrice(raw, settings, candidates.extra?.weightKg ?? null).then(setPricePreview);
     }, 600);
     return () => window.clearTimeout(t);
-  }, [data.price, settings]);
+  }, [data.price, settings, candidates.extra?.weightKg]);
 
   const canImport =
     missing.length === 0 &&
@@ -474,7 +474,7 @@ export function MainView({
 
           <SectionCard
             title={FIELD_LABELS.categories}
-            description="Backenddagi kategoriyalardan bir yoki bir nechtasini tanlang"
+            description="Mahsulot saytda qaysi bo'limda chiqishini tanlang (keyin admin panelda ham tanlash mumkin)"
             badge={
               <Badge tone={data.categoryIds.length > 0 ? "success" : "neutral"}>
                 {data.categoryIds.length} ta
@@ -491,7 +491,7 @@ export function MainView({
 
           <SectionCard
             title={FIELD_LABELS.colors}
-            description="Backenddagi ranglardan tanlang"
+            description="Odatda bo'sh qoldiring — ranglar mahsulotning o'zidan (1688 variantlari) avtomatik olinadi"
             badge={
               <Badge tone={data.colorIds.length > 0 ? "success" : "neutral"}>
                 {data.colorIds.length} ta
@@ -509,7 +509,7 @@ export function MainView({
 
           <SectionCard
             title={FIELD_LABELS.sizes}
-            description="Backenddagi o'lchamlardan tanlang"
+            description="Odatda bo'sh qoldiring — o'lchamlar mahsulotning o'zidan (1688 variantlari) avtomatik olinadi"
             badge={
               <Badge tone={data.sizeIds.length > 0 ? "success" : "neutral"}>
                 {data.sizeIds.length} ta

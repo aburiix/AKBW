@@ -259,17 +259,92 @@ const norm = (s: string) =>
         .replace(/\s+/g, " ")
         .trim();
 
-/** AI topgan o'lcham/rang nomlarini bazadagi mavjud yozuvlarga bog'laydi (yangisini yaratmaydi) */
-async function matchCatalog(sizes: string[], colors: string[]) {
-    const [allSizes, allColors] = await Promise.all([
-        prisma.sizes.findMany({ include: { translations: true } }),
-        prisma.colors.findMany({ include: { translations: true } }),
-    ]);
-    const pick = (names: string[], rows: { id: number; translations: { name: string }[] }[]) => {
-        const want = new Set(names.map(norm));
-        return rows.filter((r) => r.translations.some((t) => want.has(norm(t.name)))).map((r) => r.id);
-    };
-    return { sizeIds: pick(sizes, allSizes), colorIds: pick(colors, allColors) };
+// ───────────────────── Variantlar (1688 dan) ─────────────────────
+
+/** Asosiy rang nomlari: inglizcha / xitoycha → o'zbekcha (sayt rangli doirachani shu nom bo'yicha chizadi) */
+const COLOR_UZ: [RegExp, string][] = [
+    [/light ?blue|sky ?blue|baby ?blue|浅蓝|天蓝|淡蓝/i, "Och ko'k"],
+    [/navy|dark ?blue|深蓝|藏青|藏蓝/i, "To'q ko'k"],
+    [/blue|蓝/i, "Ko'k"],
+    [/black|黑/i, "Qora"],
+    [/off[- ]?white|cream|ivory|米白|奶白/i, "Qaymoq"],
+    [/white|白/i, "Oq"],
+    [/gr[ae]y|灰/i, "Kulrang"],
+    [/khaki|卡其/i, "Xaki"],
+    [/beige|apricot|camel|米色|杏/i, "Bej"],
+    [/brown|coffee|chocolate|咖啡|棕|褐/i, "Jigarrang"],
+    [/wine|burgundy|maroon|酒红|枣红/i, "Bordo"],
+    [/pink|rose|粉/i, "Pushti"],
+    [/red|红/i, "Qizil"],
+    [/olive|army ?green|军绿/i, "Zaytun"],
+    [/green|绿/i, "Yashil"],
+    [/yellow|黄/i, "Sariq"],
+    [/purple|violet|lavender|紫/i, "Binafsha"],
+    [/orange|橙|橘/i, "To'q sariq"],
+];
+
+/** "Light blue [fleece style]" → "Och ko'k (fleece style)"; noma'lum rang — asl nomi */
+export function colorNameUz(raw: string): string {
+    const text = raw.trim();
+    const qual = /[\[(（【]([^\])）】]+)[\])）】]/.exec(text)?.[1]?.trim();
+    const base = text.replace(/[\[(（【][^\])）】]*[\])）】]/g, "").trim();
+    const uz = COLOR_UZ.find(([re]) => re.test(base))?.[1];
+    const name = uz ?? (base || text);
+    return (qual ? `${name} (${qual})` : name).slice(0, 60);
+}
+
+/** O'lchamni yagona ko'rinishga: "Xl" → "XL", "2xl" → "2XL", "均码" → "Yagona o'lcham" */
+export function sizeName(raw: string): string {
+    const t = raw.trim();
+    if (/均码|free ?size|one ?size/i.test(t)) return "Yagona o'lcham";
+    const m = /^(\d?)(x{0,4})(s|m|l)$/i.exec(t.replace(/\s+/g, ""));
+    if (m) return `${m[1] ?? ""}${m[2]!.toUpperCase()}${m[3]!.toUpperCase()}`;
+    return t.toUpperCase().slice(0, 30);
+}
+
+/** sku_text ("Color: a, b\nSize: S, M") dan rang va o'lcham ro'yxatlari */
+export function parseSkuText(text: string | undefined): { colors: string[]; sizes: string[] } {
+    const colors: string[] = [];
+    const sizes: string[] = [];
+    for (const line of String(text ?? "").split(/\n+/)) {
+        const i = line.indexOf(":");
+        if (i < 0) continue;
+        const key = line.slice(0, i);
+        const vals = line
+            .slice(i + 1)
+            .split(/[,，]/)
+            .map((v) => v.trim())
+            .filter(Boolean);
+        if (/colou?r|颜色|色/i.test(key)) colors.push(...vals);
+        else if (/size|尺码|尺寸|码/i.test(key)) sizes.push(...vals);
+    }
+    return { colors: [...new Set(colors)].slice(0, 30), sizes: [...new Set(sizes)].slice(0, 30) };
+}
+
+/** Nomlar bo'yicha katalogdan topadi, yo'q bo'lsa yaratadi (uz/ru/en bir xil nom bilan) */
+async function ensureCatalog(kind: "sizes" | "colors", names: string[]): Promise<number[]> {
+    const wanted = [...new Set(names.map((n) => n.trim()).filter(Boolean))];
+    if (!wanted.length) return [];
+    const rows =
+        kind === "sizes"
+            ? await prisma.sizes.findMany({ include: { translations: true } })
+            : await prisma.colors.findMany({ include: { translations: true } });
+    const ids: number[] = [];
+    for (const name of wanted) {
+        const found = rows.find((r) => r.translations.some((t) => norm(t.name) === norm(name)));
+        if (found) {
+            ids.push(found.id);
+            continue;
+        }
+        const translations = { create: ["uz", "ru", "en"].map((lang) => ({ lang, name })) };
+        const created =
+            kind === "sizes"
+                ? await prisma.sizes.create({ data: { translations }, include: { translations: true } })
+                : await prisma.colors.create({ data: { translations }, include: { translations: true } });
+        rows.push(created as any);
+        ids.push(created.id);
+    }
+    return [...new Set(ids)];
 }
 
 // ───────────────────────── Import ─────────────────────────
@@ -319,9 +394,13 @@ export async function importProduct(input: ImportInput, publicBase: string) {
     const { saved: images, failed: imageErrors } = await storeImages(input.images ?? [], url || undefined, publicBase, s.max_images);
     if (!images.length) throw new ImportError(`Birorta rasm saqlanmadi${imageErrors[0] ? `: ${imageErrors[0]}` : ""}`);
 
-    const matched = ai ? await matchCatalog(ai.sizes, ai.colors) : { sizeIds: [], colorIds: [] };
-    const sizeIds = input.sizes?.length ? input.sizes : matched.sizeIds;
-    const colorIds = input.colors?.length ? input.colors : matched.colorIds;
+    // O'lcham va ranglar — mahsulotning o'z variantlaridan (1688): katalogda bo'lmasa yaratiladi.
+    // Admin kengaytmada qo'lda tanlagan bo'lsa — o'sha ustun.
+    const sku = parseSkuText(input.sku_text);
+    const sizeNames = (sku.sizes.length ? sku.sizes : ai?.sizes ?? []).map(sizeName);
+    const colorNames = sku.colors.length ? sku.colors.map(colorNameUz) : ai?.colors ?? [];
+    const sizeIds = input.sizes?.length ? input.sizes : await ensureCatalog("sizes", sizeNames);
+    const colorIds = input.colors?.length ? input.colors : await ensureCatalog("colors", colorNames);
 
     const desc = String(input.description ?? "").trim();
     const translations = ai
@@ -359,11 +438,6 @@ export async function importProduct(input: ImportInput, publicBase: string) {
     if (!colorIds.length) warnings.push("Rang tanlanmagan");
     if (!input.categories?.length) warnings.push("Kategoriya tanlanmagan");
     if (ai?.notes) warnings.push(ai.notes);
-    if (ai) {
-        const lost = ai.sizes.length - matched.sizeIds.length + (ai.colors.length - matched.colorIds.length);
-        if (!input.sizes?.length && !input.colors?.length && lost > 0)
-            warnings.push(`AI topgan o'lcham/ranglardan ba'zilari katalogda yo'q: ${[...ai.sizes, ...ai.colors].join(", ")}`);
-    }
 
     return { id: product.id, status: "DRAFT" as const, price, breakdown, images: images.length, name: translations[0]!.name, warnings };
 }

@@ -45,6 +45,16 @@ const MAP: Record<string, string> = {
   "to'q ko'k": '#1f2d4a',
   navy: '#1f2d4a',
   qaymoq: '#efe6d2',
+  "och ko'k": '#a9c7e8',
+  'light blue': '#a9c7e8',
+  xaki: '#a89a6e',
+  khaki: '#a89a6e',
+  bordo: '#6e1f2b',
+  burgundy: '#6e1f2b',
+  binafsha: '#6b4e8f',
+  purple: '#6b4e8f',
+  "to'q sariq": '#d9822b',
+  orange: '#d9822b',
   krem: '#efe6d2',
   cream: '#efe6d2',
 };
@@ -55,5 +65,7 @@ export function colorToCss(name?: string | null): string {
     .trim()
     .toLowerCase()
     .replace(/[‘’`ʻʼ]/g, "'");
-  return MAP[key] ?? name;
+  // importdan kelgan "Och ko'k (fleece style)" kabi nomlar — qavs ichidagi izohsiz asosiy rang
+  const base = key.replace(/\s*[([（【].*$/, '').trim();
+  return MAP[key] ?? MAP[base] ?? name;
 }

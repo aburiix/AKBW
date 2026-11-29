@@ -269,6 +269,7 @@ export async function importRaw(
 export async function previewPrice(
   price: string,
   settings: AppSettings,
+  weightKg: number | null = null,
 ): Promise<number | null> {
   try {
     const token = await ensureAuthToken(settings);
@@ -276,7 +277,7 @@ export async function previewPrice(
       await request(baseOf(settings), PRICE_PREVIEW_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ price }),
+        body: JSON.stringify({ price, ...(weightKg ? { weight_kg: weightKg } : {}) }),
       }, 15_000),
     );
     return typeof body?.price === "number" ? body.price : null;
