@@ -474,7 +474,7 @@ export function MainView({
 
           <SectionCard
             title={FIELD_LABELS.categories}
-            description="Mahsulot saytda qaysi bo'limda chiqishini tanlang (keyin admin panelda ham tanlash mumkin)"
+            description="Bo'sh qoldirsangiz AI rasmga qarab o'zi tanlaydi (serverda AI kaliti bo'lsa). Tanlasangiz — sizniki ustun."
             badge={
               <Badge tone={data.categoryIds.length > 0 ? "success" : "neutral"}>
                 {data.categoryIds.length} ta
@@ -491,7 +491,7 @@ export function MainView({
 
           <SectionCard
             title={FIELD_LABELS.colors}
-            description="Odatda bo'sh qoldiring — ranglar mahsulotning o'zidan (1688 variantlari) avtomatik olinadi"
+            description="Odatda bo'sh qoldiring — AI rasmdan, bo'lmasa 1688 variantlaridan avtomatik olinadi"
             badge={
               <Badge tone={data.colorIds.length > 0 ? "success" : "neutral"}>
                 {data.colorIds.length} ta

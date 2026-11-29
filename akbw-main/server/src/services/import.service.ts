@@ -6,6 +6,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 import { prisma } from "../db/client.js";
+import { toNewLatin } from "./channel.service.js";
 
 /**
  * Xitoy saytlaridan (1688, Taobao, Pinduoduo…) mahsulot import qilish:
@@ -172,9 +173,19 @@ export type AiProduct = {
     ru: { name: string; description: string };
     en: { name: string; description: string };
     sizes: string[];
-    colors: string[];
+    /** rasm va variantlarga qarab — faqat bazadagi standart ranglardan; note — variant izohi */
+    colors: { base: string; note: string }[];
+    /** bazadagi ichki kategoriya id (0 — aniqlab bo'lmadi) */
+    category_id: number;
     weight_kg: number | null;
     notes: string;
+};
+
+/** AI tanlashi mumkin bo'lgan qiymatlar: bazadagi kategoriyalar va ranglar + ko'rish uchun rasmlar */
+export type AiContext = {
+    categories: { id: number; path: string }[];
+    colors: string[];
+    images: string[];
 };
 
 const LANG_BLOCK = {
@@ -184,20 +195,35 @@ const LANG_BLOCK = {
     additionalProperties: false,
 } as const;
 
-const AI_SCHEMA = {
-    type: "object",
-    properties: {
-        uz: LANG_BLOCK,
-        ru: LANG_BLOCK,
-        en: LANG_BLOCK,
-        sizes: { type: "array", items: { type: "string" } },
-        colors: { type: "array", items: { type: "string" } },
-        weight_kg: { type: ["number", "null"] },
-        notes: { type: "string" },
-    },
-    required: ["uz", "ru", "en", "sizes", "colors", "weight_kg", "notes"],
-    additionalProperties: false,
-} as const;
+/** Javob shakli: kategoriya va rang faqat bazadagi ro'yxatdan (enum) — AI o'ylab topa olmaydi */
+function aiSchema(ctx: AiContext) {
+    return {
+        type: "object",
+        properties: {
+            uz: LANG_BLOCK,
+            ru: LANG_BLOCK,
+            en: LANG_BLOCK,
+            sizes: { type: "array", items: { type: "string" } },
+            colors: {
+                type: "array",
+                items: {
+                    type: "object",
+                    properties: {
+                        base: ctx.colors.length ? { type: "string", enum: ctx.colors } : { type: "string" },
+                        note: { type: "string" },
+                    },
+                    required: ["base", "note"],
+                    additionalProperties: false,
+                },
+            },
+            category_id: { type: "integer", enum: [0, ...ctx.categories.map((c) => c.id)] },
+            weight_kg: { type: ["number", "null"] },
+            notes: { type: "string" },
+        },
+        required: ["uz", "ru", "en", "sizes", "colors", "category_id", "weight_kg", "notes"],
+        additionalProperties: false,
+    };
+}
 
 const SYSTEM = `Siz AKBW onlayn kiyim do'koni uchun mahsulot kartochkalarini tayyorlaysiz. Mahsulotlar Xitoy saytlaridan (1688, Taobao, Pinduoduo) olinadi va O'zbekistonda sotiladi.
 
@@ -208,13 +234,23 @@ Sizga manba sahifadan olingan xom ma'lumot beriladi (ko'pincha xitoycha, reklama
 - sizes: o'lchamlar standart ko'rinishda: S, M, L, XL, 2XL… yoki raqamli (40, 42…). Bo'lmasa — bo'sh ro'yxat.
 - colors: ranglar o'zbekcha bitta-ikki so'z bilan (qora, oq, kulrang, bej, to'q ko'k…). Bo'lmasa — bo'sh.
 - weight_kg: manbada og'irlik bo'lsa kg da, bo'lmasa null.
+- Rasmlarga diqqat bilan qarang: mahsulot aslida nima ekanini (jinsi shim, köylak, krossovka…) va rangini rasmdan aniqlang — sarlavha ba'zan noto'g'ri yoki reklama bilan to'la bo'ladi.
+- category_id: berilgan kategoriyalar ro'yxatidan eng mos BITTASINI tanlang (jins/yosh + mahsulot turi). Ishonchingiz komil bo'lmasa — 0.
+- colors: har bir rang varianti uchun bittadan (variantlar ro'yxati bo'lsa — shu tartibda, bo'lmasa rasmdagi rang). base — faqat ruxsat etilgan ranglardan eng yaqini. note — shu variantni boshqasidan ajratadigan qisqa izoh o'zbekcha (masalan "baxmalli", "yupqa"), farq bo'lmasa bo'sh.
+- O'zbekcha matnlar YANGI alifboda: ö ğ ş ç (o' → ö, g' → ğ, sh → ş, ch → ç).
 - notes: admin uchun qisqa izoh o'zbekcha (masalan "o'lcham jadvali rasmda — tekshiring"), bo'lmasa bo'sh.`;
 
 let client: Anthropic | null = null;
 const getClient = () => (client ??= new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY }));
 
-export async function aiRewrite(raw: { title: string; description: string; sku_text?: string | undefined; url?: string | undefined }, styleNotes: string): Promise<AiProduct> {
+export async function aiRewrite(
+    raw: { title: string; description: string; sku_text?: string | undefined; url?: string | undefined },
+    styleNotes: string,
+    ctx: AiContext,
+): Promise<AiProduct> {
     const input = [
+        ctx.categories.length ? `Kategoriyalar (id: yo'l):\n${ctx.categories.map((c) => `${c.id}: ${c.path}`).join("\n")}\n` : "",
+        ctx.colors.length ? `Ruxsat etilgan ranglar: ${ctx.colors.join(", ")}\n` : "",
         `Manba: ${raw.url ?? "-"}`,
         `Sarlavha: ${raw.title}`,
         raw.description ? `Tavsif: ${raw.description.slice(0, 6000)}` : "",
@@ -231,9 +267,18 @@ export async function aiRewrite(raw: { title: string; description: string; sku_t
             max_tokens: 16000,
             betas: ["server-side-fallback-2026-07-01"],
             fallbacks: "default",
-            output_config: { effort: "low", format: betaJSONSchemaOutputFormat(AI_SCHEMA) },
+            output_config: { effort: "low", format: betaJSONSchemaOutputFormat(aiSchema(ctx) as any) },
             system: SYSTEM,
-            messages: [{ role: "user", content: input }],
+            messages: [
+                {
+                    role: "user",
+                    content: [
+                        // AI mahsulotni rasmdan taniydi (bizning serverdagi nusxalar — manba sayt bloklasa ham ochiladi)
+                        ...ctx.images.slice(0, 3).map((url) => ({ type: "image" as const, source: { type: "url" as const, url } })),
+                        { type: "text" as const, text: input },
+                    ],
+                },
+            ],
         });
     } catch (e) {
         if (e instanceof Anthropic.AuthenticationError) throw new ImportError("AI kaliti noto'g'ri (ANTHROPIC_API_KEY)", 503);
@@ -243,7 +288,12 @@ export async function aiRewrite(raw: { title: string; description: string; sku_t
     }
     if (msg.stop_reason === "refusal") throw new ImportError("AI bu matnni qayta ishlashdan bosh tortdi", 422);
     if (!msg.parsed_output) throw new ImportError("AI javobini o'qib bo'lmadi", 502);
-    return msg.parsed_output as AiProduct;
+    const out = msg.parsed_output as AiProduct;
+    // o'zbekcha — yangi alifboga (AI unutib qo'ysa ham)
+    out.uz = { name: toNewLatin(out.uz.name), description: toNewLatin(out.uz.description) };
+    out.colors = out.colors.map((c) => ({ base: c.base, note: toNewLatin(c.note ?? "") }));
+    out.notes = toNewLatin(out.notes ?? "");
+    return out;
 }
 
 // ───────────────────────── Katalog moslash ─────────────────────────
@@ -372,6 +422,24 @@ export type ImportInput = {
     colors?: number[];
 };
 
+/** AI uchun: bazadagi ichki (bargli) kategoriyalar yo'li bilan va standart ranglar (uz) */
+async function aiContext(images: string[]): Promise<AiContext> {
+    const [cats, colors] = await Promise.all([
+        prisma.categories.findMany({
+            include: { translations: true, children: { select: { id: true } }, parent: { include: { translations: true } } },
+        }),
+        prisma.colors.findMany({ include: { translations: true } }),
+    ]);
+    const uz = (t: { lang: string; name: string }[]) => t.find((x) => x.lang === "uz")?.name ?? t[0]?.name ?? "";
+    const categories = cats
+        .filter((c) => c.children.length === 0)
+        .map((c) => ({ id: c.id, path: [c.parent ? uz(c.parent.translations) : "", uz(c.translations)].filter(Boolean).join(" → ") }))
+        .filter((c) => c.path);
+    // izohli ranglar ("Oç kök (baxmalli)") emas — faqat asosiy standart ranglar
+    const colorNames = [...new Set(colors.map((c) => uz(c.translations)).filter((n) => n && !/[(（]/.test(n)))];
+    return { categories, colors: colorNames, images };
+}
+
 export async function importProduct(input: ImportInput, publicBase: string) {
     const s = await getImportSettings();
     const title = String(input.title ?? "").trim();
@@ -387,12 +455,19 @@ export async function importProduct(input: ImportInput, publicBase: string) {
     const src = parseSourcePrice(input.price);
     if (!src) throw new ImportError("Narx topilmadi — sahifadan narxni tanlang");
 
-    // AI (kalit bo'lsa va yoqilgan bo'lsa); bo'lmasa — asl matn, admin o'zi tahrirlaydi
+    // Rasmlar avval serverga — AI ularni ko'rib mahsulotni taniydi
+    const { saved: images, failed: imageErrors } = await storeImages(input.images ?? [], url || undefined, publicBase, s.max_images);
+    if (!images.length) throw new ImportError(`Birorta rasm saqlanmadi${imageErrors[0] ? `: ${imageErrors[0]}` : ""}`);
+
+    // AI (kalit bo'lsa va yoqilgan bo'lsa): matn + rasmdan kategoriya va rang; bo'lmasa — asl matn
     let ai: AiProduct | null = null;
     let aiError: string | null = null;
+    let leafCats: { id: number; path: string }[] = [];
     if (s.ai_enabled && aiAvailable()) {
         try {
-            ai = await aiRewrite({ title, description: input.description ?? "", sku_text: input.sku_text, url }, s.style_notes);
+            const ctx = await aiContext(images);
+            leafCats = ctx.categories;
+            ai = await aiRewrite({ title, description: input.description ?? "", sku_text: input.sku_text, url }, s.style_notes, ctx);
         } catch (e) {
             aiError = e instanceof Error ? e.message : String(e);
         }
@@ -401,16 +476,17 @@ export async function importProduct(input: ImportInput, publicBase: string) {
     const weight = input.weight_kg ?? ai?.weight_kg ?? null;
     const { price, breakdown } = computePrice(src, weight, s);
 
-    const { saved: images, failed: imageErrors } = await storeImages(input.images ?? [], url || undefined, publicBase, s.max_images);
-    if (!images.length) throw new ImportError(`Birorta rasm saqlanmadi${imageErrors[0] ? `: ${imageErrors[0]}` : ""}`);
-
-    // O'lcham va ranglar — mahsulotning o'z variantlaridan (1688): katalogda bo'lmasa yaratiladi.
-    // Admin kengaytmada qo'lda tanlagan bo'lsa — o'sha ustun.
+    // O'lchamlar — sahifadan (1688 variantlari), bo'lmasa AI; ranglar — AI rasmdan, bo'lmasa variant nomlaridan.
+    // Admin kengaytmada qo'lda tanlagan bo'lsa — o'sha ustun. Katalogda yo'q bo'lsa yaratiladi.
     const sku = parseSkuText(input.sku_text);
     const sizeNames = (sku.sizes.length ? sku.sizes : ai?.sizes ?? []).map(sizeName);
-    const colorNames = sku.colors.length ? sku.colors.map(colorNameUz) : ai?.colors ?? [];
+    const colorNames = ai?.colors.length
+        ? ai.colors.map((c) => (c.note.trim() ? `${c.base} (${c.note.trim()})` : c.base))
+        : sku.colors.map(colorNameUz);
     const sizeIds = input.sizes?.length ? input.sizes : await ensureCatalog("sizes", sizeNames);
     const colorIds = input.colors?.length ? input.colors : await ensureCatalog("colors", colorNames);
+    const aiCategory = ai && ai.category_id > 0 ? leafCats.find((c) => c.id === ai!.category_id) : undefined;
+    const categoryIds = input.categories?.length ? input.categories : aiCategory ? [aiCategory.id] : [];
 
     const desc = String(input.description ?? "").trim();
     const translations = ai
@@ -430,7 +506,7 @@ export async function importProduct(input: ImportInput, publicBase: string) {
             volume_x: 30,
             volume_y: 25,
             volume_z: 5,
-            ...(input.categories?.length ? { categories: { connect: input.categories.map((id) => ({ id })) } } : {}),
+            ...(categoryIds.length ? { categories: { connect: categoryIds.map((id) => ({ id })) } } : {}),
             ...(sizeIds.length ? { sizes: { connect: sizeIds.map((id) => ({ id })) } } : {}),
             ...(colorIds.length ? { colors: { connect: colorIds.map((id) => ({ id })) } } : {}),
             translations: { create: translations },
@@ -446,7 +522,8 @@ export async function importProduct(input: ImportInput, publicBase: string) {
     if (imageErrors.length) warnings.push(`${imageErrors.length} ta rasm saqlanmadi`);
     if (!sizeIds.length) warnings.push("O'lcham tanlanmagan");
     if (!colorIds.length) warnings.push("Rang tanlanmagan");
-    if (!input.categories?.length) warnings.push("Kategoriya tanlanmagan");
+    if (!categoryIds.length) warnings.push("Kategoriya tanlanmagan");
+    else if (!input.categories?.length && aiCategory) warnings.push(`Kategoriyani AI tanladi: ${aiCategory.path} — tekshiring`);
     if (ai?.notes) warnings.push(ai.notes);
 
     return { id: product.id, status: "DRAFT" as const, price, breakdown, images: images.length, name: translations[0]!.name, warnings };
