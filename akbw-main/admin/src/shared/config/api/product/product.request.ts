@@ -28,6 +28,18 @@ export const getProductsRequest = async (
   return (await httpClient.get(ENDP_PRODUCT, { params })).data;
 };
 
+/** Belgilanganlarni bittada o'chirish (buyurtmasi borlari qoldiriladi) */
+export const bulkDeleteProductsRequest = async (
+  ids: number[],
+): Promise<{
+  ok: boolean;
+  deleted: number[];
+  skipped: { id: number; reason: string }[];
+  message: string;
+}> => {
+  return (await httpClient.post(`${ENDP_PRODUCT}/bulk-delete`, { ids }, { timeout: 60_000 })).data;
+};
+
 export const deleteProductRequest = async (id: number) => {
   return await httpClient.delete(`${ENDP_PRODUCT}/${id}`);
 };

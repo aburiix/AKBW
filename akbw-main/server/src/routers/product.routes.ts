@@ -1,3 +1,4 @@
+import Joi from "joi";
 import { Router } from "express";
 // @ts-ignore
 import { validate } from "../middleware/validate.middleware.js";
@@ -8,6 +9,7 @@ import {
   updateProductSchema,
 } from "../validators/product.validator.js";
 import {
+  bulkDeleteProducts,
   postProductToChannel,
   channelStatus,
   getProducts,
@@ -66,6 +68,8 @@ router.get("/recommended/all", recommendedAll);
 router.post("/", checkAdmins, validate(createProductSchema), createProduct);
 // Telegram kanal
 router.get("/channel/status", checkAdmins, channelStatus);
+// Belgilanganlarni bittada o'chirish
+router.post("/bulk-delete", checkAdmins, validate(Joi.object({ ids: Joi.array().items(Joi.number().integer().positive()).min(1).max(200).required() })), bulkDeleteProducts);
 router.post("/:id/channel", checkAdmins, postProductToChannel);
 router.put("/:id", checkAdmins, validate(updateProductSchema), updateProduct);
 router.get("/:id", getProductById);

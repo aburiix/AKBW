@@ -4,6 +4,7 @@ import {
   createProductRequest,
   updateProductRequest,
   deleteProductRequest,
+  bulkDeleteProductsRequest,
   postProductToChannelRequest,
   getChannelStatusRequest,
   publishProductRequest,
@@ -151,6 +152,27 @@ export const useImportLink = () => {
     },
     onError: (error) => {
       toast.error(extractError(error) || 'Havoladan mahsulot olinmadi', { duration: 10000 });
+    },
+  });
+};
+
+export const useBulkDeleteProducts = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (ids: number[]) => bulkDeleteProductsRequest(ids),
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+      if (data.skipped?.length) {
+        toast.warning(
+          `${data.message}. Qoldirilganlar: ${data.skipped.map((s) => `#${s.id}`).join(', ')} — mijoz buyurtmalari buzilmasligi uchun.`,
+          { duration: 10000 },
+        );
+      } else {
+        toast.success(data.message);
+      }
+    },
+    onError: (error) => {
+      toast.error(extractError(error) || 'O‘chirib bo‘lmadi');
     },
   });
 };

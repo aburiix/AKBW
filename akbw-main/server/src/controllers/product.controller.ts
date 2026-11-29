@@ -739,3 +739,42 @@ export const postProductToChannel = async (req: Request, res: Response, next: Ne
 export const channelStatus = async (_req: Request, res: Response) => {
     return res.status(200).json({ ok: true, enabled: isChannelEnabled() });
 };
+
+/**
+ * Admin: belgilangan mahsulotlarni bittada o'chirish.
+ * Buyurtmasi bor mahsulot O'CHIRILMAYDI (mijoz buyurtmalari buzilmasin) — javobda sababi bilan qaytariladi.
+ */
+export const bulkDeleteProducts = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const ids = [...new Set((req.body.ids as number[]).map(Number))].filter((n) => Number.isInteger(n) && n > 0);
+        const rows = await prisma.products.findMany({
+            where: { id: { in: ids } },
+            select: { id: true, _count: { select: { orderItems: true } } },
+        });
+        const withOrders = rows.filter((r) => r._count.orderItems > 0).map((r) => r.id);
+        const deletable = rows.filter((r) => r._count.orderItems === 0).map((r) => r.id);
+        const notFound = ids.filter((id) => !rows.some((r) => r.id === id));
+
+        // kanaldagi postlarni olib tashlash — xato o'chirishni to'xtatmaydi
+        for (const id of deletable) {
+            await removeProductPost(id).catch((e) => console.error("Kanal postini o'chirib bo'lmadi:", e?.message));
+        }
+        if (deletable.length) {
+            await prisma.$transaction([
+                prisma.productTranslations.deleteMany({ where: { productId: { in: deletable } } }),
+                prisma.reviews.deleteMany({ where: { product_id: { in: deletable } } }),
+                prisma.products.deleteMany({ where: { id: { in: deletable } } }),
+            ]);
+        }
+
+        return res.status(200).json({
+            ok: true,
+            deleted: deletable,
+            skipped: withOrders.map((id) => ({ id, reason: "buyurtmasi bor" })),
+            notFound,
+            message: `${deletable.length} ta mahsulot o'chirildi${withOrders.length ? `, ${withOrders.length} tasi buyurtmasi borligi uchun qoldirildi` : ""}`,
+        });
+    } catch (error) {
+        next(error);
+    }
+};

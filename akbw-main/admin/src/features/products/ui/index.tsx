@@ -34,7 +34,7 @@ import { cn } from '@/shared/lib/utils';
 import { useLocale } from 'next-intl';
 import { useDebounce } from '@/shared/lib/hooks';
 
-import { useProducts, useDeleteProduct, useChannelStatus, usePostToChannel } from '../lib/hooks';
+import { useProducts, useDeleteProduct, useBulkDeleteProducts, useChannelStatus, usePostToChannel } from '../lib/hooks';
 import ImportSettingsModal from './import-settings-modal';
 import LinkImportModal from './link-import-modal';
 import ApproveModal from './approve-modal';
@@ -79,6 +79,20 @@ export default function Products() {
   const { data: channelStatus } = useChannelStatus();
   const postToChannel = usePostToChannel();
   const [linkOpen, setLinkOpen] = useState(false);
+  // Belgilash: joriy sahifadagi tanlangan mahsulotlar (sahifa/filtr o'zgarsa tozalanadi)
+  const [selected, setSelected] = useState<Set<number>>(new Set());
+  const [confirmBulk, setConfirmBulk] = useState(false);
+  const bulkDelete = useBulkDeleteProducts();
+  useEffect(() => {
+    setSelected(new Set());
+  }, [page, statusFilter, debouncedSearchQuery, selectedCategoryId, sortBy, sortOrder]);
+  const toggleOne = (id: number) =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   const [approving, setApproving] = useState<IProduct | null>(null);
 
   const [open, setOpen] = useState(false);
@@ -235,6 +249,18 @@ export default function Products() {
       />
 
       <DeleteConfirmModal
+        isOpen={confirmBulk}
+        onClose={() => setConfirmBulk(false)}
+        onConfirm={async () => {
+          await bulkDelete.mutateAsync([...selected]);
+          setSelected(new Set());
+          setConfirmBulk(false);
+        }}
+        title={`${selected.size} ta mahsulotni o‘chirasizmi?`}
+        description="Belgilangan mahsulotlar butunlay o‘chiriladi, bu amalni ortga qaytarib bo‘lmaydi. Buyurtmasi bor mahsulotlar o‘chirilmaydi — mijozlar buyurtmasi buzilmasligi uchun."
+      />
+
+      <DeleteConfirmModal
         isOpen={!!deletingProduct}
         onClose={() => setDeletingProduct(null)}
         onConfirm={confirmDelete}
@@ -303,11 +329,50 @@ export default function Products() {
         </div>
       </div>
 
+      {selected.size > 0 && (
+        <div className="sticky top-4 z-20 flex flex-wrap items-center gap-3 rounded-[24px] bg-black text-white px-6 py-4 shadow-xl">
+          <span className="text-xs font-black uppercase tracking-widest">{selected.size} ta tanlandi</span>
+          <div className="flex-1" />
+          <Button
+            variant="ghost"
+            onClick={() => setSelected(new Set())}
+            className="rounded-2xl h-10 px-5 text-white hover:bg-white/10 hover:text-white font-black uppercase tracking-widest text-[10px] cursor-pointer"
+          >
+            Bekor qilish
+          </Button>
+          <Button
+            onClick={() => setConfirmBulk(true)}
+            disabled={bulkDelete.isPending}
+            className="rounded-2xl h-10 px-5 bg-red-500 hover:bg-red-600 text-white font-black uppercase tracking-widest text-[10px] flex items-center gap-2 cursor-pointer"
+          >
+            <Trash2 size={14} />
+            {bulkDelete.isPending ? 'O‘chirilmoqda…' : 'Belgilanganlarni o‘chirish'}
+          </Button>
+        </div>
+      )}
+
       <div className="bg-white rounded-[32px] border border-gray-100 overflow-hidden shadow-sm">
         <div className="overflow-x-auto no-scrollbar">
           <table className="w-full">
             <thead>
               <tr className="bg-gray-50/50 border-b border-gray-100">
+                <th className="pl-6 pr-0 py-4 w-10">
+                  <input
+                    type="checkbox"
+                    aria-label="Sahifadagi hammasini belgilash"
+                    className="h-4 w-4 accent-black cursor-pointer align-middle"
+                    checked={products.length > 0 && products.every((p: IProduct) => selected.has(p.id))}
+                    ref={(el) => {
+                      if (el) {
+                        const some = products.some((p: IProduct) => selected.has(p.id));
+                        el.indeterminate = some && !products.every((p: IProduct) => selected.has(p.id));
+                      }
+                    }}
+                    onChange={(e) =>
+                      setSelected(e.target.checked ? new Set(products.map((p: IProduct) => p.id)) : new Set())
+                    }
+                  />
+                </th>
                 <th className="px-6 py-4 text-left text-[10px] uppercase tracking-[0.2em] font-black text-gray-400">
                   Mahsulot
                 </th>
@@ -348,8 +413,20 @@ export default function Products() {
               {products.map((product: IProduct) => (
                 <tr
                   key={product.id}
-                  className="hover:bg-gray-50/50 transition-colors group"
+                  className={cn(
+                    'hover:bg-gray-50/50 transition-colors group',
+                    selected.has(product.id) && 'bg-gray-50',
+                  )}
                 >
+                  <td className="pl-6 pr-0 py-4 w-10">
+                    <input
+                      type="checkbox"
+                      aria-label={`Belgilash: ${product.name}`}
+                      className="h-4 w-4 accent-black cursor-pointer align-middle"
+                      checked={selected.has(product.id)}
+                      onChange={() => toggleOne(product.id)}
+                    />
+                  </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-4">
                       <div className="w-14 h-14 rounded-2xl bg-gray-100 overflow-hidden relative border border-gray-50">
