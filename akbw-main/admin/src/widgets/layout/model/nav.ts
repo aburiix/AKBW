@@ -16,6 +16,7 @@ import {
   Truck,
   Sparkles,
   UserCog,
+  Banknote,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -58,6 +59,7 @@ export const NAV_GROUPS: NavGroup[] = [
     title: 'Ishlab chiqarish',
     items: [
       { name: 'Zavodlar', icon: Building2, href: '/factory', keywords: 'factory' },
+      { name: 'Brendlarga tölov', icon: Banknote, href: '/payouts', keywords: 'qarz balans hamkor payout tolov' },
       { name: 'Ishchilar', icon: UserCog, href: '/workers', keywords: 'xodim worker' },
     ],
   },

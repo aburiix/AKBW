@@ -1,4 +1,5 @@
 import axios from "axios";
+import { botMenu } from "./buttons.js";
 
 const BASE_URL = (process.env.API_URL || "https://api.akbw.uz/api") + "/bot";
 
@@ -9,9 +10,63 @@ api.interceptors.request.use((cfg) => {
   return cfg;
 });
 
+// «Xabarchi»: HST kabinetidagi link (yoki undagi kod) — HST-XXXXXXXXXX
+const LINK_CODE_RE = /HST-[A-Z0-9]{10}/i;
+
+const ASK_LINK =
+  "Assalomu alaykum! 👋\n\nBu — HST, AKBW sotuvchilari boti. Yangi buyurtmalar haqida shu yerga xabar keladi.\n\n" +
+  "Ulaş uçun:\n1. hamkor.akbw.uz kabinetiga kiring\n2. Profil → «Xabarchi» bölimidan linkni nusxalang\n3. Linkni şu yerga yuboring 👇";
+
+// Ulangan akkauntlar 60 s eslab qolinadi: har xabar/tugmada serverga so'rov ketmaydi.
+// Faqat «ulangan» natija keshlanadi — yangi ulangan odam darhol taniladi.
+const WORKER_TTL = 60_000;
+const workerSeen = new Map();
+const isWorkerTg = async (tgId) => {
+  const at = workerSeen.get(tgId);
+  if (at && Date.now() - at < WORKER_TTL) return true;
+  try {
+    const r = await api.get(`${BASE_URL}/isWorker?tg_id=${tgId}`);
+    const ok = r.data?.status == 200;
+    if (ok) workerSeen.set(tgId, Date.now());
+    else workerSeen.delete(tgId);
+    return ok;
+  } catch {
+    workerSeen.delete(tgId);
+    return false;
+  }
+};
+
+/** Linkni server orqali tekshirib, Telegram'ni brendga ulaydi */
+const linkWithCode = async (ctx, codeText) => {
+  try {
+    const r = await api.post(`${BASE_URL}/link`, {
+      tg_id: ctx.from.id,
+      code: codeText,
+      name: [ctx.from.first_name, ctx.from.last_name].filter(Boolean).join(" "),
+      username: ctx.from.username || "",
+    });
+    workerSeen.set(ctx.from.id, Date.now());
+    const name = r.data?.factory_name || "brendingiz";
+    await ctx.reply(
+      r.data?.already
+        ? `✅ Siz allaqaçon «${name}» brendiga ulangansiz.`
+        : `✅ Ulandi! Endi «${name}» brendiga tuşgan buyurtmalar haqida şu yerga xabar keladi.`,
+      botMenu,
+    );
+  } catch (error) {
+    const msg = error?.response?.data?.message || "Ulab bölmadi. Birozdan keyin qayta uriniş.";
+    await ctx.reply(`❌ ${msg}`);
+  }
+};
+
 const start = async (ctx) => {
-  const userId = ctx.from.id;
-  ctx.reply(`Assalomu alaykum! 👋\n\nSizning Telegram ID: ${userId}\n\nBotdan foydalanish uchun quyidagi buyruqlardan foydalaning:\n\n📦 Bugungi buyurtmalar - Kunlik buyurtmalarni ko'rish\n📊 Hisobotlar - Yuborilgan buyurtmalar tarixi\n❓ Yordam - Yordam olish`);
+  // t.me/<bot>?start=HST-... — link bosilganda kod start bilan keladi
+  const payload = ctx.startPayload || "";
+  if (LINK_CODE_RE.test(payload)) return linkWithCode(ctx, payload);
+  if (await isWorkerTg(ctx.from.id)) {
+    return ctx.reply("Assalomu alaykum! 👋\n\n📦 Bugungi buyurtmalar — kunlik buyurtmalar\n📊 Hisobotlar — yuborilganlar tarixi", botMenu);
+  }
+  return ctx.reply(ASK_LINK);
 };
 
 const help = (ctx) => {
@@ -23,7 +78,7 @@ const info = (ctx) => {
 };
 
 const text = (ctx) => {
-  ctx.reply("Iltimos, buyruqlardan foydalaning yoki /help yozing.");
+  ctx.reply("Iltimos, buyruqlardan foydalaning yoki /help yozing.", botMenu);
 };
 
 const orders = async (ctx) => {
@@ -89,23 +144,15 @@ let message = `Hisobotlar (${shipments.length} ta):\n\n`;
 };
 
 const checkWorker = async (ctx, next) => {
-  try {
-    const response = await api.get(
-      `${BASE_URL}/isWorker?tg_id=${ctx.from.id}`,
-    );
-    console.log("response data: ", response.data);
-
-    if (response.data.status == 200) {
-      next();
-    } else {
-      console.log("Hello world");
-      ctx.reply("Siz ishchi emassiz bu botdan foydalana olmaysiz!");
-    }
-    console.log(response.data);
-  } catch (error) {
-    console.log(error);
-    ctx.reply("Siz bu botdan foydalana olmaysiz!");
-  }
+  // /start va link yuborish — ulanmagan foydalanuvchiga ham ochiq
+  const msgText = ctx.message?.text || "";
+  if (msgText.startsWith("/start")) return next();
+  if (LINK_CODE_RE.test(msgText)) return linkWithCode(ctx, msgText);
+  if (!ctx.from) return;
+  if (await isWorkerTg(ctx.from.id)) return next();
+  // ulanmagan: linkni so'raymiz
+  if (ctx.callbackQuery) return ctx.answerCbQuery("Avval HST kabinetidagi link orqali ulaning");
+  return ctx.reply(ASK_LINK);
 };
 
 

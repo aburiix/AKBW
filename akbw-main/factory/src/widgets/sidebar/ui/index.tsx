@@ -7,20 +7,24 @@ import { cn } from '@/shared/lib/utils';
 import {
   LayoutDashboard,
   ShoppingBag,
-  Users,
   LogOut,
   ChevronLeft,
   ChevronRight,
   User,
   Settings,
-  CreditCard
+  CreditCard,
+  Shirt,
+  Send,
+  Wallet,
 } from 'lucide-react';
 import { useFactoryAuthStore } from '@/features/auth/model/auth.store';
 
 const sidebarItems = [
-  { name: 'Dashboard', icon: LayoutDashboard, href: '/dashboard' },
+  { name: 'Statistika', icon: LayoutDashboard, href: '/dashboard' },
+  { name: 'Mahsulotlar', icon: Shirt, href: '/products' },
   { name: 'Buyurtmalar', icon: ShoppingBag, href: '/orders' },
-  { name: 'Ishchilar', icon: Users, href: '/workers' },
+  { name: 'Tölovlar', icon: Wallet, href: '/payouts' },
+  { name: 'Xabarchi', icon: Send, href: '/profile/xabarchi' },
   //   { name: 'Miyaning bank rekvizitlari', icon: CreditCard, href: '/profile' },
   //   { name: 'Sozlamalar', icon: Settings, href: '/settings' },
 ];
@@ -67,6 +71,7 @@ export default function Sidebar() {
         {sidebarItems.map((item) => {
           const isActive =
             currentPath === item.href ||
+            currentPath.startsWith(item.href + '/') ||
             (currentPath === '' && item.href === '/dashboard') ||
             (currentPath === '/' && item.href === '/dashboard');
           const Icon = item.icon;
@@ -108,9 +113,7 @@ export default function Sidebar() {
           className="w-full flex items-center gap-4 px-4 py-3 text-gray-400 hover:text-black transition-colors rounded-xl hover:bg-gray-50 cursor-pointer"
         >
           {isCollapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
-          {!isCollapsed && (
-            <span className="text-sm font-medium">Yopish</span>
-          )}
+          {!isCollapsed && <span className="text-sm font-medium">Yopish</span>}
         </button>
 
         <button

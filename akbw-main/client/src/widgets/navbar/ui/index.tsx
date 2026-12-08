@@ -45,7 +45,6 @@ const Badge = ({ n }: { n: number }) => (
 const Navbar = () => {
   const [megaOpen, setMegaOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-  const [searchVal, setSearchVal] = useState('');
   const [mounted, setMounted] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -62,6 +61,7 @@ const Navbar = () => {
   const tRegister = useTranslations('Register');
   const tHome = useTranslations('HomePage');
   const tUi = useTranslations('Ui');
+  const tBrands = useTranslations('Brands');
 
   const { data: categories, isError } = useCategories();
   const parents = categories?.filter((c) => !c.parentId) ?? [];
@@ -87,13 +87,6 @@ const Navbar = () => {
     return () => document.removeEventListener('mousedown', onDown);
   }, []);
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchVal.trim()) {
-      router.push(`/filters?q=${searchVal.trim()}`);
-    }
-  };
-
   const changeLanguage = (code: string) => {
     setLangOpen(false);
     router.replace(pathname, { locale: code });
@@ -103,7 +96,7 @@ const Navbar = () => {
     <Link
       href={href}
       className={cn(
-        'h-10 px-3.5 rounded-full inline-flex items-center lbl whitespace-nowrap transition-colors',
+        'h-10 px-2 xl:px-3 2xl:px-3.5 rounded-full inline-flex items-center lbl whitespace-nowrap transition-colors',
         pathname === href
           ? 'text-ivory bg-white/[0.06]'
           : 'text-ivory/60 hover:text-ivory hover:bg-white/[0.06]',
@@ -131,7 +124,7 @@ const Navbar = () => {
         ref={headerRef}
         className="sticky top-0 z-50 bg-night/80 backdrop-blur-xl border-b border-line"
       >
-        <div className="wrap relative flex items-center gap-5 h-[60px] lg:h-[72px]">
+        <div className="wrap relative flex items-center gap-5 lg:gap-3 xl:gap-4 h-[60px] lg:h-[72px]">
           <Link
             href="/"
             className="font-display !normal-case text-[26px] lg:text-[28px] tracking-[0.05em] text-ivory shrink-0 mr-auto lg:mr-0 max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2"
@@ -139,11 +132,11 @@ const Navbar = () => {
             AKBW
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0">
             <button
               onClick={() => setMegaOpen((v) => !v)}
               className={cn(
-                'h-10 px-3.5 rounded-full inline-flex items-center gap-1.5 lbl transition-colors',
+                'h-10 px-2 xl:px-3 2xl:px-3.5 rounded-full inline-flex items-center gap-1.5 lbl whitespace-nowrap transition-colors',
                 megaOpen
                   ? 'text-ivory bg-white/[0.06]'
                   : 'text-ivory/60 hover:text-ivory hover:bg-white/[0.06]',
@@ -157,29 +150,11 @@ const Navbar = () => {
             </button>
             {navLink('/new', tHome('newest'))}
             {navLink('/best', tHome('most-sold'))}
-            <span className="hidden 2xl:contents">
-              {navLink('/about', t('about'))}
-              {navLink('/contact', t('contact'))}
-            </span>
+            {navLink('/brands', tBrands('nav'))}
           </nav>
 
-          <form
-            onSubmit={handleSearch}
-            className="hidden xl:flex items-center gap-2.5 h-11 px-4 rounded-full bg-surface border border-line flex-1 max-w-[420px] ml-auto text-ivory/60 focus-within:border-line-2"
-          >
-            <button type="submit" aria-label="Qidiriş">
-              <Search size={18} />
-            </button>
-            <input
-              type="text"
-              placeholder={t('search')}
-              className="bg-transparent outline-none flex-1 text-sm text-ivory"
-              value={searchVal}
-              onChange={(e) => setSearchVal(e.target.value)}
-            />
-          </form>
 
-          <div className="flex items-center gap-0.5 max-md:ml-auto">
+          <div className="flex items-center gap-0.5 ml-auto shrink-0">
             <button
               onClick={() =>
                 window.dispatchEvent(new CustomEvent('akbw:assistant'))
@@ -197,7 +172,7 @@ const Navbar = () => {
             <Link
               href="/search"
               aria-label="Qidiruv"
-              className={cn(iconBtn, 'xl:hidden')}
+              className={iconBtn}
             >
               <Search size={20} strokeWidth={1.5} />
             </Link>
@@ -244,7 +219,7 @@ const Navbar = () => {
 
             {token === null ? (
               <>
-                <div className="hidden lg:flex items-center gap-1.5 ml-1.5">
+                <div className="hidden xl:flex items-center gap-1.5 ml-1.5">
                   <Login
                     trigger={
                       <button className="pill pill-ghost pill-sm">
@@ -263,7 +238,7 @@ const Navbar = () => {
                 <Link
                   href="/profile"
                   aria-label="Profil"
-                  className={cn(iconBtn, 'hidden md:grid lg:hidden')}
+                  className={cn(iconBtn, 'hidden md:grid xl:hidden')}
                 >
                   <User size={20} strokeWidth={1.5} />
                 </Link>

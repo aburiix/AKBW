@@ -10,6 +10,7 @@ import { useUserStore } from '@/shared/store/user.store';
 import { useCoordinatedModal } from '@/shared/hooks/use-coordinated-modal';
 import { Link } from '@/shared/config/i18n/navigation';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
 interface ProductProps {
   product?: IProduct;
@@ -19,6 +20,7 @@ const SIZES = '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw';
 
 /** Mahsulot kartasi — v5 dizayn. Sevimlilar/login mantiqi o'zgarmagan. */
 export default React.memo(function Product({ product }: ProductProps) {
+  const t = useTranslations('Brands');
   const toggleWishlist = useWishlistStore((s) => s.toggleWishlist);
   const isInWishlist = useWishlistStore((s) => s.isInWishlist);
   const token = useUserStore((s) => s.token);
@@ -104,7 +106,14 @@ export default React.memo(function Product({ product }: ProductProps) {
           </span>
         )}
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-1 md:gap-3">
-          <h3 className="text-sm text-ivory line-clamp-1">{product.name}</h3>
+          <div className="min-w-0">
+            <h3 className="text-sm text-ivory line-clamp-1">{product.name}</h3>
+            {product.brand && (
+              <span className="block text-[11px] text-star/90 line-clamp-1 mt-0.5">
+                {product.brand.name}
+              </span>
+            )}
+          </div>
           <div
             className={cn(
               'text-[15px] font-semibold whitespace-nowrap md:text-right',
@@ -125,7 +134,7 @@ export default React.memo(function Product({ product }: ProductProps) {
             <span>{Number(product.rating).toFixed(1)}</span>
           ) : (
             <span className="lbl !text-[9.5px] text-ivory/40">
-              Baholanmagan
+              {t('no_rating')}
             </span>
           )}
         </div>

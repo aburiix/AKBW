@@ -992,6 +992,36 @@ declare const messages: {
     "bad_date": "Sana notöğri",
     "bad_email": "Email notöğri",
     "error": "Xatolik yuz berdi"
+  },
+  "Brands": {
+    "nav": "Brendlar",
+    "kicker": "AKBW · Hamkorlar",
+    "title": "Brendlar",
+    "subtitle": "AKBW'da sotayotgan brendlar va ularning kiyimlari",
+    "all": "Barçasi",
+    "search": "Brend nomini qidiring",
+    "sort_popular": "Ommabop",
+    "sort_new": "Yangi",
+    "sort_az": "A — Z",
+    "products": "{count} mahsulot",
+    "reviews": "{count} şarh",
+    "partner": "AKBW hamkori",
+    "since": "{year}-yildan AKBW'da",
+    "stat_products": "Mahsulot",
+    "stat_rating": "Baho",
+    "stat_since": "AKBW'da",
+    "all_products": "Hammasi",
+    "sort_label": "Saralaş",
+    "sort_newest": "Yangilari",
+    "sort_cheap": "Arzonroq",
+    "sort_expensive": "Qimmatroq",
+    "empty": "Brend topilmadi",
+    "no_products": "Hozirça sotuvda mahsulot yöq",
+    "more": "Köproq köriş",
+    "brand_page": "Brend sahifasi",
+    "not_found": "Brend topilmadi",
+    "back_to_brands": "Barça brendlar",
+    "no_rating": "Baholanmagan"
   }
 };
 export default messages;

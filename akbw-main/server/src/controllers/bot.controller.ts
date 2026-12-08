@@ -4,6 +4,7 @@ import { prisma } from "../db/client.js";
 import deliveryService from "../services/delivery.service.js";
 import axios from "axios";
 import type { ICreateOrderRequest } from "../types/delivery.types.js";
+import { addFactoryNotification, extractLinkCode } from "../services/hstBot.service.js";
 
 export const isWorker = async (
   req: Request,
@@ -479,6 +480,54 @@ export const handleShipmentStatusUpdate = async (
       message: "Shipment status updated successfully",
       data: updatedShipment,
     });
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+/**
+ * HST bot: sotuvchi kabinetdagi «Xabarchi» linkini (yoki kodini) botga yuboradi — Telegram'i brendga ulanadi.
+ * body: { tg_id, code (link matni ham bo'lishi mumkin), name, username }
+ */
+export const linkTelegram = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const tgId = String(req.body?.tg_id ?? "").trim();
+    const code = extractLinkCode(String(req.body?.code ?? ""));
+    if (!/^\d{3,20}$/.test(tgId) || !code) {
+      return res.status(400).json({ ok: false, message: "Link notoğri. HST kabinetidagi «Xabarchi» bölimidan linkni qayta nusxalang." });
+    }
+    const factory = await prisma.factories.findUnique({ where: { tg_link_code: code }, select: { id: true, name: true, status: true } });
+    if (!factory) {
+      return res.status(404).json({ ok: false, message: "Bu link eskirgan yoki notoğri. Kabinetdagi «Xabarchi» bölimidan yangi linkni oling." });
+    }
+    if (factory.status !== "ACTIVE") {
+      return res.status(403).json({ ok: false, message: "Brend hisobi faol emas. AKBW bilan boğlaning." });
+    }
+    const name = String(req.body?.name ?? "").trim().slice(0, 100) || "Telegram";
+    const username = String(req.body?.username ?? "").trim().replace(/^@/, "").slice(0, 64) || null;
+
+    const existing = await prisma.workers.findUnique({ where: { tg_id: tgId }, include: { factory: { select: { name: true } } } });
+    if (existing && existing.factory_id !== factory.id) {
+      return res.status(409).json({
+        ok: false,
+        message: `Bu Telegram «${existing.factory.name}» brendiga ulangan. Avval öşa brend kabinetida uzing.`,
+      });
+    }
+    if (existing) {
+      await prisma.workers.update({ where: { id: existing.id }, data: { name, tg_username: username } });
+      return res.json({ ok: true, already: true, factory_name: factory.name });
+    }
+    await prisma.workers.create({
+      data: { factory_id: factory.id, tg_id: tgId, name, phone: "", role: "Xabarchi", tg_username: username },
+    });
+    await addFactoryNotification(factory.id, {
+      type: "TELEGRAM_LINKED",
+      title: "Telegram ulandi",
+      body: `${name}${username ? ` (@${username})` : ""} endi buyurtmalar haqida HST botdan xabar oladi.`,
+      link: "/profile/xabarchi",
+    });
+    return res.json({ ok: true, already: false, factory_name: factory.name });
   } catch (error) {
     next(error);
   }

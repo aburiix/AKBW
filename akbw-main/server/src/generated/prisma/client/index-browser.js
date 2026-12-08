@@ -181,6 +181,7 @@ exports.Prisma.ProductsScalarFieldEnum = {
   volume_z: 'volume_z',
   discount: 'discount',
   status: 'status',
+  reject_reason: 'reject_reason',
   source_price: 'source_price',
   source_currency: 'source_currency',
   channel_message_id: 'channel_message_id',
@@ -375,7 +376,16 @@ exports.Prisma.FactoriesScalarFieldEnum = {
   bank_name: 'bank_name',
   bank_account: 'bank_account',
   bank_mfo: 'bank_mfo',
-  bank_inn: 'bank_inn'
+  bank_inn: 'bank_inn',
+  status: 'status',
+  reject_reason: 'reject_reason',
+  logo: 'logo',
+  description: 'description',
+  tg_link_code: 'tg_link_code',
+  name_changed_at: 'name_changed_at',
+  logo_changed_at: 'logo_changed_at',
+  login_changed_at: 'login_changed_at',
+  password_changed_at: 'password_changed_at'
 };
 
 exports.Prisma.WorkersScalarFieldEnum = {
@@ -385,8 +395,20 @@ exports.Prisma.WorkersScalarFieldEnum = {
   phone: 'phone',
   role: 'role',
   tg_id: 'tg_id',
+  tg_username: 'tg_username',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.FactoryNotificationsScalarFieldEnum = {
+  id: 'id',
+  factory_id: 'factory_id',
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  link: 'link',
+  read_at: 'read_at',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.AdressesScalarFieldEnum = {
@@ -477,6 +499,17 @@ exports.Prisma.AssistantMemoryScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.FactoryPayoutsScalarFieldEnum = {
+  id: 'id',
+  factory_id: 'factory_id',
+  amount: 'amount',
+  note: 'note',
+  admin_id: 'admin_id',
+  admin_name: 'admin_name',
+  paid_at: 'paid_at',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -535,6 +568,13 @@ exports.PaymentDateForFactories = exports.$Enums.PaymentDateForFactories = {
   YEAR: 'YEAR'
 };
 
+exports.FactoryStatus = exports.$Enums.FactoryStatus = {
+  PENDING: 'PENDING',
+  ACTIVE: 'ACTIVE',
+  REJECTED: 'REJECTED',
+  BLOCKED: 'BLOCKED'
+};
+
 exports.ShipmentState = exports.$Enums.ShipmentState = {
   PENDING: 'PENDING',
   ORDERED_FROM_SUPPLIER: 'ORDERED_FROM_SUPPLIER',
@@ -574,6 +614,7 @@ exports.Prisma.ModelName = {
   Transactions: 'Transactions',
   Factories: 'Factories',
   Workers: 'Workers',
+  FactoryNotifications: 'FactoryNotifications',
   Adresses: 'Adresses',
   SenderConfig: 'SenderConfig',
   Shipment: 'Shipment',
@@ -581,7 +622,8 @@ exports.Prisma.ModelName = {
   TryOn: 'TryOn',
   AssistantThread: 'AssistantThread',
   AssistantMessage: 'AssistantMessage',
-  AssistantMemory: 'AssistantMemory'
+  AssistantMemory: 'AssistantMemory',
+  FactoryPayouts: 'FactoryPayouts'
 };
 
 /**

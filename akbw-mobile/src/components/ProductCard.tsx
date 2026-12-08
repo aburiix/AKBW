@@ -26,6 +26,11 @@ export function ProductCard({ product, width }: { product: Product; width: numbe
           <Text style={s.name} numberOfLines={1}>
             {product.name}
           </Text>
+          {!!product.brand && (
+            <Text style={s.brand} numberOfLines={1}>
+              {product.brand.name}
+            </Text>
+          )}
           <View style={s.row}>
             <Text style={s.price}>{formatPrice(price)}</Text>
             {product.discount > 0 && <Text style={s.old}>{formatPrice(product.price)}</Text>}
@@ -43,6 +48,7 @@ const mk = (c: Palette) =>
     badgeText: { color: '#0E0D0B', fontSize: 11, fontWeight: '600' },
     cat: { ...label(9.5), color: c.mute2 },
     name: { fontSize: 14, color: c.text },
+    brand: { fontSize: 11, color: c.star, marginTop: -2 },
     row: { flexDirection: 'row', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' },
     price: { fontSize: 13, color: c.mute },
     old: { fontSize: 12, color: c.mute2, textDecorationLine: 'line-through' },

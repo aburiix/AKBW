@@ -16,6 +16,7 @@ const PAYMENTS = [
 const Footer = () => {
   const openProfileChat = useUIStore((state) => state.openProfileChat);
   const t = useTranslations('Footer');
+  const tBrands = useTranslations('Brands');
 
   const columns = [
     {
@@ -23,6 +24,7 @@ const Footer = () => {
       links: [
         { name: t('new_arrivals'), href: '/new' },
         { name: t('best_sellers'), href: '/best' },
+        { name: tBrands('nav'), href: '/brands' },
         { name: t('all_products'), href: '/filters' },
       ],
     },
@@ -85,6 +87,10 @@ const Footer = () => {
                   key={p.alt}
                   src={p.src}
                   alt={p.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width={64}
+                  height={30}
                   className="h-[30px] w-[64px] rounded-md bg-[#f4f1ea] px-1.5 py-1 object-contain"
                 />
               ))}

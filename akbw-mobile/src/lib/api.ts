@@ -2,6 +2,9 @@ import { useAuth } from './auth';
 import { toNewLatin, tr, useLang } from './i18n';
 import type {
   AssistantMe,
+  BrandDetails,
+  BrandListItem,
+  BrandSort,
   AssistantUi,
   BtsBranch,
   BtsList,
@@ -129,6 +132,10 @@ export const api = {
   sizes: () => request<{ id: number; name: string }[]>('/product/sizes'),
   colors: () => request<{ id: number; name: string }[]>('/product/colors'),
   styles: () => request<{ ok: boolean; data: StyleItem[] }>('/style'),
+  // brendlar (hamkorlar)
+  brands: (q = '', sort: BrandSort = 'popular') =>
+    request<{ ok: boolean; data: BrandListItem[] }>(`/brands?sort=${sort}${q ? `&q=${encodeURIComponent(q)}` : ''}`),
+  brand: (slug: string) => request<{ ok: boolean; brand: BrandDetails }>(`/brands/${encodeURIComponent(slug)}`),
 
   sendSms: (phone: string, type?: 'login') => request<{ ok: boolean; isRegistered?: boolean }>('/sms/send', { method: 'POST', body: { phone, type } }),
   verifySms: (phone: string, code: string) =>

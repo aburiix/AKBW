@@ -78,9 +78,16 @@ test("userAuth: faqat mijoz tokeni", async () => {
 });
 
 test("factoryAuth: faqat fabrika tokeni", async () => {
+  // bazasiz: 3 — faol brend, 4 — tasdiq kutmoqda, 5 — bloklangan
+  const statuses: Record<number, string> = { 3: "ACTIVE", 4: "PENDING", 5: "BLOCKED" };
+  (prisma.factories as any).findUnique = async ({ where }: any) =>
+    statuses[where.id] ? { status: statuses[where.id] } : null;
   const ok = await run(factoryAuth, { headers: bearer({ id: 3, role: "factory" }) });
   assert.equal(ok.next, true);
   assert.equal(ok.req.factoryId, 3);
+  assert.equal((await run(factoryAuth, { headers: bearer({ id: 4, role: "factory" }) })).status, 403, "tasdiqlanmagan brend");
+  assert.equal((await run(factoryAuth, { headers: bearer({ id: 5, role: "factory" }) })).status, 403, "bloklangan brend");
+  assert.equal((await run(factoryAuth, { headers: bearer({ id: 99, role: "factory" }) })).status, 403, "o'chirilgan brend");
   assert.equal((await run(factoryAuth, { headers: bearer({ id: 3 }) })).status, 401, "admin tokeni");
   assert.equal((await run(factoryAuth, { headers: bearer({ id: "uuid" }) })).status, 401, "mijoz tokeni");
 });

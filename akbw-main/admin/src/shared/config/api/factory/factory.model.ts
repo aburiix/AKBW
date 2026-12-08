@@ -20,9 +20,14 @@ export interface IWorker {
   updatedAt: Date;
 }
 
+/** PENDING — o'zi ro'yxatdan o'tgan, tasdiq kutmoqda; ACTIVE — kabinet ochiq */
+export type FactoryStatus = 'PENDING' | 'ACTIVE' | 'REJECTED' | 'BLOCKED';
+
 export interface IFactory {
   id: number;
   name: string;
+  status: FactoryStatus;
+  reject_reason?: string | null;
   products: IProduct[];
   createdAt: Date;
   updatedAt: Date;

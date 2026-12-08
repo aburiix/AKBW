@@ -5,110 +5,65 @@ import type { GroupedItems, IOrderItem } from "../types/order.types.js";
 import axios, { isAxiosError } from "axios";
 import { computeOrderTotal } from "../utils/orderTotal.util.js";
 import { prisma } from "../db/client.js";
+import { addFactoryNotification, sendToFactoryTelegram } from "../services/hstBot.service.js";
+import { stripSourcePrice, toPublicProduct } from "../utils/productText.util.js";
 
 async function notifyFactoryWorkers(shipmentId: number, factoryId: number | null) {
   if (!factoryId) return;
 
   try {
-    const workers = await prisma.workers.findMany({
-      where: { factory_id: factoryId },
-      select: { tg_id: true },
-    });
-
-    if (workers.length === 0) return;
-
-    console.log(`Found ${workers.length} workers to notify for shipment ${shipmentId}`);
-
+    // Telegram ulanmagan bo'lsa ham kabinetga xabar tushadi (pastda)
     const shipment = await prisma.shipment.findUnique({
-      where: {
-        id: Number(shipmentId),
-      },
-      include: {
-        order: {
-          include: {
-            user: true,
-          }
-        },
+      where: { id: Number(shipmentId) },
+      select: {
+        id: true,
+        order: { select: { id: true, user: { select: { name: true, lastName: true, phone: true } } } },
         orderItems: {
-          include: {
-            product: {
-              include: {
-                translations: true,
-              }
-            },
-          }
+          select: {
+            productId: true,
+            quantity: true,
+            product: { select: { price: true, translations: { select: { name: true }, take: 1 } } },
+          },
         },
-      }
-    })
-
-    console.log("shipment: ", shipment);
-
+      },
+    });
     if (!shipment) return;
 
     const user = shipment.order.user;
+    const total = shipment.orderItems.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
     let message = `🆕 Yangi buyurtma!\n\n`;
     message += `Buyurtma raqami: #${shipment.order.id}\n`;
     message += `Mijoz: ${escapeHtml(user.name)} ${escapeHtml(user.lastName)}\n`;
     message += `Telefon: ${user.phone}\n`;
-    message += `Umumiy summa: ${shipment.orderItems.reduce((acc, item) => acc + item.product.price * item.quantity, 0)} so'm\n\n`;
+    message += `Umumiy summa: ${total} so'm\n\n`;
     message += `Mahsulotlar:\n`;
-
     shipment.orderItems.forEach((item, idx) => {
-      console.log("item: ", item);
-      const productName =
-        item?.product?.translations?.[0]?.name || `Mahsulot ${item.productId}`;
+      const productName = item.product.translations[0]?.name || `Mahsulot ${item.productId}`;
       message += `${idx + 1}. ${escapeHtml(productName)} - ${item.quantity} ta\n`;
     });
 
-    const keyboard = {
-      inline_keyboard: [
-        [
-          {
-            text: "Yuborishga tayyor",
-            callback_data: `ready_to_bts_${shipment.id}`,
-          },
-          { text: "❌ Rad etildi", callback_data: `cancel_${shipment.id}` },
+    // HST kabinetidagi qo'ng'iroqcha
+    await addFactoryNotification(factoryId, {
+      type: "NEW_ORDER",
+      title: `Yangi buyurtma #${shipment.order.id}`,
+      body: `${shipment.orderItems.length} ta mahsulot · ${total.toLocaleString("ru-RU")} söm`,
+      link: "/orders",
+    });
+
+    // HST bot: barcha ulangan Telegram'larga parallel, 8 s timeout bilan
+    await sendToFactoryTelegram(
+      factoryId,
+      message,
+      {
+        inline_keyboard: [
+          [
+            { text: "Yuborishga tayyor", callback_data: `ready_to_bts_${shipment.id}` },
+            { text: "❌ Rad etildi", callback_data: `cancel_${shipment.id}` },
+          ],
         ],
-      ],
-    };
-
-    const botToken = process.env.TELEGRAM_BOT_TOKEN;
-    if (!botToken) {
-      console.error("TELEGRAM_BOT_TOKEN is not set");
-      return;
-    }
-
-    for (const worker of workers) {
-      if (!worker.tg_id) continue;
-
-      try {
-        const response = await axios.post(
-          `https://api.telegram.org/bot${botToken}/sendMessage`,
-          {
-            chat_id: worker.tg_id,
-            text: message,
-            reply_markup: keyboard,
-            parse_mode: "HTML",
-          },
-        );
-
-        if (response.data.ok) {
-          console.log(
-            `Notification sent to worker ${worker.tg_id} for shipment ${shipment.id}`,
-          );
-        } else {
-          console.error(
-            `Failed to send Telegram notification to worker ${worker.tg_id}:`,
-            response.data.description,
-          );
-        }
-      } catch (error: any) {
-        console.error(
-          `Failed to send Telegram notification to worker ${worker.tg_id}:`,
-          error?.response?.data?.description || error.message,
-        );
-      }
-    }
+      },
+      "HTML",
+    );
   } catch (error) {
     console.error("Error notifying factory workers:", error);
   }
@@ -273,10 +228,10 @@ async function createShipmentsAfterPayment(orderId: number) {
       }
     }
 
-    // Notify factory workers
-    for (const { shipmentId, factoryId } of factoryShipmentsToNotify) {
-      await notifyFactoryWorkers(shipmentId, factoryId);
-    }
+    // Brendlarga xabar — fonda: to'lov tizimi (Payme/Click/Paynet) javobi Telegram'ni kutmaydi
+    void Promise.allSettled(
+      factoryShipmentsToNotify.map(({ shipmentId, factoryId }) => notifyFactoryWorkers(shipmentId, factoryId)),
+    );
 
     console.log(`Shipments created and notifications sent for order ${orderId}`);
   } catch (error) {
@@ -525,8 +480,25 @@ export const getOrders = async (
       },
     });
 
+    // mijozga yetkazib beruvchi havolasi, manba narxi (¥) ko'rsatilmaydi
+    const data = updatedOrders.map((order) => ({
+      ...order,
+      orderItems: order.orderItems.map(({ actual_product_link: _link, ...item }) => ({
+        ...item,
+        product: item.product
+          ? {
+              ...toPublicProduct(item.product),
+              translations: item.product.translations.map((t) => ({
+                ...t,
+                description: stripSourcePrice(t.description),
+              })),
+            }
+          : item.product,
+      })),
+    }));
+
     res.status(200).json({
-      data: updatedOrders,
+      data,
       ok: true,
     });
   } catch (error) {

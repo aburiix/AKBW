@@ -5,10 +5,11 @@ import { getDeliveryFromToLinks } from '@/shared/config/api/delivery/delivery.re
 import { toast } from 'sonner';
 import { extractError } from '@/shared/lib/extractError';
 
-export const useOrders = () => {
+export const useOrders = (opts?: { refetchInterval?: number }) => {
   return useQuery({
     queryKey: ['orders'],
     queryFn: () => orderRequest.getAll(),
+    refetchInterval: opts?.refetchInterval,
   });
 };
 

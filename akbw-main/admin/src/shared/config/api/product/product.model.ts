@@ -67,6 +67,10 @@ export interface IProduct {
   source_price?: number | null;
   source_currency?: string | null;
   actual_product_link?: string;
+  /** Brend mahsulotini admin rad etgan sabab (status DRAFT) */
+  reject_reason?: string | null;
+  /** Mahsulot egasi — brend (o'zi kabinetdan qo'shgan yoki admin biriktirgan) */
+  factory?: { id: number; name: string } | null;
 }
 
 export interface IProductListResponse {
@@ -87,7 +91,7 @@ export interface IProductFilters {
   sortBy?: string;
   sortOrder?: 'asc' | 'desc';
   /** ALL — hammasi (qoralamalar ham), DRAFT — faqat qoralamalar */
-  status?: 'ALL' | 'DRAFT' | 'PUBLISHED';
+  status?: 'ALL' | 'DRAFT' | 'PUBLISHED' | 'REJECTED';
 }
 
 /** Import sozlamalari (narx formulasi va AI) */

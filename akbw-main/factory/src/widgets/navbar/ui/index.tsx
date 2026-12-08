@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useFactoryAuthStore } from '@/features/auth/model/auth.store';
 import { Accordion } from '@/shared/ui/accordion';
@@ -57,19 +57,35 @@ const Navbar = () => {
             {token ? (
               <div className="flex items-center gap-4">
                 <div className="text-right">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Hamkor</p>
-                  <p className="text-sm font-black uppercase tracking-tight">{factory?.name}</p>
+                  <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">
+                    Hamkor
+                  </p>
+                  <p className="text-sm font-black uppercase tracking-tight">
+                    {factory?.name}
+                  </p>
                 </div>
-                <Button variant="outline" size="icon" onClick={logout} className="rounded-xl border-gray-100 hover:bg-red-50 hover:text-red-500 hover:border-red-100 transition-colors">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={logout}
+                  className="rounded-xl border-gray-100 hover:bg-red-50 hover:text-red-500 hover:border-red-100 transition-colors"
+                >
                   <LogOut size={16} />
                 </Button>
               </div>
             ) : (
               <>
-                <Button asChild variant="ghost" className="font-bold uppercase tracking-widest text-[10px]">
+                <Button
+                  asChild
+                  variant="ghost"
+                  className="font-bold uppercase tracking-widest text-[10px]"
+                >
                   <Link href="/login">Kirish</Link>
                 </Button>
-                <Button asChild className="rounded-xl bg-black px-6 font-bold uppercase tracking-widest text-[10px]">
+                <Button
+                  asChild
+                  className="rounded-xl bg-black px-6 font-bold uppercase tracking-widest text-[10px]"
+                >
                   <Link href="/register">Ro‘yxatdan o‘tish</Link>
                 </Button>
               </>
@@ -92,7 +108,11 @@ const Navbar = () => {
               <div className="flex items-center gap-3">
                 <ChangeLang />
                 <SheetTrigger asChild>
-                  <Button variant="outline" size="icon" className="rounded-xl border-gray-100 shadow-sm">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="rounded-xl border-gray-100 shadow-sm"
+                  >
                     <Menu className="size-4" />
                   </Button>
                 </SheetTrigger>
@@ -122,19 +142,34 @@ const Navbar = () => {
                     {token ? (
                       <>
                         <div className="mb-4">
-                          <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Hamkor</p>
-                          <p className="text-xl font-black uppercase tracking-tight">{factory?.name}</p>
+                          <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">
+                            Hamkor
+                          </p>
+                          <p className="text-xl font-black uppercase tracking-tight">
+                            {factory?.name}
+                          </p>
                         </div>
-                        <Button variant="outline" className="rounded-xl border-gray-100 text-red-500 font-bold uppercase tracking-widest text-[10px]" onClick={logout}>
+                        <Button
+                          variant="outline"
+                          className="rounded-xl border-gray-100 text-red-500 font-bold uppercase tracking-widest text-[10px]"
+                          onClick={logout}
+                        >
                           <LogOut size={16} className="mr-2" /> Chiqish
                         </Button>
                       </>
                     ) : (
                       <>
-                        <Button asChild variant="outline" className="rounded-xl font-bold uppercase tracking-widest text-[10px]">
+                        <Button
+                          asChild
+                          variant="outline"
+                          className="rounded-xl font-bold uppercase tracking-widest text-[10px]"
+                        >
                           <Link href="/login">Kirish</Link>
                         </Button>
-                        <Button asChild className="rounded-xl bg-black font-bold uppercase tracking-widest text-[10px]">
+                        <Button
+                          asChild
+                          className="rounded-xl bg-black font-bold uppercase tracking-widest text-[10px]"
+                        >
                           <Link href="/register">Ro‘yxatdan o‘tish</Link>
                         </Button>
                       </>

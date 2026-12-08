@@ -55,7 +55,7 @@ export default function Styles() {
               className="cursor-pointer relative group overflow-hidden bg-white border border-gray-100 shadow-sm rounded-2xl transition-all duration-300 hover:shadow-lg"
             >
               <div className="aspect-[16/9] w-full overflow-hidden">
-                <img
+                <img loading="lazy" decoding="async"
                   src={style.image}
                   alt={style.category.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"

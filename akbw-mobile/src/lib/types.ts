@@ -19,7 +19,35 @@ export interface Product {
   sizes: Named[];
   colors: Named[];
   rating: number | null;
+  /** faol brend (hamkor) — bo'lmasa null */
+  brand?: ProductBrand | null;
 }
+
+export interface ProductBrand {
+  id: number;
+  name: string;
+  /** URL qismi: 12-kip-wear */
+  slug: string;
+  logo: string | null;
+}
+
+export interface Brand extends ProductBrand {
+  description: string | null;
+  since: string;
+  products: number;
+  rating: number | null;
+  reviews: number;
+}
+
+export interface BrandListItem extends Brand {
+  covers: string[];
+}
+
+export interface BrandDetails extends Brand {
+  categories: { id: number; name: string; count: number }[];
+}
+
+export type BrandSort = 'popular' | 'new' | 'az';
 
 export interface ProductList {
   data: Product[];

@@ -22,6 +22,9 @@ import shipmentRoutes from "./routers/shipment.routes.js";
 import deliveryRoutes from "./routers/delivery.routes.js";
 import paymentRoutes from "./routers/payment.routes.js";
 import factoryRoutes from "./routers/factory.routes.js";
+import factoryProductRoutes from "./routers/factoryProduct.routes.js";
+import factoryMessengerRoutes from "./routers/factoryMessenger.routes.js";
+import brandRoutes from "./routers/brand.routes.js";
 import productRoutes from "./routers/product.routes.js";
 import workerRoutes from "./routers/worker.routes.js";
 import uploadRoutes from "./routers/upload.routes.js";
@@ -72,6 +75,7 @@ app.use(
         "https://akbw.uz",
         "https://www.akbw.uz",
         "https://factory.akbw.uz",
+        "https://hamkor.akbw.uz", // brend kabineti (HST)
         "https://admin.akbw.uz",
         "http://localhost:3000",
         "http://localhost:3001",
@@ -116,6 +120,7 @@ app.use("/api/user", userRoutes);
 app.use("/api/sms", smsRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/product", productRoutes);
+app.use("/api/brands", brandRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/review", reviewRoutes);
 app.use("/api/order", orderRoutes);
@@ -126,6 +131,8 @@ app.use("/api/notification", notificationRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/payment", paymentRoutes);
 app.use("/api/delivery", deliveryRoutes);
+app.use("/api/factory/products", factoryProductRoutes);
+app.use("/api/factory/me", factoryMessengerRoutes);
 app.use("/api/factory", factoryRoutes);
 app.use("/api/factory/auth", factoryAuthRoutes);
 app.use("/api/factory/orders", factoryOrderRoutes);

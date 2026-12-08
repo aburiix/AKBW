@@ -8,6 +8,9 @@ import {
   Pencil,
   Trash2,
   Building2,
+  CheckCircle2,
+  XCircle,
+  Ban,
 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
@@ -21,14 +24,25 @@ import {
 } from '@/shared/ui/dropdown-menu';
 import AddFactoryModal from './add-factory-modal';
 import DeleteConfirmModal from './delete-confirm-modal';
-import { useFactories, useDeleteFactory } from '../lib/hooks';
-import type { IFactory } from '@/shared/config/api/factory/factory.model';
+import { useFactories, useDeleteFactory, useSetFactoryStatus } from '../lib/hooks';
+import type { FactoryStatus, IFactory } from '@/shared/config/api/factory/factory.model';
 import Loading from '@/widgets/loading/ui';
+
+const STATUS_BADGE: Record<FactoryStatus, { label: string; className: string }> = {
+  PENDING: { label: 'Ariza', className: 'bg-amber-50 text-amber-700' },
+  ACTIVE: { label: 'Faol', className: 'bg-green-50 text-green-700' },
+  REJECTED: { label: 'Rad etilgan', className: 'bg-gray-100 text-gray-500' },
+  BLOCKED: { label: 'Bloklangan', className: 'bg-red-50 text-red-600' },
+};
+
+type Tab = 'all' | 'PENDING' | 'ACTIVE' | 'closed';
 
 export default function Factories() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const { data: factoriesData, isLoading } = useFactories();
   const deleteMutation = useDeleteFactory();
+  const statusMutation = useSetFactoryStatus();
+  const [tab, setTab] = useState<Tab>('all');
 
   const [open, setOpen] = useState(false);
   const [selectedFactory, setSelectedFactory] = useState<IFactory | null>(null);
@@ -43,7 +57,13 @@ export default function Factories() {
 
   const factories = factoriesData?.data || [];
 
-  const filteredFactories = factories.filter(f =>
+  const pendingCount = factories.filter((f) => f.status === 'PENDING').length;
+
+  const byTab = (f: IFactory) =>
+    tab === 'all' ||
+    (tab === 'closed' ? f.status === 'REJECTED' || f.status === 'BLOCKED' : f.status === tab);
+
+  const filteredFactories = factories.filter(byTab).filter(f =>
     f.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
     f.phone.includes(searchQuery) ||
     f.bts_region_code?.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -54,6 +74,20 @@ export default function Factories() {
   const handleEdit = (factory: IFactory) => {
     setSelectedFactory(factory);
     setOpen(true);
+  };
+
+  /** Rad etish / bloklashda sabab so'raladi (brend kirishda shu sababni ko'radi) */
+  const changeStatus = (factory: IFactory, status: FactoryStatus) => {
+    let reason: string | undefined;
+    if (status === 'REJECTED' || status === 'BLOCKED') {
+      const answer = window.prompt(
+        status === 'REJECTED' ? 'Rad etish sababi (brendga ko‘rsatiladi):' : 'Bloklash sababi (brendga ko‘rsatiladi):',
+        '',
+      );
+      if (answer === null) return; // bekor qilindi
+      reason = answer.trim();
+    }
+    statusMutation.mutate({ id: factory.id, status, reason });
   };
 
   const handleDelete = (factory: IFactory) => {
@@ -72,10 +106,10 @@ export default function Factories() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-black uppercase tracking-tight">
-            Zavodlar
+            Brendlar
           </h1>
           <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">
-            Hamkor zavodlarni boshqarish
+            Sotuvchi brendlar va ularning arizalari
           </p>
         </div>
         <Button
@@ -86,7 +120,7 @@ export default function Factories() {
           className="rounded-2xl bg-black text-white px-6 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 shadow-xl shadow-black/10 transition-all hover:scale-105 active:scale-95 cursor-pointer"
         >
           <Plus size={18} />
-          Zavod qo‘shish
+          Brend qo‘shish
         </Button>
       </div>
 
@@ -103,9 +137,29 @@ export default function Factories() {
         isOpen={!!deletingFactory}
         onClose={() => setDeletingFactory(null)}
         onConfirm={confirmDelete}
-        title="Zavodni o‘chirasizmi?"
-        description={`Siz haqiqatan ham "${deletingFactory?.name}" zavodini o‘chirmoqchimisiz? Bu amalni ortga qaytarib bo‘lmaydi.`}
+        title="Brendni o‘chirasizmi?"
+        description={`Siz haqiqatan ham "${deletingFactory?.name}" brendini o‘chirmoqchimisiz? Bu amalni ortga qaytarib bo‘lmaydi.`}
       />
+
+      <div className="flex flex-wrap gap-2">
+        {([
+          ['all', 'Hammasi'],
+          ['PENDING', `Arizalar${pendingCount ? ` (${pendingCount})` : ''}`],
+          ['ACTIVE', 'Faol'],
+          ['closed', 'Rad etilgan / bloklangan'],
+        ] as [Tab, string][]).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => setTab(key)}
+            className={`px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest transition-colors cursor-pointer ${
+              tab === key ? 'bg-black text-white' : 'bg-white border border-gray-100 text-gray-500 hover:bg-gray-50'
+            } ${key === 'PENDING' && pendingCount && tab !== key ? 'text-amber-700 border-amber-200' : ''}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
       <div className="bg-white p-4 rounded-[24px] border border-gray-100 flex flex-col md:flex-row gap-4 items-center shadow-sm">
         <div className="relative flex-1 w-full">
@@ -128,7 +182,10 @@ export default function Factories() {
             <thead>
               <tr className="bg-gray-50/50 border-b border-gray-100">
                 <th className="px-6 py-4 text-left text-[10px] uppercase tracking-[0.2em] font-black text-gray-400">
-                  Zavod
+                  Brend
+                </th>
+                <th className="px-6 py-4 text-left text-[10px] uppercase tracking-[0.2em] font-black text-gray-400">
+                  Holat
                 </th>
                 <th className="px-6 py-4 text-left text-[10px] uppercase tracking-[0.2em] font-black text-gray-400">
                   Telefon
@@ -163,10 +220,18 @@ export default function Factories() {
                           {factory.name}
                         </p>
                         <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
-                          ID: #{factory.id}
+                          ID: #{factory.id} · {factory.login}
                         </p>
                       </div>
                     </div>
+                  </td>
+                  <td className="px-6 py-4">
+                    <span
+                      title={factory.reject_reason || undefined}
+                      className={`text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${STATUS_BADGE[factory.status ?? 'ACTIVE'].className}`}
+                    >
+                      {STATUS_BADGE[factory.status ?? 'ACTIVE'].label}
+                    </span>
                   </td>
                   <td className="px-6 py-4 text-sm font-bold">
                     {factory.phone}
@@ -175,9 +240,13 @@ export default function Factories() {
                     {factory.address}
                   </td>
                   <td className="px-6 py-4">
-                    <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 bg-blue-50 text-blue-600 rounded-full">
-                      {factory.bts_region_code} - {factory.bts_city_code} - {factory.bts_branch_code}
-                    </span>
+                    {factory.bts_branch_code ? (
+                      <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 bg-blue-50 text-blue-600 rounded-full">
+                        {factory.bts_region_code} - {factory.bts_city_code} - {factory.bts_branch_code}
+                      </span>
+                    ) : (
+                      <span className="text-[10px] font-bold text-amber-600">BTS filiali tanlanmagan</span>
+                    )}
                   </td>
                   <td className="px-6 py-4 text-sm font-bold text-gray-600">
                     {factory.payment_type}
@@ -200,6 +269,35 @@ export default function Factories() {
                         <DropdownMenuLabel className="text-[10px] uppercase tracking-widest font-black text-gray-400 px-3 py-2">
                           Amallar
                         </DropdownMenuLabel>
+                        {factory.status !== 'ACTIVE' && (
+                          <DropdownMenuItem
+                            onClick={() => changeStatus(factory, 'ACTIVE')}
+                            className="rounded-xl gap-3 px-3 py-2 text-green-700 cursor-pointer"
+                          >
+                            <CheckCircle2 size={16} />
+                            <span className="text-xs font-bold uppercase tracking-wider">
+                              {factory.status === 'PENDING' ? 'Tasdiqlash' : 'Faollashtirish'}
+                            </span>
+                          </DropdownMenuItem>
+                        )}
+                        {factory.status === 'PENDING' && (
+                          <DropdownMenuItem
+                            onClick={() => changeStatus(factory, 'REJECTED')}
+                            className="rounded-xl gap-3 px-3 py-2 cursor-pointer"
+                          >
+                            <XCircle size={16} className="text-gray-400" />
+                            <span className="text-xs font-bold uppercase tracking-wider">Rad etish</span>
+                          </DropdownMenuItem>
+                        )}
+                        {factory.status === 'ACTIVE' && (
+                          <DropdownMenuItem
+                            onClick={() => changeStatus(factory, 'BLOCKED')}
+                            className="rounded-xl gap-3 px-3 py-2 text-red-500 cursor-pointer"
+                          >
+                            <Ban size={16} />
+                            <span className="text-xs font-bold uppercase tracking-wider">Bloklash</span>
+                          </DropdownMenuItem>
+                        )}
                         <DropdownMenuItem
                           onClick={() => handleEdit(factory)}
                           className="rounded-xl gap-3 px-3 py-2 cursor-pointer"
@@ -226,11 +324,11 @@ export default function Factories() {
               ))}
               {filteredFactories.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-6 py-20 text-center">
+                  <td colSpan={7} className="px-6 py-20 text-center">
                     <div className="flex flex-col items-center gap-2">
                       <Building2 size={40} className="text-gray-200" />
                       <p className="text-sm font-bold text-gray-400 uppercase tracking-widest">
-                        Zavodlar topilmadi
+                        Brendlar topilmadi
                       </p>
                     </div>
                   </td>

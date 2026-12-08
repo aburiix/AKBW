@@ -1,5 +1,4 @@
 import getLocaleCS from '@/shared/lib/getLocaleCS';
-import { getLocale } from 'next-intl/server';
 import { LanguageRoutes } from '../i18n/types';
 import { BASE_URL } from './URLs';
 import axios from 'axios';
@@ -25,24 +24,14 @@ const processQueue = (error: any, token: string | null = null) => {
 };
 
 httpClient.interceptors.request.use(
-  async (config) => {
-    console.log(`API REQUEST to ${config.url}`, config);
-
-    // Language configs
-    let language = LanguageRoutes.UZ;
-    if (typeof window === 'undefined') {
-      try {
-        language = (await getLocale()) as LanguageRoutes;
-      } catch (e) {
-        console.log('error', e);
-      }
-    } else {
-      language = getLocaleCS() || LanguageRoutes.UZ;
-    }
+  (config) => {
+    // Til (admin faqat brauzerda ishlaydi)
+    const language = getLocaleCS() || LanguageRoutes.UZ;
 
     config.headers['Accept-Language'] = language;
 
-    const authStorage = localStorage.getItem('admin-auth-storage');
+    const authStorage =
+      typeof window !== 'undefined' ? localStorage.getItem('admin-auth-storage') : null;
     if (authStorage) {
       try {
         const { state } = JSON.parse(authStorage);
@@ -114,7 +103,6 @@ httpClient.interceptors.response.use(
       }
     }
 
-    console.error('API error:', error);
     return Promise.reject(error);
   },
 );

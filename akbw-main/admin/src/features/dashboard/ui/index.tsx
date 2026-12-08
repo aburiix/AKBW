@@ -478,7 +478,7 @@ export default function Dashboard() {
                   className="flex items-center gap-3 py-[11px] border-t border-line first:border-t-0 hover:opacity-85"
                 >
                   <span className="w-[42px] h-[52px] rounded-lg bg-s3 overflow-hidden shrink-0">
-                    {img && <img src={img} alt="" className="w-full h-full object-cover" />}
+                    {img && <img loading="lazy" decoding="async" src={img} alt="" className="w-full h-full object-cover" />}
                   </span>
                   <span className="flex-1 min-w-0">
                     <b className="block font-medium truncate">{title}</b>

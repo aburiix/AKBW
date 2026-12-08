@@ -2,6 +2,7 @@
 
 import { colorToCss } from '@/shared/lib/colorToCss';
 import { useProduct, useProducts } from '@/features/products/lib/hooks';
+import type { IProduct } from '@/shared/config/api/product/product.model';
 import React, { Suspense, useMemo, useRef, useState } from 'react';
 import { useCartStore } from '@/shared/store/cart.store';
 import {
@@ -16,6 +17,7 @@ import {
 import { useWishlistStore } from '@/shared/store/wishlist.store';
 import { Link } from '@/shared/config/i18n/navigation';
 import ProductCard from '@/widgets/product';
+import BrandLogo from '@/widgets/brand/BrandLogo';
 import { cn } from '@/shared/lib/utils';
 import { toast } from '@/shared/ui/toast';
 import { useTranslations } from 'next-intl';
@@ -25,9 +27,11 @@ import Faq from './Faq';
 
 interface ProductProps {
   id: string;
+  /** serverda olingan mahsulot (sahifa HTML'i bilan birga keladi) */
+  initialProduct?: IProduct;
 }
 
-export default function Product({ id }: ProductProps) {
+export default function Product({ id, initialProduct }: ProductProps) {
   const [selectedColor, setSelectedColor] = useState<number | null>(null);
   const [selectedSize, setSelectedSize] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<string>('reviews');
@@ -35,7 +39,7 @@ export default function Product({ id }: ProductProps) {
   const [quantity, setQuantity] = useState<number>(1);
 
   const { data: relatedProducts } = useProducts({ limit: 4 });
-  const { data: product, isLoading, error } = useProduct(id);
+  const { data: product, isLoading, error } = useProduct(id, initialProduct);
   const addItem = useCartStore((s) => s.addItem);
   const toggleWishlist = useWishlistStore((s) => s.toggleWishlist);
   const liked = useWishlistStore((s) =>
@@ -44,6 +48,7 @@ export default function Product({ id }: ProductProps) {
 
   const t = useTranslations('ProductPage');
   const tUi = useTranslations('Ui');
+  const tBrands = useTranslations('Brands');
 
   const productImages = useMemo(() => {
     if (product?.product_images && product.product_images.length > 0) {
@@ -297,6 +302,30 @@ export default function Product({ id }: ProductProps) {
                 </span>
               )}
             </div>
+
+            {product.brand && (
+              <Link
+                href={`/brands/${product.brand.slug}`}
+                className="mt-5 flex items-center gap-3 rounded-[18px] border border-line bg-surface px-3.5 py-3 hover:border-line-2 transition-colors max-w-xl"
+              >
+                <BrandLogo
+                  name={product.brand.name}
+                  logo={product.brand.logo}
+                  size={44}
+                />
+                <span className="flex-1 min-w-0">
+                  <span className="block lbl !text-[9.5px] text-ivory/45">
+                    {tBrands('brand_page')}
+                  </span>
+                  <span className="block text-[15px] text-ivory line-clamp-1">
+                    {product.brand.name}
+                  </span>
+                </span>
+                <span className="text-[12px] text-star whitespace-nowrap">
+                  {tBrands('all_products')} →
+                </span>
+              </Link>
+            )}
 
             {product.description && (
               <p className="hidden md:block mt-5 text-ivory/60 leading-relaxed text-[15px] max-w-xl">

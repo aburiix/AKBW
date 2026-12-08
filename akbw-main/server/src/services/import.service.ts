@@ -7,6 +7,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { prisma } from "../db/client.js";
 import { toNewLatin } from "./channel.service.js";
+import { hasCjk, stripSourcePrice } from "../utils/productText.util.js";
 
 /**
  * Xitoy saytlaridan (1688, Taobao, Pinduoduo…) mahsulot import qilish:
@@ -491,7 +492,8 @@ export async function importProduct(input: ImportInput, publicBase: string) {
     const desc = String(input.description ?? "").trim();
     const translations = ai
         ? (["uz", "ru", "en"] as const).map((lang) => ({ lang, name: ai![lang].name, description: ai![lang].description }))
-        : [{ lang: "uz", name: title.slice(0, 200), description: desc.slice(0, 2000) || title.slice(0, 200) }];
+        // AI'siz: manba narxi (¥) tavsifga yozilmaydi — u faqat AI uchun kontekst
+        : [{ lang: "uz", name: title.slice(0, 200), description: stripSourcePrice(desc).slice(0, 2000) || title.slice(0, 200) }];
 
     const product = await prisma.products.create({
         data: {
@@ -545,6 +547,9 @@ export async function publishDraft(id: number) {
     if (!p.translations.some((t) => t.lang === "uz" && t.name.trim())) missing.push("o'zbekcha nom");
     if (!(p.price > 0)) missing.push("narx");
     if (missing.length) throw new ImportError(`Chop etishdan oldin to'ldiring: ${missing.join(", ")}`, 422);
-    await prisma.products.update({ where: { id }, data: { status: "PUBLISHED" } });
+    // tarjima qilinmagan (xitoycha) nom/tavsif mijozga chiqmasin
+    const cjk = p.translations.filter((t) => hasCjk(t.name) || hasCjk(t.description)).map((t) => t.lang);
+    if (cjk.length) throw new ImportError(`Nom yoki tavsifda xitoycha matn bor (${cjk.join(", ")}) — chop etishdan oldin tarjima qiling`, 422);
+    await prisma.products.update({ where: { id }, data: { status: "PUBLISHED", reject_reason: null } });
     return { id, already: false };
 }

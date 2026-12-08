@@ -99,64 +99,67 @@ export default function Notifications() {
               onClick={() => setSelectedNotification(null)}
               className="fixed inset-0 bg-night/60 backdrop-blur-sm z-[9999] h-full"
             />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-32px)] max-w-lg bg-surface-2 border border-line-2 rounded-[28px] shadow-2xl z-[10000] overflow-hidden"
-            >
-              <div className="p-8">
-                <div className="flex justify-between items-start mb-6">
-                  <div className="p-4 bg-ivory/[0.04] rounded-3xl">
-                    <Bell size={24} className="text-black" />
-                  </div>
-                  <button
-                    onClick={() => setSelectedNotification(null)}
-                    className="p-2 hover:bg-ivory/[0.06] rounded-2xl transition-colors cursor-pointer"
-                  >
-                    <X size={20} />
-                  </button>
-                </div>
-
-                <div className="space-y-4">
-                  <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="flex items-center gap-1 px-2.5 py-1 bg-black text-white rounded-full text-[9px] font-black uppercase tracking-widest">
-                        <Clock size={10} />
-                        {t('notification_label')}
-                      </div>
-                      <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
-                        {new Date(
-                          selectedNotification.createdAt,
-                        ).toLocaleDateString(undefined, {
-                          day: '2-digit',
-                          month: 'long',
-                          year: 'numeric',
-                        })}
-                      </span>
+            {/* o'rtaga flex bilan (translate'siz) — har qanday brauzerda ekran ichida */}
+            <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 pointer-events-none">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                className="pointer-events-auto w-full max-w-lg max-h-full overflow-y-auto bg-surface-2 border border-line-2 rounded-[28px] shadow-2xl"
+              >
+                <div className="p-8">
+                  <div className="flex justify-between items-start mb-6">
+                    <div className="p-4 bg-ivory/[0.04] rounded-3xl">
+                      <Bell size={24} className="text-black" />
                     </div>
-                    <h2 className="serif text-[28px] text-ivory leading-tight">
-                      {selectedNotification.title}
-                    </h2>
-                  </div>
-
-                  <div className="p-6 bg-ivory/[0.04] rounded-[32px]">
-                    <p className="text-sm text-gray-600 leading-relaxed font-medium">
-                      {selectedNotification.message}
-                    </p>
-                  </div>
-
-                  <div className="pt-2">
                     <button
                       onClick={() => setSelectedNotification(null)}
-                      className="w-full h-14 bg-black text-white rounded-[24px] font-black text-xs uppercase tracking-widest hover:bg-black/90 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                      className="p-2 hover:bg-ivory/[0.06] rounded-2xl transition-colors cursor-pointer"
                     >
-                      {t('close')}
+                      <X size={20} />
                     </button>
                   </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="flex items-center gap-1 px-2.5 py-1 bg-black text-white rounded-full text-[9px] font-black uppercase tracking-widest">
+                          <Clock size={10} />
+                          {t('notification_label')}
+                        </div>
+                        <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
+                          {new Date(
+                            selectedNotification.createdAt,
+                          ).toLocaleDateString(undefined, {
+                            day: '2-digit',
+                            month: 'long',
+                            year: 'numeric',
+                          })}
+                        </span>
+                      </div>
+                      <h2 className="serif text-[28px] text-ivory leading-tight">
+                        {selectedNotification.title}
+                      </h2>
+                    </div>
+
+                    <div className="p-6 bg-ivory/[0.04] rounded-[32px]">
+                      <p className="text-sm text-gray-600 leading-relaxed font-medium">
+                        {selectedNotification.message}
+                      </p>
+                    </div>
+
+                    <div className="pt-2">
+                      <button
+                        onClick={() => setSelectedNotification(null)}
+                        className="w-full h-14 bg-black text-white rounded-[24px] font-black text-xs uppercase tracking-widest hover:bg-black/90 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                      >
+                        {t('close')}
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           </>
         )}
       </AnimatePresence>

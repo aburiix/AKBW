@@ -1,5 +1,6 @@
 import { prisma } from "../db/client.js";
 import bcrypt from "bcryptjs";
+import { forgetFactoryStatus } from "../utils/factoryStatus.util.js";
 import jwt from "jsonwebtoken"
 import type {
     Request,
@@ -78,12 +79,38 @@ export const createFactory = async (req: Request, res: Response, next: NextFunct
 export const getAllFactories = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const factories = await prisma.factories.findMany({
-            orderBy: {
-                createdAt: 'desc'
-            },
+            // yangi arizalar (PENDING) ro'yxat boshida
+            orderBy: [{ status: 'asc' }, { createdAt: 'desc' }],
             omit: { password: true },
         });
         res.status(200).json({ ok: true, data: factories });
+    } catch (error) {
+        next(error);
+    }
+};
+
+/** Admin: brend arizasini tasdiqlash / rad etish / bloklash */
+export const setFactoryStatus = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const id = Number(req.params.id);
+        const status = String(req.body.status) as "PENDING" | "ACTIVE" | "REJECTED" | "BLOCKED";
+        const reason = typeof req.body.reason === "string" ? req.body.reason.trim() : "";
+
+        const current = await prisma.factories.findUnique({ where: { id }, select: { id: true } });
+        if (!current) return res.status(404).json({ ok: false, message: "Brend topilmadi" });
+
+        const factory = await prisma.factories.update({
+            where: { id },
+            data: {
+                status,
+                // sabab faqat rad etish / bloklashda saqlanadi
+                reject_reason: status === "REJECTED" || status === "BLOCKED" ? reason || null : null,
+            },
+            omit: { password: true },
+        });
+        forgetFactoryStatus(id); // bloklansa eski token darhol ishlamay qoladi
+
+        res.status(200).json({ ok: true, factory });
     } catch (error) {
         next(error);
     }

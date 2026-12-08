@@ -59,6 +59,11 @@ export const publishProductRequest = async (
   return (await httpClient.post(`/import/publish/${id}`, { post_to_channel }, { timeout: 60_000 })).data;
 };
 
+/** Brend mahsulotini sabab bilan rad etish (brend kabinetida ko'rinadi) */
+export const rejectProductRequest = async (id: number, reason: string): Promise<{ ok: boolean; message: string }> => {
+  return (await httpClient.post(`${ENDP_PRODUCT}/${id}/reject`, { reason })).data;
+};
+
 export interface ILinkImportResult {
   ok: boolean;
   id: number;

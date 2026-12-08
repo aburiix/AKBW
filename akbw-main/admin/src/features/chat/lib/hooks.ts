@@ -9,10 +9,11 @@ import {
 import { toast } from 'sonner';
 import { extractError } from '@/shared/lib/extractError';
 
-export const useAdminHelpChats = () => {
+export const useAdminHelpChats = (opts?: { refetchInterval?: number }) => {
   return useQuery({
     queryKey: ['admin-help-chats'],
     queryFn: getAllHelpChats,
+    refetchInterval: opts?.refetchInterval,
   });
 };
 

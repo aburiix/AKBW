@@ -26,7 +26,7 @@
 }
 @font-face {
   font-family: 'AKBW Futura';
-  src: url('/fonts/futuralight.ttf') format('truetype');
+  src: url('/fonts/futuralight.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
   unicode-range: U+0000-011D, U+0120-015D, U+0160-FFFF;

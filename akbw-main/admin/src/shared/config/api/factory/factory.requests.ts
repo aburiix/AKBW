@@ -1,5 +1,6 @@
 import httpClient from '../httpClient';
 import {
+  FactoryStatus,
   ICreateFactory,
   IFactory,
   IFactoryListResponse
@@ -22,4 +23,14 @@ export const updateFactoryRequest = async (id: number, factory: ICreateFactory):
 
 export const deleteFactoryRequest = async (id: number): Promise<{ ok: boolean }> => {
   return (await httpClient.delete(`${ENDP_FACTORY}/${id}`)).data;
+};
+
+
+/** Arizani tasdiqlash / rad etish / bloklash */
+export const setFactoryStatusRequest = async (
+  id: number,
+  status: FactoryStatus,
+  reason?: string,
+): Promise<{ ok: boolean; factory: IFactory }> => {
+  return (await httpClient.patch(`${ENDP_FACTORY}/${id}/status`, { status, reason })).data;
 };

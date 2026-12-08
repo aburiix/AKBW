@@ -91,6 +91,8 @@ model Products {
   discount            Int                   @default(0)
   /// DRAFT — importdan kelgan, admin tekshirmagan (saytda/ilovada/botda ko'rinmaydi)
   status              ProductStatus         @default(PUBLISHED)
+  /// Admin brend mahsulotini rad etgan sabab (status DRAFT qoladi; brend tuzatib qayta yuborsa — null)
+  reject_reason       String?
   /// Import manbasi: asl narx va valyuta (masalan 89 CNY)
   source_price        Float?
   source_currency     String?
@@ -340,37 +342,82 @@ model Transactions {
 }
 
 model Factories {
-  id              Int                     @id @default(autoincrement())
-  name            String
-  products        Products[]
-  createdAt       DateTime                @default(now())
-  updatedAt       DateTime                @default(now())
-  payment_type    PaymentDateForFactories @default(MONTH)
-  phone           String
-  address         String
-  workers         Workers[]
-  bts_region_code String
-  bts_city_code   String
-  bts_branch_code String
-  login           String                  @unique
-  password        String
-  bank_name       String?
-  bank_account    String?
-  bank_mfo        String?
-  bank_inn        String?
-  shipments       Shipment[]
+  id                  Int                     @id @default(autoincrement())
+  name                String
+  products            Products[]
+  createdAt           DateTime                @default(now())
+  updatedAt           DateTime                @default(now())
+  payment_type        PaymentDateForFactories @default(MONTH)
+  phone               String
+  address             String
+  workers             Workers[]
+  bts_region_code     String
+  bts_city_code       String
+  bts_branch_code     String
+  login               String                  @unique
+  password            String
+  bank_name           String?
+  bank_account        String?
+  bank_mfo            String?
+  bank_inn            String?
+  shipments           Shipment[]
+  // Brend holati: o'zi ro'yxatdan o'tgan brend admin tasdiqlaguncha PENDING (kabinetga kira olmaydi)
+  status              FactoryStatus           @default(ACTIVE)
+  reject_reason       String?
+  /// Brend logotipi (kabinet profilida yuklanadi) va qisqa tavsifi
+  logo                String?
+  description         String?
+  /// «Xabarchi»: HST botga ulanish kodi (link ichida). Yangilansa eski link ishlamaydi
+  tg_link_code        String?                 @unique
+  notifications       FactoryNotifications[]
+  /// AKBW brendga o'tkazgan pullar (balans = yetkazilgan sotuv − to'langan)
+  payouts             FactoryPayouts[]
+  /// Brend o'zi o'zgartirgan vaqt — 30 kunda 1 marta (admin uchun cheklov yo'q)
+  name_changed_at     DateTime?
+  logo_changed_at     DateTime?
+  login_changed_at    DateTime?
+  /// Parol almashtirilgan vaqt: undan oldin berilgan tokenlar ishlamaydi (brend o'zi — 30 kunda 1 marta)
+  password_changed_at DateTime?
+
+  @@index([status])
+}
+
+enum FactoryStatus {
+  PENDING
+  ACTIVE
+  REJECTED
+  BLOCKED
 }
 
 model Workers {
+  id          Int       @id @default(autoincrement())
+  factory     Factories @relation(fields: [factory_id], references: [id])
+  factory_id  Int
+  name        String
+  phone       String
+  role        String    @default("")
+  tg_id       String    @unique
+  /// Telegram @username (HST botga ulanganda)
+  tg_username String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now()) @updatedAt
+
+  @@index([factory_id])
+}
+
+/// HST kabinetidagi xabarlar (yangi buyurtma, Telegram ulandi va h.k.)
+model FactoryNotifications {
   id         Int       @id @default(autoincrement())
-  factory    Factories @relation(fields: [factory_id], references: [id])
   factory_id Int
-  name       String
-  phone      String
-  role       String    @default("")
-  tg_id      String    @unique
+  factory    Factories @relation(fields: [factory_id], references: [id], onDelete: Cascade)
+  type       String
+  title      String
+  body       String
+  link       String?
+  read_at    DateTime?
   createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @default(now()) @updatedAt
+
+  @@index([factory_id, read_at])
 }
 
 model Adresses {
@@ -539,4 +586,23 @@ model AssistantMemory {
   createdAt DateTime @default(now())
 
   @@index([userId])
+}
+
+/// AKBW → brend to'lovi. Balans (AKBW qarzi) = yetkazilgan sotuv (narx × soni) − shu to'lovlar yig'indisi
+model FactoryPayouts {
+  id         Int       @id @default(autoincrement())
+  factory    Factories @relation(fields: [factory_id], references: [id])
+  factory_id Int
+  /// so'm
+  amount     Int
+  /// izoh: to'lov usuli, hujjat raqami va h.k.
+  note       String?
+  /// kim kiritdi (admin)
+  admin_id   Int?
+  admin_name String?
+  /// pul o'tkazilgan sana
+  paid_at    DateTime  @default(now())
+  createdAt  DateTime  @default(now())
+
+  @@index([factory_id, paid_at])
 }

@@ -11,7 +11,6 @@ import { setRequestLocale } from 'next-intl/server';
 import { Toaster } from 'sonner';
 import QueryProvider from '@/shared/config/react-query/QueryProvider';
 import AdminAuthGuard from '@/shared/components/AdminAuthGuard';
-import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: PRODUCT_INFO.name,
@@ -60,12 +59,6 @@ export default async function RootLayout({ children, params }: Props) {
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
-      <Script
-        src="https://buttons.github.io/buttons.js"
-        strategy="lazyOnload"
-        async
-        defer
-      />
     </html>
   );
 }

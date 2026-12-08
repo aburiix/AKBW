@@ -39,6 +39,26 @@ export const useLang = create<{ lang: Lang; setLang: (l: Lang) => void }>()(
 type Dict = Record<string, { ru: string; en: string }>;
 
 const D: Dict = {
+  // brendlar
+  'AKBW · Hamkorlar': { ru: 'AKBW · Партнёры', en: 'AKBW · Partners' },
+  'Barchasi': { ru: 'Все', en: 'All' },
+  'Brendlar': { ru: 'Бренды', en: 'Brands' },
+  'BRENDLAR': { ru: 'БРЕНДЫ', en: 'BRANDS' },
+  '{n} mahsulot': { ru: '{n} товаров', en: '{n} products' },
+  'Ommabop': { ru: 'Популярные', en: 'Popular' },
+  'A — Z': { ru: 'А — Я', en: 'A — Z' },
+  "AKBW'da sotayotgan brendlar va ularning kiyimlari": { ru: 'Бренды, которые продают на AKBW, и их одежда', en: 'Brands selling on AKBW and their clothing' },
+  'Brend nomini qidiring': { ru: 'Поиск бренда', en: 'Search brands' },
+  'Brend topilmadi': { ru: 'Бренд не найден', en: 'Brand not found' },
+  'AKBW hamkori': { ru: 'Партнёр AKBW', en: 'AKBW partner' },
+  'Mahsulot': { ru: 'Товары', en: 'Products' },
+  '{n} sharh': { ru: '{n} отзывов', en: '{n} reviews' },
+  'Baholanmagan': { ru: 'Нет оценок', en: 'Not rated' },
+  "AKBW'da": { ru: 'На AKBW с', en: 'On AKBW since' },
+  "Hozircha sotuvda mahsulot yo'q": { ru: 'Пока нет товаров в продаже', en: 'No products on sale yet' },
+  "Ko'proq ko'rish": { ru: 'Показать ещё', en: 'Show more' },
+  'Brend sahifasi': { ru: 'Страница бренда', en: 'Brand page' },
+
   // menyu va sarlavhalar
   ASOSIY: { ru: 'ГЛАВНАЯ', en: 'HOME' },
   KATALOG: { ru: 'КАТАЛОГ', en: 'CATALOG' },

@@ -671,7 +671,7 @@ export default function AddProductModal({
                             </button>
                           </div>
                         )}
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={img}
                           alt="Product"
                           className="w-full h-full object-cover"

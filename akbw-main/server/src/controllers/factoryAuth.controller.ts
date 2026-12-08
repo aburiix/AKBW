@@ -2,92 +2,100 @@ import type { NextFunction, Request, Response } from "express";
 import { prisma } from "../db/client.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
+import { factoryStatusMessage, forgetFactoryStatus } from "../utils/factoryStatus.util.js";
 
+/**
+ * Brendning o'zi ro'yxatdan o'tishi (ochiq). Hisob PENDING holatida yaratiladi —
+ * admin tasdiqlamaguncha kabinetga kirib bo'lmaydi, shuning uchun token berilmaydi.
+ */
 export const registerFactory = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const {
-            name: name = "",
-            payment_type: payment_type = "MONTH",
-            phone: phone = "",
-            adress: address = "",
-            bts_region_code: bts_region_code = "",
-            bts_city_code: bts_city_code = "",
-            bts_branch_code: bts_branch_code = "",
-            login: login = "",
-            password: password = "",
-            bank_name: bank_name = "",
-            bank_account: bank_account = "",
-            bank_mfo: bank_mfo = "",
-            bank_inn: bank_inn = ""
-        } = req.body;
+        const b = req.body ?? {};
+        const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+        const login = str(b.login).toLowerCase();
+        const name = str(b.name);
+        const phone = str(b.phone);
+        const address = str(b.address) || str(b.adress);
 
-        const existingFactory = await prisma.factories.findUnique({
-            where: { login }
-        });
-
+        const existingFactory = await prisma.factories.findFirst({ where: { login: { equals: login, mode: "insensitive" } }, select: { id: true } });
         if (existingFactory) {
-            return res.status(400).json({ message: "Zavod login allaqachon mavjud", ok: false });
+            return res.status(409).json({ message: "Bu login band — boshqasini tanlang", ok: false });
         }
-
-        const hashedPassword = await bcrypt.hash(password, 10);
 
         const factory = await prisma.factories.create({
             data: {
+                status: "PENDING",
                 login,
-                password: hashedPassword,
+                password: await bcrypt.hash(String(b.password), 10),
                 name,
                 phone,
                 address,
-                bts_region_code,
-                bts_city_code,
-                bts_branch_code,
-                bank_name,
-                bank_account,
-                bank_mfo,
-                bank_inn
-            }
+                // BTS filiali va to'lov sharti admin tasdiqlashda / keyin to'ldiriladi
+                bts_region_code: "",
+                bts_city_code: "",
+                bts_branch_code: "",
+                bank_name: str(b.bank_name) || null,
+                bank_account: str(b.bank_account) || null,
+                bank_mfo: str(b.bank_mfo) || null,
+                bank_inn: str(b.bank_inn) || null,
+            },
+            select: { id: true, name: true, login: true, status: true },
         });
 
-        const jwtSecret = process.env.JWT_SECRET;
-        if (!jwtSecret) {
-            throw new Error("JWT_SECRET is not defined in environment variables");
-        }
-
-        const token = jwt.sign({ id: factory.id, role: "factory" }, jwtSecret, { expiresIn: "30d" });
-
+        void notifyNewApplication(factory.id, name, phone);
 
         return res.status(201).json({
-            token,
-            message: "Zavod muvaffaqiyatli ro‘yxatdan o‘tdi",
             ok: true,
-            factory: {
-                id: factory.id,
-                name: factory.name,
-                login: factory.login
-            }
+            status: factory.status,
+            message: "Arizangiz qabul qilindi. Admin tasdiqlagach shu login va parol bilan kirishingiz mumkin.",
+            factory: { id: factory.id, name: factory.name, login: factory.login },
         });
     } catch (error) {
         next(error);
     }
 };
 
+/** Yangi ariza haqida adminga Telegram xabar (sozlanmagan bo'lsa jim o'tadi) */
+async function notifyNewApplication(id: number, name: string, phone: string) {
+    const token = process.env.CONTACT_TELEGRAM_TOKEN;
+    const chatId = process.env.CONTACT_TELEGRAM_ID;
+    if (!token || !chatId) return;
+    try {
+        await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                chat_id: chatId,
+                text: `🆕 Yangi brend arizasi #${id}\nNomi: ${name}\nTelefon: ${phone}\n\nAdmin → Brendlar bo'limida tasdiqlang.`,
+            }),
+            signal: AbortSignal.timeout(8000),
+        });
+    } catch {
+        // xabar ketmasa ham ariza saqlangan
+    }
+}
+
 export const loginFactory = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const { login, password } = req.body;
+        const login = typeof req.body?.login === "string" ? req.body.login.trim().toLowerCase() : "";
+        const password = typeof req.body?.password === "string" ? req.body.password : "";
 
-        const factory = await prisma.factories.findUnique({
-            where: { login },
-            omit: { password: false },
-        });
+        const factory = login
+            ? await prisma.factories.findFirst({ where: { login: { equals: login, mode: "insensitive" } }, omit: { password: false } })
+            : null;
 
-        if (!factory) {
-            return res.status(404).json({ message: "Zavod topilmadi", ok: false });
+        // login bormi-yo'qmi oshkor qilinmaydi: ikkala holatda bir xil javob
+        if (!factory || !(await bcrypt.compare(password, factory.password))) {
+            return res.status(401).json({ message: "Login yoki parol noto'g'ri", ok: false });
         }
 
-        const isPasswordValid = await bcrypt.compare(password, factory.password);
-
-        if (!isPasswordValid) {
-            return res.status(401).json({ message: "Noto‘g‘ri parol", ok: false });
+        if (factory.status !== "ACTIVE") {
+            return res.status(403).json({
+                ok: false,
+                code: "FACTORY_INACTIVE",
+                status: factory.status,
+                message: factoryStatusMessage(factory.status, factory.reject_reason),
+            });
         }
 
         const jwtSecret = process.env.JWT_SECRET;
@@ -96,7 +104,6 @@ export const loginFactory = async (req: Request, res: Response, next: NextFuncti
         }
 
         const token = jwt.sign({ id: factory.id, role: "factory" }, jwtSecret, { expiresIn: "30d" });
-
 
         return res.status(200).json({
             token,
@@ -126,8 +133,183 @@ export const getMeFactory = async (req: Request, res: Response, next: NextFuncti
             return res.status(404).json({ message: "Zavod topilmadi", ok: false });
         }
 
-        return res.status(200).json({ ok: true, factory });
+        // profil sahifasidagi hisoblagichlar
+        const [products, published, orders, workers] = await Promise.all([
+            prisma.products.count({ where: { factory_id: factoryId } }),
+            prisma.products.count({ where: { factory_id: factoryId, status: "PUBLISHED" } }),
+            prisma.orderItem.count({ where: { product: { factory_id: factoryId } } }),
+            prisma.workers.count({ where: { factory_id: factoryId } }),
+        ]);
+        const missing = profileMissing(factory);
+        if (workers === 0) missing.push("telegram"); // «Xabarchi» — HST botga ulanmagan
+        return res.status(200).json({
+            ok: true,
+            factory,
+            profile_missing: missing,
+            limits: limitsOf(factory),
+            stats: { products, published, orders, workers },
+        });
     } catch (error) {
         next(error);
     }
 };
+
+/** Brend o'zi o'zgartira oladigan nom/logotip/login/parol — 30 kunda 1 marta; tezroq kerak bo'lsa admin o'zgartiradi */
+const LIMIT_DAYS = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const nextAllowed = (d: Date | null | undefined): string | null =>
+    d && d.getTime() + LIMIT_DAYS * DAY_MS > Date.now() ? new Date(d.getTime() + LIMIT_DAYS * DAY_MS).toISOString() : null;
+const fmtDay = (iso: string) => {
+    const d = new Date(iso);
+    return `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}`;
+};
+const limitMessage = (what: string, iso: string) =>
+    `${what} 30 kunda 1 marta özgartiriladi. Keyingi imkoniyat: ${fmtDay(iso)}. Oldinroq kerak bölsa — AKBW admini bilan boğlaning.`;
+
+type LimitDates = { name_changed_at: Date | null; logo_changed_at: Date | null; login_changed_at: Date | null; password_changed_at: Date | null };
+function limitsOf(f: LimitDates) {
+    return {
+        name: nextAllowed(f.name_changed_at),
+        logo: nextAllowed(f.logo_changed_at),
+        login: nextAllowed(f.login_changed_at),
+        password: nextAllowed(f.password_changed_at),
+    };
+}
+
+/** Savdo boshlashdan oldin to'ldirilishi kerak bo'lgan maydonlar */
+function profileMissing(f: { bts_branch_code: string; bank_account: string | null; bank_mfo: string | null; bank_inn: string | null }) {
+    const m: string[] = [];
+    if (!f.bts_branch_code) m.push("bts");
+    if (!f.bank_account || !f.bank_mfo || !f.bank_inn) m.push("bank");
+    return m;
+}
+
+const BANK_FIELDS = ["bank_name", "bank_account", "bank_mfo", "bank_inn"] as const;
+const PROFILE_FIELDS = ["name", "phone", "address", "logo", "description", "bts_region_code", "bts_city_code", "bts_branch_code", ...BANK_FIELDS] as const;
+const NULLABLE = new Set<string>([...BANK_FIELDS, "logo", "description"]);
+
+/** Brend o'z profilini tahrirlaydi. Bank rekvizitlari o'zgarsa — joriy parol so'raladi va adminga xabar boradi. */
+export const updateMyFactory = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const id = Number(req.user);
+        const current = await prisma.factories.findUnique({ where: { id }, omit: { password: false } });
+        if (!current) return res.status(404).json({ ok: false, message: "Brend topilmadi" });
+
+        const data: Record<string, string | null> = {};
+        for (const k of PROFILE_FIELDS) {
+            if (req.body[k] === undefined) continue;
+            const v = String(req.body[k]).trim();
+            data[k] = NULLABLE.has(k) ? v || null : v;
+        }
+        const bankChanged = BANK_FIELDS.some((k) => k in data && (data[k] ?? null) !== (current[k] ?? null));
+        if (bankChanged) {
+            const pw = typeof req.body.current_password === "string" ? req.body.current_password : "";
+            if (!pw || !(await bcrypt.compare(pw, current.password))) {
+                return res.status(403).json({ ok: false, code: "PASSWORD_REQUIRED", message: "Bank rekvizitlarini özgartiriş uçun joriy parolni toğri kiriting" });
+            }
+        }
+
+        // nom va logotip — 30 kunda 1 marta (logotipni birinchi marta qo'yish cheklanmaydi)
+        const stamps: Record<string, Date> = {};
+        const now = new Date();
+        if ("name" in data && data.name !== current.name) {
+            const next = nextAllowed(current.name_changed_at);
+            if (next) return res.status(429).json({ ok: false, code: "CHANGE_LIMIT", message: limitMessage("Brend nomi", next) });
+            stamps.name_changed_at = now;
+        }
+        if ("logo" in data && (data.logo ?? null) !== (current.logo ?? null)) {
+            if (current.logo) {
+                const next = nextAllowed(current.logo_changed_at);
+                if (next) return res.status(429).json({ ok: false, code: "CHANGE_LIMIT", message: limitMessage("Logotip", next) });
+                stamps.logo_changed_at = now;
+            }
+        }
+
+        const factory = await prisma.factories.update({ where: { id }, data: { ...data, ...stamps } });
+        if (stamps.name_changed_at) {
+            void notifyAdmin(`✏️ Brend nomini özgartirdi #${id}\n«${current.name}» → «${factory.name}»`);
+        }
+        if (bankChanged) {
+            void notifyAdmin(`🏦 Brend bank rekvizitlarini özgartirdi #${id}\nBrend: ${factory.name}\nBank: ${factory.bank_name ?? "—"}\nHisob: ${factory.bank_account ?? "—"}\nMFO: ${factory.bank_mfo ?? "—"}, INN: ${factory.bank_inn ?? "—"}`);
+        }
+        const missing = profileMissing(factory);
+        if ((await prisma.workers.count({ where: { factory_id: id } })) === 0) missing.push("telegram");
+        return res.json({ ok: true, message: "Profil saqlandi", factory, profile_missing: missing, limits: limitsOf(factory) });
+    } catch (error) {
+        next(error);
+    }
+};
+
+/** Parolni almashtirish: eski tokenlar (boshqa qurilmalar) bekor bo'ladi, shu qurilmaga yangi token */
+export const changeMyPassword = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const id = Number(req.user);
+        const f = await prisma.factories.findUnique({ where: { id }, omit: { password: false } });
+        if (!f) return res.status(404).json({ ok: false, message: "Brend topilmadi" });
+        if (!(await bcrypt.compare(String(req.body.current_password), f.password))) {
+            return res.status(403).json({ ok: false, message: "Joriy parol notoğri" });
+        }
+        const nextPw = nextAllowed(f.password_changed_at);
+        if (nextPw) return res.status(429).json({ ok: false, code: "CHANGE_LIMIT", message: limitMessage("Parol", nextPw) });
+        if (req.body.current_password === req.body.new_password) {
+            return res.status(400).json({ ok: false, message: "Yangi parol eskisidan farq qilsin" });
+        }
+        const changedAt = new Date(Math.floor(Date.now() / 1000) * 1000);
+        await prisma.factories.update({
+            where: { id },
+            data: { password: await bcrypt.hash(String(req.body.new_password), 10), password_changed_at: changedAt },
+        });
+        forgetFactoryStatus(id);
+        const jwtSecret = process.env.JWT_SECRET;
+        if (!jwtSecret) throw new Error("JWT_SECRET is not defined");
+        const token = jwt.sign({ id, role: "factory" }, jwtSecret, { expiresIn: "30d" });
+        return res.json({ ok: true, message: "Parol almaştirildi. Boşqa qurilmalardagi kiriş bekor qilindi.", token });
+    } catch (error) {
+        next(error);
+    }
+};
+
+/** Loginni almashtirish: joriy parol bilan, 30 kunda 1 marta */
+export const changeMyLogin = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const id = Number(req.user);
+        const f = await prisma.factories.findUnique({ where: { id }, omit: { password: false } });
+        if (!f) return res.status(404).json({ ok: false, message: "Brend topilmadi" });
+        if (!(await bcrypt.compare(String(req.body.current_password), f.password))) {
+            return res.status(403).json({ ok: false, message: "Joriy parol notoğri" });
+        }
+        const newLogin = String(req.body.new_login).trim().toLowerCase();
+        if (newLogin === f.login.toLowerCase()) {
+            return res.status(400).json({ ok: false, message: "Yangi login hozirgisidan farq qilsin" });
+        }
+        const next = nextAllowed(f.login_changed_at);
+        if (next) return res.status(429).json({ ok: false, code: "CHANGE_LIMIT", message: limitMessage("Login", next) });
+        const taken = await prisma.factories.findFirst({
+            where: { login: { equals: newLogin, mode: "insensitive" }, id: { not: id } },
+            select: { id: true },
+        });
+        if (taken) return res.status(409).json({ ok: false, message: "Bu login band — boşqasini tanlang" });
+
+        const factory = await prisma.factories.update({ where: { id }, data: { login: newLogin, login_changed_at: new Date() } });
+        void notifyAdmin(`🔑 Brend loginini özgartirdi #${id} (${factory.name})\n${f.login} → ${newLogin}`);
+        return res.json({ ok: true, message: "Login özgartirildi. Endi yangi login bilan kirasiz.", factory, limits: limitsOf(factory) });
+    } catch (error) {
+        next(error);
+    }
+};
+
+async function notifyAdmin(text: string) {
+    const token = process.env.CONTACT_TELEGRAM_TOKEN;
+    const chatId = process.env.CONTACT_TELEGRAM_ID;
+    if (!token || !chatId) return;
+    try {
+        await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: chatId, text }),
+            signal: AbortSignal.timeout(8000),
+        });
+    } catch {
+        // xabar ketmasa ham saqlangan
+    }
+}

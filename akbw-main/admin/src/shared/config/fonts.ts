@@ -29,6 +29,7 @@ const golosText = localFont({
     },
   ],
   variable: '--font-golos-text',
+  display: 'swap',
 });
 
 export { golosText };
@@ -38,16 +39,19 @@ const kenao = localFont({
   src: '../../../public/fonts/Kenao.otf',
   variable: '--font-kenao',
   display: 'swap',
+  preload: false, // kam ishlatiladi — har sahifada oldindan yuklanmaydi
 });
 const didot = localFont({
   src: '../../../public/fonts/DidotBold.otf',
   variable: '--font-didot',
   display: 'swap',
+  preload: false, // kam ishlatiladi — har sahifada oldindan yuklanmaydi
 });
 const futura = localFont({
   src: '../../../public/fonts/futuralight.ttf',
   variable: '--font-futura',
   display: 'swap',
+  preload: false, // kam ishlatiladi — har sahifada oldindan yuklanmaydi
 });
 
 export { kenao, didot, futura };

@@ -5,10 +5,13 @@ import { useOrders } from '@/features/orders/lib/hooks';
 import { useAdminHelpChats } from '@/features/chat/lib/hooks';
 import type { IOrder } from '@/shared/config/api/order/order.model';
 
+const BADGE_POLL_MS = 2 * 60 * 1000;
+
 /** Yon menyu va qo'ng'iroqcha uchun real hisoblagichlar */
 export function useBadges() {
-  const { data: ordersData } = useOrders();
-  const { data: chats = [] } = useAdminHelpChats();
+  // Yangi buyurtma/murojaat hisoblagichi — 2 daqiqada bir (faqat ochiq tabda)
+  const { data: ordersData } = useOrders({ refetchInterval: BADGE_POLL_MS });
+  const { data: chats = [] } = useAdminHelpChats({ refetchInterval: BADGE_POLL_MS });
 
   return useMemo(() => {
     const orders: IOrder[] = ordersData?.data || [];

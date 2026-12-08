@@ -195,7 +195,7 @@ export function ShipmentCard({ item, shipmentLinks, senderAddress }: ShipmentCar
                 <div key={orderItem.id} className="flex gap-3 bg-white rounded-xl p-3 border border-gray-100">
                   {orderItem.product?.product_images && orderItem.product.product_images.length > 0 && (
                     <div className="shrink-0 w-16 h-16 rounded-lg overflow-hidden bg-gray-100">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={orderItem.product.product_images[0]}
                         alt={orderItem.product?.translations?.[0]?.name || 'Mahsulot'}
                         className="w-full h-full object-cover"

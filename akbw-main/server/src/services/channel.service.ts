@@ -1,4 +1,5 @@
 import { prisma } from "../db/client.js";
+import { stripSourcePrice } from "../utils/productText.util.js";
 
 /**
  * Yangi mahsulotni Telegram kanalga post qilish (rasm + narx + o'lcham/rang + "Sotib olish" tugmasi).
@@ -122,7 +123,7 @@ export function buildCaption(p: FullProduct): string {
     if (sizes.length) lines.push(`📏 Ölçamlar: ${esc(sizes.join(" · "))}`);
     if (colors.length) lines.push(`🎨 Ranglar: ${esc(colors.join(" · "))}`);
 
-    const desc = toNewLatin((tr?.description ?? "").trim());
+    const desc = toNewLatin(stripSourcePrice(tr?.description));
     const footer = ["", "🚚 BTS orqali butun Özbekiston böylab yetkaziş", "", "#AKBW #yangi"];
     const used = lines.join("\n").length + footer.join("\n").length + 4;
     if (desc) {

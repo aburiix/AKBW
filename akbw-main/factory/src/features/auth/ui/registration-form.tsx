@@ -1,239 +1,348 @@
 'use client';
 
-import {
-  Button
-} from '@/shared/ui/button';
-import {
-  Input
-} from '@/shared/ui/input';
-import {
-  useRegisterFactory
-} from '../lib/hooks';
+import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   Loader2,
-  Building2,
-  Phone,
-  MapPin,
-  Lock,
-  User,
-  CreditCard
+  Eye,
+  EyeOff,
+  CheckCircle2,
+  AlertCircle,
+  ChevronDown,
 } from 'lucide-react';
-import React, {
-  useState
-} from 'react';
-import Link from 'next/link';
+import { Button } from '@/shared/ui/button';
+import { cn } from '@/shared/lib/utils';
+import { useRegisterFactory } from '../lib/hooks';
+import AuthShell, { authInput, authLabel } from './auth-shell';
+
+const digits = (v: string, max: number) => v.replace(/\D/g, '').slice(0, max);
+
+/** +998 90 123 45 67 ko'rinishida */
+const formatPhone = (v: string) => {
+  let d = v.replace(/\D/g, '');
+  if (!d.startsWith('998')) d = '998' + d.replace(/^998?/, '');
+  d = d.slice(0, 12);
+  const p = [
+    d.slice(0, 3),
+    d.slice(3, 5),
+    d.slice(5, 8),
+    d.slice(8, 10),
+    d.slice(10, 12),
+  ].filter(Boolean);
+  return '+' + p.join(' ');
+};
+
+interface Form {
+  name: string;
+  phone: string;
+  address: string;
+  login: string;
+  password: string;
+  password2: string;
+  bank_name: string;
+  bank_account: string;
+  bank_mfo: string;
+  bank_inn: string;
+}
+
+function check(f: Form): string | null {
+  if (f.name.trim().length < 2) return 'Brend nomini yozing';
+  if (f.phone.replace(/\D/g, '').length !== 12)
+    return 'Telefon raqamini töliq kiriting: +998 XX XXX XX XX';
+  if (f.address.trim().length < 5) return 'Manzilni töliqroq yozing';
+  if (!/^[a-z0-9_.-]{3,32}$/i.test(f.login.trim()))
+    return 'Login 3–32 belgi: lotin harflari, raqam, _ . -';
+  if (f.password.length < 8) return 'Parol kamida 8 belgi bölsin';
+  if (f.password !== f.password2) return 'Parollar bir xil emas';
+  if (f.bank_account && f.bank_account.length !== 20)
+    return 'Hisob raqami 20 ta raqam bölsin';
+  if (f.bank_mfo && f.bank_mfo.length !== 5) return 'MFO 5 ta raqam bölsin';
+  if (f.bank_inn && ![9, 14].includes(f.bank_inn.length))
+    return 'INN 9 yoki 14 ta raqam bölsin';
+  return null;
+}
 
 export default function RegistrationForm() {
-  const [formData, setFormData] = useState({
+  const [f, setF] = useState<Form>({
+    name: '',
+    phone: '+998 ',
+    address: '',
     login: '',
     password: '',
-    name: '',
-    phone: '',
-    adress: '', // Matches Prisma schema typo 'adress'
+    password2: '',
     bank_name: '',
     bank_account: '',
     bank_mfo: '',
     bank_inn: '',
   });
+  const [show, setShow] = useState(false);
+  const [bankOpen, setBankOpen] = useState(false);
+  const [localErr, setLocalErr] = useState<string | null>(null);
+  const reg = useRegisterFactory();
+  const set = (k: keyof Form, v: string) => setF((s) => ({ ...s, [k]: v }));
 
-  const registerMutation = useRegisterFactory();
+  const serverErr: any = reg.error;
+  const errMessage =
+    localErr ||
+    (serverErr
+      ? serverErr.response?.data?.message ||
+        (serverErr.response
+          ? 'Xatolik yuz berdi'
+          : 'Server bilan aloqa yöq. Internetni tekşiring.')
+      : null);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const err = check(f);
+    setLocalErr(err);
+    if (err) return;
+    const { password2: _p2, ...rest } = f;
+    reg.mutate({
+      ...rest,
+      name: f.name.trim(),
+      address: f.address.trim(),
+      login: f.login.trim().toLowerCase(),
+      phone: '+' + f.phone.replace(/\D/g, ''),
+      bank_name: f.bank_name.trim(),
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    registerMutation.mutate(formData);
-  };
+  if (reg.isSuccess) {
+    return (
+      <AuthShell>
+        <div className="w-full max-w-md mx-auto">
+          <CheckCircle2 className="text-green-600" size={48} />
+          <h1 className="text-3xl font-black uppercase tracking-tighter mt-5">
+            Ariza qabul qilindi
+          </h1>
+          <p className="text-sm text-gray-500 mt-3 leading-relaxed">
+            Login: <b className="text-black">{f.login.trim().toLowerCase()}</b>.
+            Admin tasdiqlagaç şu login va parol bilan kirasiz.
+          </p>
+          <ol className="mt-8 space-y-4">
+            {[
+              [
+                'Admin arizani körib çiqadi',
+                'Kerak bölsa, siz bilan telefon orqali boğlanadi.',
+              ],
+              [
+                'Kabinetga kirib profilni töldirasiz',
+                'BTS jönatiş filiali va bank rekvizitlari.',
+              ],
+              ['Mahsulot qöşasiz', 'Admin tekşirgaç saytda sotuvga çiqadi.'],
+            ].map(([t, d], i) => (
+              <li key={t} className="flex gap-4">
+                <span className="w-8 h-8 rounded-full bg-black text-white text-xs font-black flex items-center justify-center shrink-0">
+                  {i + 1}
+                </span>
+                <div>
+                  <p className="font-black text-sm">{t}</p>
+                  <p className="text-xs text-gray-500 mt-0.5">{d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <Link
+            href="/uz/login"
+            className="inline-flex items-center justify-center w-full h-14 mt-10 rounded-2xl bg-black text-white font-black uppercase tracking-widest text-[10px]"
+          >
+            Kiriş sahifasiga
+          </Link>
+        </div>
+      </AuthShell>
+    );
+  }
 
   return (
-    <div className="w-full max-w-2xl p-8 bg-white rounded-[40px] shadow-2xl shadow-black/5 border border-gray-100 mt-10 mb-10">
-      <div className="mb-10 text-center">
-        <h1 className="text-3xl font-black uppercase tracking-tighter">Ro‘yxatdan o‘tish</h1>
-        <p className="text-xs text-gray-400 font-bold uppercase tracking-[0.2em] mt-2">
-          Yangi hamkor sifatida qo‘shiling
-        </p>
-      </div>
+    <AuthShell wide>
+      <div className="w-full max-w-xl mx-auto">
+        <div className="mb-8">
+          <h1 className="text-3xl font-black uppercase tracking-tighter">
+            Röyxatdan ötiş
+          </h1>
+          <p className="text-xs text-gray-400 font-bold uppercase tracking-widest mt-2">
+            Brendingizni AKBW marketpleysiga qöşing
+          </p>
+        </div>
 
-      <form onSubmit={handleSubmit} className="space-y-8">
-        {/* Main Info */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="space-y-2">
-            <label className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1">
-              Login
-            </label>
-            <div className="relative">
-              <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-              <Input
-                name="login"
-                placeholder="foydalanuvchi_nomi"
-                value={formData.login}
-                onChange={handleChange}
-                className="h-14 pl-12 rounded-2xl border-gray-100 font-bold focus:ring-black/5 transition-all"
-                required
+        {errMessage && (
+          <div className="flex gap-3 rounded-2xl p-4 mb-6 text-sm bg-red-50 text-red-700">
+            <AlertCircle size={18} className="shrink-0" />
+            <p>{errMessage}</p>
+          </div>
+        )}
+
+        <form onSubmit={submit} className="space-y-6" noValidate>
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div className="space-y-2">
+              <label className={authLabel}>Brend nomi *</label>
+              <input
+                className={authInput}
+                value={f.name}
+                maxLength={100}
+                onChange={(e) => set('name', e.target.value)}
+                placeholder="Brendingiz nomi"
               />
             </div>
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1">
-              Parol
-            </label>
-            <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-              <Input
-                name="password"
-                type="password"
-                placeholder="••••••••"
-                value={formData.password}
-                onChange={handleChange}
-                className="h-14 pl-12 rounded-2xl border-gray-100 font-bold focus:ring-black/5 transition-all"
-                required
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1">
-              Kompaniya nomi
-            </label>
-            <div className="relative">
-              <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-              <Input
-                name="name"
-                placeholder="AKBW Factory"
-                value={formData.name}
-                onChange={handleChange}
-                className="h-14 pl-12 rounded-2xl border-gray-100 font-bold focus:ring-black/5 transition-all"
-                required
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1">
-              Telefon
-            </label>
-            <div className="relative">
-              <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-              <Input
-                name="phone"
+            <div className="space-y-2">
+              <label className={authLabel}>Telefon *</label>
+              <input
+                className={authInput}
+                inputMode="tel"
+                value={f.phone}
+                onChange={(e) => set('phone', formatPhone(e.target.value))}
                 placeholder="+998 90 123 45 67"
-                value={formData.phone}
-                onChange={handleChange}
-                className="h-14 pl-12 rounded-2xl border-gray-100 font-bold focus:ring-black/5 transition-all"
-                required
+                autoComplete="tel"
+              />
+            </div>
+            <div className="space-y-2 sm:col-span-2">
+              <label className={authLabel}>
+                Manzil (işlab çiqariş yoki ombor) *
+              </label>
+              <input
+                className={authInput}
+                value={f.address}
+                maxLength={300}
+                onChange={(e) => set('address', e.target.value)}
+                placeholder="Toşkent ş., Yunusobod tumani, …"
               />
             </div>
           </div>
-        </div>
 
-        <div className="space-y-2">
-          <label className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1">
-            Manzil
-          </label>
-          <div className="relative">
-            <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-            <Input
-              name="adress"
-              placeholder="Toshkent sh., Yunusobod tumani..."
-              value={formData.adress}
-              onChange={handleChange}
-              className="h-14 pl-12 rounded-2xl border-gray-100 font-bold focus:ring-black/5 transition-all"
-              required
-            />
-          </div>
-        </div>
-
-        {/* Bank Details Section */}
-        <div className="pt-6 border-t border-gray-50">
-          <div className="mb-6">
-            <h3 className="text-sm font-black uppercase tracking-wider flex items-center gap-2">
-              <CreditCard size={18} />
-              Bank rekvizitlari
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="pt-6 border-t border-gray-100 grid sm:grid-cols-3 gap-5">
             <div className="space-y-2">
-              <label className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1">
-                Bank nomi
-              </label>
-              <Input
-                name="bank_name"
-                placeholder="Bank nomi"
-                value={formData.bank_name}
-                onChange={handleChange}
-                className="h-14 rounded-2xl border-gray-100 font-bold focus:ring-black/5 transition-all"
+              <label className={authLabel}>Login *</label>
+              <input
+                className={authInput}
+                value={f.login}
+                maxLength={32}
+                autoCapitalize="none"
+                autoComplete="username"
+                onChange={(e) =>
+                  set('login', e.target.value.replace(/\s/g, ''))
+                }
+                placeholder="brend_nomi"
               />
             </div>
-
             <div className="space-y-2">
-              <label className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1">
-                Hisob raqami
-              </label>
-              <Input
-                name="bank_account"
-                placeholder="2020 8000 1234 5678"
-                value={formData.bank_account}
-                onChange={handleChange}
-                className="h-14 rounded-2xl border-gray-100 font-bold focus:ring-black/5 transition-all"
-              />
+              <label className={authLabel}>Parol *</label>
+              <div className="relative">
+                <input
+                  type={show ? 'text' : 'password'}
+                  className={cn(authInput, 'pr-12')}
+                  value={f.password}
+                  maxLength={72}
+                  autoComplete="new-password"
+                  onChange={(e) => set('password', e.target.value)}
+                  placeholder="Kamida 8 belgi"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShow((v) => !v)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black cursor-pointer"
+                  aria-label={show ? 'Parolni yaşiriş' : 'Parolni körsatiş'}
+                >
+                  {show ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </div>
-
             <div className="space-y-2">
-              <label className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1">
-                MFO
-              </label>
-              <Input
-                name="bank_mfo"
-                placeholder="00444"
-                value={formData.bank_mfo}
-                onChange={handleChange}
-                className="h-14 rounded-2xl border-gray-100 font-bold focus:ring-black/5 transition-all"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1">
-                INN
-              </label>
-              <Input
-                name="bank_inn"
-                placeholder="123456789"
-                value={formData.bank_inn}
-                onChange={handleChange}
-                className="h-14 rounded-2xl border-gray-100 font-bold focus:ring-black/5 transition-all"
+              <label className={authLabel}>Parol (takror) *</label>
+              <input
+                type={show ? 'text' : 'password'}
+                className={authInput}
+                value={f.password2}
+                maxLength={72}
+                autoComplete="new-password"
+                onChange={(e) => set('password2', e.target.value)}
               />
             </div>
           </div>
-        </div>
 
-        <div className="pt-4">
+          <div className="pt-6 border-t border-gray-100">
+            <button
+              type="button"
+              onClick={() => setBankOpen((v) => !v)}
+              className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-gray-500 hover:text-black cursor-pointer"
+            >
+              <ChevronDown
+                size={16}
+                className={cn('transition-transform', bankOpen && 'rotate-180')}
+              />
+              Bank rekvizitlari (ixtiyoriy)
+            </button>
+            <p className="text-xs text-gray-400 mt-1 ml-6">
+              Keyin kabinetdagi «Profil» bölimida ham töldiriş mumkin.
+            </p>
+            {bankOpen && (
+              <div className="grid sm:grid-cols-2 gap-5 mt-5">
+                <div className="space-y-2">
+                  <label className={authLabel}>Bank nomi</label>
+                  <input
+                    className={authInput}
+                    value={f.bank_name}
+                    maxLength={100}
+                    onChange={(e) => set('bank_name', e.target.value)}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className={authLabel}>Hisob raqami (20 raqam)</label>
+                  <input
+                    className={authInput}
+                    inputMode="numeric"
+                    value={f.bank_account}
+                    onChange={(e) =>
+                      set('bank_account', digits(e.target.value, 20))
+                    }
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className={authLabel}>MFO (5 raqam)</label>
+                  <input
+                    className={authInput}
+                    inputMode="numeric"
+                    value={f.bank_mfo}
+                    onChange={(e) => set('bank_mfo', digits(e.target.value, 5))}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className={authLabel}>INN / JŞŞIR</label>
+                  <input
+                    className={authInput}
+                    inputMode="numeric"
+                    value={f.bank_inn}
+                    onChange={(e) =>
+                      set('bank_inn', digits(e.target.value, 14))
+                    }
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+
           <Button
             type="submit"
-            disabled={registerMutation.isPending}
-            className="w-full h-16 rounded-[24px] bg-black text-white font-black uppercase tracking-widest text-xs shadow-2xl shadow-black/20 hover:scale-[1.01] active:scale-95 transition-all cursor-pointer"
+            disabled={reg.isPending}
+            className="w-full h-14 rounded-2xl bg-black text-white font-black uppercase tracking-widest text-[10px] shadow-xl shadow-black/10 hover:scale-[1.01] active:scale-[0.98] transition-all cursor-pointer"
           >
-            {registerMutation.isPending ? (
-              <Loader2 className="animate-spin" size={24} />
+            {reg.isPending ? (
+              <Loader2 className="animate-spin" size={20} />
             ) : (
-              'Ro‘yxatdan o‘tish'
+              'Ariza yuboriş'
             )}
           </Button>
 
-          <p className="text-center mt-6 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+          <p className="text-center text-[10px] font-bold uppercase tracking-widest text-gray-400">
             Hisobingiz bormi?{' '}
-            <Link href="/uz/login" className="text-black hover:underline underline-offset-4">
-              Kirish
+            <Link
+              href="/uz/login"
+              className="text-black hover:underline underline-offset-4"
+            >
+              Kiriş
             </Link>
           </p>
-        </div>
-      </form>
-    </div>
+        </form>
+      </div>
+    </AuthShell>
   );
 }

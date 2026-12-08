@@ -30,10 +30,12 @@ export function StatsCard({
   }
 
   return (
-    <div className={cn(
-      "p-8 bg-white rounded-[32px] border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-black/5 transition-all duration-300",
-      className
-    )}>
+    <div
+      className={cn(
+        'p-8 bg-white rounded-[32px] border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-black/5 transition-all duration-300',
+        className,
+      )}
+    >
       <div className="flex justify-between items-start">
         <div className="space-y-2">
           <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">

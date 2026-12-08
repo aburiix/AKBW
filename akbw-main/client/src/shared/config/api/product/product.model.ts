@@ -1,3 +1,5 @@
+import type { IProductBrand } from '../brand/brand.model';
+
 export interface ICategory {
   id: number;
   name: string;
@@ -34,6 +36,8 @@ export interface IProduct {
   updatedAt: string;
   rating: number;
   discount: number;
+  /** sotuvchi brend (AKBW o'z mahsulotida — null) */
+  brand?: IProductBrand | null;
 }
 
 export interface IProductListResponse {
@@ -57,6 +61,8 @@ export interface IProductFilters {
   max_price?: number;
   sortBy?: string;
   sortOrder?: 'asc' | 'desc';
+  /** faqat shu brend mahsulotlari */
+  brand_id?: number;
 }
 
 export interface IRecommendedProductsResponse {

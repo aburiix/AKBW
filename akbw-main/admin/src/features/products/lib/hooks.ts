@@ -8,6 +8,7 @@ import {
   postProductToChannelRequest,
   getChannelStatusRequest,
   publishProductRequest,
+  rejectProductRequest,
   importLinkRequest,
   getImportSettingsRequest,
   updateImportSettingsRequest,
@@ -115,6 +116,20 @@ export const usePublishProduct = () => {
     },
     onError: (error) => {
       toast.error(extractError(error) || 'Chop etib bo‘lmadi');
+    },
+  });
+};
+
+export const useRejectProduct = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, reason }: { id: number; reason: string }) => rejectProductRequest(id, reason),
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+      toast.success(data?.message || 'Mahsulot rad etildi');
+    },
+    onError: (error) => {
+      toast.error(extractError(error) || 'Rad etib bo‘lmadi');
     },
   });
 };

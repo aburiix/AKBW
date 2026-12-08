@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { prisma } from "../db/client.js";
+import { stripSourcePrice } from "../utils/productText.util.js";
 
 /**
  * AKBW shaxsiy AI yordamchi (Claude).
@@ -181,7 +182,7 @@ async function getProduct(input: any, lang: Lang) {
   return {
     id: p.id,
     name: t?.name,
-    description: t?.description,
+    description: stripSourcePrice(t?.description),
     price: p.price,
     discount_percent: p.discount,
     sizes: p.sizes.map((s) => tr(s.translations, lang)),

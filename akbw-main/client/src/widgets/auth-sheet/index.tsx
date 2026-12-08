@@ -82,14 +82,18 @@ export default function AuthSheet({
       {mounted &&
         open &&
         createPortal(
-          <div className="fixed inset-0 z-[200]" role="dialog" aria-modal>
+          <div
+            className="fixed inset-0 z-[200] flex flex-col pt-[calc(env(safe-area-inset-top)+14px)] md:items-center md:justify-center md:p-6"
+            role="dialog"
+            aria-modal
+          >
             <button
               aria-label="close"
               className="absolute inset-0 bg-black/55"
               onClick={() => setOpen(false)}
             />
             {/* Telefonda — ilovadagi modal kabi tepadan biroz pastda, yumaloq yuqori burchaklar; kompyuterda — o'rtada */}
-            <div className="absolute inset-x-0 bottom-0 top-[calc(env(safe-area-inset-top)+14px)] md:inset-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[440px] md:max-h-[92vh] rounded-t-[22px] md:rounded-[28px] overflow-hidden bg-night border border-line flex flex-col">
+            <div className="relative flex-1 min-h-0 w-full md:flex-none md:w-[440px] md:max-w-full md:max-h-full rounded-t-[22px] md:rounded-[28px] overflow-hidden bg-night border border-line flex flex-col">
               <div className="relative h-[54px] shrink-0 bg-surface/60 border-b border-line">
                 <span className="absolute left-1/2 top-2 -translate-x-1/2 h-1 w-9 rounded-full bg-ivory/20" />
                 <button

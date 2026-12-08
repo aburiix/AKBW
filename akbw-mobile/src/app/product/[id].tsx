@@ -4,6 +4,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BrandLogo } from '@/components/BrandLogo';
 import { ReviewsBlock, Stars } from '@/components/Reviews';
 import { Button, Center, Chip, Label, Screen } from '@/components/ui';
 import { api } from '@/lib/api';
@@ -121,6 +122,21 @@ export default function ProductScreen() {
           </View>
         </View>
 
+        {!!p.brand && (
+          <Pressable
+            onPress={() => router.push({ pathname: '/brand/[slug]', params: { slug: p.brand!.slug } })}
+            style={({ pressed }) => [s.brandBox, pressed && { opacity: 0.75 }]}>
+            <BrandLogo name={p.brand.name} logo={p.brand.logo} size={44} />
+            <View style={{ flex: 1, gap: 2 }}>
+              <Label size={9.5}>{t('Brend sahifasi')}</Label>
+              <Text style={{ color: c.text, fontSize: 15 }} numberOfLines={1}>
+                {p.brand.name}
+              </Text>
+            </View>
+            <Text style={{ color: c.star, fontSize: 12 }}>{t('Hammasi') + ' →'}</Text>
+          </Pressable>
+        )}
+
         {needSize && (
           <View style={s.block}>
             <Label>{t("O'lcham")}</Label>
@@ -203,6 +219,18 @@ function Faq() {
 
 const mk = (c: Palette) =>
   StyleSheet.create({
+    brandBox: {
+      marginHorizontal: 16,
+      marginTop: 18,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      padding: 12,
+      borderRadius: 18,
+      borderWidth: 1,
+      borderColor: c.line,
+      backgroundColor: c.s1,
+    },
     heart: { width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(14,13,11,0.55)', alignItems: 'center', justifyContent: 'center' },
     dots: { position: 'absolute', bottom: 14, alignSelf: 'center', flexDirection: 'row', gap: 6 },
     dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(239,232,219,0.45)' },

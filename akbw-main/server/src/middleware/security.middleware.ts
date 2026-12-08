@@ -3,6 +3,7 @@ import crypto from "crypto";
 import jwt from "jsonwebtoken";
 import { rateLimit } from "express-rate-limit";
 import { checkAdmins } from "./admin.middleware.js";
+import { isFactoryActive } from "../utils/factoryStatus.util.js";
 
 /**
  * Xavfsizlik qatlamlari:
@@ -81,23 +82,41 @@ export const checkBotSecret = (req: Request, res: Response, next: NextFunction) 
 };
 
 /** Admin yoki fabrika tokeni (masalan, jo'natma holatini o'zgartirish) */
-export const checkAdminOrFactory = (req: Request, res: Response, next: NextFunction) => {
+export const checkAdminOrFactory = async (req: Request, res: Response, next: NextFunction) => {
+  let factoryId: number | null = null;
   try {
     const token = req.headers.authorization?.split(" ")[1];
     const secret = process.env.JWT_SECRET;
     if (token && secret) {
       const decoded: any = jwt.verify(token, secret);
-      if (decoded?.role === "factory" && decoded.id) {
-        req.user = String(decoded.id);
-        (req as any).factoryId = Number(decoded.id);
-        return next();
-      }
+      if (decoded?.role === "factory" && decoded.id) factoryId = Number(decoded.id);
     }
   } catch {
     return res.status(401).json({ ok: false, message: "Unauthorized" });
   }
+  if (factoryId) {
+    try {
+      // tasdiqlanmagan / bloklangan brend jo'natma holatini o'zgartira olmaydi
+      if (!(await isFactoryActive(factoryId))) {
+        return res.status(403).json({ ok: false, message: "Hisobingiz faol emas", code: "FACTORY_INACTIVE" });
+      }
+    } catch (error) {
+      return next(error);
+    }
+    req.user = String(factoryId);
+    (req as any).factoryId = factoryId;
+    return next();
+  }
   return checkAdmins(req, res, next);
 };
+
+/** Brendning o'zi ro'yxatdan o'tishi: bitta IP — soatiga 5 ta ariza (spamga qarshi) */
+export const factoryRegisterLimiter = rateLimit({
+  ...common,
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+  handler: tooMany(60),
+});
 
 /** Ochiq forma (Bog'lanish): bitta IP — soatiga 5 ta (Telegram'ga spamga qarshi) */
 export const contactLimiter = rateLimit({

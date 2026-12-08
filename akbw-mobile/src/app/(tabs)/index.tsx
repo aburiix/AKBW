@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BrandStrip } from '@/components/BrandStrip';
 import { ProductCard } from '@/components/ProductCard';
 import { RingCarousel, type RingItem } from '@/components/RingCarousel';
 import { Stars } from '@/components/Reviews';
@@ -131,6 +132,9 @@ export default function Home() {
             </Pressable>
           ))}
         </View>
+
+        {/* Brendlar — saytdagi kabi fasllardan keyin */}
+        <BrandStrip />
 
         {error && (
           <View style={{ padding: 16, gap: 10 }}>

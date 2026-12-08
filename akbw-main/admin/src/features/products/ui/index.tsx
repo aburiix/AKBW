@@ -17,6 +17,7 @@ import {
   Settings2,
   ExternalLink,
   Link2,
+  XCircle,
 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
@@ -38,6 +39,7 @@ import { useProducts, useDeleteProduct, useBulkDeleteProducts, useChannelStatus,
 import ImportSettingsModal from './import-settings-modal';
 import LinkImportModal from './link-import-modal';
 import ApproveModal from './approve-modal';
+import RejectModal from './reject-modal';
 import { useCategories } from '../../categories/lib/hooks';
 import type { IProduct } from '@/shared/config/api/product/product.model';
 import Loading from '@/widgets/loading/ui';
@@ -58,7 +60,7 @@ export default function Products() {
   const [limit, setLimit] = useState<number>(10);
   const [page, setPage] = useState<number>(1);
   // Hammasi / Sotuvda / Qoralamalar (importdan kelgan, hali tekshirilmagan)
-  const [statusFilter, setStatusFilter] = useState<'ALL' | 'PUBLISHED' | 'DRAFT'>('ALL');
+  const [statusFilter, setStatusFilter] = useState<'ALL' | 'PUBLISHED' | 'DRAFT' | 'REJECTED'>('ALL');
   const [importSettingsOpen, setImportSettingsOpen] = useState(false);
 
   // Debounce search query to prevent too many requests
@@ -94,6 +96,7 @@ export default function Products() {
       return next;
     });
   const [approving, setApproving] = useState<IProduct | null>(null);
+  const [rejecting, setRejecting] = useState<IProduct | null>(null);
 
   const [open, setOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<IProduct | null>(null);
@@ -214,6 +217,7 @@ export default function Products() {
         }}
       />
       <ApproveModal product={approving} onClose={() => setApproving(null)} />
+      <RejectModal product={rejecting} onClose={() => setRejecting(null)} />
 
       {/* Holat bo'yicha: «Kutishda» — kengaytma/ommaviy importdan kelgan, hali saytda ko'rinmaydi */}
       <div className="flex gap-2">
@@ -221,6 +225,7 @@ export default function Products() {
           ['ALL', 'Hammasi'],
           ['PUBLISHED', 'Sotuvda'],
           ['DRAFT', 'Kutishda'],
+          ['REJECTED', 'Rad etilgan'],
         ] as const).map(([key, label]) => (
           <button
             key={key}
@@ -430,7 +435,7 @@ export default function Products() {
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-4">
                       <div className="w-14 h-14 rounded-2xl bg-gray-100 overflow-hidden relative border border-gray-50">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={product.product_images?.[0] || ''}
                           alt={product.name}
                           className="object-cover w-full h-full transform transition-transform duration-500 group-hover:scale-110"
@@ -442,6 +447,7 @@ export default function Products() {
                         </p>
                         <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
                           ID: #{product.id}
+                          {product.factory ? <span className="text-black"> · {product.factory.name}</span> : null}
                         </p>
                       </div>
                     </div>
@@ -465,17 +471,26 @@ export default function Products() {
                     <div
                       className={cn(
                         'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest',
-                        product.status === 'DRAFT' ? 'bg-amber-50 text-amber-600' : 'bg-green-50 text-green-600',
+                        product.reject_reason
+                          ? 'bg-red-50 text-red-600'
+                          : product.status === 'DRAFT'
+                            ? 'bg-amber-50 text-amber-600'
+                            : 'bg-green-50 text-green-600',
                       )}
                     >
                       <span
                         className={cn(
                           'w-1.5 h-1.5 rounded-full',
-                          product.status === 'DRAFT' ? 'bg-amber-500' : 'bg-green-500',
+                          product.reject_reason ? 'bg-red-500' : product.status === 'DRAFT' ? 'bg-amber-500' : 'bg-green-500',
                         )}
                       />
-                      {product.status === 'DRAFT' ? 'Kutishda' : 'Sotuvda'}
+                      {product.reject_reason ? 'Rad etilgan' : product.status === 'DRAFT' ? 'Kutishda' : 'Sotuvda'}
                     </div>
+                    {product.reject_reason ? (
+                      <p className="mt-1 max-w-[220px] text-[10px] text-red-400 font-bold line-clamp-2" title={product.reject_reason}>
+                        {product.reject_reason}
+                      </p>
+                    ) : null}
                     {product.source_price ? (
                       <p className="mt-1 text-[10px] text-gray-400 font-bold">
                         Asl: {product.source_price} {product.source_currency === 'CNY' ? '¥' : product.source_currency}
@@ -525,6 +540,15 @@ export default function Products() {
                           >
                             <CheckCircle2 size={16} />
                             <span className="text-xs font-bold uppercase tracking-wider">Tasdiqlash</span>
+                          </DropdownMenuItem>
+                        )}
+                        {product.factory_id && !product.reject_reason && (
+                          <DropdownMenuItem
+                            onClick={() => setRejecting(product)}
+                            className="rounded-xl gap-3 px-3 py-2 cursor-pointer text-red-500"
+                          >
+                            <XCircle size={16} />
+                            <span className="text-xs font-bold uppercase tracking-wider">Rad etish</span>
                           </DropdownMenuItem>
                         )}
                         {product.actual_product_link && (

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKBW — Brendlar (maket)</title>
+<style>
+@font-face { font-family: "Didot"; src: url("../akbw-design/client/public/fonts/DidotBold.otf"); font-display: swap; }
+@font-face { font-family: "Futura"; src: url("../akbw-design/client/public/fonts/futuralight.ttf"); font-display: swap; }
+:root {
+  --bg: #0e0d0b; --s1: #16140f; --s2: #1f1b15; --line: rgba(239,232,219,.10);
+  --ink: #efe8db; --mute: rgba(239,232,219,.55); --dim: rgba(239,232,219,.35);
+  --gold: #c8986a; --serif: "Didot", Georgia, serif; --label: "Futura", -apple-system, sans-serif;
+  --sans: -apple-system, system-ui, Inter, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #070605; color: var(--ink); font: 400 15px/1.5 var(--sans); padding: 40px 24px 80px; }
+.doc { max-width: 1500px; margin: 0 auto; }
+.doc > h1 { font: 700 34px/1.1 var(--serif); }
+.doc > p { color: var(--mute); margin: 8px 0 36px; max-width: 760px; }
+.step { margin: 56px 0 18px; display: flex; gap: 14px; align-items: baseline; }
+.step b { font: 600 11px var(--label); letter-spacing: .2em; color: var(--gold); text-transform: uppercase; }
+.step h2 { font: 700 24px var(--serif); }
+.step span { color: var(--mute); font-size: 13px; }
+.row { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+.frame-label { font: 600 10px var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+
+/* ekranlar */
+.desk { width: 1040px; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.mob { width: 375px; background: var(--bg); border: 1px solid var(--line); border-radius: 36px; overflow: hidden; position: relative; }
+.nav { height: 60px; display: flex; align-items: center; gap: 28px; padding: 0 28px; border-bottom: 1px solid var(--line); }
+.logo { font: 400 24px var(--serif); letter-spacing: .04em; }
+.nav a { font: 600 10px var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); text-decoration: none; }
+.nav a.on { color: var(--ink); }
+.nav .new { position: relative; }
+.nav .new::after { content: "YANGI"; position: absolute; top: -10px; right: -26px; font-size: 7px; background: var(--gold); color: #000; padding: 1px 4px; border-radius: 4px; letter-spacing: .1em; }
+.mnav { height: 54px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); position: relative; }
+.mnav .back { position: absolute; left: 16px; font-size: 20px; color: var(--mute); }
+.pad { padding: 28px; }
+.mpad { padding: 18px 16px; }
+.eyebrow { font: 600 10px var(--label); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.h2 { font: 700 30px/1.1 var(--serif); margin-top: 6px; }
+.mh2 { font: 700 24px/1.1 var(--serif); margin-top: 4px; }
+.more { font: 600 10px var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; }
+
+/* brend logotipi */
+.lg { border-radius: 50%; display: grid; place-items: center; font: 700 22px var(--serif); color: var(--ink); flex-shrink: 0;
+      background: conic-gradient(from 200deg, #c8986a, #efe8db, #6b6e5f, #c8986a); padding: 2px; }
+.lg i { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; font-style: normal; }
+.b1 i { background: #2a1d12; } .b2 i { background: #1b2420; } .b3 i { background: #241a22; } .b4 i { background: #1d1f27; } .b5 i { background: #2b2116; } .b6 i { background: #151515; }
+
+/* bosh sahifa: brendlar qatori */
+.strip { display: flex; gap: 22px; }
+.strip .it { text-align: center; width: 104px; }
+.strip .lg { width: 92px; height: 92px; margin: 0 auto 10px; }
+.strip p { font-size: 13px; font-weight: 600; }
+.strip small { color: var(--dim); font-size: 11px; }
+.mstrip { display: flex; gap: 14px; overflow: hidden; }
+.mstrip .it { text-align: center; width: 72px; flex-shrink: 0; }
+.mstrip .lg { width: 66px; height: 66px; margin: 0 auto 6px; font-size: 18px; }
+.mstrip p { font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* brendlar ro'yxati */
+.search { height: 44px; border-radius: 22px; border: 1px solid var(--line); background: var(--s1); display: flex; align-items: center; padding: 0 18px; color: var(--dim); font-size: 13px; }
+.chips { display: flex; gap: 8px; margin: 14px 0 22px; flex-wrap: wrap; }
+.chip { height: 32px; padding: 0 14px; border-radius: 16px; border: 1px solid var(--line); display: grid; place-items: center; font: 600 10px var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.chip.on { background: var(--ink); color: #000; border-color: var(--ink); }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.bcard { background: var(--s1); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.bcard .cover { height: 120px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.bcard .cover div { background: var(--s2); }
+.bcard .body { padding: 0 18px 18px; margin-top: -30px; position: relative; }
+.bcard .lg { width: 60px; height: 60px; font-size: 18px; box-shadow: 0 0 0 4px var(--s1); }
+.bcard h3 { font: 700 19px var(--serif); margin-top: 10px; }
+.bcard p { color: var(--mute); font-size: 12.5px; margin-top: 4px; height: 38px; overflow: hidden; }
+.bcard .meta { display: flex; gap: 14px; margin-top: 12px; font: 600 10px var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.bcard .meta b { color: var(--ink); }
+.mlist .bcard { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 18px; margin-bottom: 10px; }
+.mlist .lg { width: 52px; height: 52px; font-size: 16px; box-shadow: none; }
+.mlist h3 { font: 700 16px var(--serif); margin: 0; }
+.mlist p { height: auto; margin: 2px 0 0; font-size: 11.5px; }
+.mlist .arr { margin-left: auto; color: var(--dim); }
+
+/* brend sahifasi */
+.hero { background: radial-gradient(70% 90% at 80% 10%, #6e4a2e, #24180f 60%, #120d09); border-radius: 26px; padding: 32px; display: flex; gap: 26px; align-items: center; }
+.hero .lg { width: 112px; height: 112px; font-size: 38px; }
+.hero h1 { font: 700 40px/1 var(--serif); }
+.hero .ver { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; font: 600 10px var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); vertical-align: middle; }
+.hero p { color: var(--mute); margin-top: 10px; max-width: 560px; font-size: 14px; }
+.stats { display: flex; gap: 30px; margin-top: 18px; }
+.stats div { font: 600 10px var(--label); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.stats b { display: block; font: 700 22px var(--serif); color: var(--ink); letter-spacing: 0; text-transform: none; }
+.btn { height: 42px; padding: 0 22px; border-radius: 21px; display: inline-grid; place-items: center; font: 600 10px var(--label); letter-spacing: .2em; text-transform: uppercase; }
+.btn.light { background: var(--ink); color: #000; }
+.btn.ghost { border: 1px solid rgba(239,232,219,.3); }
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin: 26px 0 16px; }
+.sort { font-size: 12px; color: var(--mute); border: 1px solid var(--line); border-radius: 18px; height: 36px; padding: 0 14px; display: grid; place-items: center; }
+.pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.mpgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.pc .img { aspect-ratio: 3/4; border-radius: 16px; position: relative; overflow: hidden; }
+.pc .img span { position: absolute; top: 8px; left: 8px; background: #8c3b2b; color: #fff; font: 600 9px var(--label); letter-spacing: .1em; padding: 3px 7px; border-radius: 8px; }
+.pc .cat { font: 600 9px var(--label); letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-top: 8px; }
+.pc .nm { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; margin-top: 2px; }
+.pc .nm b { white-space: nowrap; }
+.pc .br { font-size: 11px; color: var(--gold); margin-top: 2px; }
+.g1 { background: linear-gradient(160deg,#cfc6b6,#8f8676); } .g2 { background: linear-gradient(160deg,#3a3530,#15130f); }
+.g3 { background: linear-gradient(160deg,#a58a6b,#5a4632); } .g4 { background: linear-gradient(160deg,#e9e4da,#b9b1a3); }
+.g5 { background: linear-gradient(160deg,#4d5546,#262b22); } .g6 { background: linear-gradient(160deg,#7d6a5a,#3d3128); }
+
+/* mahsulot sahifasi: brend bloki */
+.brandbox { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--s1); }
+.brandbox .lg { width: 44px; height: 44px; font-size: 15px; }
+.brandbox b { font: 700 16px var(--serif); display: block; }
+.brandbox small { color: var(--dim); font-size: 11px; }
+.brandbox .go { margin-left: auto; font: 600 9px var(--label); letter-spacing: .18em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; }
+.ppage { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; }
+.ppage .big { aspect-ratio: 4/5; border-radius: 22px; }
+.ppage h1 { font: 700 30px/1.15 var(--serif); margin: 6px 0 10px; }
+.price { font: 700 22px var(--serif); margin-bottom: 18px; }
+.note { margin-top: 14px; background: rgba(200,152,106,.10); border: 1px dashed rgba(200,152,106,.45); color: #e6c9a8; border-radius: 12px; padding: 10px 12px; font-size: 12px; }
+.tabbar { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 60px; border-radius: 30px; background: rgba(30,27,22,.92); border: 1px solid var(--line); display: flex; justify-content: space-around; align-items: center; font: 600 8px var(--label); letter-spacing: .14em; color: var(--dim); }
+.tabbar .on { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1>Brendlar — yangi bölim (maket)</h1>
+  <p>Mijoz saytda brendlarni köradi, brendni ochib uning sotuvdagi barça mahsulotlarini köradi. Ranglar, shrift va kartalar — hozirgi akbw.uz uslubida. Rasmlar örniga rangli joy tutgichlar; brend nomlari — misol.</p>
+
+  <!-- 1 -->
+  <div class="step"><b>1</b><h2>Bosh sahifa — «Brendlar» qatori</h2><span>bannerdan keyin; menyuda «Brendlar» havolasi</span></div>
+  <div class="row">
+    <div>
+      <div class="frame-label">Desktop</div>
+      <div class="desk">
+        <div class="nav"><span class="logo">AKBW</span><a>Kategoriya ▾</a><a>Yangi qöşilganlar</a><a>Eng köp sotilayotganlar</a><a class="on new">Brendlar</a></div>
+        <div class="pad">
+          <div class="head"><div><div class="eyebrow">AKBW · Hamkorlar</div><div class="h2">Brendlar</div></div><span class="more">Barçasi →</span></div>
+          <div class="strip">
+            <div class="it"><div class="lg b1"><i>K</i></div><p>KIP Wear</p><small>48 mahsulot</small></div>
+            <div class="it"><div class="lg b2"><i>N</i></div><p>Nomad</p><small>31 mahsulot</small></div>
+            <div class="it"><div class="lg b3"><i>S</i></div><p>Silk Road</p><small>27 mahsulot</small></div>
+            <div class="it"><div class="lg b4"><i>U</i></div><p>Urban Tash</p><small>22 mahsulot</small></div>
+            <div class="it"><div class="lg b5"><i>B</i></div><p>Bahor Atelier</p><small>18 mahsulot</small></div>
+            <div class="it"><div class="lg b6"><i>A</i></div><p>Aral</p><small>12 mahsulot</small></div>
+            <div class="it"><div class="lg b1"><i>Q</i></div><p>Qora Tog'</p><small>9 mahsulot</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="frame-label">Mobil (= ilova)</div>
+      <div class="mob">
+        <div class="mnav"><span class="logo">AKBW</span></div>
+        <div class="mpad">
+          <div class="head"><div><div class="eyebrow">Hamkorlar</div><div class="mh2">Brendlar</div></div><span class="more">Barçasi →</span></div>
+          <div class="mstrip">
+            <div class="it"><div class="lg b1"><i>K</i></div><p>KIP Wear</p></div>
+            <div class="it"><div class="lg b2"><i>N</i></div><p>Nomad</p></div>
+            <div class="it"><div class="lg b3"><i>S</i></div><p>Silk Road</p></div>
+            <div class="it"><div class="lg b4"><i>U</i></div><p>Urban Tash</p></div>
+            <div class="it"><div class="lg b5"><i>B</i></div><p>Bahor</p></div>
+          </div>
+          <div style="height:70px"></div>
+        </div>
+        <div class="tabbar"><span class="on">ASOSIY</span><span>KATALOG</span><span>AI</span><span>SAVAT</span><span>PROFIL</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="step"><b>2</b><h2>Barça brendlar sahifasi</h2><span>/brands — qidiruv, saralaş</span></div>
+  <div class="row">
+    <div>
+      <div class="frame-label">Desktop</div>
+      <div class="desk">
+        <div class="nav"><span class="logo">AKBW</span><a>Kategoriya ▾</a><a>Yangi qöşilganlar</a><a>Eng köp sotilayotganlar</a><a class="on">Brendlar</a></div>
+        <div class="pad">
+          <div class="eyebrow">AKBW · Hamkorlar</div><div class="h2" style="margin-bottom:16px">Brendlar</div>
+          <div class="search">⌕  Brend nomini qidiring</div>
+          <div class="chips"><span class="chip on">Ommabop</span><span class="chip">Yangi</span><span class="chip">A — Z</span></div>
+          <div class="grid3">
+            <div class="bcard"><div class="cover"><div class="g1"></div><div class="g2"></div><div class="g3"></div></div><div class="body"><div class="lg b1"><i>K</i></div><h3>KIP Wear</h3><p>Toşkentda tikilgan oversize kiyimlar — futbolka, hudi, şim.</p><div class="meta"><span><b>48</b> mahsulot</span><span>★ <b>4.8</b></span></div></div></div>
+            <div class="bcard"><div class="cover"><div class="g5"></div><div class="g4"></div><div class="g6"></div></div><div class="body"><div class="lg b2"><i>N</i></div><h3>Nomad</h3><p>Milliy naqşlar zamonaviy köça uslubida.</p><div class="meta"><span><b>31</b> mahsulot</span><span>★ <b>4.6</b></span></div></div></div>
+            <div class="bcard"><div class="cover"><div class="g4"></div><div class="g3"></div><div class="g2"></div></div><div class="body"><div class="lg b3"><i>S</i></div><h3>Silk Road</h3><p>Ipak va paxtadan ayollar kiyimlari.</p><div class="meta"><span><b>27</b> mahsulot</span><span>★ <b>4.9</b></span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="frame-label">Mobil</div>
+      <div class="mob">
+        <div class="mnav"><span class="back">‹</span><span class="logo" style="font-size:18px">Brendlar</span></div>
+        <div class="mpad mlist">
+          <div class="search" style="margin-bottom:12px">⌕  Brend nomini qidiring</div>
+          <div class="bcard"><div class="lg b1"><i>K</i></div><div><h3>KIP Wear</h3><p>48 mahsulot · ★ 4.8</p></div><span class="arr">›</span></div>
+          <div class="bcard"><div class="lg b2"><i>N</i></div><div><h3>Nomad</h3><p>31 mahsulot · ★ 4.6</p></div><span class="arr">›</span></div>
+          <div class="bcard"><div class="lg b3"><i>S</i></div><div><h3>Silk Road</h3><p>27 mahsulot · ★ 4.9</p></div><span class="arr">›</span></div>
+          <div class="bcard"><div class="lg b4"><i>U</i></div><div><h3>Urban Tash</h3><p>22 mahsulot · ★ 4.5</p></div><span class="arr">›</span></div>
+          <div class="bcard"><div class="lg b5"><i>B</i></div><div><h3>Bahor Atelier</h3><p>18 mahsulot</p></div><span class="arr">›</span></div>
+          <div style="height:70px"></div>
+        </div>
+        <div class="tabbar"><span>ASOSIY</span><span class="on">KATALOG</span><span>AI</span><span>SAVAT</span><span>PROFIL</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="step"><b>3</b><h2>Brend sahifasi</h2><span>/brands/kip-wear — logotip, tavsif, sotuvdagi barça mahsulotlar</span></div>
+  <div class="row">
+    <div>
+      <div class="frame-label">Desktop</div>
+      <div class="desk">
+        <div class="nav"><span class="logo">AKBW</span><a>Kategoriya ▾</a><a>Yangi qöşilganlar</a><a>Eng köp sotilayotganlar</a><a class="on">Brendlar</a></div>
+        <div class="pad">
+          <div class="hero">
+            <div class="lg b1"><i>K</i></div>
+            <div>
+              <h1>KIP Wear<span class="ver">✓ AKBW hamkori</span></h1>
+              <p>Toşkentda tikilgan oversize kiyimlar. Paxta 100%, har bir model cheklangan sonda.</p>
+              <div class="stats"><div><b>48</b>Mahsulot</div><div><b>★ 4.8</b>126 sharh</div><div><b>2026</b>dan AKBW'da</div></div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="chips" style="margin:0"><span class="chip on">Hammasi · 48</span><span class="chip">Futbolka · 18</span><span class="chip">Hudi · 12</span><span class="chip">Şim · 10</span><span class="chip">Kepka · 8</span></div>
+            <span class="sort">Saralaş: Yangilari ▾</span>
+          </div>
+          <div class="pgrid">
+            <div class="pc"><div class="img g1"><span>−20%</span></div><div class="cat">Erkaklar</div><div class="nm"><span>Oversize futbolka</span><b>190 000 söm</b></div></div>
+            <div class="pc"><div class="img g2"></div><div class="cat">Unisex</div><div class="nm"><span>Hudi qora</span><b>290 000 söm</b></div></div>
+            <div class="pc"><div class="img g3"></div><div class="cat">Erkaklar</div><div class="nm"><span>Şim karqo</span><b>220 000 söm</b></div></div>
+            <div class="pc"><div class="img g4"></div><div class="cat">Unisex</div><div class="nm"><span>Kepka bej</span><b>90 000 söm</b></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="frame-label">Mobil</div>
+      <div class="mob">
+        <div class="mnav"><span class="back">‹</span><span class="logo" style="font-size:18px">KIP Wear</span></div>
+        <div class="mpad">
+          <div class="hero" style="flex-direction:column;align-items:flex-start;padding:22px;gap:14px">
+            <div class="lg b1" style="width:76px;height:76px;font-size:26px"><i>K</i></div>
+            <div><h1 style="font-size:28px">KIP Wear</h1><span class="ver" style="margin:6px 0 0">✓ AKBW hamkori</span>
+              <p style="font-size:13px">Toşkentda tikilgan oversize kiyimlar.</p>
+              <div class="stats" style="gap:20px"><div><b>48</b>Mahsulot</div><div><b>★ 4.8</b>Baho</div></div></div>
+          </div>
+          <div class="chips" style="flex-wrap:nowrap;overflow:hidden"><span class="chip on">Hammasi</span><span class="chip">Futbolka</span><span class="chip">Hudi</span><span class="chip">Şim</span></div>
+          <div class="mpgrid">
+            <div class="pc"><div class="img g1"><span>−20%</span></div><div class="nm"><span>Futbolka</span></div><b style="font-size:13px">190 000 söm</b></div>
+            <div class="pc"><div class="img g2"></div><div class="nm"><span>Hudi qora</span></div><b style="font-size:13px">290 000 söm</b></div>
+          </div>
+          <div style="height:70px"></div>
+        </div>
+        <div class="tabbar"><span>ASOSIY</span><span class="on">KATALOG</span><span>AI</span><span>SAVAT</span><span>PROFIL</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="step"><b>4</b><h2>Mahsulot kartasi va sahifasida brend</h2><span>har bir mahsulot qaysi brendniki ekani körinadi</span></div>
+  <div class="row">
+    <div>
+      <div class="frame-label">Mahsulot sahifasi (desktop)</div>
+      <div class="desk" style="width:760px">
+        <div class="pad">
+          <div class="ppage">
+            <div class="big g3"></div>
+            <div>
+              <div class="eyebrow">Erkaklar · Şim</div>
+              <h1>Şim karqo «Kraft»</h1>
+              <div class="price">220 000 söm</div>
+              <div class="brandbox"><div class="lg b1"><i>K</i></div><div><b>KIP Wear</b><small>48 mahsulot · ★ 4.8</small></div><span class="go">Brend sahifasi →</span></div>
+              <div style="display:flex;gap:10px;margin-top:18px"><span class="btn light">Savatga</span><span class="btn ghost">Kiyib köriş</span></div>
+              <div class="note">Brend bloki — narxdan keyin; bosilsa brend sahifasi oçiladi.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="frame-label">Mahsulot kartasi (hamma joyda)</div>
+      <div class="mob" style="width:220px;border-radius:22px">
+        <div class="mpad">
+          <div class="pc"><div class="img g1"></div><div class="cat">Erkaklar</div><div class="nm"><span>Oversize futbolka</span></div><b style="font-size:13px">190 000 söm</b><div class="br">KIP Wear</div></div>
+          <div class="note" style="font-size:11px">Kartada kiçik brend nomi (oltin rang).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

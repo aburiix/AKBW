@@ -1,7 +1,11 @@
-import Workers from '@/features/workers/ui'
+import { redirect } from 'next/navigation';
 
-export default function page() {
-    return (
-        <Workers />
-    )
+// «Ishchilar» o'rniga endi «Xabarchi» (HST bot) — eski havola u yerga olib boradi
+export default async function page({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  redirect(`/${locale}/profile/xabarchi`);
 }

@@ -72,6 +72,8 @@ export default function RootLayout() {
         <Stack.Screen name="checkout" options={{ title: t("BUYURTMA BERISH") }} />
         <Stack.Screen name="orders" options={{ title: t("BUYURTMALARIM") }} />
         <Stack.Screen name="favorites" options={{ title: t("SEVIMLILAR") }} />
+        <Stack.Screen name="brands" options={{ title: t('BRENDLAR') }} />
+        <Stack.Screen name="brand/[slug]" options={{ title: '' }} />
         <Stack.Screen name="tryon" options={{ title: t("KIYIB KO'RISH") }} />
         <Stack.Screen name="profile-edit" options={{ title: t('PROFILNI TAHRIRLASH') }} />
         <Stack.Screen name="notifications" options={{ title: t('BILDIRISHNOMALAR') }} />

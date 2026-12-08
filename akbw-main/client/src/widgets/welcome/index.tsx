@@ -14,6 +14,7 @@ import {
 import { FadeUp } from '@/shared/ui/animations';
 import { useTopReviews } from '@/features/reviews/lib/hooks';
 import { useTranslations } from 'next-intl';
+import BrandStrip from '@/widgets/brand/BrandStrip';
 
 const GlassLogo3D = dynamic(() => import('@/shared/ui/glass-logo-3d'), {
   ssr: false,
@@ -211,6 +212,9 @@ export default function Welcome() {
           </Link>
         ))}
       </section>
+
+      {/* ---------- Brendlar ---------- */}
+      <BrandStrip />
 
       {/* ---------- Yangi qo'shilganlar ---------- */}
       <section className="pt-11 md:pt-24">

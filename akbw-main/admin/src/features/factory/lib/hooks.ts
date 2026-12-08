@@ -4,8 +4,9 @@ import {
   createFactoryRequest,
   updateFactoryRequest,
   deleteFactoryRequest,
+  setFactoryStatusRequest,
 } from '@/shared/config/api/factory/factory.requests';
-import type { ICreateFactory } from '@/shared/config/api/factory/factory.model';
+import type { FactoryStatus, ICreateFactory } from '@/shared/config/api/factory/factory.model';
 import {
   getRegionsRequest,
   getCitiesRequest,
@@ -47,6 +48,28 @@ export const useUpdateFactory = () => {
     },
     onError: (error) => {
       toast.error(extractError(error) || 'Zavod yangilashda xatolik yuz berdi');
+    },
+  });
+};
+
+const STATUS_TOAST: Record<FactoryStatus, string> = {
+  ACTIVE: 'Brend tasdiqlandi — endi kabinetga kira oladi',
+  REJECTED: 'Ariza rad etildi',
+  BLOCKED: 'Brend bloklandi',
+  PENDING: 'Brend kutish holatiga qaytarildi',
+};
+
+export const useSetFactoryStatus = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, status, reason }: { id: number; status: FactoryStatus; reason?: string }) =>
+      setFactoryStatusRequest(id, status, reason),
+    onSuccess: (_data, vars) => {
+      queryClient.invalidateQueries({ queryKey: ['factories'] });
+      toast.success(STATUS_TOAST[vars.status]);
+    },
+    onError: (error) => {
+      toast.error(extractError(error) || 'Holatni o‘zgartirib bo‘lmadi');
     },
   });
 };

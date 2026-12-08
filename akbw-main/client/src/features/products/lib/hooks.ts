@@ -4,7 +4,7 @@ import {
   getRecommendedProductsRequest,
   getStylesRequest,
 } from '@/shared/config/api/product/product.request';
-import { IProductFilters } from '@/shared/config/api/product/product.model';
+import { IProduct, IProductFilters } from '@/shared/config/api/product/product.model';
 import { useQuery } from '@tanstack/react-query';
 
 export const useProducts = (params: IProductFilters = {}) => {
@@ -14,11 +14,14 @@ export const useProducts = (params: IProductFilters = {}) => {
   });
 };
 
-export const useProduct = (id: string | number) => {
+export const useProduct = (id: string | number, initialData?: IProduct) => {
   return useQuery({
     queryKey: ['product', id],
     queryFn: () => getProductByIdRequest(id),
     enabled: !!id,
+    // sahifa serverda olgan ma'lumot — darhol ko'rsatiladi, 1 daqiqa ichida qayta so'ralmaydi
+    initialData,
+    staleTime: initialData ? 60_000 : undefined,
     // mahsulot topilmasa sahifaning o'zi "Mahsulot topilmadi" deb ko'rsatadi
     meta: { ignore404: true },
   });

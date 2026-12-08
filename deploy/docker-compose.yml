@@ -91,6 +91,27 @@ services:
     restart: always
     logging: *logging
 
+  # Brend kabineti (HST): hamkor.akbw.uz — brendlar ro'yxatdan o'tadi, buyurtmalarni boshqaradi
+  factory:
+    build:
+      context: ../akbw-main/factory
+      args:
+        NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-https://api.akbw.uz/api}
+    image: akbw-factory:latest
+    container_name: akbw-factory
+    environment:
+      NODE_ENV: production
+    ports:
+      - '127.0.0.1:3002:8080'
+    depends_on:
+      - server
+    restart: always
+    logging: *logging
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
   bot:
     build:
       context: ../akbw-main/bot
