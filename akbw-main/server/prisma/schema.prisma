@@ -410,6 +410,10 @@ model Factories {
   contract_number       String?
   /// Brend kabinetdan «shartnoma yuboring» degan vaqt
   contract_requested_at DateTime?
+  /// Ro'yxatda «Hamkorlik shartlari (oferta) bilan tanishdim va roziman» belgisi: vaqt, oferta tahriri, IP (aksept, FK 370)
+  terms_accepted_at      DateTime?
+  terms_version          String?
+  terms_accepted_ip      String?
 
   @@index([status])
 }

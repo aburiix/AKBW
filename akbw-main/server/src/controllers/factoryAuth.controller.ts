@@ -35,6 +35,10 @@ export const registerFactory = async (req: Request, res: Response, next: NextFun
             data: {
                 status: "PENDING",
                 login,
+                // oferta akseptining isboti
+                terms_accepted_at: new Date(),
+                terms_version: str(b.terms_version) || null,
+                terms_accepted_ip: String(req.ip ?? "").slice(0, 64) || null,
                 password: await bcrypt.hash(randomBytes(24).toString("hex"), 10),
                 name,
                 phone,

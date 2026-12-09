@@ -44,6 +44,10 @@ const factorySelfRegisterValidator = Joi.object({
         .messages({ "string.pattern.base": "Telefon raqami noto'g'ri" }),
     address: Joi.string().trim().min(5).max(300),
     adress: Joi.string().trim().min(5).max(300), // eski forma nomi
+    // oferta (hamkorlik shartlari) bilan tanishib rozi bo'lish — majburiy (aksept)
+    accept_terms: Joi.boolean().valid(true).required()
+        .messages({ "any.only": "Hamkorlik şartlari bilan tanişib, rozilik belgisini qöying", "any.required": "Hamkorlik şartlari bilan tanişib, rozilik belgisini qöying" }),
+    terms_version: Joi.string().trim().max(40).allow(""),
     // login va parolni server beradi (SMS); eski formalar yuborsa — e'tiborsiz
     login: Joi.any().strip(),
     password: Joi.any().strip(),

@@ -400,7 +400,10 @@ exports.Prisma.FactoriesScalarFieldEnum = {
   credentials_sent_at: 'credentials_sent_at',
   contract_signed_at: 'contract_signed_at',
   contract_number: 'contract_number',
-  contract_requested_at: 'contract_requested_at'
+  contract_requested_at: 'contract_requested_at',
+  terms_accepted_at: 'terms_accepted_at',
+  terms_version: 'terms_version',
+  terms_accepted_ip: 'terms_accepted_ip'
 };
 
 exports.Prisma.WorkersScalarFieldEnum = {

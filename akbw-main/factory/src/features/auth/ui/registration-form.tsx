@@ -7,6 +7,7 @@ import { Button } from '@/shared/ui/button';
 import { cn } from '@/shared/lib/utils';
 import { useRegisterFactory } from '../lib/hooks';
 import AuthShell, { authInput, authLabel } from './auth-shell';
+import { OFERTA_VERSION } from '@/features/legal/oferta-content';
 
 const digits = (v: string, max: number) => v.replace(/\D/g, '').slice(0, max);
 
@@ -59,6 +60,7 @@ export default function RegistrationForm() {
     bank_inn: '',
   });
   const [bankOpen, setBankOpen] = useState(false);
+  const [agree, setAgree] = useState(false);
   const [localErr, setLocalErr] = useState<string | null>(null);
   const reg = useRegisterFactory();
   const set = (k: keyof Form, v: string) => setF((s) => ({ ...s, [k]: v }));
@@ -75,11 +77,17 @@ export default function RegistrationForm() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const err = check(f);
+    const err =
+      check(f) ||
+      (agree
+        ? null
+        : 'Hamkorlik şartlari bilan tanişib, rozilik belgisini qöying');
     setLocalErr(err);
     if (err) return;
     reg.mutate({
       ...f,
+      accept_terms: true,
+      terms_version: OFERTA_VERSION,
       name: f.name.trim(),
       address: f.address.trim(),
       phone: '+' + f.phone.replace(/\D/g, ''),
@@ -262,9 +270,43 @@ export default function RegistrationForm() {
             )}
           </div>
 
+          {/* Oferta akseptı (şartlarning 3-bölimi): belgisiz ariza yuborilmaydi */}
+          <label className="flex items-start gap-3 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={agree}
+              onChange={(e) => {
+                setAgree(e.target.checked);
+                if (e.target.checked) setLocalErr(null);
+              }}
+              className="mt-0.5 size-5 shrink-0 accent-black cursor-pointer"
+            />
+            <span className="text-xs text-gray-500 leading-relaxed">
+              AKBW{' '}
+              <Link
+                href="/uz/oferta"
+                target="_blank"
+                className="text-black underline decoration-1 underline-offset-4 hover:decoration-2"
+              >
+                hamkorlik şartlari (ommaviy oferta)
+              </Link>{' '}
+              va{' '}
+              <a
+                href="https://akbw.uz/uz/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-black underline decoration-1 underline-offset-4 hover:decoration-2"
+              >
+                maxfiylik siyosati
+              </a>{' '}
+              bilan tanişdim va roziman. Komissiya — sotuvning 5%i; savdo AKBW
+              bilan şartnoma Didox orqali imzolangaç boşlanadi.
+            </span>
+          </label>
+
           <Button
             type="submit"
-            disabled={reg.isPending}
+            disabled={reg.isPending || !agree}
             className="w-full h-14 rounded-2xl bg-black text-white font-black uppercase tracking-widest text-[10px] shadow-xl shadow-black/10 hover:scale-[1.01] active:scale-[0.98] transition-all cursor-pointer"
           >
             {reg.isPending ? (

@@ -33587,6 +33587,9 @@ export namespace Prisma {
     contract_signed_at: Date | null
     contract_number: string | null
     contract_requested_at: Date | null
+    terms_accepted_at: Date | null
+    terms_version: string | null
+    terms_accepted_ip: string | null
   }
 
   export type FactoriesMaxAggregateOutputType = {
@@ -33620,6 +33623,9 @@ export namespace Prisma {
     contract_signed_at: Date | null
     contract_number: string | null
     contract_requested_at: Date | null
+    terms_accepted_at: Date | null
+    terms_version: string | null
+    terms_accepted_ip: string | null
   }
 
   export type FactoriesCountAggregateOutputType = {
@@ -33653,6 +33659,9 @@ export namespace Prisma {
     contract_signed_at: number
     contract_number: number
     contract_requested_at: number
+    terms_accepted_at: number
+    terms_version: number
+    terms_accepted_ip: number
     _all: number
   }
 
@@ -33698,6 +33707,9 @@ export namespace Prisma {
     contract_signed_at?: true
     contract_number?: true
     contract_requested_at?: true
+    terms_accepted_at?: true
+    terms_version?: true
+    terms_accepted_ip?: true
   }
 
   export type FactoriesMaxAggregateInputType = {
@@ -33731,6 +33743,9 @@ export namespace Prisma {
     contract_signed_at?: true
     contract_number?: true
     contract_requested_at?: true
+    terms_accepted_at?: true
+    terms_version?: true
+    terms_accepted_ip?: true
   }
 
   export type FactoriesCountAggregateInputType = {
@@ -33764,6 +33779,9 @@ export namespace Prisma {
     contract_signed_at?: true
     contract_number?: true
     contract_requested_at?: true
+    terms_accepted_at?: true
+    terms_version?: true
+    terms_accepted_ip?: true
     _all?: true
   }
 
@@ -33884,6 +33902,9 @@ export namespace Prisma {
     contract_signed_at: Date | null
     contract_number: string | null
     contract_requested_at: Date | null
+    terms_accepted_at: Date | null
+    terms_version: string | null
+    terms_accepted_ip: string | null
     _count: FactoriesCountAggregateOutputType | null
     _avg: FactoriesAvgAggregateOutputType | null
     _sum: FactoriesSumAggregateOutputType | null
@@ -33936,6 +33957,9 @@ export namespace Prisma {
     contract_signed_at?: boolean
     contract_number?: boolean
     contract_requested_at?: boolean
+    terms_accepted_at?: boolean
+    terms_version?: boolean
+    terms_accepted_ip?: boolean
     products?: boolean | Factories$productsArgs<ExtArgs>
     workers?: boolean | Factories$workersArgs<ExtArgs>
     shipments?: boolean | Factories$shipmentsArgs<ExtArgs>
@@ -33976,6 +34000,9 @@ export namespace Prisma {
     contract_signed_at?: boolean
     contract_number?: boolean
     contract_requested_at?: boolean
+    terms_accepted_at?: boolean
+    terms_version?: boolean
+    terms_accepted_ip?: boolean
   }, ExtArgs["result"]["factories"]>
 
   export type FactoriesSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -34009,6 +34036,9 @@ export namespace Prisma {
     contract_signed_at?: boolean
     contract_number?: boolean
     contract_requested_at?: boolean
+    terms_accepted_at?: boolean
+    terms_version?: boolean
+    terms_accepted_ip?: boolean
   }, ExtArgs["result"]["factories"]>
 
   export type FactoriesSelectScalar = {
@@ -34042,9 +34072,12 @@ export namespace Prisma {
     contract_signed_at?: boolean
     contract_number?: boolean
     contract_requested_at?: boolean
+    terms_accepted_at?: boolean
+    terms_version?: boolean
+    terms_accepted_ip?: boolean
   }
 
-  export type FactoriesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt" | "payment_type" | "phone" | "address" | "bts_region_code" | "bts_city_code" | "bts_branch_code" | "login" | "password" | "bank_name" | "bank_account" | "bank_mfo" | "bank_inn" | "status" | "reject_reason" | "logo" | "description" | "tg_link_code" | "commission_percent" | "name_changed_at" | "logo_changed_at" | "login_changed_at" | "password_changed_at" | "credentials_sent_at" | "contract_signed_at" | "contract_number" | "contract_requested_at", ExtArgs["result"]["factories"]>
+  export type FactoriesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt" | "payment_type" | "phone" | "address" | "bts_region_code" | "bts_city_code" | "bts_branch_code" | "login" | "password" | "bank_name" | "bank_account" | "bank_mfo" | "bank_inn" | "status" | "reject_reason" | "logo" | "description" | "tg_link_code" | "commission_percent" | "name_changed_at" | "logo_changed_at" | "login_changed_at" | "password_changed_at" | "credentials_sent_at" | "contract_signed_at" | "contract_number" | "contract_requested_at" | "terms_accepted_at" | "terms_version" | "terms_accepted_ip", ExtArgs["result"]["factories"]>
   export type FactoriesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | Factories$productsArgs<ExtArgs>
     workers?: boolean | Factories$workersArgs<ExtArgs>
@@ -34131,6 +34164,12 @@ export namespace Prisma {
        * Brend kabinetdan «shartnoma yuboring» degan vaqt
        */
       contract_requested_at: Date | null
+      /**
+       * Ro'yxatda «Hamkorlik shartlari (oferta) bilan tanishdim va roziman» belgisi: vaqt, oferta tahriri, IP (aksept, FK 370)
+       */
+      terms_accepted_at: Date | null
+      terms_version: string | null
+      terms_accepted_ip: string | null
     }, ExtArgs["result"]["factories"]>
     composites: {}
   }
@@ -34590,6 +34629,9 @@ export namespace Prisma {
     readonly contract_signed_at: FieldRef<"Factories", 'DateTime'>
     readonly contract_number: FieldRef<"Factories", 'String'>
     readonly contract_requested_at: FieldRef<"Factories", 'DateTime'>
+    readonly terms_accepted_at: FieldRef<"Factories", 'DateTime'>
+    readonly terms_version: FieldRef<"Factories", 'String'>
+    readonly terms_accepted_ip: FieldRef<"Factories", 'String'>
   }
     
 
@@ -49185,7 +49227,10 @@ export namespace Prisma {
     credentials_sent_at: 'credentials_sent_at',
     contract_signed_at: 'contract_signed_at',
     contract_number: 'contract_number',
-    contract_requested_at: 'contract_requested_at'
+    contract_requested_at: 'contract_requested_at',
+    terms_accepted_at: 'terms_accepted_at',
+    terms_version: 'terms_version',
+    terms_accepted_ip: 'terms_accepted_ip'
   };
 
   export type FactoriesScalarFieldEnum = (typeof FactoriesScalarFieldEnum)[keyof typeof FactoriesScalarFieldEnum]
@@ -51428,6 +51473,9 @@ export namespace Prisma {
     contract_signed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     contract_number?: StringNullableFilter<"Factories"> | string | null
     contract_requested_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    terms_accepted_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    terms_version?: StringNullableFilter<"Factories"> | string | null
+    terms_accepted_ip?: StringNullableFilter<"Factories"> | string | null
     products?: ProductsListRelationFilter
     workers?: WorkersListRelationFilter
     shipments?: ShipmentListRelationFilter
@@ -51467,6 +51515,9 @@ export namespace Prisma {
     contract_signed_at?: SortOrderInput | SortOrder
     contract_number?: SortOrderInput | SortOrder
     contract_requested_at?: SortOrderInput | SortOrder
+    terms_accepted_at?: SortOrderInput | SortOrder
+    terms_version?: SortOrderInput | SortOrder
+    terms_accepted_ip?: SortOrderInput | SortOrder
     products?: ProductsOrderByRelationAggregateInput
     workers?: WorkersOrderByRelationAggregateInput
     shipments?: ShipmentOrderByRelationAggregateInput
@@ -51509,6 +51560,9 @@ export namespace Prisma {
     contract_signed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     contract_number?: StringNullableFilter<"Factories"> | string | null
     contract_requested_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    terms_accepted_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    terms_version?: StringNullableFilter<"Factories"> | string | null
+    terms_accepted_ip?: StringNullableFilter<"Factories"> | string | null
     products?: ProductsListRelationFilter
     workers?: WorkersListRelationFilter
     shipments?: ShipmentListRelationFilter
@@ -51548,6 +51602,9 @@ export namespace Prisma {
     contract_signed_at?: SortOrderInput | SortOrder
     contract_number?: SortOrderInput | SortOrder
     contract_requested_at?: SortOrderInput | SortOrder
+    terms_accepted_at?: SortOrderInput | SortOrder
+    terms_version?: SortOrderInput | SortOrder
+    terms_accepted_ip?: SortOrderInput | SortOrder
     _count?: FactoriesCountOrderByAggregateInput
     _avg?: FactoriesAvgOrderByAggregateInput
     _max?: FactoriesMaxOrderByAggregateInput
@@ -51589,6 +51646,9 @@ export namespace Prisma {
     contract_signed_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
     contract_number?: StringNullableWithAggregatesFilter<"Factories"> | string | null
     contract_requested_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    terms_accepted_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    terms_version?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    terms_accepted_ip?: StringNullableWithAggregatesFilter<"Factories"> | string | null
   }
 
   export type WorkersWhereInput = {
@@ -54292,6 +54352,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     workers?: WorkersCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
@@ -54331,6 +54394,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
@@ -54369,6 +54435,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
@@ -54408,6 +54477,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
@@ -54447,6 +54519,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
   }
 
   export type FactoriesUpdateManyMutationInput = {
@@ -54479,6 +54554,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type FactoriesUncheckedUpdateManyInput = {
@@ -54512,6 +54590,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type WorkersCreateInput = {
@@ -57232,6 +57313,9 @@ export namespace Prisma {
     contract_signed_at?: SortOrder
     contract_number?: SortOrder
     contract_requested_at?: SortOrder
+    terms_accepted_at?: SortOrder
+    terms_version?: SortOrder
+    terms_accepted_ip?: SortOrder
   }
 
   export type FactoriesAvgOrderByAggregateInput = {
@@ -57270,6 +57354,9 @@ export namespace Prisma {
     contract_signed_at?: SortOrder
     contract_number?: SortOrder
     contract_requested_at?: SortOrder
+    terms_accepted_at?: SortOrder
+    terms_version?: SortOrder
+    terms_accepted_ip?: SortOrder
   }
 
   export type FactoriesMinOrderByAggregateInput = {
@@ -57303,6 +57390,9 @@ export namespace Prisma {
     contract_signed_at?: SortOrder
     contract_number?: SortOrder
     contract_requested_at?: SortOrder
+    terms_accepted_at?: SortOrder
+    terms_version?: SortOrder
+    terms_accepted_ip?: SortOrder
   }
 
   export type FactoriesSumOrderByAggregateInput = {
@@ -62322,6 +62412,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     workers?: WorkersCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
@@ -62360,6 +62453,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
@@ -62609,6 +62705,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
@@ -62647,6 +62746,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
@@ -66511,6 +66613,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
@@ -66549,6 +66654,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
@@ -66602,6 +66710,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
@@ -66640,6 +66751,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
@@ -66677,6 +66791,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     workers?: WorkersCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
@@ -66715,6 +66832,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
@@ -66768,6 +66888,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
@@ -66806,6 +66929,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
@@ -67068,6 +67194,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     workers?: WorkersCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
@@ -67106,6 +67235,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
@@ -67232,6 +67364,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
@@ -67270,6 +67405,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
@@ -67856,6 +67994,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     workers?: WorkersCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
@@ -67894,6 +68035,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
@@ -67947,6 +68091,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
@@ -67985,6 +68132,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
@@ -68022,6 +68172,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     workers?: WorkersCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
@@ -68060,6 +68213,9 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
@@ -68113,6 +68269,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
@@ -68151,6 +68310,9 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
