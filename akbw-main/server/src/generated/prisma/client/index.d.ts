@@ -216,6 +216,15 @@ export namespace $Enums {
 export type BonusType = (typeof BonusType)[keyof typeof BonusType]
 
 
+export const LegalType: {
+  MCHJ: 'MCHJ',
+  YATT: 'YATT',
+  JISMONIY: 'JISMONIY'
+};
+
+export type LegalType = (typeof LegalType)[keyof typeof LegalType]
+
+
 export const FactoryStatus: {
   PENDING: 'PENDING',
   ACTIVE: 'ACTIVE',
@@ -301,6 +310,10 @@ export type ShipmentState = (typeof ShipmentState)[keyof typeof ShipmentState]
 export type BonusType = $Enums.BonusType
 
 export const BonusType: typeof $Enums.BonusType
+
+export type LegalType = $Enums.LegalType
+
+export const LegalType: typeof $Enums.LegalType
 
 export type FactoryStatus = $Enums.FactoryStatus
 
@@ -33587,6 +33600,14 @@ export namespace Prisma {
     contract_signed_at: Date | null
     contract_number: string | null
     contract_requested_at: Date | null
+    legal_type: $Enums.LegalType | null
+    legal_name: string | null
+    director_name: string | null
+    passport: string | null
+    passport_hash: string | null
+    self_employed: boolean | null
+    pd_consent_at: Date | null
+    passport_consent_at: Date | null
     terms_accepted_at: Date | null
     terms_version: string | null
     terms_accepted_ip: string | null
@@ -33623,6 +33644,14 @@ export namespace Prisma {
     contract_signed_at: Date | null
     contract_number: string | null
     contract_requested_at: Date | null
+    legal_type: $Enums.LegalType | null
+    legal_name: string | null
+    director_name: string | null
+    passport: string | null
+    passport_hash: string | null
+    self_employed: boolean | null
+    pd_consent_at: Date | null
+    passport_consent_at: Date | null
     terms_accepted_at: Date | null
     terms_version: string | null
     terms_accepted_ip: string | null
@@ -33659,6 +33688,14 @@ export namespace Prisma {
     contract_signed_at: number
     contract_number: number
     contract_requested_at: number
+    legal_type: number
+    legal_name: number
+    director_name: number
+    passport: number
+    passport_hash: number
+    self_employed: number
+    pd_consent_at: number
+    passport_consent_at: number
     terms_accepted_at: number
     terms_version: number
     terms_accepted_ip: number
@@ -33707,6 +33744,14 @@ export namespace Prisma {
     contract_signed_at?: true
     contract_number?: true
     contract_requested_at?: true
+    legal_type?: true
+    legal_name?: true
+    director_name?: true
+    passport?: true
+    passport_hash?: true
+    self_employed?: true
+    pd_consent_at?: true
+    passport_consent_at?: true
     terms_accepted_at?: true
     terms_version?: true
     terms_accepted_ip?: true
@@ -33743,6 +33788,14 @@ export namespace Prisma {
     contract_signed_at?: true
     contract_number?: true
     contract_requested_at?: true
+    legal_type?: true
+    legal_name?: true
+    director_name?: true
+    passport?: true
+    passport_hash?: true
+    self_employed?: true
+    pd_consent_at?: true
+    passport_consent_at?: true
     terms_accepted_at?: true
     terms_version?: true
     terms_accepted_ip?: true
@@ -33779,6 +33832,14 @@ export namespace Prisma {
     contract_signed_at?: true
     contract_number?: true
     contract_requested_at?: true
+    legal_type?: true
+    legal_name?: true
+    director_name?: true
+    passport?: true
+    passport_hash?: true
+    self_employed?: true
+    pd_consent_at?: true
+    passport_consent_at?: true
     terms_accepted_at?: true
     terms_version?: true
     terms_accepted_ip?: true
@@ -33902,6 +33963,14 @@ export namespace Prisma {
     contract_signed_at: Date | null
     contract_number: string | null
     contract_requested_at: Date | null
+    legal_type: $Enums.LegalType | null
+    legal_name: string | null
+    director_name: string | null
+    passport: string | null
+    passport_hash: string | null
+    self_employed: boolean
+    pd_consent_at: Date | null
+    passport_consent_at: Date | null
     terms_accepted_at: Date | null
     terms_version: string | null
     terms_accepted_ip: string | null
@@ -33957,6 +34026,14 @@ export namespace Prisma {
     contract_signed_at?: boolean
     contract_number?: boolean
     contract_requested_at?: boolean
+    legal_type?: boolean
+    legal_name?: boolean
+    director_name?: boolean
+    passport?: boolean
+    passport_hash?: boolean
+    self_employed?: boolean
+    pd_consent_at?: boolean
+    passport_consent_at?: boolean
     terms_accepted_at?: boolean
     terms_version?: boolean
     terms_accepted_ip?: boolean
@@ -34000,6 +34077,14 @@ export namespace Prisma {
     contract_signed_at?: boolean
     contract_number?: boolean
     contract_requested_at?: boolean
+    legal_type?: boolean
+    legal_name?: boolean
+    director_name?: boolean
+    passport?: boolean
+    passport_hash?: boolean
+    self_employed?: boolean
+    pd_consent_at?: boolean
+    passport_consent_at?: boolean
     terms_accepted_at?: boolean
     terms_version?: boolean
     terms_accepted_ip?: boolean
@@ -34036,6 +34121,14 @@ export namespace Prisma {
     contract_signed_at?: boolean
     contract_number?: boolean
     contract_requested_at?: boolean
+    legal_type?: boolean
+    legal_name?: boolean
+    director_name?: boolean
+    passport?: boolean
+    passport_hash?: boolean
+    self_employed?: boolean
+    pd_consent_at?: boolean
+    passport_consent_at?: boolean
     terms_accepted_at?: boolean
     terms_version?: boolean
     terms_accepted_ip?: boolean
@@ -34072,12 +34165,20 @@ export namespace Prisma {
     contract_signed_at?: boolean
     contract_number?: boolean
     contract_requested_at?: boolean
+    legal_type?: boolean
+    legal_name?: boolean
+    director_name?: boolean
+    passport?: boolean
+    passport_hash?: boolean
+    self_employed?: boolean
+    pd_consent_at?: boolean
+    passport_consent_at?: boolean
     terms_accepted_at?: boolean
     terms_version?: boolean
     terms_accepted_ip?: boolean
   }
 
-  export type FactoriesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt" | "payment_type" | "phone" | "address" | "bts_region_code" | "bts_city_code" | "bts_branch_code" | "login" | "password" | "bank_name" | "bank_account" | "bank_mfo" | "bank_inn" | "status" | "reject_reason" | "logo" | "description" | "tg_link_code" | "commission_percent" | "name_changed_at" | "logo_changed_at" | "login_changed_at" | "password_changed_at" | "credentials_sent_at" | "contract_signed_at" | "contract_number" | "contract_requested_at" | "terms_accepted_at" | "terms_version" | "terms_accepted_ip", ExtArgs["result"]["factories"]>
+  export type FactoriesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt" | "payment_type" | "phone" | "address" | "bts_region_code" | "bts_city_code" | "bts_branch_code" | "login" | "password" | "bank_name" | "bank_account" | "bank_mfo" | "bank_inn" | "status" | "reject_reason" | "logo" | "description" | "tg_link_code" | "commission_percent" | "name_changed_at" | "logo_changed_at" | "login_changed_at" | "password_changed_at" | "credentials_sent_at" | "contract_signed_at" | "contract_number" | "contract_requested_at" | "legal_type" | "legal_name" | "director_name" | "passport" | "passport_hash" | "self_employed" | "pd_consent_at" | "passport_consent_at" | "terms_accepted_at" | "terms_version" | "terms_accepted_ip", ExtArgs["result"]["factories"]>
   export type FactoriesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | Factories$productsArgs<ExtArgs>
     workers?: boolean | Factories$workersArgs<ExtArgs>
@@ -34164,6 +34265,38 @@ export namespace Prisma {
        * Brend kabinetdan «shartnoma yuboring» degan vaqt
        */
       contract_requested_at: Date | null
+      /**
+       * Huquqiy shakl (ro'yxatda tanlanadi): MChJ / YATT / jismoniy shaxs. STIR yoki JShShIR — bank_inn da
+       */
+      legal_type: $Enums.LegalType | null
+      /**
+       * MChJ: korxonaning rasmiy nomi; YATT va jismoniy shaxs — F.I.Sh.
+       */
+      legal_name: string | null
+      /**
+       * MChJ: direktor F.I.Sh. (shartnomani imzolaydi)
+       */
+      director_name: string | null
+      /**
+       * Jismoniy shaxs: pasport seriya va raqami — AES-256-GCM bilan SHIFRLANGAN (utils/pii.util.ts). Global omit: API ga chiqmaydi
+       */
+      passport: string | null
+      /**
+       * Pasport xeshi — bir pasport bilan ikki marta ro'yxatdan o'tishni tekshirish uchun (shifrni ochmasdan)
+       */
+      passport_hash: string | null
+      /**
+       * Jismoniy shaxs «o'zini o'zi band qilgan» sifatida ro'yxatdan o'tganini tasdiqlagan (Soliq ilovasi)
+       */
+      self_employed: boolean
+      /**
+       * Shaxsga doir ma'lumotlarni qayta ishlashga alohida rozilik vaqti («Shaxsga doir ma'lumotlar to'g'risida»gi qonun)
+       */
+      pd_consent_at: Date | null
+      /**
+       * Jismoniy shaxs: pasport ma'lumotlarini yig'ish va qayta ishlashga ALOHIDA rozilik vaqti (pasport maydoni yonidagi belgi)
+       */
+      passport_consent_at: Date | null
       /**
        * Ro'yxatda «Hamkorlik shartlari (oferta) bilan tanishdim va roziman» belgisi: vaqt, oferta tahriri, IP (aksept, FK 370)
        */
@@ -34629,6 +34762,14 @@ export namespace Prisma {
     readonly contract_signed_at: FieldRef<"Factories", 'DateTime'>
     readonly contract_number: FieldRef<"Factories", 'String'>
     readonly contract_requested_at: FieldRef<"Factories", 'DateTime'>
+    readonly legal_type: FieldRef<"Factories", 'LegalType'>
+    readonly legal_name: FieldRef<"Factories", 'String'>
+    readonly director_name: FieldRef<"Factories", 'String'>
+    readonly passport: FieldRef<"Factories", 'String'>
+    readonly passport_hash: FieldRef<"Factories", 'String'>
+    readonly self_employed: FieldRef<"Factories", 'Boolean'>
+    readonly pd_consent_at: FieldRef<"Factories", 'DateTime'>
+    readonly passport_consent_at: FieldRef<"Factories", 'DateTime'>
     readonly terms_accepted_at: FieldRef<"Factories", 'DateTime'>
     readonly terms_version: FieldRef<"Factories", 'String'>
     readonly terms_accepted_ip: FieldRef<"Factories", 'String'>
@@ -49228,6 +49369,14 @@ export namespace Prisma {
     contract_signed_at: 'contract_signed_at',
     contract_number: 'contract_number',
     contract_requested_at: 'contract_requested_at',
+    legal_type: 'legal_type',
+    legal_name: 'legal_name',
+    director_name: 'director_name',
+    passport: 'passport',
+    passport_hash: 'passport_hash',
+    self_employed: 'self_employed',
+    pd_consent_at: 'pd_consent_at',
+    passport_consent_at: 'passport_consent_at',
     terms_accepted_at: 'terms_accepted_at',
     terms_version: 'terms_version',
     terms_accepted_ip: 'terms_accepted_ip'
@@ -49611,6 +49760,27 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'LegalType'
+   */
+  export type EnumLegalTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LegalType'>
+    
+
+
+  /**
+   * Reference to a field of type 'LegalType[]'
+   */
+  export type ListEnumLegalTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LegalType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'ShipmentState'
    */
   export type EnumShipmentStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShipmentState'>
@@ -49621,13 +49791,6 @@ export namespace Prisma {
    * Reference to a field of type 'ShipmentState[]'
    */
   export type ListEnumShipmentStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShipmentState[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -51473,6 +51636,14 @@ export namespace Prisma {
     contract_signed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     contract_number?: StringNullableFilter<"Factories"> | string | null
     contract_requested_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    legal_type?: EnumLegalTypeNullableFilter<"Factories"> | $Enums.LegalType | null
+    legal_name?: StringNullableFilter<"Factories"> | string | null
+    director_name?: StringNullableFilter<"Factories"> | string | null
+    passport?: StringNullableFilter<"Factories"> | string | null
+    passport_hash?: StringNullableFilter<"Factories"> | string | null
+    self_employed?: BoolFilter<"Factories"> | boolean
+    pd_consent_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    passport_consent_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     terms_accepted_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     terms_version?: StringNullableFilter<"Factories"> | string | null
     terms_accepted_ip?: StringNullableFilter<"Factories"> | string | null
@@ -51515,6 +51686,14 @@ export namespace Prisma {
     contract_signed_at?: SortOrderInput | SortOrder
     contract_number?: SortOrderInput | SortOrder
     contract_requested_at?: SortOrderInput | SortOrder
+    legal_type?: SortOrderInput | SortOrder
+    legal_name?: SortOrderInput | SortOrder
+    director_name?: SortOrderInput | SortOrder
+    passport?: SortOrderInput | SortOrder
+    passport_hash?: SortOrderInput | SortOrder
+    self_employed?: SortOrder
+    pd_consent_at?: SortOrderInput | SortOrder
+    passport_consent_at?: SortOrderInput | SortOrder
     terms_accepted_at?: SortOrderInput | SortOrder
     terms_version?: SortOrderInput | SortOrder
     terms_accepted_ip?: SortOrderInput | SortOrder
@@ -51560,6 +51739,14 @@ export namespace Prisma {
     contract_signed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     contract_number?: StringNullableFilter<"Factories"> | string | null
     contract_requested_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    legal_type?: EnumLegalTypeNullableFilter<"Factories"> | $Enums.LegalType | null
+    legal_name?: StringNullableFilter<"Factories"> | string | null
+    director_name?: StringNullableFilter<"Factories"> | string | null
+    passport?: StringNullableFilter<"Factories"> | string | null
+    passport_hash?: StringNullableFilter<"Factories"> | string | null
+    self_employed?: BoolFilter<"Factories"> | boolean
+    pd_consent_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    passport_consent_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     terms_accepted_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     terms_version?: StringNullableFilter<"Factories"> | string | null
     terms_accepted_ip?: StringNullableFilter<"Factories"> | string | null
@@ -51602,6 +51789,14 @@ export namespace Prisma {
     contract_signed_at?: SortOrderInput | SortOrder
     contract_number?: SortOrderInput | SortOrder
     contract_requested_at?: SortOrderInput | SortOrder
+    legal_type?: SortOrderInput | SortOrder
+    legal_name?: SortOrderInput | SortOrder
+    director_name?: SortOrderInput | SortOrder
+    passport?: SortOrderInput | SortOrder
+    passport_hash?: SortOrderInput | SortOrder
+    self_employed?: SortOrder
+    pd_consent_at?: SortOrderInput | SortOrder
+    passport_consent_at?: SortOrderInput | SortOrder
     terms_accepted_at?: SortOrderInput | SortOrder
     terms_version?: SortOrderInput | SortOrder
     terms_accepted_ip?: SortOrderInput | SortOrder
@@ -51646,6 +51841,14 @@ export namespace Prisma {
     contract_signed_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
     contract_number?: StringNullableWithAggregatesFilter<"Factories"> | string | null
     contract_requested_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    legal_type?: EnumLegalTypeNullableWithAggregatesFilter<"Factories"> | $Enums.LegalType | null
+    legal_name?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    director_name?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    passport?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    passport_hash?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    self_employed?: BoolWithAggregatesFilter<"Factories"> | boolean
+    pd_consent_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    passport_consent_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
     terms_accepted_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
     terms_version?: StringNullableWithAggregatesFilter<"Factories"> | string | null
     terms_accepted_ip?: StringNullableWithAggregatesFilter<"Factories"> | string | null
@@ -54352,6 +54555,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -54394,6 +54605,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -54435,6 +54654,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54477,6 +54704,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54519,6 +54754,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -54554,6 +54797,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54590,6 +54841,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -57242,6 +57501,18 @@ export namespace Prisma {
     not?: NestedEnumFactoryStatusFilter<$PrismaModel> | $Enums.FactoryStatus
   }
 
+  export type EnumLegalTypeNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.LegalType | EnumLegalTypeFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLegalTypeNullableFilter<$PrismaModel> | $Enums.LegalType | null
+  }
+
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type WorkersListRelationFilter = {
     every?: WorkersWhereInput
     some?: WorkersWhereInput
@@ -57313,6 +57584,14 @@ export namespace Prisma {
     contract_signed_at?: SortOrder
     contract_number?: SortOrder
     contract_requested_at?: SortOrder
+    legal_type?: SortOrder
+    legal_name?: SortOrder
+    director_name?: SortOrder
+    passport?: SortOrder
+    passport_hash?: SortOrder
+    self_employed?: SortOrder
+    pd_consent_at?: SortOrder
+    passport_consent_at?: SortOrder
     terms_accepted_at?: SortOrder
     terms_version?: SortOrder
     terms_accepted_ip?: SortOrder
@@ -57354,6 +57633,14 @@ export namespace Prisma {
     contract_signed_at?: SortOrder
     contract_number?: SortOrder
     contract_requested_at?: SortOrder
+    legal_type?: SortOrder
+    legal_name?: SortOrder
+    director_name?: SortOrder
+    passport?: SortOrder
+    passport_hash?: SortOrder
+    self_employed?: SortOrder
+    pd_consent_at?: SortOrder
+    passport_consent_at?: SortOrder
     terms_accepted_at?: SortOrder
     terms_version?: SortOrder
     terms_accepted_ip?: SortOrder
@@ -57390,6 +57677,14 @@ export namespace Prisma {
     contract_signed_at?: SortOrder
     contract_number?: SortOrder
     contract_requested_at?: SortOrder
+    legal_type?: SortOrder
+    legal_name?: SortOrder
+    director_name?: SortOrder
+    passport?: SortOrder
+    passport_hash?: SortOrder
+    self_employed?: SortOrder
+    pd_consent_at?: SortOrder
+    passport_consent_at?: SortOrder
     terms_accepted_at?: SortOrder
     terms_version?: SortOrder
     terms_accepted_ip?: SortOrder
@@ -57418,6 +57713,24 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumFactoryStatusFilter<$PrismaModel>
     _max?: NestedEnumFactoryStatusFilter<$PrismaModel>
+  }
+
+  export type EnumLegalTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LegalType | EnumLegalTypeFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLegalTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.LegalType | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumLegalTypeNullableFilter<$PrismaModel>
+    _max?: NestedEnumLegalTypeNullableFilter<$PrismaModel>
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type FactoriesScalarRelationFilter = {
@@ -57682,11 +57995,6 @@ export namespace Prisma {
     _max?: NestedEnumShipmentStateFilter<$PrismaModel>
   }
 
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
   export type ImportSettingsCountOrderByAggregateInput = {
     id?: SortOrder
     cny_rate?: SortOrder
@@ -57749,14 +58057,6 @@ export namespace Prisma {
     markup_percent?: SortOrder
     round_to?: SortOrder
     max_images?: SortOrder
-  }
-
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type TryOnCountOrderByAggregateInput = {
@@ -60302,6 +60602,14 @@ export namespace Prisma {
     set?: $Enums.FactoryStatus
   }
 
+  export type NullableEnumLegalTypeFieldUpdateOperationsInput = {
+    set?: $Enums.LegalType | null
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
   export type ProductsUpdateManyWithoutFactoryNestedInput = {
     create?: XOR<ProductsCreateWithoutFactoryInput, ProductsUncheckedCreateWithoutFactoryInput> | ProductsCreateWithoutFactoryInput[] | ProductsUncheckedCreateWithoutFactoryInput[]
     connectOrCreate?: ProductsCreateOrConnectWithoutFactoryInput | ProductsCreateOrConnectWithoutFactoryInput[]
@@ -60628,10 +60936,6 @@ export namespace Prisma {
     update?: OrderItemUpdateWithWhereUniqueWithoutShipmentInput | OrderItemUpdateWithWhereUniqueWithoutShipmentInput[]
     updateMany?: OrderItemUpdateManyWithWhereWithoutShipmentInput | OrderItemUpdateManyWithWhereWithoutShipmentInput[]
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
-  }
-
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
   }
 
   export type UserCreateNestedOneWithoutTryOnsInput = {
@@ -61116,6 +61420,18 @@ export namespace Prisma {
     not?: NestedEnumFactoryStatusFilter<$PrismaModel> | $Enums.FactoryStatus
   }
 
+  export type NestedEnumLegalTypeNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.LegalType | EnumLegalTypeFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLegalTypeNullableFilter<$PrismaModel> | $Enums.LegalType | null
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type NestedEnumPaymentDateForFactoriesWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentDateForFactories | EnumPaymentDateForFactoriesFieldRefInput<$PrismaModel>
     in?: $Enums.PaymentDateForFactories[] | ListEnumPaymentDateForFactoriesFieldRefInput<$PrismaModel>
@@ -61136,6 +61452,24 @@ export namespace Prisma {
     _max?: NestedEnumFactoryStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumLegalTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LegalType | EnumLegalTypeFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLegalTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.LegalType | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumLegalTypeNullableFilter<$PrismaModel>
+    _max?: NestedEnumLegalTypeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
   export type NestedEnumShipmentStateFilter<$PrismaModel = never> = {
     equals?: $Enums.ShipmentState | EnumShipmentStateFieldRefInput<$PrismaModel>
     in?: $Enums.ShipmentState[] | ListEnumShipmentStateFieldRefInput<$PrismaModel>
@@ -61151,19 +61485,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumShipmentStateFilter<$PrismaModel>
     _max?: NestedEnumShipmentStateFilter<$PrismaModel>
-  }
-
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
   export type NestedJsonFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -62412,6 +62733,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -62453,6 +62782,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -62705,6 +63042,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62746,6 +63091,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -66613,6 +66966,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -66654,6 +67015,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -66710,6 +67079,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -66751,6 +67128,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -66791,6 +67176,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -66832,6 +67225,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -66888,6 +67289,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -66929,6 +67338,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -67194,6 +67611,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -67235,6 +67660,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -67364,6 +67797,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -67405,6 +67846,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -67994,6 +68443,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -68035,6 +68492,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -68091,6 +68556,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -68132,6 +68605,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -68172,6 +68653,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -68213,6 +68702,14 @@ export namespace Prisma {
     contract_signed_at?: Date | string | null
     contract_number?: string | null
     contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
     terms_accepted_at?: Date | string | null
     terms_version?: string | null
     terms_accepted_ip?: string | null
@@ -68269,6 +68766,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
@@ -68310,6 +68815,14 @@ export namespace Prisma {
     contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     contract_number?: NullableStringFieldUpdateOperationsInput | string | null
     contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terms_version?: NullableStringFieldUpdateOperationsInput | string | null
     terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null

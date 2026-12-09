@@ -33,6 +33,8 @@ export interface ProductBrand {
   /** URL qismi: 12-kip-wear */
   slug: string;
   logo: string | null;
+  /** BRAND — rasmiy brend (MChJ / YATT), PERSON — jismoniy shaxs */
+  seller_type?: 'BRAND' | 'PERSON';
 }
 
 export interface Brand extends ProductBrand {

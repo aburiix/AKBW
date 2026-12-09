@@ -4,10 +4,12 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { finalPrice, formatPrice } from '@/lib/format';
 import { label, useStyles, type Palette } from '@/lib/theme';
 import type { Product } from '@/lib/types';
+import { useT } from '@/lib/i18n';
 
 /** Saytdagi mahsulot kartasi: 3:4 rasm, sale yorlig'i, kategoriya yorlig'i, nom, narx. */
 export function ProductCard({ product, width }: { product: Product; width: number }) {
   const s = useStyles(mk);
+  const t = useT();
   const price = finalPrice(product.price, product.discount);
   const cat = product.categories?.[0]?.name;
   return (
@@ -29,6 +31,7 @@ export function ProductCard({ product, width }: { product: Product; width: numbe
           {!!product.brand && (
             <Text style={s.brand} numberOfLines={1}>
               {product.brand.name}
+              {product.brand.seller_type === 'PERSON' ? ` · ${t('Jismoniy shaxs')}` : ' ✓'}
             </Text>
           )}
           <View style={s.row}>

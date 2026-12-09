@@ -44,6 +44,50 @@ const factorySelfRegisterValidator = Joi.object({
         .messages({ "string.pattern.base": "Telefon raqami noto'g'ri" }),
     address: Joi.string().trim().min(5).max(300),
     adress: Joi.string().trim().min(5).max(300), // eski forma nomi
+    // Huquqiy shakl: har biriga o'z maydonlari
+    legal_type: Joi.string().valid("MCHJ", "YATT", "JISMONIY").required()
+        .messages({ "any.only": "Faoliyat şaklini tanlang: MÇJ, YATT yoki jismoniy şaxs", "any.required": "Faoliyat şaklini tanlang: MÇJ, YATT yoki jismoniy şaxs" }),
+    // MChJ — korxona nomi; YATT / jismoniy shaxs — F.I.Sh.
+    legal_name: Joi.string().trim().min(3).max(200).required()
+        .messages({ "any.required": "Korxona nomi yoki F.I.Ş. ni yozing", "string.empty": "Korxona nomi yoki F.I.Ş. ni yozing", "string.min": "Korxona nomi yoki F.I.Ş. ni töliq yozing" }),
+    director_name: Joi.when("legal_type", {
+        is: "MCHJ",
+        then: Joi.string().trim().min(5).max(200).required()
+            .messages({ "any.required": "Direktor F.I.Ş. ni yozing", "string.empty": "Direktor F.I.Ş. ni yozing", "string.min": "Direktor F.I.Ş. ni töliq yozing" }),
+        otherwise: Joi.any().strip(),
+    }),
+    // Jismoniy shaxs — huquqiy hujjati yo'q, pasport bilan ro'yxatdan o'tadi
+    passport: Joi.when("legal_type", {
+        is: "JISMONIY",
+        then: Joi.string().trim().uppercase().replace(/\s+/g, "").pattern(/^[A-Z]{2}\d{7}$/).required()
+            .messages({ "string.pattern.base": "Pasport seriya va raqami: 2 ta harf va 7 ta raqam (masalan AA1234567)", "any.required": "Pasport seriya va raqamini yozing", "string.empty": "Pasport seriya va raqamini yozing" }),
+        otherwise: Joi.any().strip(),
+    }),
+    // Pasport ma'lumotlarini yig'ishga alohida rozilik — pasport maydoni yonida, majburiy
+    accept_passport: Joi.when("legal_type", {
+        is: "JISMONIY",
+        then: Joi.boolean().valid(true).required()
+            .messages({ "any.only": "Pasport ma'lumotlaringizni yiğiş va qayta işlaşga rozilik bering", "any.required": "Pasport ma'lumotlaringizni yiğiş va qayta işlaşga rozilik bering" }),
+        otherwise: Joi.any().strip(),
+    }),
+    // Jismoniy shaxs faqat «o'zini o'zi band qilgan» maqomi bilan sota oladi (2026 yildan marketpleys savdosi ro'yxatda)
+    self_employed: Joi.when("legal_type", {
+        is: "JISMONIY",
+        then: Joi.boolean().valid(true).required()
+            .messages({ "any.only": "Sotiş uçun Soliq ilovasida «özini özi band qilgan» sifatida röyxatdan öting va buni belgilang", "any.required": "Sotiş uçun Soliq ilovasida «özini özi band qilgan» sifatida röyxatdan öting va buni belgilang" }),
+        otherwise: Joi.any().strip(),
+    }),
+    // Shaxsga doir ma'lumotlarni qayta ishlashga alohida rozilik — majburiy
+    accept_pd: Joi.boolean().valid(true).required()
+        .messages({ "any.only": "Şaxsga doir ma'lumotlaringizni qayta işlaşga rozilik bering", "any.required": "Şaxsga doir ma'lumotlaringizni qayta işlaşga rozilik bering" }),
+    // MChJ — STIR (9 raqam); YATT — STIR (9) yoki JShShIR (14); jismoniy shaxs — JShShIR (14)
+    tax_id: Joi.when("legal_type", {
+        switch: [
+            { is: "MCHJ", then: Joi.string().trim().pattern(/^\d{9}$/).required().messages({ "string.pattern.base": "MÇJ STIR i 9 ta raqam bölsin", "any.required": "STIR ni yozing", "string.empty": "STIR ni yozing" }) },
+            { is: "YATT", then: Joi.string().trim().pattern(/^(\d{9}|\d{14})$/).required().messages({ "string.pattern.base": "YATT STIR i 9 yoki JŞŞIR 14 ta raqam bölsin", "any.required": "STIR ni yozing", "string.empty": "STIR ni yozing" }) },
+        ],
+        otherwise: Joi.string().trim().pattern(/^\d{14}$/).required().messages({ "string.pattern.base": "JŞŞIR 14 ta raqam bölsin", "any.required": "JŞŞIR ni yozing", "string.empty": "JŞŞIR ni yozing" }),
+    }),
     // oferta (hamkorlik shartlari) bilan tanishib rozi bo'lish — majburiy (aksept)
     accept_terms: Joi.boolean().valid(true).required()
         .messages({ "any.only": "Hamkorlik şartlari bilan tanişib, rozilik belgisini qöying", "any.required": "Hamkorlik şartlari bilan tanişib, rozilik belgisini qöying" }),

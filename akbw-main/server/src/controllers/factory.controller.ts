@@ -1,5 +1,8 @@
 import { issueCredentials, type IssuedCredentials } from "../services/factoryCredentials.service.js";
 import { prisma } from "../db/client.js";
+import { factoriesWorkbook } from "../services/factoryExport.service.js";
+import { maskPassport, decryptPii } from "../utils/pii.util.js";
+import logger from "../utils/loggers.js";
 import bcrypt from "bcryptjs";
 import { forgetFactoryStatus } from "../utils/factoryStatus.util.js";
 import jwt from "jsonwebtoken"
@@ -86,9 +89,11 @@ export const getAllFactories = async (req: Request, res: Response, next: NextFun
         const factories = await prisma.factories.findMany({
             // yangi arizalar (PENDING) ro'yxat boshida
             orderBy: [{ status: 'asc' }, { createdAt: 'desc' }],
-            omit: { password: true },
+            omit: { password: true, passport: false },
         });
-        res.status(200).json({ ok: true, data: factories });
+        // pasport ro'yxatda faqat niqoblangan (AA*****67); to'liq — Excel eksportda
+        const data = factories.map(({ passport, ...f }) => ({ ...f, passport_masked: maskPassport(decryptPii(passport)) }));
+        res.status(200).json({ ok: true, data });
     } catch (error) {
         next(error);
     }
@@ -260,3 +265,18 @@ export const setFactoryContract = async (req: Request, res: Response, next: Next
     }
 };
 
+
+/** Admin: barcha hamkorlar Excel fayl (doim joriy holat). Har bir yuklab olish logga yoziladi. */
+export const exportFactoriesExcel = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const buf = await factoriesWorkbook();
+        logger.info(`Hamkorlar Excel eksport qilindi (IP ${req.ip})`);
+        const stamp = new Date().toISOString().slice(0, 10);
+        res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        res.setHeader("Content-Disposition", `attachment; filename="akbw-hamkorlar-${stamp}.xlsx"`);
+        res.setHeader("Cache-Control", "no-store");
+        res.send(buf);
+    } catch (error) {
+        next(error);
+    }
+};

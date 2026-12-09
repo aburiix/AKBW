@@ -1021,6 +1021,10 @@
     "brand_page": "Brend sahifasi",
     "not_found": "Brend topilmadi",
     "back_to_brands": "Barça brendlar",
-    "no_rating": "Baholanmagan"
+    "no_rating": "Baholanmagan",
+    "seller_brand": "Rasmiy brend",
+    "seller_person": "Jismoniy şaxs",
+    "seller_brand_hint": "Davlat röyxatidan ötgan tadbirkor (MÇJ yoki YATT)",
+    "seller_person_hint": "Tadbirkor sifatida röyxatdan ötmagan şaxsiy sotuvçi"
   }
 }

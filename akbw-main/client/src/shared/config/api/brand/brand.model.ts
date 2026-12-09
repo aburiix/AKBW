@@ -5,6 +5,8 @@ export interface IProductBrand {
   /** URL: 12-kip-wear */
   slug: string;
   logo: string | null;
+  /** BRAND — rasmiy brend (MÇJ / YATT), PERSON — jismoniy şaxs */
+  seller_type?: 'BRAND' | 'PERSON';
 }
 
 export interface IBrand extends IProductBrand {

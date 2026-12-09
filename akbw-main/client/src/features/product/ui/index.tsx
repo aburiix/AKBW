@@ -350,6 +350,24 @@ export default function Product({ id, initialProduct }: ProductProps) {
                   <span className="block text-[15px] text-ivory line-clamp-1">
                     {product.brand.name}
                   </span>
+                  {/* Şaffoflik: mijoz kim sotayotganini köradi */}
+                  <span
+                    title={
+                      product.brand.seller_type === 'PERSON'
+                        ? tBrands('seller_person_hint')
+                        : tBrands('seller_brand_hint')
+                    }
+                    className={cn(
+                      'mt-1 inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full',
+                      product.brand.seller_type === 'PERSON'
+                        ? 'bg-amber-500/15 text-amber-300'
+                        : 'bg-emerald-500/15 text-emerald-300',
+                    )}
+                  >
+                    {product.brand.seller_type === 'PERSON'
+                      ? tBrands('seller_person')
+                      : '✓ ' + tBrands('seller_brand')}
+                  </span>
                 </span>
                 <span className="text-[12px] text-star whitespace-nowrap">
                   {tBrands('all_products')} →

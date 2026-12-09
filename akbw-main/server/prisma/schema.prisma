@@ -410,12 +410,36 @@ model Factories {
   contract_number       String?
   /// Brend kabinetdan «shartnoma yuboring» degan vaqt
   contract_requested_at DateTime?
+  /// Huquqiy shakl (ro'yxatda tanlanadi): MChJ / YATT / jismoniy shaxs. STIR yoki JShShIR — bank_inn da
+  legal_type    LegalType?
+  /// MChJ: korxonaning rasmiy nomi; YATT va jismoniy shaxs — F.I.Sh.
+  legal_name    String?
+  /// MChJ: direktor F.I.Sh. (shartnomani imzolaydi)
+  director_name String?
+  /// Jismoniy shaxs: pasport seriya va raqami — AES-256-GCM bilan SHIFRLANGAN (utils/pii.util.ts). Global omit: API ga chiqmaydi
+  passport      String?
+  /// Pasport xeshi — bir pasport bilan ikki marta ro'yxatdan o'tishni tekshirish uchun (shifrni ochmasdan)
+  passport_hash String?
+  /// Jismoniy shaxs «o'zini o'zi band qilgan» sifatida ro'yxatdan o'tganini tasdiqlagan (Soliq ilovasi)
+  self_employed Boolean @default(false)
+  /// Shaxsga doir ma'lumotlarni qayta ishlashga alohida rozilik vaqti («Shaxsga doir ma'lumotlar to'g'risida»gi qonun)
+  pd_consent_at DateTime?
+  /// Jismoniy shaxs: pasport ma'lumotlarini yig'ish va qayta ishlashga ALOHIDA rozilik vaqti (pasport maydoni yonidagi belgi)
+  passport_consent_at DateTime?
+
+  @@index([passport_hash])
   /// Ro'yxatda «Hamkorlik shartlari (oferta) bilan tanishdim va roziman» belgisi: vaqt, oferta tahriri, IP (aksept, FK 370)
   terms_accepted_at      DateTime?
   terms_version          String?
   terms_accepted_ip      String?
 
   @@index([status])
+}
+
+enum LegalType {
+  MCHJ
+  YATT
+  JISMONIY
 }
 
 enum FactoryStatus {

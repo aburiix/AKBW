@@ -148,6 +148,21 @@ export default function ProductScreen() {
               <Text style={{ color: c.text, fontSize: 15 }} numberOfLines={1}>
                 {p.brand.name}
               </Text>
+              {/* Shaffoflik: kim sotayotgani */}
+              <Text
+                style={{
+                  alignSelf: 'flex-start',
+                  fontSize: 10,
+                  fontWeight: '600',
+                  paddingHorizontal: 8,
+                  paddingVertical: 2,
+                  borderRadius: 999,
+                  overflow: 'hidden',
+                  color: p.brand.seller_type === 'PERSON' ? '#fcd34d' : '#6ee7b7',
+                  backgroundColor: p.brand.seller_type === 'PERSON' ? 'rgba(245,158,11,0.15)' : 'rgba(16,185,129,0.15)',
+                }}>
+                {p.brand.seller_type === 'PERSON' ? t('Jismoniy shaxs') : '✓ ' + t('Rasmiy brend')}
+              </Text>
             </View>
             <Text style={{ color: c.star, fontSize: 12 }}>{t('Hammasi') + ' →'}</Text>
           </Pressable>

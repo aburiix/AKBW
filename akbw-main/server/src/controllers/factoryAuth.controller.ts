@@ -5,6 +5,7 @@ import bcrypt from "bcryptjs";
 import { randomBytes } from "node:crypto";
 import { factoryStatusMessage, forgetFactoryStatus } from "../utils/factoryStatus.util.js";
 import { uniqueLogin } from "../services/factoryCredentials.service.js";
+import { encryptPii, passportHash } from "../utils/pii.util.js";
 
 /**
  * Brendning o'zi ro'yxatdan o'tishi (ochiq). Hisob PENDING holatida yaratiladi —
@@ -26,6 +27,13 @@ export const registerFactory = async (req: Request, res: Response, next: NextFun
         });
         if (dup) {
             return res.status(409).json({ ok: false, message: "Bu raqamdan ariza allaqaçon yuborilgan — admin körib çiqmoqda" });
+        }
+
+        // Bitta pasport — bitta hamkor (rad etilganlar hisobga olinmaydi)
+        const pHash = b.legal_type === "JISMONIY" && b.passport ? passportHash(String(b.passport)) : null;
+        if (pHash) {
+            const same = await prisma.factories.findFirst({ where: { passport_hash: pHash, status: { not: "REJECTED" } }, select: { id: true } });
+            if (same) return res.status(409).json({ ok: false, message: "Bu pasport bilan hamkor allaqaçon röyxatdan ötgan" });
         }
 
         // Login brend nomidan avtomatik; parol admin tasdiqlaganda yaratilib SMS bilan yuboriladi.
@@ -50,12 +58,22 @@ export const registerFactory = async (req: Request, res: Response, next: NextFun
                 bank_name: str(b.bank_name) || null,
                 bank_account: str(b.bank_account) || null,
                 bank_mfo: str(b.bank_mfo) || null,
-                bank_inn: str(b.bank_inn) || null,
+                // STIR / JShShIR — shartnoma (Didox) shu raqamga yuboriladi
+                bank_inn: str(b.tax_id) || str(b.bank_inn) || null,
+                legal_type: b.legal_type,
+                legal_name: str(b.legal_name) || null,
+                director_name: b.legal_type === "MCHJ" ? str(b.director_name) || null : null,
+                // pasport bazada shifrlangan holda
+                passport: pHash ? encryptPii(str(b.passport)) : null,
+                passport_hash: pHash,
+                self_employed: b.legal_type === "JISMONIY" && b.self_employed === true,
+                pd_consent_at: new Date(),
+                passport_consent_at: pHash && b.accept_passport === true ? new Date() : null,
             },
             select: { id: true, name: true, login: true, status: true },
         });
 
-        void notifyNewApplication(factory.id, name, phone);
+        void notifyNewApplication(factory.id, name, phone, `${LEGAL_LABEL[b.legal_type] ?? ""}: ${str(b.legal_name)}${b.legal_type === "MCHJ" ? `, direktor ${str(b.director_name)}` : ""}\nSTIR/JShShIR: ${str(b.tax_id)}`);
 
         return res.status(201).json({
             ok: true,
@@ -68,8 +86,10 @@ export const registerFactory = async (req: Request, res: Response, next: NextFun
     }
 };
 
+const LEGAL_LABEL: Record<string, string> = { MCHJ: "MChJ", YATT: "YaTT", JISMONIY: "Jismoniy shaxs" };
+
 /** Yangi ariza haqida adminga Telegram xabar (sozlanmagan bo'lsa jim o'tadi) */
-async function notifyNewApplication(id: number, name: string, phone: string) {
+async function notifyNewApplication(id: number, name: string, phone: string, legal = "") {
     const token = process.env.CONTACT_TELEGRAM_TOKEN;
     const chatId = process.env.CONTACT_TELEGRAM_ID;
     if (!token || !chatId) return;
@@ -79,7 +99,7 @@ async function notifyNewApplication(id: number, name: string, phone: string) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 chat_id: chatId,
-                text: `🆕 Yangi brend arizasi #${id}\nNomi: ${name}\nTelefon: ${phone}\n\nAdmin → Brendlar bo'limida tasdiqlang.`,
+                text: `🆕 Yangi brend arizasi #${id}\nNomi: ${name}\nTelefon: ${phone}\n${legal}\n\nAdmin → Brendlar bo'limida tasdiqlang.`,
             }),
             signal: AbortSignal.timeout(8000),
         });

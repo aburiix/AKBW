@@ -982,6 +982,10 @@
     "brand_page": "Brand page",
     "not_found": "Brand not found",
     "back_to_brands": "All brands",
-    "no_rating": "Not rated"
+    "no_rating": "Not rated",
+    "seller_brand": "Official brand",
+    "seller_person": "Private seller",
+    "seller_brand_hint": "Registered business (LLC or sole proprietor)",
+    "seller_person_hint": "Private individual, not a registered business"
   }
 }

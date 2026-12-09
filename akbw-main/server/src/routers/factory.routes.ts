@@ -1,6 +1,6 @@
 import { checkAdmins } from "../middleware/admin.middleware.js";
 import { Router } from "express";
-import { createFactory, getAllFactories, updateFactory, deleteFactory, setFactoryStatus, resendFactoryCredentials, setFactoryContract } from "../controllers/factory.controller.js";
+import { createFactory, getAllFactories, updateFactory, deleteFactory, setFactoryStatus, resendFactoryCredentials, setFactoryContract, exportFactoriesExcel } from "../controllers/factory.controller.js";
 import { validate } from "../middleware/validate.middleware.js";
 import { adminCreatePayout, adminDeletePayout, adminFactoryPayouts, adminPayoutSummary } from "../controllers/factoryPayout.controller.js";
 import { factoryCreateValidator, factoryUpdateValidator, factoryStatusValidator, factoryContractValidator } from "../validators/factory.validator.js";
@@ -9,6 +9,8 @@ const router = Router();
 
 router.post("/", checkAdmins, validate(factoryCreateValidator), createFactory);
 router.get("/", checkAdmins, getAllFactories);
+// Barcha hamkorlar va arizalar — Excel (pasport ochiq, faqat admin)
+router.get("/export.xlsx", checkAdmins, exportFactoriesExcel);
 // Brendlarga to'lov: AKBW qarzi (yetkazilgan sotuv − to'langan) va to'lovlar tarixi
 router.get("/payouts/summary", checkAdmins, adminPayoutSummary);
 router.delete("/payouts/:payoutId", checkAdmins, adminDeletePayout);

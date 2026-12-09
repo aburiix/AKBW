@@ -117,6 +117,11 @@ export default React.memo(function Product({ product }: ProductProps) {
             {product.brand && (
               <span className="block text-[11px] text-star/90 line-clamp-1 mt-0.5">
                 {product.brand.name}
+                {product.brand.seller_type === 'PERSON' ? (
+                  <span className="text-ivory/45"> · {t('seller_person')}</span>
+                ) : (
+                  <span title={t('seller_brand')}> ✓</span>
+                )}
               </span>
             )}
           </div>

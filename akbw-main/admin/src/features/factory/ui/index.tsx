@@ -1,8 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
+import { downloadFactoriesExcel } from '@/shared/config/api/factory/factory.requests';
 import {
   Plus,
+  FileSpreadsheet,
+  Loader2 as XlLoader,
   Search,
   MoreHorizontal,
   Pencil,
@@ -33,10 +36,26 @@ import {
   useResendCredentials,
   useSetFactoryContract,
 } from '../lib/hooks';
-import type { FactoryStatus, IFactory } from '@/shared/config/api/factory/factory.model';
+import type {
+  FactoryStatus,
+  IFactory,
+} from '@/shared/config/api/factory/factory.model';
 import Loading from '@/widgets/loading/ui';
 
-const STATUS_BADGE: Record<FactoryStatus, { label: string; className: string }> = {
+/** Faoliyat şakli belgisi */
+const LEGAL_BADGE: Record<
+  'MCHJ' | 'YATT' | 'JISMONIY',
+  { label: string; className: string }
+> = {
+  MCHJ: { label: 'MÇJ', className: 'bg-indigo-50 text-indigo-700' },
+  YATT: { label: 'YATT', className: 'bg-sky-50 text-sky-700' },
+  JISMONIY: { label: 'Jismoniy', className: 'bg-orange-50 text-orange-700' },
+};
+
+const STATUS_BADGE: Record<
+  FactoryStatus,
+  { label: string; className: string }
+> = {
   PENDING: { label: 'Ariza', className: 'bg-amber-50 text-amber-700' },
   ACTIVE: { label: 'Faol', className: 'bg-green-50 text-green-700' },
   REJECTED: { label: 'Rad etilgan', className: 'bg-gray-100 text-gray-500' },
@@ -53,6 +72,8 @@ export default function Factories() {
   const resendMutation = useResendCredentials();
   const contractMutation = useSetFactoryContract();
   const [tab, setTab] = useState<Tab>('all');
+
+  const [xlBusy, setXlBusy] = useState(false);
 
   const [open, setOpen] = useState(false);
   const [selectedFactory, setSelectedFactory] = useState<IFactory | null>(null);
@@ -71,15 +92,20 @@ export default function Factories() {
 
   const byTab = (f: IFactory) =>
     tab === 'all' ||
-    (tab === 'closed' ? f.status === 'REJECTED' || f.status === 'BLOCKED' : f.status === tab);
+    (tab === 'closed'
+      ? f.status === 'REJECTED' || f.status === 'BLOCKED'
+      : f.status === tab);
 
-  const filteredFactories = factories.filter(byTab).filter(f =>
-    f.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    f.phone.includes(searchQuery) ||
-    f.bts_region_code?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    f.bts_city_code?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    f.bts_branch_code?.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredFactories = factories
+    .filter(byTab)
+    .filter(
+      (f) =>
+        f.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        f.phone.includes(searchQuery) ||
+        f.bts_region_code?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        f.bts_city_code?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        f.bts_branch_code?.toLowerCase().includes(searchQuery.toLowerCase()),
+    );
 
   const handleEdit = (factory: IFactory) => {
     setSelectedFactory(factory);
@@ -91,7 +117,9 @@ export default function Factories() {
     let reason: string | undefined;
     if (status === 'REJECTED' || status === 'BLOCKED') {
       const answer = window.prompt(
-        status === 'REJECTED' ? 'Rad etish sababi (brendga ko‘rsatiladi):' : 'Bloklash sababi (brendga ko‘rsatiladi):',
+        status === 'REJECTED'
+          ? 'Rad etish sababi (brendga ko‘rsatiladi):'
+          : 'Bloklash sababi (brendga ko‘rsatiladi):',
         '',
       );
       if (answer === null) return; // bekor qilindi
@@ -103,7 +131,12 @@ export default function Factories() {
   /** Verifikatsiya: Didoxda imzolangan şartnomani belgilaş (raqami ixtiyoriy) */
   const markContract = (factory: IFactory) => {
     if (factory.contract_signed_at) {
-      if (!window.confirm(`«${factory.name}» şartnoma belgisini olib taşlaysizmi? Yangi mahsulotlari sotuvga çiqmay qoladi.`)) return;
+      if (
+        !window.confirm(
+          `«${factory.name}» şartnoma belgisini olib taşlaysizmi? Yangi mahsulotlari sotuvga çiqmay qoladi.`,
+        )
+      )
+        return;
       contractMutation.mutate({ id: factory.id, signed: false });
       return;
     }
@@ -112,11 +145,20 @@ export default function Factories() {
       '',
     );
     if (number === null) return;
-    contractMutation.mutate({ id: factory.id, signed: true, number: number.trim() });
+    contractMutation.mutate({
+      id: factory.id,
+      signed: true,
+      number: number.trim(),
+    });
   };
 
   const resendCredentials = (factory: IFactory) => {
-    if (!window.confirm(`«${factory.name}» uçun yangi parol yaratilib ${factory.phone} raqamiga SMS qilinadi. Eski parol işlamay qoladi. Davom etasizmi?`)) return;
+    if (
+      !window.confirm(
+        `«${factory.name}» uçun yangi parol yaratilib ${factory.phone} raqamiga SMS qilinadi. Eski parol işlamay qoladi. Davom etasizmi?`,
+      )
+    )
+      return;
     resendMutation.mutate(factory.id);
   };
 
@@ -142,16 +184,41 @@ export default function Factories() {
             Sotuvchi brendlar va ularning arizalari
           </p>
         </div>
-        <Button
-          onClick={() => {
-            setSelectedFactory(null);
-            setOpen(true);
-          }}
-          className="rounded-2xl bg-black text-white px-6 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 shadow-xl shadow-black/10 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-        >
-          <Plus size={18} />
-          Brend qo‘shish
-        </Button>
+        <div className="flex gap-2">
+          <Button
+            variant="outline"
+            disabled={xlBusy}
+            onClick={async () => {
+              setXlBusy(true);
+              try {
+                await downloadFactoriesExcel();
+              } catch {
+                alert('Excel yuklab bölmadi. Qayta urinib köring.');
+              } finally {
+                setXlBusy(false);
+              }
+            }}
+            title="Barça hamkorlar va arizalar (pasport töliq körinadi — faylni begonaga bermang)"
+            className="rounded-2xl px-5 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 cursor-pointer"
+          >
+            {xlBusy ? (
+              <XlLoader size={18} className="animate-spin" />
+            ) : (
+              <FileSpreadsheet size={18} />
+            )}
+            Excel
+          </Button>
+          <Button
+            onClick={() => {
+              setSelectedFactory(null);
+              setOpen(true);
+            }}
+            className="rounded-2xl bg-black text-white px-6 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 shadow-xl shadow-black/10 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <Plus size={18} />
+            Brend qo‘shish
+          </Button>
+        </div>
       </div>
 
       <AddFactoryModal
@@ -172,18 +239,22 @@ export default function Factories() {
       />
 
       <div className="flex flex-wrap gap-2">
-        {([
-          ['all', 'Hammasi'],
-          ['PENDING', `Arizalar${pendingCount ? ` (${pendingCount})` : ''}`],
-          ['ACTIVE', 'Faol'],
-          ['closed', 'Rad etilgan / bloklangan'],
-        ] as [Tab, string][]).map(([key, label]) => (
+        {(
+          [
+            ['all', 'Hammasi'],
+            ['PENDING', `Arizalar${pendingCount ? ` (${pendingCount})` : ''}`],
+            ['ACTIVE', 'Faol'],
+            ['closed', 'Rad etilgan / bloklangan'],
+          ] as [Tab, string][]
+        ).map(([key, label]) => (
           <button
             key={key}
             type="button"
             onClick={() => setTab(key)}
             className={`px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest transition-colors cursor-pointer ${
-              tab === key ? 'bg-black text-white' : 'bg-white border border-gray-100 text-gray-500 hover:bg-gray-50'
+              tab === key
+                ? 'bg-black text-white'
+                : 'bg-white border border-gray-100 text-gray-500 hover:bg-gray-50'
             } ${key === 'PENDING' && pendingCount && tab !== key ? 'text-amber-700 border-amber-200' : ''}`}
           >
             {label}
@@ -252,6 +323,41 @@ export default function Factories() {
                         <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
                           ID: #{factory.id} · {factory.login}
                         </p>
+                        {factory.legal_type && (
+                          <p
+                            className="mt-1 text-[11px] text-gray-600"
+                            title={
+                              factory.terms_accepted_at
+                                ? `Oferta roziligi: ${new Date(factory.terms_accepted_at).toLocaleString('ru-RU')}`
+                                : undefined
+                            }
+                          >
+                            <span
+                              className={`mr-1.5 text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded ${LEGAL_BADGE[factory.legal_type].className}`}
+                            >
+                              {LEGAL_BADGE[factory.legal_type].label}
+                            </span>
+                            {factory.legal_name}
+                            {factory.director_name &&
+                              ` · dir. ${factory.director_name}`}
+                            {factory.passport_masked &&
+                              ` · pasport ${factory.passport_masked}`}
+                            {factory.legal_type === 'JISMONIY' &&
+                              (factory.self_employed
+                                ? ' · özini özi band ✓'
+                                : ' · özini özi band ✗')}
+                            {factory.bank_inn && (
+                              <span className="text-gray-400">
+                                {' '}
+                                ·{' '}
+                                {factory.bank_inn.length === 14
+                                  ? 'JŞŞIR'
+                                  : 'STIR'}{' '}
+                                {factory.bank_inn}
+                              </span>
+                            )}
+                          </p>
+                        )}
                       </div>
                     </div>
                   </td>
@@ -296,10 +402,13 @@ export default function Factories() {
                   <td className="px-6 py-4">
                     {factory.bts_branch_code ? (
                       <span className="text-[10px] font-black uppercase tracking-widest px-2.5 py-1 bg-blue-50 text-blue-600 rounded-full">
-                        {factory.bts_region_code} - {factory.bts_city_code} - {factory.bts_branch_code}
+                        {factory.bts_region_code} - {factory.bts_city_code} -{' '}
+                        {factory.bts_branch_code}
                       </span>
                     ) : (
-                      <span className="text-[10px] font-bold text-amber-600">BTS filiali tanlanmagan</span>
+                      <span className="text-[10px] font-bold text-amber-600">
+                        BTS filiali tanlanmagan
+                      </span>
                     )}
                   </td>
                   <td className="px-6 py-4 text-sm font-bold text-gray-600">
@@ -330,7 +439,9 @@ export default function Factories() {
                           >
                             <CheckCircle2 size={16} />
                             <span className="text-xs font-bold uppercase tracking-wider">
-                              {factory.status === 'PENDING' ? 'Tasdiqlash' : 'Faollashtirish'}
+                              {factory.status === 'PENDING'
+                                ? 'Tasdiqlash'
+                                : 'Faollashtirish'}
                             </span>
                           </DropdownMenuItem>
                         )}
@@ -340,7 +451,9 @@ export default function Factories() {
                             className="rounded-xl gap-3 px-3 py-2 cursor-pointer"
                           >
                             <XCircle size={16} className="text-gray-400" />
-                            <span className="text-xs font-bold uppercase tracking-wider">Rad etish</span>
+                            <span className="text-xs font-bold uppercase tracking-wider">
+                              Rad etish
+                            </span>
                           </DropdownMenuItem>
                         )}
                         {factory.status === 'ACTIVE' && (
@@ -350,7 +463,9 @@ export default function Factories() {
                           >
                             <FileSignature size={16} />
                             <span className="text-xs font-bold uppercase tracking-wider">
-                              {factory.contract_signed_at ? 'Şartnomani bekor qiliş' : 'Şartnoma imzolandi'}
+                              {factory.contract_signed_at
+                                ? 'Şartnomani bekor qiliş'
+                                : 'Şartnoma imzolandi'}
                             </span>
                           </DropdownMenuItem>
                         )}
@@ -359,8 +474,13 @@ export default function Factories() {
                             onClick={() => resendCredentials(factory)}
                             className="rounded-xl gap-3 px-3 py-2 cursor-pointer"
                           >
-                            <MessageSquare size={16} className="text-gray-400" />
-                            <span className="text-xs font-bold uppercase tracking-wider">Login-parolni SMS qiliş</span>
+                            <MessageSquare
+                              size={16}
+                              className="text-gray-400"
+                            />
+                            <span className="text-xs font-bold uppercase tracking-wider">
+                              Login-parolni SMS qiliş
+                            </span>
                           </DropdownMenuItem>
                         )}
                         {factory.status === 'ACTIVE' && (
@@ -369,7 +489,9 @@ export default function Factories() {
                             className="rounded-xl gap-3 px-3 py-2 text-red-500 cursor-pointer"
                           >
                             <Ban size={16} />
-                            <span className="text-xs font-bold uppercase tracking-wider">Bloklash</span>
+                            <span className="text-xs font-bold uppercase tracking-wider">
+                              Bloklash
+                            </span>
                           </DropdownMenuItem>
                         )}
                         <DropdownMenuItem

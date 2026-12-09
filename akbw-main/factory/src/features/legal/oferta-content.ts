@@ -1,9 +1,9 @@
 /* eslint-disable max-len -- oferta matni (HTML) uzun qatorlar bilan */
 // AKBW hamkorlik şartlari (komissiya şartnomasi — ommaviy oferta). Manba: AKBW MESSAGE/akbw-hujjatlar/index.html (#hamkorlik).
 // Matn özgarsa — şu faylni qayta yarating va OFERTA_VERSION ni yangilang (röyxatdagi rozilik şu tahrirga yoziladi).
-export const OFERTA_VERSION = '1.0 (2026-12-09)';
+export const OFERTA_VERSION = '1.1 (2026-12-09)';
 
-export const OFERTA_HTML = `<div class="dhero"><h2 class="serif">Hamkorlik şartlari</h2><p>Komissiya (vositaçilik) şartnomasi — ommaviy oferta. AKBW platformasida tovar sotuvçi brendlar va işlab çiqaruvçilar uçun</p><span class="lbl">1.0-tahrir · Toşkent ş. · 2026 yil 9-dekabr</span></div>
+export const OFERTA_HTML = `<div class="dhero"><h2 class="serif">Hamkorlik şartlari</h2><p>Komissiya (vositaçilik) şartnomasi — ommaviy oferta. AKBW platformasida tovar sotuvçi brendlar va işlab çiqaruvçilar uçun</p><span class="lbl">1.1-tahrir · Toşkent ş. · 2026 yil 9-dekabr</span></div>
 <div class="narrow">
 <div class="intro">Uşbu hujjat Özbekiston Respublikasi Fuqarolik kodeksining 367 va 369-moddalariga muvofiq ommaviy oferta hisoblanadi. Hamkor 3-bölimda körsatilgan harakatlarni bajarib ofertani aksept qiladi (FK 370-modda) va uşbu şartlar asosida AKBW bilan komissiya şartnomasini (FK 832-modda) tuzgan hisoblanadi.
 <ul><li>AKBW tovarni öz nomidan, lekin Hamkor hisobidan sotadi; buning uçun komissiya haqi oladi.</li><li>Tovar sotilgunça Hamkor mulki bölib qoladi, sifat va kafolat uçun Hamkor javob beradi.</li><li>Sotuvdan tuşgan pul komissiya ayirilgan holda hisobot asosida Hamkorga ötkaziladi.</li></ul></div>
@@ -13,7 +13,7 @@ export const OFERTA_HTML = `<div class="dhero"><h2 class="serif">Hamkorlik şart
 <p>Şartnoma quyidagi hujjatlar asosida tuzilgan: Özbekiston Respublikasi Fuqarolik kodeksi (oferta va aksept, komissiya şartnomasi), «Elektron tijorat töğrisida»gi, «Iste'molçilarning huquqlarini himoya qiliş töğrisida»gi, «Şaxsga doir ma'lumotlar töğrisida»gi, «Elektron hujjat aylanişi töğrisida»gi qonunlar va Soliq kodeksi.</p>
 <ul class="dot">
 <li><b>Komissioner (AKBW)</b> — akbw.uz platformasi operatori: YATT Akbarov Abdulloh Akram öğli, STIR 51102076950099; yuridik manzil: Farğona viloyati, Uçköprik tumani; ofis: Toşkent ş., Şayxontoxur tumani.</li>
-<li><b>Komitent (Hamkor)</b> — tovarlarini Platforma orqali sotiş uçun ofertani aksept qilgan yuridik şaxs yoki yakka tartibdagi tadbirkor.</li>
+<li><b>Komitent (Hamkor)</b> — tovarlarini Platforma orqali sotiş uçun ofertani aksept qilgan yuridik şaxs (MÇJ va boşqalar), yakka tartibdagi tadbirkor (YATT) yoki jismoniy şaxs. Faoliyat şakli röyxatdan ötişda tanlanadi.</li>
 <li><b>Platforma</b> — akbw.uz sayti, AKBW mobil ilovasi va Telegram botlari.</li>
 <li><b>HST</b> — Hamkorning şaxsiy kabineti (hamkor.akbw.uz) va unga ulangan Telegram bot.</li>
 <li><b>Xaridor</b> — Platforma orqali tovar buyurtma qilgan jismoniy yoki yuridik şaxs.</li>
@@ -36,7 +36,8 @@ export const OFERTA_HTML = `<div class="dhero"><h2 class="serif">Hamkorlik şart
 <div class="warn"><span>Şartnoma Didox'da imzolanmagunça Hamkor tovarlari sotuvga çiqarilmaydi.</span></div></div></section>
 
 <section class="card"><div class="cb"><h3 class="serif">4. Hamkorga qöyiladigan talablar</h3><ul class="dot">
-<li>Özbekiston Respublikasida davlat röyxatidan ötgan yuridik şaxs yoki yakka tartibdagi tadbirkor ekanligi, amaldagi STIR va bank hisob raqami.</li>
+<li>Yuridik şaxs va YATT uçun: Özbekiston Respublikasida davlat röyxatidan ötgan bölişi, amaldagi STIR va bank hisob raqami; MÇJ uçun — şartnomani imzolovçi direktor.</li>
+<li>Jismoniy şaxs uçun (huquqiy hujjati yöq bölgani sabab pasport bilan röyxatdan ötadi): Soliq ilovasida «özini özi band qilgan» sifatida röyxatdan ötgan bölişi (usiz tovar sotiş taqiqlanadi), Özbekiston Respublikasi fuqarosi yoki rezidenti bölişi, pasport seriya va raqami, JŞŞIR, öz nomidagi bank kartasi yoki hisob raqami va elektron raqamli imzo (ERI). Pasport ma'lumotlari faqat Hamkorni identifikatsiya qiliş va şartnoma tuziş uçun işlatiladi, xaridorlarga oşkor qilinmaydi. Xaridorlar şaffoflik uçun Platformada jismoniy şaxs mahsulotlarini «Jismoniy şaxs» belgisi orqali, rasmiy brendlarnikini esa «Rasmiy brend» belgisi orqali ajrata oladi. Jismoniy şaxs soliq majburiyatlarini qonunçilikka muvofiq mustaqil bajaradi; zarur hollarda AKBW soliq agenti sifatida qonunda nazarda tutilgan soliqni uşlab qolişi mumkin.</li>
 <li>Faoliyatini Soliq kodeksiga muvofiq yuritiş va soliqlarni mustaqil tölaş.</li>
 <li>Arizada va HST profilida töğri ma'lumot körsatiş, özgarişlar haqida 3 iş kuni içida xabar beriş.</li>
 <li>BTS filialidan buyurtmalarni jönatiş imkoniyati.</li></ul></div></section>
@@ -132,7 +133,16 @@ export const OFERTA_HTML = `<div class="dhero"><h2 class="serif">Hamkorlik şart
 <li>Har bir tomon 30 kalendar kun oldin yozma (HST yoki Didox orqali) xabar berib şartnomani bir tomonlama bekor qilişi mumkin.</li>
 <li>Bekor qilişdan oldin qabul qilingan buyurtmalar bajariladi, yakuniy Hisobot tuziladi va balans 10 iş kuni içida töliq hisob-kitob qilinadi.</li></ul></div></section>
 
-<section class="card"><div class="cb"><h3 class="serif">17. Yakuniy qoidalar va ilovalar</h3><ul class="dot">
+<section class="card" id="h-pd"><div class="cb"><h3 class="serif">17. Şaxsga doir ma'lumotlar (Hamkorlar uçun maxfiylik siyosati)</h3><ul class="dot">
+<li><b>Operator:</b> AKBW (YATT Akbarov Abdulloh Akram öğli). Ma'lumotlar «Şaxsga doir ma'lumotlar töğrisida»gi Qonunga muvofiq qayta işlanadi.</li>
+<li><b>Qanday ma'lumotlar:</b> F.I.Ş., telefon, manzil, faoliyat şakli, STIR yoki JŞŞIR, MÇJ direktori, jismoniy şaxsning pasport seriya va raqami, bank rekvizitlari, BTS filiali, rozilik berilgan vaqt va IP manzil.</li>
+<li><b>Maqsad:</b> arizani körib çiqiş, Hamkorni identifikatsiya qiliş, şartnoma tuziş (Didox), hisob-kitob va soliq hisoboti. Boşqa maqsadda işlatilmaydi va sotilmaydi.</li>
+<li><b>Saqlaş:</b> ma'lumotlar Özbekiston Respublikasi hududidagi serverda saqlanadi. Pasport ma'lumotlari şifrlangan (AES-256) holda saqlanadi va faqat AKBW ning vakolatli xodimiga körinadi.</li>
+<li><b>Kimga beriladi:</b> faqat qonunda nazarda tutilgan hollarda — soliq va boşqa davlat organlariga, şuningdek şartnoma uçun Didox va yetkaziş uçun BTS ga (faqat zarur qismi). Xaridorlarga faqat brend nomi va faoliyat şakli («Rasmiy brend» yoki «Jismoniy şaxs») körinadi.</li>
+<li><b>Muddat:</b> hamkorlik davomida va undan keyin buxgalteriya hujjatlari uçun qonunda belgilangan muddatgaça; rad etilgan ariza ma'lumotlari 1 yil içida öçiriladi.</li>
+<li><b>Huquqlaringiz:</b> öz ma'lumotlaringiz haqida ma'lumot oliş, tuzatiş, rozilikni qaytarib oliş va öçirişni talab qiliş (faol şartnoma va qonuniy saqlaş muddati bundan mustasno). Murojaat: akbw.uz@gmail.com yoki HST orqali.</li></ul></div></section>
+
+<section class="card"><div class="cb"><h3 class="serif">18. Yakuniy qoidalar va ilovalar</h3><ul class="dot">
 <li>HST, Didox va tomonlarning röyxatdagi elektron poçtasi orqali yuborilgan xabarlar rasmiy yozma xabar hisoblanadi.</li>
 <li>Şartnomaning biror bandi haqiqiy emas deb topilsa, qolgan bandlari amal qilişda davom etadi.</li>
 <li>Şartnomaning ajralmas qismlari: <b>1-ilova</b> — Tariflar (komissiya stavkasi, hisobot davri); <b>2-ilova</b> — Hamkor rekvizitlari. Ikkala ilova Didox orqali imzolanadi.</li></ul>

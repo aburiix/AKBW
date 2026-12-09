@@ -401,6 +401,14 @@ exports.Prisma.FactoriesScalarFieldEnum = {
   contract_signed_at: 'contract_signed_at',
   contract_number: 'contract_number',
   contract_requested_at: 'contract_requested_at',
+  legal_type: 'legal_type',
+  legal_name: 'legal_name',
+  director_name: 'director_name',
+  passport: 'passport',
+  passport_hash: 'passport_hash',
+  self_employed: 'self_employed',
+  pd_consent_at: 'pd_consent_at',
+  passport_consent_at: 'passport_consent_at',
   terms_accepted_at: 'terms_accepted_at',
   terms_version: 'terms_version',
   terms_accepted_ip: 'terms_accepted_ip'
@@ -600,6 +608,12 @@ exports.FactoryStatus = exports.$Enums.FactoryStatus = {
   ACTIVE: 'ACTIVE',
   REJECTED: 'REJECTED',
   BLOCKED: 'BLOCKED'
+};
+
+exports.LegalType = exports.$Enums.LegalType = {
+  MCHJ: 'MCHJ',
+  YATT: 'YATT',
+  JISMONIY: 'JISMONIY'
 };
 
 exports.ShipmentState = exports.$Enums.ShipmentState = {

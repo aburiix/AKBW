@@ -14,6 +14,21 @@ export const createFactoryRequest = async (
   return (await httpClient.post(ENDP_FACTORY, factory)).data;
 };
 
+/** Barcha hamkorlar — Excel (server har safar bazadan yangidan tuzadi) */
+export const downloadFactoriesExcel = async (): Promise<void> => {
+  const res = await httpClient.get(`${ENDP_FACTORY}/export.xlsx`, {
+    responseType: 'blob',
+  });
+  const url = URL.createObjectURL(res.data as Blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `akbw-hamkorlar-${new Date().toISOString().slice(0, 10)}.xlsx`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+};
+
 export const getFactoriesRequest = async (): Promise<IFactoryListResponse> => {
   return (await httpClient.get(ENDP_FACTORY)).data;
 };

@@ -5,7 +5,7 @@
  */
 
 /** Prisma select: mahsulot bilan birga olinadigan brend maydonlari */
-export const BRAND_SELECT = { id: true, name: true, logo: true, status: true } as const;
+export const BRAND_SELECT = { id: true, name: true, logo: true, status: true, legal_type: true } as const;
 
 const TRANSLIT: Record<string, string> = {
     "ö": "o", "ğ": "g", "ş": "sh", "ç": "ch", "ı": "i", "ü": "u",
@@ -33,12 +33,16 @@ export const brandIdFromParam = (param: string): number | null => {
     return m ? Number(m[1]) : null;
 };
 
-export type PublicBrand = { id: number; name: string; slug: string; logo: string | null };
+/** Mijozga ochiq: BRAND — rasmiy (MChJ / YATT), PERSON — jismoniy shaxs */
+export type SellerType = "BRAND" | "PERSON";
+export type PublicBrand = { id: number; name: string; slug: string; logo: string | null; seller_type: SellerType };
+
+export const sellerTypeOf = (legal_type?: string | null): SellerType => (legal_type === "JISMONIY" ? "PERSON" : "BRAND");
 
 /** Mahsulot javobiga qo'shiladigan brend (faqat faol bo'lsa) */
 export function publicBrand(
-    f: { id: number; name: string; logo: string | null; status: string } | null | undefined,
+    f: { id: number; name: string; logo: string | null; status: string; legal_type?: string | null } | null | undefined,
 ): PublicBrand | null {
     if (!f || f.status !== "ACTIVE") return null;
-    return { id: f.id, name: f.name, slug: brandPath(f), logo: f.logo };
+    return { id: f.id, name: f.name, slug: brandPath(f), logo: f.logo, seller_type: sellerTypeOf(f.legal_type) };
 }

@@ -58,6 +58,8 @@ const D: Dict = {
   "Hozircha sotuvda mahsulot yo'q": { ru: 'Пока нет товаров в продаже', en: 'No products on sale yet' },
   "Ko'proq ko'rish": { ru: 'Показать ещё', en: 'Show more' },
   'Brend sahifasi': { ru: 'Страница бренда', en: 'Brand page' },
+  'Rasmiy brend': { ru: 'Официальный бренд', en: 'Official brand' },
+  'Jismoniy shaxs': { ru: 'Частное лицо', en: 'Private seller' },
 
   // menyu va sarlavhalar
   ASOSIY: { ru: 'ГЛАВНАЯ', en: 'HOME' },
