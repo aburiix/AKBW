@@ -1,3 +1,4 @@
+import { syncFactoryToSheet } from "../services/sheetsSync.service.js";
 import type { NextFunction, Request, Response } from "express";
 import { prisma } from "../db/client.js";
 import jwt from "jsonwebtoken";
@@ -75,6 +76,7 @@ export const registerFactory = async (req: Request, res: Response, next: NextFun
 
         void notifyNewApplication(factory.id, name, phone, `${LEGAL_LABEL[b.legal_type] ?? ""}: ${str(b.legal_name)}${b.legal_type === "MCHJ" ? `, direktor ${str(b.director_name)}` : ""}\nSTIR/JShShIR: ${str(b.tax_id)}`);
 
+        syncFactoryToSheet(factory.id);
         return res.status(201).json({
             ok: true,
             status: factory.status,
@@ -391,6 +393,7 @@ export const requestContract = async (req: Request, res: Response, next: NextFun
         }
         const updated = await prisma.factories.update({ where: { id }, data: { contract_requested_at: new Date() } });
         void notifyAdmin(`📝 Brend şartnoma söramoqda #${id} (${f.name})\nSTIR: ${f.bank_inn}\nTelefon: ${f.phone}\n\nDidox orqali komissiya şartnomasini yuboring, imzolangaç Admin → Brendlar → «Şartnoma imzolandi».`);
+        syncFactoryToSheet(id);
         return res.json({ ok: true, message: "Sörov yuborildi. AKBW Didox orqali şartnoma yuboradi — ERI kalitingiz bilan imzolang.", verification: verificationOf(updated) });
     } catch (error) {
         next(error);

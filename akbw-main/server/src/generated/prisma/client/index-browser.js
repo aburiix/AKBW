@@ -568,6 +568,12 @@ exports.Prisma.OwnerAuditScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.AppSettingScalarFieldEnum = {
+  key: 'key',
+  value: 'value',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -691,7 +697,8 @@ exports.Prisma.ModelName = {
   FactoryPayouts: 'FactoryPayouts',
   FactoryCommissionRates: 'FactoryCommissionRates',
   OwnerPasskey: 'OwnerPasskey',
-  OwnerAudit: 'OwnerAudit'
+  OwnerAudit: 'OwnerAudit',
+  AppSetting: 'AppSetting'
 };
 
 /**

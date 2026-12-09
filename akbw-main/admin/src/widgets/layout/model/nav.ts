@@ -106,7 +106,7 @@ export const NAV_GROUPS: NavGroup[] = [
     title: 'Ishlab chiqarish',
     items: [
       {
-        name: 'Zavodlar',
+        name: 'Brendlar',
         icon: Building2,
         href: '/factory',
         keywords: 'factory',

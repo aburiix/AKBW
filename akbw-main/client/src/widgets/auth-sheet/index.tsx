@@ -3,7 +3,7 @@
 import React, { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocale, useTranslations } from 'next-intl';
-import { X } from 'lucide-react';
+import { X, Fingerprint } from 'lucide-react';
 import { sendSms, verifySms } from '@/shared/config/api/sms/sms.request';
 import { login, register } from '@/shared/config/api/auth/auth.request';
 import { ownerLoginSite } from '@/shared/config/api/owner/owner.request';
@@ -438,8 +438,9 @@ function AuthForm({
                     );
                 }
               }}
-              className="text-[12px] text-ivory/35 hover:text-ivory/70 underline-offset-4 hover:underline self-center"
+              className="mt-1 h-11 rounded-full border border-line-2 flex items-center justify-center gap-2 text-[13px] text-ivory/80 hover:text-ivory hover:bg-surface-2 transition-colors"
             >
+              <Fingerprint size={16} />
               AKBW egasi · Touch ID
             </button>
           )}

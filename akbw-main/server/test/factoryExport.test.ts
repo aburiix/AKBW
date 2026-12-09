@@ -5,7 +5,7 @@ import ExcelJS from "exceljs";
 process.env.JWT_SECRET ||= "test-secret-for-pii";
 process.env.DATABASE_URL ||= "postgresql://x:x@127.0.0.1:1/x";
 const { encryptPii } = await import("../src/utils/pii.util.ts");
-const { buildFactoriesWorkbook } = await import("../src/services/factoryExport.service.ts");
+const { buildFactoriesWorkbook, sheetPayload } = await import("../src/services/factoryExport.service.ts");
 
 const base = {
     id: 1, name: "Zarina Style", status: "PENDING", createdAt: new Date("2026-12-09T10:00:00Z"), updatedAt: new Date(),
@@ -34,4 +34,15 @@ test("Excel: sarlavha, pasport ochilgan, raqamlar matn sifatida", async () => {
     assert.equal(byHeader("Hisob raqami"), "00012345678901234567");
     assert.equal(byHeader("O'zini o'zi band"), "Ha");
     assert.equal(byHeader("Mahsulotlar"), 3);
+});
+
+test("Google Sheets: pasport niqoblangan, sana matn (Toshkent), Excel bilan bir xil ustunlar", () => {
+    const p = sheetPayload([base as never]);
+    const col = (h: string) => p.rows[0]![p.headers.indexOf(h)];
+    assert.equal(p.headers[0], "ID");
+    assert.equal(p.rows[0]!.length, p.headers.length);
+    assert.equal(col("Pasport (jismoniy shaxs)"), "AA*****67");
+    assert.ok(!JSON.stringify(p).includes("AA1234567"));
+    assert.equal(col("Ariza sanasi"), "09.12.2026 15:00");
+    assert.equal(col("STIR / JShShIR"), "12345678901234");
 });

@@ -11,6 +11,9 @@ import {
     ownerRegisterOptions,
     ownerRegisterVerify,
     ownerSetupAuth,
+    ownerSheetsGet,
+    ownerSheetsSet,
+    ownerSheetsSync,
     ownerSetupVerify,
 } from "../controllers/owner.controller.js";
 
@@ -26,6 +29,9 @@ router.post("/setup/options", loginLimiterByIp, ownerSetupAuth, ownerRegisterOpt
 router.post("/setup/verify", loginLimiterByIp, ownerSetupAuth, ownerSetupVerify);
 router.delete("/passkeys/:id", checkAdmins, ownerDeletePasskey);
 router.get("/audit", checkAdmins, ownerAuditList);
+router.get("/sheets", checkAdmins, ownerSheetsGet);
+router.put("/sheets", checkAdmins, ownerSheetsSet);
+router.post("/sheets/sync", checkAdmins, ownerSheetsSync);
 
 // kirish — ochiq, lekin urinishlar cheklangan
 router.post("/login/options", loginLimiterByIp, ownerLoginOptions);

@@ -63,3 +63,15 @@ export const ownerAuditRequest = async (): Promise<OwnerAuditItem[]> =>
 /** Brauzer passkey ni qo'llaydimi */
 export const passkeySupported = () =>
   typeof window !== 'undefined' && !!window.PublicKeyCredential;
+
+/** Google Sheets ulanishi (faqat ega) */
+export const ownerSheetsStatus = async (): Promise<{
+  connected: boolean;
+  hint: string | null;
+}> => (await httpClient.get(`${ENDP}/sheets`)).data;
+export const ownerSheetsSave = async (url: string) =>
+  (await httpClient.put(`${ENDP}/sheets`, { url })).data as {
+    message: string;
+  };
+export const ownerSheetsSync = async () =>
+  (await httpClient.post(`${ENDP}/sheets/sync`)).data as { message: string };

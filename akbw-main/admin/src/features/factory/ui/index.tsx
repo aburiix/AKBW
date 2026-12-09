@@ -28,6 +28,7 @@ import {
   DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu';
 import AddFactoryModal from './add-factory-modal';
+import SheetsCard from './SheetsCard';
 import DeleteConfirmModal from './delete-confirm-modal';
 import {
   useFactories,
@@ -220,6 +221,8 @@ export default function Factories() {
           </Button>
         </div>
       </div>
+
+      <SheetsCard />
 
       <AddFactoryModal
         isOpen={open}

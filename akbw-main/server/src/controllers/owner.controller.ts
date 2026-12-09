@@ -9,6 +9,7 @@ import {
     type AuthenticatorTransportFuture,
 } from "@simplewebauthn/server";
 import { prisma } from "../db/client.js";
+import { getSheetsUrl, isSheetsUrl, setSheetsUrl, syncAllToSheet } from "../services/sheetsSync.service.js";
 import { RP_NAME, isSetupUsed, isTarget, markSetupUsed, origins, phoneKey, putChallenge, rpId, takeChallenge } from "../utils/owner.util.js";
 
 const secret = () => {
@@ -262,4 +263,60 @@ export const ownerSetupVerify = async (req: Request, res: Response, next: NextFu
         return json(body);
     };
     return ownerRegisterVerify(req, res, next);
+};
+
+/* ---------------- Google Sheets (faqat ega) ---------------- */
+const ownerOnly = (req: Request, res: Response) => {
+    const admin = (req as any).admin;
+    if (!admin?.is_owner) {
+        res.status(403).json({ ok: false, message: "Faqat loyiha egasi uçun" });
+        return null;
+    }
+    return admin as { id: number };
+};
+
+/** Holat: ulanganmi (havolaning özi qaytarilmaydi — u kalit kabi) */
+export const ownerSheetsGet = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        if (!ownerOnly(req, res)) return;
+        const url = await getSheetsUrl();
+        return res.json({ ok: true, connected: !!url, hint: url ? `…${url.slice(-10)}` : null });
+    } catch (e) {
+        next(e);
+    }
+};
+
+/** Havolani saqlash: avval jadvalga hamma qatorlarni yuborib tekshiradi; bo'sh qiymat — uzish */
+export const ownerSheetsSet = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const admin = ownerOnly(req, res);
+        if (!admin) return;
+        const url = String(req.body?.url ?? "").trim();
+        if (!url) {
+            await setSheetsUrl(null);
+            await audit(admin.id, "sheets_disconnected", "", req);
+            return res.json({ ok: true, message: "Google Sheets uzildi" });
+        }
+        if (!isSheetsUrl(url))
+            return res.status(400).json({ ok: false, message: "Havola https://script.google.com/macros/s/…/exec körinişida bölişi kerak (Deploy → Web app)" });
+        const r = await syncAllToSheet(url);
+        if (!r.ok) return res.status(400).json({ ok: false, message: `Jadvalga yozib bölmadi: ${r.error}` });
+        await setSheetsUrl(url);
+        await audit(admin.id, "sheets_connected", "", req);
+        return res.json({ ok: true, message: `Ulandi — jadvalga ${r.count ?? 0} ta qator yozildi` });
+    } catch (e) {
+        next(e);
+    }
+};
+
+/** Hammasini qayta yuborish */
+export const ownerSheetsSync = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        if (!ownerOnly(req, res)) return;
+        const r = await syncAllToSheet();
+        if (!r.ok) return res.status(400).json({ ok: false, message: r.error });
+        return res.json({ ok: true, message: `Yangilandi — ${r.count ?? 0} ta qator` });
+    } catch (e) {
+        next(e);
+    }
 };

@@ -711,3 +711,10 @@ model OwnerAudit {
 
   @@index([admin_id, createdAt])
 }
+
+/// Oddiy kalit-qiymat sozlamalar (masalan, Google Sheets web app havolasi)
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @default(now()) @updatedAt
+}

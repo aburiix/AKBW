@@ -1,3 +1,4 @@
+import { syncFactoryToSheet } from "../services/sheetsSync.service.js";
 import { issueCredentials, type IssuedCredentials } from "../services/factoryCredentials.service.js";
 import { prisma } from "../db/client.js";
 import { factoriesWorkbook } from "../services/factoryExport.service.js";
@@ -69,6 +70,7 @@ export const createFactory = async (req: Request, res: Response, next: NextFunct
         const token = jwt.sign({ id: factory.id, role: "factory" }, jwtSecret, { expiresIn: "30d" });
 
 
+        syncFactoryToSheet(factory.id);
         return res.status(201).json({
             token,
             message: "Zavod muvaffaqiyatli ro‘yxatdan o‘tdi",
@@ -128,6 +130,7 @@ export const setFactoryStatus = async (req: Request, res: Response, next: NextFu
             factory = (await prisma.factories.findUnique({ where: { id }, omit: { password: true } })) ?? factory;
         }
 
+        syncFactoryToSheet(id);
         res.status(200).json({ ok: true, factory, credentials });
     } catch (error) {
         next(error);
@@ -207,6 +210,7 @@ export const updateFactory = async (req: Request, res: Response, next: NextFunct
             return tx.factories.update({ where: { id: factoryId }, data });
         });
 
+        syncFactoryToSheet(factory.id);
         res.status(200).json({ ok: true, factory });
     } catch (error) {
         next(error);
@@ -235,6 +239,7 @@ export const resendFactoryCredentials = async (req: Request, res: Response, next
         if (!f) return res.status(404).json({ ok: false, message: "Brend topilmadi" });
         if (f.status !== "ACTIVE") return res.status(409).json({ ok: false, message: "Avval arizani tasdiqlang" });
         const credentials = await issueCredentials(id);
+        syncFactoryToSheet(id);
         res.json({ ok: true, credentials });
     } catch (error) {
         next(error);
@@ -259,6 +264,7 @@ export const setFactoryContract = async (req: Request, res: Response, next: Next
                 : { contract_signed_at: null, contract_number: null },
             omit: { password: true },
         });
+        syncFactoryToSheet(id);
         res.json({ ok: true, factory });
     } catch (error) {
         next(error);
