@@ -40,3 +40,15 @@ export function takeChallenge(id: unknown): { challenge: string; adminId: number
 
 /** Telefonlarni solishtirish uchun: oxirgi 9 raqam */
 export const phoneKey = (p: unknown) => String(p ?? "").replace(/\D/g, "").slice(-9);
+
+/**
+ * Parolsiz birinchi ulash: serverda (docker exec) 15 daqiqalik JWT { role: "owner-setup", id, jti } yaratiladi
+ * va to'g'ridan-to'g'ri egasining brauzerida ochiladi. Bir marta ishlatiladi (jti xotirada belgilanadi).
+ */
+const usedSetup = new Map<string, number>();
+export function markSetupUsed(jti: string, exp: number) {
+    const now = Date.now();
+    for (const [k, v] of usedSetup) if (v < now) usedSetup.delete(k);
+    usedSetup.set(jti, exp);
+}
+export const isSetupUsed = (jti: string) => usedSetup.has(jti);

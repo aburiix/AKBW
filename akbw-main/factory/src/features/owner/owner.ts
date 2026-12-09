@@ -14,9 +14,10 @@ export interface OwnerBrand {
 
 /** Touch ID → ega tokeni (sessiya davomida) va faol brendlar röyxati */
 export async function ownerTouchId(): Promise<OwnerBrand[]> {
-  const { options, challenge_id } = (
-    await axios.post(`${BASE_URL}/owner/login/options`)
-  ).data;
+  const opt = (await axios.post(`${BASE_URL}/owner/login/options`)).data;
+  if (!opt.ok)
+    throw Object.assign(new Error(opt.message), { response: { data: opt } });
+  const { options, challenge_id } = opt;
   const response = await startAuthentication({ optionsJSON: options });
   const d = (
     await axios.post(`${BASE_URL}/owner/login/verify`, {

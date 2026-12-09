@@ -9,7 +9,7 @@ import {
     type AuthenticatorTransportFuture,
 } from "@simplewebauthn/server";
 import { prisma } from "../db/client.js";
-import { RP_NAME, isTarget, origins, phoneKey, putChallenge, rpId, takeChallenge } from "../utils/owner.util.js";
+import { RP_NAME, isSetupUsed, isTarget, markSetupUsed, origins, phoneKey, putChallenge, rpId, takeChallenge } from "../utils/owner.util.js";
 
 const secret = () => {
     const s = process.env.JWT_SECRET;
@@ -107,6 +107,9 @@ export const ownerDeletePasskey = async (req: Request, res: Response, next: Next
 /** Kirish: 1-qadam (ochiq) — qurilmadan Touch ID so'rash */
 export const ownerLoginOptions = async (_req: Request, res: Response, next: NextFunction) => {
     try {
+        // hali birorta qurilma ulanmagan bo'lsa — brauzer oynasini ochmasdan yo'l-yo'riq
+        if ((await prisma.ownerPasskey.count()) === 0)
+            return res.json({ ok: false, code: "NO_PASSKEY", message: "Touch ID hali ulanmagan. Avval admin.akbw.uz ga parol bilan kiring → menyuda «Touch ID (ega)» → «Şu qurilmani ulaş»." });
         const options = await generateAuthenticationOptions({ rpID: rpId(), userVerification: "required" });
         return res.json({ ok: true, options, challenge_id: putChallenge(options.challenge) });
     } catch (e) {
@@ -223,4 +226,40 @@ export const ownerAuditList = async (req: Request, res: Response, next: NextFunc
     } catch (e) {
         next(e);
     }
+};
+
+/**
+ * Bir martalik ulash havolasi tokeni (role "owner-setup", 15 daqiqa) — admin paroli kerak emas.
+ * req.admin ni o'rnatadi; ownerRegisterOptions / ownerRegisterVerify shu bilan ishlaydi.
+ */
+export const ownerSetupAuth = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const raw = String(req.headers.authorization ?? "").replace(/^Bearer\s+/i, "");
+        let d: any = null;
+        try {
+            d = jwt.verify(raw, secret());
+        } catch {
+            /* pastda */
+        }
+        if (!d || d.role !== "owner-setup" || typeof d.jti !== "string" || isSetupUsed(d.jti))
+            return res.status(401).json({ ok: false, message: "Havola eskirgan yoki ishlatilgan. Yangisini söraşing." });
+        const admin = await prisma.admins.findUnique({ where: { id: Number(d.id) }, include: { access: true } });
+        if (!admin?.is_owner) return res.status(403).json({ ok: false, message: "Faqat loyiha egasi uçun" });
+        (req as any).admin = admin;
+        (req as any).setupJti = { jti: d.jti, exp: Number(d.exp) * 1000 };
+        next();
+    } catch (e) {
+        next(e);
+    }
+};
+
+/** Ulash muvaffaqiyatli bo'lsa havola yopiladi */
+export const ownerSetupVerify = async (req: Request, res: Response, next: NextFunction) => {
+    const s = (req as any).setupJti as { jti: string; exp: number };
+    const json = res.json.bind(res);
+    res.json = (body: any) => {
+        if (body?.ok) markSetupUsed(s.jti, s.exp);
+        return json(body);
+    };
+    return ownerRegisterVerify(req, res, next);
 };

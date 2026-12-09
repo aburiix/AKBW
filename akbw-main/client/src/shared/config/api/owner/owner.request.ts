@@ -7,9 +7,10 @@ export async function ownerLoginSite(): Promise<{
   token: string;
   refreshToken: string;
 }> {
-  const { options, challenge_id } = (
-    await axios.post(`${BASE_URL}/owner/login/options`)
-  ).data;
+  const opt = (await axios.post(`${BASE_URL}/owner/login/options`)).data;
+  if (!opt.ok)
+    throw Object.assign(new Error(opt.message), { response: { data: opt } });
+  const { options, challenge_id } = opt;
   const response = await startAuthentication({ optionsJSON: options });
   return (
     await axios.post(`${BASE_URL}/owner/login/verify`, {

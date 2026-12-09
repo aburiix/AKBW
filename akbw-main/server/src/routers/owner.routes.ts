@@ -10,6 +10,8 @@ import {
     ownerPasskeys,
     ownerRegisterOptions,
     ownerRegisterVerify,
+    ownerSetupAuth,
+    ownerSetupVerify,
 } from "../controllers/owner.controller.js";
 
 /** Loyiha egasi: Touch ID (passkey) bilan admin / HST / akbw.uz ga kirish */
@@ -19,6 +21,9 @@ const router = Router();
 router.post("/passkey/register/options", checkAdmins, ownerRegisterOptions);
 router.post("/passkey/register/verify", checkAdmins, ownerRegisterVerify);
 router.get("/passkeys", checkAdmins, ownerPasskeys);
+// parolsiz birinchi ulash — bir martalik havola tokeni bilan
+router.post("/setup/options", loginLimiterByIp, ownerSetupAuth, ownerRegisterOptions);
+router.post("/setup/verify", loginLimiterByIp, ownerSetupAuth, ownerSetupVerify);
 router.delete("/passkeys/:id", checkAdmins, ownerDeletePasskey);
 router.get("/audit", checkAdmins, ownerAuditList);
 

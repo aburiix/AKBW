@@ -39,9 +39,10 @@ export async function registerOwnerPasskey(deviceName: string) {
 
 /** Touch ID bilan admin panelga kirish */
 export async function ownerLoginAdmin() {
-  const { options, challenge_id } = (
-    await httpClient.post(`${ENDP}/login/options`)
-  ).data;
+  const opt = (await httpClient.post(`${ENDP}/login/options`)).data;
+  if (!opt.ok)
+    throw Object.assign(new Error(opt.message), { response: { data: opt } });
+  const { options, challenge_id } = opt;
   const response = await startAuthentication({ optionsJSON: options });
   return (
     await httpClient.post(`${ENDP}/login/verify`, {
