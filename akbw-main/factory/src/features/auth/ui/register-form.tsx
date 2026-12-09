@@ -206,7 +206,7 @@ export default function RegisterForm() {
           Allaqachon profilingiz bormi?{' '}
           <Link
             href="/login"
-            className="text-black hover:underline underline-offset-4 font-black"
+            className="text-black underline decoration-1 underline-offset-4 hover:decoration-2 font-black"
           >
             Kirish
           </Link>

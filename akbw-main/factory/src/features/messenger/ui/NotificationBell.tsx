@@ -65,20 +65,20 @@ export default function NotificationBell() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={unread ? `Xabarlar: ${unread} ta yangi` : 'Xabarlar'}
-        className="relative size-11 rounded-full grid place-items-center hover:bg-gray-50 transition-colors cursor-pointer"
+        className="relative w-[38px] h-[38px] grid place-items-center rounded-[10px] text-mute border border-line hover:text-ink hover:border-line2 transition-colors cursor-pointer shrink-0"
       >
-        <Bell size={21} strokeWidth={1.75} />
+        <Bell size={18} strokeWidth={1.6} />
         {unread > 0 && (
-          <span className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-black grid place-items-center">
+          <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-sale text-[#f6f0e6] text-[10px] font-semibold grid place-items-center shadow-[0_0_0_2px_var(--bg)]">
             {unread > 9 ? '9+' : unread}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-[360px] max-w-[calc(100vw-2rem)] bg-white rounded-[24px] border border-gray-100 shadow-2xl shadow-black/10 overflow-hidden">
+        <div className="fixed md:absolute left-4 right-4 md:left-auto md:right-0 top-[64px] md:top-auto mt-0 md:mt-2 md:w-[360px] bg-s1 rounded-[14px] border border-line2 shadow-2xl shadow-black/30 overflow-hidden z-50">
           <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-            <p className="text-xs font-black uppercase tracking-widest">
+            <p className="text-sm font-semibold">
               Xabarlar
             </p>
             {unread > 0 && (

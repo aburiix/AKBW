@@ -332,7 +332,7 @@ export default function ProductForm({ productId }: { productId?: number }) {
   return (
     <form
       onSubmit={submit}
-      className="space-y-6 max-w-4xl pb-28 animate-in fade-in slide-in-from-bottom-4 duration-700"
+      className="space-y-6 max-w-4xl pb-4 animate-in fade-in slide-in-from-bottom-4 duration-700"
     >
       <div className="flex items-center gap-4">
         <Link
@@ -641,9 +641,10 @@ export default function ProductForm({ productId }: { productId?: number }) {
         </div>
       </Section>
 
-      <div className="fixed bottom-0 right-0 left-0 md:left-[280px] z-30 border-t border-gray-100 bg-white/90 backdrop-blur-md">
-        <div className="max-w-4xl px-8 py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
-          <p className="text-xs text-gray-500">
+      {/* Saqlaş paneli: forma pastida yopişib turadi; telefonda pastki menyu ustida */}
+      <div className="sticky bottom-[calc(64px+env(safe-area-inset-bottom))] md:bottom-4 z-30 rounded-2xl border border-line2 bg-[color-mix(in_srgb,var(--s1)_92%,transparent)] backdrop-blur-[14px] shadow-2xl shadow-black/30">
+        <div className="px-4 md:px-6 py-3 md:py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
+          <p className="hidden sm:block text-xs text-gray-500">
             {!isEdit
               ? 'Saqlangaç mahsulot admin tekşiruviga ketadi.'
               : !changedKeys.length
@@ -655,7 +656,7 @@ export default function ProductForm({ productId }: { productId?: number }) {
                     : 'Saqlangaç qayta tekşiruvga ketadi.'}
           </p>
           <div className="flex gap-3">
-            <Link href={`/${locale}/products`}>
+            <Link href={`/${locale}/products`} className="shrink-0">
               <Button
                 type="button"
                 variant="ghost"
@@ -669,7 +670,7 @@ export default function ProductForm({ productId }: { productId?: number }) {
               disabled={
                 busy || uploading > 0 || (isEdit && !changedKeys.length)
               }
-              className="h-12 px-8 rounded-2xl bg-black text-white font-black uppercase tracking-widest text-[10px] shadow-xl shadow-black/10 cursor-pointer"
+              className="flex-1 sm:flex-none h-12 px-8 rounded-2xl bg-black text-white font-black uppercase tracking-widest text-[10px] shadow-xl shadow-black/10 cursor-pointer"
             >
               {busy ? (
                 <Loader2 size={16} className="animate-spin" />

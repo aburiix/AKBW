@@ -45,7 +45,7 @@ export default function FactoryAuthGuard({
   if (!mounted) return null;
 
   if (isAuthPage) {
-    return <div className="min-h-screen bg-[#fafafa] flex items-center justify-center p-4">
+    return <div className="min-h-dvh bg-bg text-ink flex items-center justify-center p-4">
       {children}
     </div>;
   }

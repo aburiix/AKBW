@@ -1,5 +1,5 @@
 import axios from "axios";
-import { botMenu } from "./buttons.js";
+import { botMenu, cabinetButton } from "./buttons.js";
 
 const BASE_URL = (process.env.API_URL || "https://api.akbw.uz/api") + "/bot";
 
@@ -15,7 +15,7 @@ const LINK_CODE_RE = /HST-[A-Z0-9]{10}/i;
 
 const ASK_LINK =
   "Assalomu alaykum! 👋\n\nBu — HST, AKBW sotuvchilari boti. Yangi buyurtmalar haqida shu yerga xabar keladi.\n\n" +
-  "Ulaş uçun:\n1. hamkor.akbw.uz kabinetiga kiring\n2. Profil → «Xabarchi» bölimidan linkni nusxalang\n3. Linkni şu yerga yuboring 👇";
+  "Ulaş uçun:\n1. Pastdagi «Kabinetni oçiş» tugmasi bilan HST kabinetiga kiring\n2. Profil → «Xabarchi» bölimidan linkni nusxalang\n3. Linkni şu yerga yuboring 👇";
 
 // Ulangan akkauntlar 60 s eslab qolinadi: har xabar/tugmada serverga so'rov ketmaydi.
 // Faqat «ulangan» natija keshlanadi — yangi ulangan odam darhol taniladi.
@@ -66,8 +66,12 @@ const start = async (ctx) => {
   if (await isWorkerTg(ctx.from.id)) {
     return ctx.reply("Assalomu alaykum! 👋\n\n📦 Bugungi buyurtmalar — kunlik buyurtmalar\n📊 Hisobotlar — yuborilganlar tarixi", botMenu);
   }
-  return ctx.reply(ASK_LINK);
+  return ctx.reply(ASK_LINK, cabinetButton);
 };
+
+/** /kabinet — HST kabinetini Telegram ichida oçadi (kiriş: login va parol) */
+const cabinet = (ctx) =>
+  ctx.reply("📊 HST kabineti — mahsulotlar, buyurtmalar, tölovlar.\nBirinçi marta login va parol bilan kirasiz.", cabinetButton);
 
 const help = (ctx) => {
   ctx.reply(`🤖 Yordam\n\nQuyidagi buyruqlardan foydalanishingiz mumkin:\n\n/start - Botni boshlash\n/bugungi_buyurtmalar - Bugungi buyurtmalarni ko'rish\n/hisobotlar - Yuborilgan buyurtmalar tarixi\n/help - Yordam olish\n\nYuk holatini yangilash uchun inline tugmalardan foydalaning.`);
@@ -146,13 +150,13 @@ let message = `Hisobotlar (${shipments.length} ta):\n\n`;
 const checkWorker = async (ctx, next) => {
   // /start va link yuborish — ulanmagan foydalanuvchiga ham ochiq
   const msgText = ctx.message?.text || "";
-  if (msgText.startsWith("/start")) return next();
+  if (msgText.startsWith("/start") || msgText.startsWith("/kabinet")) return next();
   if (LINK_CODE_RE.test(msgText)) return linkWithCode(ctx, msgText);
   if (!ctx.from) return;
   if (await isWorkerTg(ctx.from.id)) return next();
   // ulanmagan: linkni so'raymiz
   if (ctx.callbackQuery) return ctx.answerCbQuery("Avval HST kabinetidagi link orqali ulaning");
-  return ctx.reply(ASK_LINK);
+  return ctx.reply(ASK_LINK, cabinetButton);
 };
 
 
@@ -281,6 +285,7 @@ const handleShipmentStatusUpdate = async (ctx, shipmentId, newState) => {
 
 export {
   start,
+  cabinet,
   help,
   info,
   text,

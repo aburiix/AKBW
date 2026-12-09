@@ -22,7 +22,7 @@ const points = [
   },
 ];
 
-/** Kiriş va röyxatdan ötiş: çapda AKBW Hamkor haqida, öngda forma */
+/** Kiriş va röyxatdan ötiş: çapda HST haqida, öngda forma */
 export default function AuthShell({
   children,
   wide,
@@ -39,8 +39,8 @@ export default function AuthShell({
     >
       <aside className="hidden lg:flex flex-col justify-between bg-black text-white p-10">
         <div>
-          <p className="text-2xl font-black uppercase tracking-tighter">
-            AKBW<span className="text-white/40 font-medium"> HAMKOR</span>
+          <p className="flex items-center gap-2.5">
+            <span className="font-logo text-[30px] leading-none tracking-wide">HST</span>
           </p>
           <p className="text-xs text-white/50 font-bold uppercase tracking-widest mt-2">
             Brendlar kabineti
@@ -67,7 +67,13 @@ export default function AuthShell({
           akbw.uz
         </p>
       </aside>
-      <div className="p-8 sm:p-12 flex flex-col justify-center">{children}</div>
+      <div className="p-6 sm:p-12 flex flex-col justify-center">
+        {/* telefonda çap panel yöq — logo forma tepasida */}
+        <p className="lg:hidden flex items-center gap-2.5 mb-8">
+          <span className="font-logo text-[26px] leading-none tracking-wide">HST</span>
+        </p>
+        {children}
+      </div>
     </div>
   );
 }

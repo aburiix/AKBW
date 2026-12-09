@@ -17,8 +17,8 @@ export default function OrdersPage() {
   }
 
   return (
-    <main className="custom-container">
+    <div>
       <OrdersView />
-    </main>
+    </div>
   );
 }

@@ -79,7 +79,7 @@ export default function ProductsView() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="relative group">
+          <div className="relative group flex-1 md:flex-none">
             <Search
               className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-black transition-colors"
               size={18}
@@ -93,21 +93,21 @@ export default function ProductsView() {
             />
           </div>
           <Link href={`/${locale}/products/new`}>
-            <Button className="h-12 px-6 rounded-2xl bg-black text-white font-black uppercase tracking-widest text-[10px] shadow-xl shadow-black/10 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
-              <Plus size={18} className="mr-2" />
-              Mahsulot qöşiş
+            <Button aria-label="Mahsulot qöşiş" className="h-12 px-4 md:px-6 rounded-2xl bg-black text-white font-black uppercase tracking-widest text-[10px] shadow-xl shadow-black/10 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
+              <Plus size={18} className="md:mr-2" />
+              <span className="hidden md:inline">Mahsulot qöşiş</span>
             </Button>
           </Link>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex gap-2 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap">
         {tabs.map(([key, label, n]) => (
           <button
             key={key}
             onClick={() => setTab(key)}
             className={cn(
-              'rounded-full px-5 py-2.5 text-[10px] font-black uppercase tracking-widest transition-colors cursor-pointer',
+              'shrink-0 rounded-full px-4 md:px-5 py-2.5 text-[10px] font-black uppercase tracking-widest transition-colors cursor-pointer',
               tab === key
                 ? 'bg-black text-white'
                 : 'bg-white border border-gray-100 text-gray-500 hover:text-black',
@@ -120,7 +120,7 @@ export default function ProductsView() {
       </div>
 
       {isLoading ? (
-        <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+        <div className="grid gap-3 md:gap-6 grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
             <Skeleton key={i} className="h-[380px] rounded-[32px]" />
           ))}
@@ -158,7 +158,7 @@ export default function ProductsView() {
           )}
         </div>
       ) : (
-        <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+        <div className="grid gap-3 md:gap-6 grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {list.map((p) => {
             const final = p.discount
               ? p.price * (1 - p.discount / 100)
@@ -180,19 +180,20 @@ export default function ProductsView() {
                   ) : null}
                   <span
                     className={cn(
-                      'absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest',
+                      'absolute top-2.5 left-2.5 md:top-4 md:left-4 px-2.5 md:px-3 py-1 rounded-full backdrop-blur-md text-[10px] font-black uppercase tracking-widest',
                       STATUS_STYLE[p.status],
+                      'bg-s1/90', // rasm ustida ham öqiladigan bölsin
                     )}
                   >
                     {STATUS_LABEL[p.status]}
                   </span>
                   {p.discount > 0 && (
-                    <span className="absolute top-4 right-4 px-3 py-1 rounded-full bg-black text-white text-[10px] font-black">
+                    <span className="absolute top-2.5 right-2.5 md:top-4 md:right-4 px-2.5 md:px-3 py-1 rounded-full bg-black text-white text-[10px] font-black">
                       −{p.discount}%
                     </span>
                   )}
                 </div>
-                <div className="p-5 flex-1 flex flex-col gap-3">
+                <div className="p-3 md:p-5 flex-1 flex flex-col gap-2 md:gap-3">
                   <div>
                     <p className="font-black text-sm uppercase tracking-tight line-clamp-1">
                       {p.name}
@@ -203,7 +204,7 @@ export default function ProductsView() {
                     </p>
                   </div>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-lg font-black">{fmt(final)} söm</span>
+                    <span className="text-[15px] md:text-lg font-black whitespace-nowrap">{fmt(final)} söm</span>
                     {p.discount > 0 && (
                       <span className="text-xs text-gray-400 line-through">
                         {fmt(p.price)}
@@ -225,9 +226,9 @@ export default function ProductsView() {
                     >
                       <Button
                         variant="outline"
-                        className="w-full h-11 rounded-2xl font-black uppercase tracking-widest text-[10px] cursor-pointer"
+                        className="w-full h-10 md:h-11 px-2 rounded-2xl font-black uppercase tracking-widest text-[10px] cursor-pointer"
                       >
-                        <Pencil size={14} className="mr-2" />
+                        <Pencil size={14} className="hidden md:inline mr-2" />
                         {p.status === 'REJECTED' ? 'Tuzatiş' : 'Tahrirlaş'}
                       </Button>
                     </Link>
@@ -236,7 +237,7 @@ export default function ProductsView() {
                         variant="ghost"
                         onClick={() => onDelete(p)}
                         disabled={del.isPending}
-                        className="h-11 w-11 rounded-2xl text-red-500 hover:bg-red-50 cursor-pointer"
+                        className="h-10 w-10 md:h-11 md:w-11 shrink-0 rounded-2xl text-red-500 hover:bg-red-50 cursor-pointer"
                         aria-label="Öçiriş"
                       >
                         <Trash2 size={16} />

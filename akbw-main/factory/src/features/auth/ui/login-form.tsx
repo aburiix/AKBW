@@ -123,7 +123,7 @@ export default function LoginForm() {
             Brendingiz hali AKBW’da yöqmi?{' '}
             <Link
               href="/uz/register"
-              className="text-black hover:underline underline-offset-4"
+              className="text-black underline decoration-1 underline-offset-4 hover:decoration-2"
             >
               Ariza qoldiriş
             </Link>

@@ -30,13 +30,13 @@ const renderStatuses = ({ statuses, setActiveTab, activeTab }: { statuses: strin
   });
 
   return (
-    <Tabs defaultValue="HAMMASI" className="w-full md:w-auto cursor-pointer" onValueChange={setActiveTab}>
-      <TabsList className="h-12 bg-gray-50 border border-gray-100 rounded-2xl p-1 gap-1">
+    <Tabs defaultValue="HAMMASI" className="w-full md:w-auto max-w-full cursor-pointer" onValueChange={setActiveTab}>
+      <TabsList className="h-12 bg-gray-50 border border-gray-100 rounded-2xl p-1 gap-1 max-w-full overflow-x-auto justify-start">
         {["HAMMASI", ...canbeRenderedStatuses].map((tab: string, _: number) => (
           <TabsTrigger
             key={_}
             value={tab}
-            className="rounded-xl px-4 text-[10px] uppercase font-black tracking-widest data-[state=active]:bg-black data-[state=active]:text-white transition-all transition-duration-300"
+            className="shrink-0 rounded-xl px-4 text-[10px] uppercase font-black tracking-widest data-[state=active]:bg-black data-[state=active]:text-white transition-all transition-duration-300"
           >
             {getLocalStatus(tab)}
           </TabsTrigger>
@@ -150,16 +150,16 @@ export function OrdersView() {
   const showLoading = isLoading || isLinksLoading;
 
   return (
-    <div className="space-y-10 py-10">
+    <div className="space-y-10">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
         <div>
-          <h1 className="text-4xl font-black uppercase tracking-tighter">Yuklar</h1>
+          <h1 className="text-4xl font-black uppercase tracking-tighter">Buyurtmalar</h1>
           <p className="text-xs text-gray-400 font-bold uppercase tracking-[0.2em] mt-2">
-            Statuslar bo'yicha filtrlash va boshqarish
+            Yuklarni holati böyiça filtrlaş va boşqariş
           </p>
         </div>
 
-        <div className="flex flex-col md:flex-row items-start md:items-center gap-3">
+        <div className="flex flex-col md:flex-row items-start md:items-center gap-3 w-full md:w-auto min-w-0">
           {senderAddress && (
             <div className="bg-gray-50 rounded-xl border border-gray-100 px-4 py-2 flex items-center gap-3">
               <MapPin size={12} className="text-gray-400" />
