@@ -34,6 +34,7 @@ import contactRoutes from "./routers/contact.routes.js"
 import bootstrap from "./scripts/bootstrap-admin.js";
 import styleRoutes from "./routers/style.routes.js";
 import adminRoutes from "./routers/admin.routes.js";
+import ownerRoutes from "./routers/owner.routes.js";
 import orderRoutes from "./routers/order.routes.js";
 import userRoutes from "./routers/user.routes.js";
 import authRoutes from "./routers/auth.routes.js";
@@ -119,6 +120,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/sms", smsRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/owner", ownerRoutes);
 app.use("/api/product", productRoutes);
 app.use("/api/brands", brandRoutes);
 app.use("/api/upload", uploadRoutes);

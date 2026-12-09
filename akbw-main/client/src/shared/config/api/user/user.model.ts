@@ -1,5 +1,7 @@
 export interface IUser {
   id: string;
+  /** loyiha egasi (telefoni ega-admin raqami bilan bir xil) */
+  is_owner?: boolean;
   phone: string;
   name: string;
   lastName: string;

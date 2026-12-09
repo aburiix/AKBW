@@ -57,6 +57,9 @@ model Admins {
   password           String
   role               String?
   refreshToken       String?              @unique
+  /// Loyiha egasi: hamma huquq (requireAccess chetlab o'tiladi), Touch ID (passkey) bilan admin / HST / akbw.uz ga kiradi
+  is_owner           Boolean              @default(false)
+  passkeys           OwnerPasskey[]
   access             Access[]
   helpChatMessages   HelpChatMessages[]
   askForChatMessages AskForChatMessages[]
@@ -678,4 +681,33 @@ model FactoryCommissionRates {
   createdAt      DateTime  @default(now())
 
   @@index([factory_id, effective_from])
+}
+
+/// Loyiha egasining passkey'lari (Touch ID / Face ID). Serverda faqat ochiq kalit; barmoq izi qurilmadan chiqmaydi
+model OwnerPasskey {
+  id            Int       @id @default(autoincrement())
+  admin_id      Int
+  admin         Admins    @relation(fields: [admin_id], references: [id], onDelete: Cascade)
+  credential_id String    @unique
+  public_key    Bytes
+  counter       BigInt    @default(0)
+  transports    String    @default("")
+  device_name   String    @default("")
+  createdAt     DateTime  @default(now())
+  last_used_at  DateTime?
+
+  @@index([admin_id])
+}
+
+/// Ega harakatlari jurnali: qachon, qayerga (admin / HST qaysi brend / sayt) kirdi
+model OwnerAudit {
+  id         Int      @id @default(autoincrement())
+  admin_id   Int
+  action     String
+  target     String   @default("")
+  ip         String   @default("")
+  user_agent String   @default("")
+  createdAt  DateTime @default(now())
+
+  @@index([admin_id, createdAt])
 }

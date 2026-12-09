@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useFactoryAuthStore } from '@/features/auth/model/auth.store';
 import FactoryLayout from '@/widgets/layout/ui';
+import OwnerBanner from '@/features/owner/OwnerBanner';
 import { usePathname, useRouter, useParams } from 'next/navigation';
 
 export default function FactoryAuthGuard({
@@ -63,5 +64,10 @@ export default function FactoryAuthGuard({
     return null;
   }
 
-  return <FactoryLayout>{children}</FactoryLayout>;
+  return (
+    <>
+      <OwnerBanner />
+      <FactoryLayout>{children}</FactoryLayout>
+    </>
+  );
 }

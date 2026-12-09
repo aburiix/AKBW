@@ -201,6 +201,16 @@ export type FactoryPayouts = $Result.DefaultSelection<Prisma.$FactoryPayoutsPayl
  * qo'shilgan mahsulotlarga, eskilariga — ular qo'shilgan kundagi stavka
  */
 export type FactoryCommissionRates = $Result.DefaultSelection<Prisma.$FactoryCommissionRatesPayload>
+/**
+ * Model OwnerPasskey
+ * Loyiha egasining passkey'lari (Touch ID / Face ID). Serverda faqat ochiq kalit; barmoq izi qurilmadan chiqmaydi
+ */
+export type OwnerPasskey = $Result.DefaultSelection<Prisma.$OwnerPasskeyPayload>
+/**
+ * Model OwnerAudit
+ * Ega harakatlari jurnali: qachon, qayerga (admin / HST qaysi brend / sayt) kirdi
+ */
+export type OwnerAudit = $Result.DefaultSelection<Prisma.$OwnerAuditPayload>
 
 /**
  * Enums
@@ -837,6 +847,26 @@ export class PrismaClient<
     * ```
     */
   get factoryCommissionRates(): Prisma.FactoryCommissionRatesDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.ownerPasskey`: Exposes CRUD operations for the **OwnerPasskey** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OwnerPasskeys
+    * const ownerPasskeys = await prisma.ownerPasskey.findMany()
+    * ```
+    */
+  get ownerPasskey(): Prisma.OwnerPasskeyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.ownerAudit`: Exposes CRUD operations for the **OwnerAudit** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OwnerAudits
+    * const ownerAudits = await prisma.ownerAudit.findMany()
+    * ```
+    */
+  get ownerAudit(): Prisma.OwnerAuditDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1320,7 +1350,9 @@ export namespace Prisma {
     AssistantMessage: 'AssistantMessage',
     AssistantMemory: 'AssistantMemory',
     FactoryPayouts: 'FactoryPayouts',
-    FactoryCommissionRates: 'FactoryCommissionRates'
+    FactoryCommissionRates: 'FactoryCommissionRates',
+    OwnerPasskey: 'OwnerPasskey',
+    OwnerAudit: 'OwnerAudit'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1336,7 +1368,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "verify" | "admins" | "access" | "products" | "productStock" | "productTranslations" | "categories" | "styles" | "categoryTranslations" | "sizes" | "sizeTranslations" | "colors" | "colorTranslations" | "reviews" | "coupons" | "orders" | "orderItem" | "notifications" | "helpChat" | "helpChatMessages" | "askForChat" | "askForChatMessages" | "transactions" | "factories" | "workers" | "factoryNotifications" | "adresses" | "senderConfig" | "shipment" | "importSettings" | "tryOn" | "assistantThread" | "assistantMessage" | "assistantMemory" | "factoryPayouts" | "factoryCommissionRates"
+      modelProps: "user" | "verify" | "admins" | "access" | "products" | "productStock" | "productTranslations" | "categories" | "styles" | "categoryTranslations" | "sizes" | "sizeTranslations" | "colors" | "colorTranslations" | "reviews" | "coupons" | "orders" | "orderItem" | "notifications" | "helpChat" | "helpChatMessages" | "askForChat" | "askForChatMessages" | "transactions" | "factories" | "workers" | "factoryNotifications" | "adresses" | "senderConfig" | "shipment" | "importSettings" | "tryOn" | "assistantThread" | "assistantMessage" | "assistantMemory" | "factoryPayouts" | "factoryCommissionRates" | "ownerPasskey" | "ownerAudit"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4078,6 +4110,154 @@ export namespace Prisma {
           }
         }
       }
+      OwnerPasskey: {
+        payload: Prisma.$OwnerPasskeyPayload<ExtArgs>
+        fields: Prisma.OwnerPasskeyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OwnerPasskeyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OwnerPasskeyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>
+          }
+          findFirst: {
+            args: Prisma.OwnerPasskeyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OwnerPasskeyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>
+          }
+          findMany: {
+            args: Prisma.OwnerPasskeyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>[]
+          }
+          create: {
+            args: Prisma.OwnerPasskeyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>
+          }
+          createMany: {
+            args: Prisma.OwnerPasskeyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OwnerPasskeyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>[]
+          }
+          delete: {
+            args: Prisma.OwnerPasskeyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>
+          }
+          update: {
+            args: Prisma.OwnerPasskeyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>
+          }
+          deleteMany: {
+            args: Prisma.OwnerPasskeyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OwnerPasskeyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OwnerPasskeyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>[]
+          }
+          upsert: {
+            args: Prisma.OwnerPasskeyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>
+          }
+          aggregate: {
+            args: Prisma.OwnerPasskeyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOwnerPasskey>
+          }
+          groupBy: {
+            args: Prisma.OwnerPasskeyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OwnerPasskeyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OwnerPasskeyCountArgs<ExtArgs>
+            result: $Utils.Optional<OwnerPasskeyCountAggregateOutputType> | number
+          }
+        }
+      }
+      OwnerAudit: {
+        payload: Prisma.$OwnerAuditPayload<ExtArgs>
+        fields: Prisma.OwnerAuditFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OwnerAuditFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OwnerAuditFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>
+          }
+          findFirst: {
+            args: Prisma.OwnerAuditFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OwnerAuditFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>
+          }
+          findMany: {
+            args: Prisma.OwnerAuditFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>[]
+          }
+          create: {
+            args: Prisma.OwnerAuditCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>
+          }
+          createMany: {
+            args: Prisma.OwnerAuditCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OwnerAuditCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>[]
+          }
+          delete: {
+            args: Prisma.OwnerAuditDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>
+          }
+          update: {
+            args: Prisma.OwnerAuditUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>
+          }
+          deleteMany: {
+            args: Prisma.OwnerAuditDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OwnerAuditUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OwnerAuditUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>[]
+          }
+          upsert: {
+            args: Prisma.OwnerAuditUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>
+          }
+          aggregate: {
+            args: Prisma.OwnerAuditAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOwnerAudit>
+          }
+          groupBy: {
+            args: Prisma.OwnerAuditGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OwnerAuditGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OwnerAuditCountArgs<ExtArgs>
+            result: $Utils.Optional<OwnerAuditCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4238,6 +4418,8 @@ export namespace Prisma {
     assistantMemory?: AssistantMemoryOmit
     factoryPayouts?: FactoryPayoutsOmit
     factoryCommissionRates?: FactoryCommissionRatesOmit
+    ownerPasskey?: OwnerPasskeyOmit
+    ownerAudit?: OwnerAuditOmit
   }
 
   /* Types for Logging */
@@ -4448,12 +4630,14 @@ export namespace Prisma {
    */
 
   export type AdminsCountOutputType = {
+    passkeys: number
     access: number
     helpChatMessages: number
     askForChatMessages: number
   }
 
   export type AdminsCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    passkeys?: boolean | AdminsCountOutputTypeCountPasskeysArgs
     access?: boolean | AdminsCountOutputTypeCountAccessArgs
     helpChatMessages?: boolean | AdminsCountOutputTypeCountHelpChatMessagesArgs
     askForChatMessages?: boolean | AdminsCountOutputTypeCountAskForChatMessagesArgs
@@ -4468,6 +4652,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the AdminsCountOutputType
      */
     select?: AdminsCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AdminsCountOutputType without action
+   */
+  export type AdminsCountOutputTypeCountPasskeysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OwnerPasskeyWhereInput
   }
 
   /**
@@ -7763,6 +7954,7 @@ export namespace Prisma {
     password: string | null
     role: string | null
     refreshToken: string | null
+    is_owner: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7775,6 +7967,7 @@ export namespace Prisma {
     password: string | null
     role: string | null
     refreshToken: string | null
+    is_owner: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7787,6 +7980,7 @@ export namespace Prisma {
     password: number
     role: number
     refreshToken: number
+    is_owner: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -7809,6 +8003,7 @@ export namespace Prisma {
     password?: true
     role?: true
     refreshToken?: true
+    is_owner?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7821,6 +8016,7 @@ export namespace Prisma {
     password?: true
     role?: true
     refreshToken?: true
+    is_owner?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7833,6 +8029,7 @@ export namespace Prisma {
     password?: true
     role?: true
     refreshToken?: true
+    is_owner?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -7932,6 +8129,7 @@ export namespace Prisma {
     password: string
     role: string | null
     refreshToken: string | null
+    is_owner: boolean
     createdAt: Date
     updatedAt: Date
     _count: AdminsCountAggregateOutputType | null
@@ -7963,8 +8161,10 @@ export namespace Prisma {
     password?: boolean
     role?: boolean
     refreshToken?: boolean
+    is_owner?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    passkeys?: boolean | Admins$passkeysArgs<ExtArgs>
     access?: boolean | Admins$accessArgs<ExtArgs>
     helpChatMessages?: boolean | Admins$helpChatMessagesArgs<ExtArgs>
     askForChatMessages?: boolean | Admins$askForChatMessagesArgs<ExtArgs>
@@ -7979,6 +8179,7 @@ export namespace Prisma {
     password?: boolean
     role?: boolean
     refreshToken?: boolean
+    is_owner?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["admins"]>
@@ -7991,6 +8192,7 @@ export namespace Prisma {
     password?: boolean
     role?: boolean
     refreshToken?: boolean
+    is_owner?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["admins"]>
@@ -8003,12 +8205,14 @@ export namespace Prisma {
     password?: boolean
     role?: boolean
     refreshToken?: boolean
+    is_owner?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AdminsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "lastName" | "phone" | "password" | "role" | "refreshToken" | "createdAt" | "updatedAt", ExtArgs["result"]["admins"]>
+  export type AdminsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "lastName" | "phone" | "password" | "role" | "refreshToken" | "is_owner" | "createdAt" | "updatedAt", ExtArgs["result"]["admins"]>
   export type AdminsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    passkeys?: boolean | Admins$passkeysArgs<ExtArgs>
     access?: boolean | Admins$accessArgs<ExtArgs>
     helpChatMessages?: boolean | Admins$helpChatMessagesArgs<ExtArgs>
     askForChatMessages?: boolean | Admins$askForChatMessagesArgs<ExtArgs>
@@ -8020,6 +8224,7 @@ export namespace Prisma {
   export type $AdminsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Admins"
     objects: {
+      passkeys: Prisma.$OwnerPasskeyPayload<ExtArgs>[]
       access: Prisma.$AccessPayload<ExtArgs>[]
       helpChatMessages: Prisma.$HelpChatMessagesPayload<ExtArgs>[]
       askForChatMessages: Prisma.$AskForChatMessagesPayload<ExtArgs>[]
@@ -8032,6 +8237,10 @@ export namespace Prisma {
       password: string
       role: string | null
       refreshToken: string | null
+      /**
+       * Loyiha egasi: hamma huquq (requireAccess chetlab o'tiladi), Touch ID (passkey) bilan admin / HST / akbw.uz ga kiradi
+       */
+      is_owner: boolean
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["admins"]>
@@ -8428,6 +8637,7 @@ export namespace Prisma {
    */
   export interface Prisma__AdminsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    passkeys<T extends Admins$passkeysArgs<ExtArgs> = {}>(args?: Subset<T, Admins$passkeysArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     access<T extends Admins$accessArgs<ExtArgs> = {}>(args?: Subset<T, Admins$accessArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     helpChatMessages<T extends Admins$helpChatMessagesArgs<ExtArgs> = {}>(args?: Subset<T, Admins$helpChatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HelpChatMessagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     askForChatMessages<T extends Admins$askForChatMessagesArgs<ExtArgs> = {}>(args?: Subset<T, Admins$askForChatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AskForChatMessagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -8467,6 +8677,7 @@ export namespace Prisma {
     readonly password: FieldRef<"Admins", 'String'>
     readonly role: FieldRef<"Admins", 'String'>
     readonly refreshToken: FieldRef<"Admins", 'String'>
+    readonly is_owner: FieldRef<"Admins", 'Boolean'>
     readonly createdAt: FieldRef<"Admins", 'DateTime'>
     readonly updatedAt: FieldRef<"Admins", 'DateTime'>
   }
@@ -8859,6 +9070,30 @@ export namespace Prisma {
      * Limit how many Admins to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Admins.passkeys
+   */
+  export type Admins$passkeysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    where?: OwnerPasskeyWhereInput
+    orderBy?: OwnerPasskeyOrderByWithRelationInput | OwnerPasskeyOrderByWithRelationInput[]
+    cursor?: OwnerPasskeyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OwnerPasskeyScalarFieldEnum | OwnerPasskeyScalarFieldEnum[]
   }
 
   /**
@@ -49003,6 +49238,2227 @@ export namespace Prisma {
 
 
   /**
+   * Model OwnerPasskey
+   */
+
+  export type AggregateOwnerPasskey = {
+    _count: OwnerPasskeyCountAggregateOutputType | null
+    _avg: OwnerPasskeyAvgAggregateOutputType | null
+    _sum: OwnerPasskeySumAggregateOutputType | null
+    _min: OwnerPasskeyMinAggregateOutputType | null
+    _max: OwnerPasskeyMaxAggregateOutputType | null
+  }
+
+  export type OwnerPasskeyAvgAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+    counter: number | null
+  }
+
+  export type OwnerPasskeySumAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+    counter: bigint | null
+  }
+
+  export type OwnerPasskeyMinAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+    credential_id: string | null
+    public_key: Bytes | null
+    counter: bigint | null
+    transports: string | null
+    device_name: string | null
+    createdAt: Date | null
+    last_used_at: Date | null
+  }
+
+  export type OwnerPasskeyMaxAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+    credential_id: string | null
+    public_key: Bytes | null
+    counter: bigint | null
+    transports: string | null
+    device_name: string | null
+    createdAt: Date | null
+    last_used_at: Date | null
+  }
+
+  export type OwnerPasskeyCountAggregateOutputType = {
+    id: number
+    admin_id: number
+    credential_id: number
+    public_key: number
+    counter: number
+    transports: number
+    device_name: number
+    createdAt: number
+    last_used_at: number
+    _all: number
+  }
+
+
+  export type OwnerPasskeyAvgAggregateInputType = {
+    id?: true
+    admin_id?: true
+    counter?: true
+  }
+
+  export type OwnerPasskeySumAggregateInputType = {
+    id?: true
+    admin_id?: true
+    counter?: true
+  }
+
+  export type OwnerPasskeyMinAggregateInputType = {
+    id?: true
+    admin_id?: true
+    credential_id?: true
+    public_key?: true
+    counter?: true
+    transports?: true
+    device_name?: true
+    createdAt?: true
+    last_used_at?: true
+  }
+
+  export type OwnerPasskeyMaxAggregateInputType = {
+    id?: true
+    admin_id?: true
+    credential_id?: true
+    public_key?: true
+    counter?: true
+    transports?: true
+    device_name?: true
+    createdAt?: true
+    last_used_at?: true
+  }
+
+  export type OwnerPasskeyCountAggregateInputType = {
+    id?: true
+    admin_id?: true
+    credential_id?: true
+    public_key?: true
+    counter?: true
+    transports?: true
+    device_name?: true
+    createdAt?: true
+    last_used_at?: true
+    _all?: true
+  }
+
+  export type OwnerPasskeyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OwnerPasskey to aggregate.
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerPasskeys to fetch.
+     */
+    orderBy?: OwnerPasskeyOrderByWithRelationInput | OwnerPasskeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OwnerPasskeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerPasskeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerPasskeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OwnerPasskeys
+    **/
+    _count?: true | OwnerPasskeyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OwnerPasskeyAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OwnerPasskeySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OwnerPasskeyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OwnerPasskeyMaxAggregateInputType
+  }
+
+  export type GetOwnerPasskeyAggregateType<T extends OwnerPasskeyAggregateArgs> = {
+        [P in keyof T & keyof AggregateOwnerPasskey]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOwnerPasskey[P]>
+      : GetScalarType<T[P], AggregateOwnerPasskey[P]>
+  }
+
+
+
+
+  export type OwnerPasskeyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OwnerPasskeyWhereInput
+    orderBy?: OwnerPasskeyOrderByWithAggregationInput | OwnerPasskeyOrderByWithAggregationInput[]
+    by: OwnerPasskeyScalarFieldEnum[] | OwnerPasskeyScalarFieldEnum
+    having?: OwnerPasskeyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OwnerPasskeyCountAggregateInputType | true
+    _avg?: OwnerPasskeyAvgAggregateInputType
+    _sum?: OwnerPasskeySumAggregateInputType
+    _min?: OwnerPasskeyMinAggregateInputType
+    _max?: OwnerPasskeyMaxAggregateInputType
+  }
+
+  export type OwnerPasskeyGroupByOutputType = {
+    id: number
+    admin_id: number
+    credential_id: string
+    public_key: Bytes
+    counter: bigint
+    transports: string
+    device_name: string
+    createdAt: Date
+    last_used_at: Date | null
+    _count: OwnerPasskeyCountAggregateOutputType | null
+    _avg: OwnerPasskeyAvgAggregateOutputType | null
+    _sum: OwnerPasskeySumAggregateOutputType | null
+    _min: OwnerPasskeyMinAggregateOutputType | null
+    _max: OwnerPasskeyMaxAggregateOutputType | null
+  }
+
+  type GetOwnerPasskeyGroupByPayload<T extends OwnerPasskeyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OwnerPasskeyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OwnerPasskeyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OwnerPasskeyGroupByOutputType[P]>
+            : GetScalarType<T[P], OwnerPasskeyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OwnerPasskeySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    admin_id?: boolean
+    credential_id?: boolean
+    public_key?: boolean
+    counter?: boolean
+    transports?: boolean
+    device_name?: boolean
+    createdAt?: boolean
+    last_used_at?: boolean
+    admin?: boolean | AdminsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ownerPasskey"]>
+
+  export type OwnerPasskeySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    admin_id?: boolean
+    credential_id?: boolean
+    public_key?: boolean
+    counter?: boolean
+    transports?: boolean
+    device_name?: boolean
+    createdAt?: boolean
+    last_used_at?: boolean
+    admin?: boolean | AdminsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ownerPasskey"]>
+
+  export type OwnerPasskeySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    admin_id?: boolean
+    credential_id?: boolean
+    public_key?: boolean
+    counter?: boolean
+    transports?: boolean
+    device_name?: boolean
+    createdAt?: boolean
+    last_used_at?: boolean
+    admin?: boolean | AdminsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ownerPasskey"]>
+
+  export type OwnerPasskeySelectScalar = {
+    id?: boolean
+    admin_id?: boolean
+    credential_id?: boolean
+    public_key?: boolean
+    counter?: boolean
+    transports?: boolean
+    device_name?: boolean
+    createdAt?: boolean
+    last_used_at?: boolean
+  }
+
+  export type OwnerPasskeyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "admin_id" | "credential_id" | "public_key" | "counter" | "transports" | "device_name" | "createdAt" | "last_used_at", ExtArgs["result"]["ownerPasskey"]>
+  export type OwnerPasskeyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | AdminsDefaultArgs<ExtArgs>
+  }
+  export type OwnerPasskeyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | AdminsDefaultArgs<ExtArgs>
+  }
+  export type OwnerPasskeyIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | AdminsDefaultArgs<ExtArgs>
+  }
+
+  export type $OwnerPasskeyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OwnerPasskey"
+    objects: {
+      admin: Prisma.$AdminsPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      admin_id: number
+      credential_id: string
+      public_key: Prisma.Bytes
+      counter: bigint
+      transports: string
+      device_name: string
+      createdAt: Date
+      last_used_at: Date | null
+    }, ExtArgs["result"]["ownerPasskey"]>
+    composites: {}
+  }
+
+  type OwnerPasskeyGetPayload<S extends boolean | null | undefined | OwnerPasskeyDefaultArgs> = $Result.GetResult<Prisma.$OwnerPasskeyPayload, S>
+
+  type OwnerPasskeyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OwnerPasskeyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OwnerPasskeyCountAggregateInputType | true
+    }
+
+  export interface OwnerPasskeyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OwnerPasskey'], meta: { name: 'OwnerPasskey' } }
+    /**
+     * Find zero or one OwnerPasskey that matches the filter.
+     * @param {OwnerPasskeyFindUniqueArgs} args - Arguments to find a OwnerPasskey
+     * @example
+     * // Get one OwnerPasskey
+     * const ownerPasskey = await prisma.ownerPasskey.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OwnerPasskeyFindUniqueArgs>(args: SelectSubset<T, OwnerPasskeyFindUniqueArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OwnerPasskey that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OwnerPasskeyFindUniqueOrThrowArgs} args - Arguments to find a OwnerPasskey
+     * @example
+     * // Get one OwnerPasskey
+     * const ownerPasskey = await prisma.ownerPasskey.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OwnerPasskeyFindUniqueOrThrowArgs>(args: SelectSubset<T, OwnerPasskeyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OwnerPasskey that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyFindFirstArgs} args - Arguments to find a OwnerPasskey
+     * @example
+     * // Get one OwnerPasskey
+     * const ownerPasskey = await prisma.ownerPasskey.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OwnerPasskeyFindFirstArgs>(args?: SelectSubset<T, OwnerPasskeyFindFirstArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OwnerPasskey that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyFindFirstOrThrowArgs} args - Arguments to find a OwnerPasskey
+     * @example
+     * // Get one OwnerPasskey
+     * const ownerPasskey = await prisma.ownerPasskey.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OwnerPasskeyFindFirstOrThrowArgs>(args?: SelectSubset<T, OwnerPasskeyFindFirstOrThrowArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OwnerPasskeys that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OwnerPasskeys
+     * const ownerPasskeys = await prisma.ownerPasskey.findMany()
+     * 
+     * // Get first 10 OwnerPasskeys
+     * const ownerPasskeys = await prisma.ownerPasskey.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const ownerPasskeyWithIdOnly = await prisma.ownerPasskey.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OwnerPasskeyFindManyArgs>(args?: SelectSubset<T, OwnerPasskeyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OwnerPasskey.
+     * @param {OwnerPasskeyCreateArgs} args - Arguments to create a OwnerPasskey.
+     * @example
+     * // Create one OwnerPasskey
+     * const OwnerPasskey = await prisma.ownerPasskey.create({
+     *   data: {
+     *     // ... data to create a OwnerPasskey
+     *   }
+     * })
+     * 
+     */
+    create<T extends OwnerPasskeyCreateArgs>(args: SelectSubset<T, OwnerPasskeyCreateArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OwnerPasskeys.
+     * @param {OwnerPasskeyCreateManyArgs} args - Arguments to create many OwnerPasskeys.
+     * @example
+     * // Create many OwnerPasskeys
+     * const ownerPasskey = await prisma.ownerPasskey.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OwnerPasskeyCreateManyArgs>(args?: SelectSubset<T, OwnerPasskeyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OwnerPasskeys and returns the data saved in the database.
+     * @param {OwnerPasskeyCreateManyAndReturnArgs} args - Arguments to create many OwnerPasskeys.
+     * @example
+     * // Create many OwnerPasskeys
+     * const ownerPasskey = await prisma.ownerPasskey.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OwnerPasskeys and only return the `id`
+     * const ownerPasskeyWithIdOnly = await prisma.ownerPasskey.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OwnerPasskeyCreateManyAndReturnArgs>(args?: SelectSubset<T, OwnerPasskeyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a OwnerPasskey.
+     * @param {OwnerPasskeyDeleteArgs} args - Arguments to delete one OwnerPasskey.
+     * @example
+     * // Delete one OwnerPasskey
+     * const OwnerPasskey = await prisma.ownerPasskey.delete({
+     *   where: {
+     *     // ... filter to delete one OwnerPasskey
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OwnerPasskeyDeleteArgs>(args: SelectSubset<T, OwnerPasskeyDeleteArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OwnerPasskey.
+     * @param {OwnerPasskeyUpdateArgs} args - Arguments to update one OwnerPasskey.
+     * @example
+     * // Update one OwnerPasskey
+     * const ownerPasskey = await prisma.ownerPasskey.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OwnerPasskeyUpdateArgs>(args: SelectSubset<T, OwnerPasskeyUpdateArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OwnerPasskeys.
+     * @param {OwnerPasskeyDeleteManyArgs} args - Arguments to filter OwnerPasskeys to delete.
+     * @example
+     * // Delete a few OwnerPasskeys
+     * const { count } = await prisma.ownerPasskey.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OwnerPasskeyDeleteManyArgs>(args?: SelectSubset<T, OwnerPasskeyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OwnerPasskeys.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OwnerPasskeys
+     * const ownerPasskey = await prisma.ownerPasskey.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OwnerPasskeyUpdateManyArgs>(args: SelectSubset<T, OwnerPasskeyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OwnerPasskeys and returns the data updated in the database.
+     * @param {OwnerPasskeyUpdateManyAndReturnArgs} args - Arguments to update many OwnerPasskeys.
+     * @example
+     * // Update many OwnerPasskeys
+     * const ownerPasskey = await prisma.ownerPasskey.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more OwnerPasskeys and only return the `id`
+     * const ownerPasskeyWithIdOnly = await prisma.ownerPasskey.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OwnerPasskeyUpdateManyAndReturnArgs>(args: SelectSubset<T, OwnerPasskeyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one OwnerPasskey.
+     * @param {OwnerPasskeyUpsertArgs} args - Arguments to update or create a OwnerPasskey.
+     * @example
+     * // Update or create a OwnerPasskey
+     * const ownerPasskey = await prisma.ownerPasskey.upsert({
+     *   create: {
+     *     // ... data to create a OwnerPasskey
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OwnerPasskey we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OwnerPasskeyUpsertArgs>(args: SelectSubset<T, OwnerPasskeyUpsertArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OwnerPasskeys.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyCountArgs} args - Arguments to filter OwnerPasskeys to count.
+     * @example
+     * // Count the number of OwnerPasskeys
+     * const count = await prisma.ownerPasskey.count({
+     *   where: {
+     *     // ... the filter for the OwnerPasskeys we want to count
+     *   }
+     * })
+    **/
+    count<T extends OwnerPasskeyCountArgs>(
+      args?: Subset<T, OwnerPasskeyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OwnerPasskeyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OwnerPasskey.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OwnerPasskeyAggregateArgs>(args: Subset<T, OwnerPasskeyAggregateArgs>): Prisma.PrismaPromise<GetOwnerPasskeyAggregateType<T>>
+
+    /**
+     * Group by OwnerPasskey.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OwnerPasskeyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OwnerPasskeyGroupByArgs['orderBy'] }
+        : { orderBy?: OwnerPasskeyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OwnerPasskeyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOwnerPasskeyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OwnerPasskey model
+   */
+  readonly fields: OwnerPasskeyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OwnerPasskey.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OwnerPasskeyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    admin<T extends AdminsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AdminsDefaultArgs<ExtArgs>>): Prisma__AdminsClient<$Result.GetResult<Prisma.$AdminsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OwnerPasskey model
+   */
+  interface OwnerPasskeyFieldRefs {
+    readonly id: FieldRef<"OwnerPasskey", 'Int'>
+    readonly admin_id: FieldRef<"OwnerPasskey", 'Int'>
+    readonly credential_id: FieldRef<"OwnerPasskey", 'String'>
+    readonly public_key: FieldRef<"OwnerPasskey", 'Bytes'>
+    readonly counter: FieldRef<"OwnerPasskey", 'BigInt'>
+    readonly transports: FieldRef<"OwnerPasskey", 'String'>
+    readonly device_name: FieldRef<"OwnerPasskey", 'String'>
+    readonly createdAt: FieldRef<"OwnerPasskey", 'DateTime'>
+    readonly last_used_at: FieldRef<"OwnerPasskey", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OwnerPasskey findUnique
+   */
+  export type OwnerPasskeyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerPasskey to fetch.
+     */
+    where: OwnerPasskeyWhereUniqueInput
+  }
+
+  /**
+   * OwnerPasskey findUniqueOrThrow
+   */
+  export type OwnerPasskeyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerPasskey to fetch.
+     */
+    where: OwnerPasskeyWhereUniqueInput
+  }
+
+  /**
+   * OwnerPasskey findFirst
+   */
+  export type OwnerPasskeyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerPasskey to fetch.
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerPasskeys to fetch.
+     */
+    orderBy?: OwnerPasskeyOrderByWithRelationInput | OwnerPasskeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OwnerPasskeys.
+     */
+    cursor?: OwnerPasskeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerPasskeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerPasskeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerPasskeys.
+     */
+    distinct?: OwnerPasskeyScalarFieldEnum | OwnerPasskeyScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerPasskey findFirstOrThrow
+   */
+  export type OwnerPasskeyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerPasskey to fetch.
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerPasskeys to fetch.
+     */
+    orderBy?: OwnerPasskeyOrderByWithRelationInput | OwnerPasskeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OwnerPasskeys.
+     */
+    cursor?: OwnerPasskeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerPasskeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerPasskeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerPasskeys.
+     */
+    distinct?: OwnerPasskeyScalarFieldEnum | OwnerPasskeyScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerPasskey findMany
+   */
+  export type OwnerPasskeyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerPasskeys to fetch.
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerPasskeys to fetch.
+     */
+    orderBy?: OwnerPasskeyOrderByWithRelationInput | OwnerPasskeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OwnerPasskeys.
+     */
+    cursor?: OwnerPasskeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerPasskeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerPasskeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerPasskeys.
+     */
+    distinct?: OwnerPasskeyScalarFieldEnum | OwnerPasskeyScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerPasskey create
+   */
+  export type OwnerPasskeyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OwnerPasskey.
+     */
+    data: XOR<OwnerPasskeyCreateInput, OwnerPasskeyUncheckedCreateInput>
+  }
+
+  /**
+   * OwnerPasskey createMany
+   */
+  export type OwnerPasskeyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OwnerPasskeys.
+     */
+    data: OwnerPasskeyCreateManyInput | OwnerPasskeyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OwnerPasskey createManyAndReturn
+   */
+  export type OwnerPasskeyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * The data used to create many OwnerPasskeys.
+     */
+    data: OwnerPasskeyCreateManyInput | OwnerPasskeyCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OwnerPasskey update
+   */
+  export type OwnerPasskeyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OwnerPasskey.
+     */
+    data: XOR<OwnerPasskeyUpdateInput, OwnerPasskeyUncheckedUpdateInput>
+    /**
+     * Choose, which OwnerPasskey to update.
+     */
+    where: OwnerPasskeyWhereUniqueInput
+  }
+
+  /**
+   * OwnerPasskey updateMany
+   */
+  export type OwnerPasskeyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OwnerPasskeys.
+     */
+    data: XOR<OwnerPasskeyUpdateManyMutationInput, OwnerPasskeyUncheckedUpdateManyInput>
+    /**
+     * Filter which OwnerPasskeys to update
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * Limit how many OwnerPasskeys to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OwnerPasskey updateManyAndReturn
+   */
+  export type OwnerPasskeyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * The data used to update OwnerPasskeys.
+     */
+    data: XOR<OwnerPasskeyUpdateManyMutationInput, OwnerPasskeyUncheckedUpdateManyInput>
+    /**
+     * Filter which OwnerPasskeys to update
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * Limit how many OwnerPasskeys to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OwnerPasskey upsert
+   */
+  export type OwnerPasskeyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OwnerPasskey to update in case it exists.
+     */
+    where: OwnerPasskeyWhereUniqueInput
+    /**
+     * In case the OwnerPasskey found by the `where` argument doesn't exist, create a new OwnerPasskey with this data.
+     */
+    create: XOR<OwnerPasskeyCreateInput, OwnerPasskeyUncheckedCreateInput>
+    /**
+     * In case the OwnerPasskey was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OwnerPasskeyUpdateInput, OwnerPasskeyUncheckedUpdateInput>
+  }
+
+  /**
+   * OwnerPasskey delete
+   */
+  export type OwnerPasskeyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * Filter which OwnerPasskey to delete.
+     */
+    where: OwnerPasskeyWhereUniqueInput
+  }
+
+  /**
+   * OwnerPasskey deleteMany
+   */
+  export type OwnerPasskeyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OwnerPasskeys to delete
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * Limit how many OwnerPasskeys to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OwnerPasskey without action
+   */
+  export type OwnerPasskeyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OwnerAudit
+   */
+
+  export type AggregateOwnerAudit = {
+    _count: OwnerAuditCountAggregateOutputType | null
+    _avg: OwnerAuditAvgAggregateOutputType | null
+    _sum: OwnerAuditSumAggregateOutputType | null
+    _min: OwnerAuditMinAggregateOutputType | null
+    _max: OwnerAuditMaxAggregateOutputType | null
+  }
+
+  export type OwnerAuditAvgAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+  }
+
+  export type OwnerAuditSumAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+  }
+
+  export type OwnerAuditMinAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+    action: string | null
+    target: string | null
+    ip: string | null
+    user_agent: string | null
+    createdAt: Date | null
+  }
+
+  export type OwnerAuditMaxAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+    action: string | null
+    target: string | null
+    ip: string | null
+    user_agent: string | null
+    createdAt: Date | null
+  }
+
+  export type OwnerAuditCountAggregateOutputType = {
+    id: number
+    admin_id: number
+    action: number
+    target: number
+    ip: number
+    user_agent: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type OwnerAuditAvgAggregateInputType = {
+    id?: true
+    admin_id?: true
+  }
+
+  export type OwnerAuditSumAggregateInputType = {
+    id?: true
+    admin_id?: true
+  }
+
+  export type OwnerAuditMinAggregateInputType = {
+    id?: true
+    admin_id?: true
+    action?: true
+    target?: true
+    ip?: true
+    user_agent?: true
+    createdAt?: true
+  }
+
+  export type OwnerAuditMaxAggregateInputType = {
+    id?: true
+    admin_id?: true
+    action?: true
+    target?: true
+    ip?: true
+    user_agent?: true
+    createdAt?: true
+  }
+
+  export type OwnerAuditCountAggregateInputType = {
+    id?: true
+    admin_id?: true
+    action?: true
+    target?: true
+    ip?: true
+    user_agent?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type OwnerAuditAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OwnerAudit to aggregate.
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerAudits to fetch.
+     */
+    orderBy?: OwnerAuditOrderByWithRelationInput | OwnerAuditOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OwnerAuditWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerAudits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerAudits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OwnerAudits
+    **/
+    _count?: true | OwnerAuditCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OwnerAuditAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OwnerAuditSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OwnerAuditMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OwnerAuditMaxAggregateInputType
+  }
+
+  export type GetOwnerAuditAggregateType<T extends OwnerAuditAggregateArgs> = {
+        [P in keyof T & keyof AggregateOwnerAudit]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOwnerAudit[P]>
+      : GetScalarType<T[P], AggregateOwnerAudit[P]>
+  }
+
+
+
+
+  export type OwnerAuditGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OwnerAuditWhereInput
+    orderBy?: OwnerAuditOrderByWithAggregationInput | OwnerAuditOrderByWithAggregationInput[]
+    by: OwnerAuditScalarFieldEnum[] | OwnerAuditScalarFieldEnum
+    having?: OwnerAuditScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OwnerAuditCountAggregateInputType | true
+    _avg?: OwnerAuditAvgAggregateInputType
+    _sum?: OwnerAuditSumAggregateInputType
+    _min?: OwnerAuditMinAggregateInputType
+    _max?: OwnerAuditMaxAggregateInputType
+  }
+
+  export type OwnerAuditGroupByOutputType = {
+    id: number
+    admin_id: number
+    action: string
+    target: string
+    ip: string
+    user_agent: string
+    createdAt: Date
+    _count: OwnerAuditCountAggregateOutputType | null
+    _avg: OwnerAuditAvgAggregateOutputType | null
+    _sum: OwnerAuditSumAggregateOutputType | null
+    _min: OwnerAuditMinAggregateOutputType | null
+    _max: OwnerAuditMaxAggregateOutputType | null
+  }
+
+  type GetOwnerAuditGroupByPayload<T extends OwnerAuditGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OwnerAuditGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OwnerAuditGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OwnerAuditGroupByOutputType[P]>
+            : GetScalarType<T[P], OwnerAuditGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OwnerAuditSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    admin_id?: boolean
+    action?: boolean
+    target?: boolean
+    ip?: boolean
+    user_agent?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["ownerAudit"]>
+
+  export type OwnerAuditSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    admin_id?: boolean
+    action?: boolean
+    target?: boolean
+    ip?: boolean
+    user_agent?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["ownerAudit"]>
+
+  export type OwnerAuditSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    admin_id?: boolean
+    action?: boolean
+    target?: boolean
+    ip?: boolean
+    user_agent?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["ownerAudit"]>
+
+  export type OwnerAuditSelectScalar = {
+    id?: boolean
+    admin_id?: boolean
+    action?: boolean
+    target?: boolean
+    ip?: boolean
+    user_agent?: boolean
+    createdAt?: boolean
+  }
+
+  export type OwnerAuditOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "admin_id" | "action" | "target" | "ip" | "user_agent" | "createdAt", ExtArgs["result"]["ownerAudit"]>
+
+  export type $OwnerAuditPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OwnerAudit"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      admin_id: number
+      action: string
+      target: string
+      ip: string
+      user_agent: string
+      createdAt: Date
+    }, ExtArgs["result"]["ownerAudit"]>
+    composites: {}
+  }
+
+  type OwnerAuditGetPayload<S extends boolean | null | undefined | OwnerAuditDefaultArgs> = $Result.GetResult<Prisma.$OwnerAuditPayload, S>
+
+  type OwnerAuditCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OwnerAuditFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OwnerAuditCountAggregateInputType | true
+    }
+
+  export interface OwnerAuditDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OwnerAudit'], meta: { name: 'OwnerAudit' } }
+    /**
+     * Find zero or one OwnerAudit that matches the filter.
+     * @param {OwnerAuditFindUniqueArgs} args - Arguments to find a OwnerAudit
+     * @example
+     * // Get one OwnerAudit
+     * const ownerAudit = await prisma.ownerAudit.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OwnerAuditFindUniqueArgs>(args: SelectSubset<T, OwnerAuditFindUniqueArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OwnerAudit that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OwnerAuditFindUniqueOrThrowArgs} args - Arguments to find a OwnerAudit
+     * @example
+     * // Get one OwnerAudit
+     * const ownerAudit = await prisma.ownerAudit.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OwnerAuditFindUniqueOrThrowArgs>(args: SelectSubset<T, OwnerAuditFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OwnerAudit that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditFindFirstArgs} args - Arguments to find a OwnerAudit
+     * @example
+     * // Get one OwnerAudit
+     * const ownerAudit = await prisma.ownerAudit.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OwnerAuditFindFirstArgs>(args?: SelectSubset<T, OwnerAuditFindFirstArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OwnerAudit that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditFindFirstOrThrowArgs} args - Arguments to find a OwnerAudit
+     * @example
+     * // Get one OwnerAudit
+     * const ownerAudit = await prisma.ownerAudit.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OwnerAuditFindFirstOrThrowArgs>(args?: SelectSubset<T, OwnerAuditFindFirstOrThrowArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OwnerAudits that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OwnerAudits
+     * const ownerAudits = await prisma.ownerAudit.findMany()
+     * 
+     * // Get first 10 OwnerAudits
+     * const ownerAudits = await prisma.ownerAudit.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const ownerAuditWithIdOnly = await prisma.ownerAudit.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OwnerAuditFindManyArgs>(args?: SelectSubset<T, OwnerAuditFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OwnerAudit.
+     * @param {OwnerAuditCreateArgs} args - Arguments to create a OwnerAudit.
+     * @example
+     * // Create one OwnerAudit
+     * const OwnerAudit = await prisma.ownerAudit.create({
+     *   data: {
+     *     // ... data to create a OwnerAudit
+     *   }
+     * })
+     * 
+     */
+    create<T extends OwnerAuditCreateArgs>(args: SelectSubset<T, OwnerAuditCreateArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OwnerAudits.
+     * @param {OwnerAuditCreateManyArgs} args - Arguments to create many OwnerAudits.
+     * @example
+     * // Create many OwnerAudits
+     * const ownerAudit = await prisma.ownerAudit.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OwnerAuditCreateManyArgs>(args?: SelectSubset<T, OwnerAuditCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OwnerAudits and returns the data saved in the database.
+     * @param {OwnerAuditCreateManyAndReturnArgs} args - Arguments to create many OwnerAudits.
+     * @example
+     * // Create many OwnerAudits
+     * const ownerAudit = await prisma.ownerAudit.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OwnerAudits and only return the `id`
+     * const ownerAuditWithIdOnly = await prisma.ownerAudit.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OwnerAuditCreateManyAndReturnArgs>(args?: SelectSubset<T, OwnerAuditCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a OwnerAudit.
+     * @param {OwnerAuditDeleteArgs} args - Arguments to delete one OwnerAudit.
+     * @example
+     * // Delete one OwnerAudit
+     * const OwnerAudit = await prisma.ownerAudit.delete({
+     *   where: {
+     *     // ... filter to delete one OwnerAudit
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OwnerAuditDeleteArgs>(args: SelectSubset<T, OwnerAuditDeleteArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OwnerAudit.
+     * @param {OwnerAuditUpdateArgs} args - Arguments to update one OwnerAudit.
+     * @example
+     * // Update one OwnerAudit
+     * const ownerAudit = await prisma.ownerAudit.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OwnerAuditUpdateArgs>(args: SelectSubset<T, OwnerAuditUpdateArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OwnerAudits.
+     * @param {OwnerAuditDeleteManyArgs} args - Arguments to filter OwnerAudits to delete.
+     * @example
+     * // Delete a few OwnerAudits
+     * const { count } = await prisma.ownerAudit.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OwnerAuditDeleteManyArgs>(args?: SelectSubset<T, OwnerAuditDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OwnerAudits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OwnerAudits
+     * const ownerAudit = await prisma.ownerAudit.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OwnerAuditUpdateManyArgs>(args: SelectSubset<T, OwnerAuditUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OwnerAudits and returns the data updated in the database.
+     * @param {OwnerAuditUpdateManyAndReturnArgs} args - Arguments to update many OwnerAudits.
+     * @example
+     * // Update many OwnerAudits
+     * const ownerAudit = await prisma.ownerAudit.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more OwnerAudits and only return the `id`
+     * const ownerAuditWithIdOnly = await prisma.ownerAudit.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OwnerAuditUpdateManyAndReturnArgs>(args: SelectSubset<T, OwnerAuditUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one OwnerAudit.
+     * @param {OwnerAuditUpsertArgs} args - Arguments to update or create a OwnerAudit.
+     * @example
+     * // Update or create a OwnerAudit
+     * const ownerAudit = await prisma.ownerAudit.upsert({
+     *   create: {
+     *     // ... data to create a OwnerAudit
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OwnerAudit we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OwnerAuditUpsertArgs>(args: SelectSubset<T, OwnerAuditUpsertArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OwnerAudits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditCountArgs} args - Arguments to filter OwnerAudits to count.
+     * @example
+     * // Count the number of OwnerAudits
+     * const count = await prisma.ownerAudit.count({
+     *   where: {
+     *     // ... the filter for the OwnerAudits we want to count
+     *   }
+     * })
+    **/
+    count<T extends OwnerAuditCountArgs>(
+      args?: Subset<T, OwnerAuditCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OwnerAuditCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OwnerAudit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OwnerAuditAggregateArgs>(args: Subset<T, OwnerAuditAggregateArgs>): Prisma.PrismaPromise<GetOwnerAuditAggregateType<T>>
+
+    /**
+     * Group by OwnerAudit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OwnerAuditGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OwnerAuditGroupByArgs['orderBy'] }
+        : { orderBy?: OwnerAuditGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OwnerAuditGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOwnerAuditGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OwnerAudit model
+   */
+  readonly fields: OwnerAuditFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OwnerAudit.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OwnerAuditClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OwnerAudit model
+   */
+  interface OwnerAuditFieldRefs {
+    readonly id: FieldRef<"OwnerAudit", 'Int'>
+    readonly admin_id: FieldRef<"OwnerAudit", 'Int'>
+    readonly action: FieldRef<"OwnerAudit", 'String'>
+    readonly target: FieldRef<"OwnerAudit", 'String'>
+    readonly ip: FieldRef<"OwnerAudit", 'String'>
+    readonly user_agent: FieldRef<"OwnerAudit", 'String'>
+    readonly createdAt: FieldRef<"OwnerAudit", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OwnerAudit findUnique
+   */
+  export type OwnerAuditFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which OwnerAudit to fetch.
+     */
+    where: OwnerAuditWhereUniqueInput
+  }
+
+  /**
+   * OwnerAudit findUniqueOrThrow
+   */
+  export type OwnerAuditFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which OwnerAudit to fetch.
+     */
+    where: OwnerAuditWhereUniqueInput
+  }
+
+  /**
+   * OwnerAudit findFirst
+   */
+  export type OwnerAuditFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which OwnerAudit to fetch.
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerAudits to fetch.
+     */
+    orderBy?: OwnerAuditOrderByWithRelationInput | OwnerAuditOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OwnerAudits.
+     */
+    cursor?: OwnerAuditWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerAudits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerAudits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerAudits.
+     */
+    distinct?: OwnerAuditScalarFieldEnum | OwnerAuditScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerAudit findFirstOrThrow
+   */
+  export type OwnerAuditFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which OwnerAudit to fetch.
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerAudits to fetch.
+     */
+    orderBy?: OwnerAuditOrderByWithRelationInput | OwnerAuditOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OwnerAudits.
+     */
+    cursor?: OwnerAuditWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerAudits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerAudits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerAudits.
+     */
+    distinct?: OwnerAuditScalarFieldEnum | OwnerAuditScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerAudit findMany
+   */
+  export type OwnerAuditFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which OwnerAudits to fetch.
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerAudits to fetch.
+     */
+    orderBy?: OwnerAuditOrderByWithRelationInput | OwnerAuditOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OwnerAudits.
+     */
+    cursor?: OwnerAuditWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerAudits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerAudits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerAudits.
+     */
+    distinct?: OwnerAuditScalarFieldEnum | OwnerAuditScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerAudit create
+   */
+  export type OwnerAuditCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * The data needed to create a OwnerAudit.
+     */
+    data: XOR<OwnerAuditCreateInput, OwnerAuditUncheckedCreateInput>
+  }
+
+  /**
+   * OwnerAudit createMany
+   */
+  export type OwnerAuditCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OwnerAudits.
+     */
+    data: OwnerAuditCreateManyInput | OwnerAuditCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OwnerAudit createManyAndReturn
+   */
+  export type OwnerAuditCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * The data used to create many OwnerAudits.
+     */
+    data: OwnerAuditCreateManyInput | OwnerAuditCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OwnerAudit update
+   */
+  export type OwnerAuditUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * The data needed to update a OwnerAudit.
+     */
+    data: XOR<OwnerAuditUpdateInput, OwnerAuditUncheckedUpdateInput>
+    /**
+     * Choose, which OwnerAudit to update.
+     */
+    where: OwnerAuditWhereUniqueInput
+  }
+
+  /**
+   * OwnerAudit updateMany
+   */
+  export type OwnerAuditUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OwnerAudits.
+     */
+    data: XOR<OwnerAuditUpdateManyMutationInput, OwnerAuditUncheckedUpdateManyInput>
+    /**
+     * Filter which OwnerAudits to update
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * Limit how many OwnerAudits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OwnerAudit updateManyAndReturn
+   */
+  export type OwnerAuditUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * The data used to update OwnerAudits.
+     */
+    data: XOR<OwnerAuditUpdateManyMutationInput, OwnerAuditUncheckedUpdateManyInput>
+    /**
+     * Filter which OwnerAudits to update
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * Limit how many OwnerAudits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OwnerAudit upsert
+   */
+  export type OwnerAuditUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * The filter to search for the OwnerAudit to update in case it exists.
+     */
+    where: OwnerAuditWhereUniqueInput
+    /**
+     * In case the OwnerAudit found by the `where` argument doesn't exist, create a new OwnerAudit with this data.
+     */
+    create: XOR<OwnerAuditCreateInput, OwnerAuditUncheckedCreateInput>
+    /**
+     * In case the OwnerAudit was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OwnerAuditUpdateInput, OwnerAuditUncheckedUpdateInput>
+  }
+
+  /**
+   * OwnerAudit delete
+   */
+  export type OwnerAuditDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * Filter which OwnerAudit to delete.
+     */
+    where: OwnerAuditWhereUniqueInput
+  }
+
+  /**
+   * OwnerAudit deleteMany
+   */
+  export type OwnerAuditDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OwnerAudits to delete
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * Limit how many OwnerAudits to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OwnerAudit without action
+   */
+  export type OwnerAuditDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -49059,6 +51515,7 @@ export namespace Prisma {
     password: 'password',
     role: 'role',
     refreshToken: 'refreshToken',
+    is_owner: 'is_owner',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -49552,6 +52009,34 @@ export namespace Prisma {
   export type FactoryCommissionRatesScalarFieldEnum = (typeof FactoryCommissionRatesScalarFieldEnum)[keyof typeof FactoryCommissionRatesScalarFieldEnum]
 
 
+  export const OwnerPasskeyScalarFieldEnum: {
+    id: 'id',
+    admin_id: 'admin_id',
+    credential_id: 'credential_id',
+    public_key: 'public_key',
+    counter: 'counter',
+    transports: 'transports',
+    device_name: 'device_name',
+    createdAt: 'createdAt',
+    last_used_at: 'last_used_at'
+  };
+
+  export type OwnerPasskeyScalarFieldEnum = (typeof OwnerPasskeyScalarFieldEnum)[keyof typeof OwnerPasskeyScalarFieldEnum]
+
+
+  export const OwnerAuditScalarFieldEnum: {
+    id: 'id',
+    admin_id: 'admin_id',
+    action: 'action',
+    target: 'target',
+    ip: 'ip',
+    user_agent: 'user_agent',
+    createdAt: 'createdAt'
+  };
+
+  export type OwnerAuditScalarFieldEnum = (typeof OwnerAuditScalarFieldEnum)[keyof typeof OwnerAuditScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -49644,6 +52129,13 @@ export namespace Prisma {
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -49774,13 +52266,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-    
-
-
-  /**
    * Reference to a field of type 'ShipmentState'
    */
   export type EnumShipmentStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShipmentState'>
@@ -49805,6 +52290,20 @@ export namespace Prisma {
    * Reference to a field of type 'QueryMode'
    */
   export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'Bytes'
+   */
+  export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+  /**
+   * Reference to a field of type 'Bytes[]'
+   */
+  export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
     
   /**
    * Deep Input Types
@@ -50034,8 +52533,10 @@ export namespace Prisma {
     password?: StringFilter<"Admins"> | string
     role?: StringNullableFilter<"Admins"> | string | null
     refreshToken?: StringNullableFilter<"Admins"> | string | null
+    is_owner?: BoolFilter<"Admins"> | boolean
     createdAt?: DateTimeFilter<"Admins"> | Date | string
     updatedAt?: DateTimeFilter<"Admins"> | Date | string
+    passkeys?: OwnerPasskeyListRelationFilter
     access?: AccessListRelationFilter
     helpChatMessages?: HelpChatMessagesListRelationFilter
     askForChatMessages?: AskForChatMessagesListRelationFilter
@@ -50049,8 +52550,10 @@ export namespace Prisma {
     password?: SortOrder
     role?: SortOrderInput | SortOrder
     refreshToken?: SortOrderInput | SortOrder
+    is_owner?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    passkeys?: OwnerPasskeyOrderByRelationAggregateInput
     access?: AccessOrderByRelationAggregateInput
     helpChatMessages?: HelpChatMessagesOrderByRelationAggregateInput
     askForChatMessages?: AskForChatMessagesOrderByRelationAggregateInput
@@ -50067,8 +52570,10 @@ export namespace Prisma {
     lastName?: StringFilter<"Admins"> | string
     password?: StringFilter<"Admins"> | string
     role?: StringNullableFilter<"Admins"> | string | null
+    is_owner?: BoolFilter<"Admins"> | boolean
     createdAt?: DateTimeFilter<"Admins"> | Date | string
     updatedAt?: DateTimeFilter<"Admins"> | Date | string
+    passkeys?: OwnerPasskeyListRelationFilter
     access?: AccessListRelationFilter
     helpChatMessages?: HelpChatMessagesListRelationFilter
     askForChatMessages?: AskForChatMessagesListRelationFilter
@@ -50082,6 +52587,7 @@ export namespace Prisma {
     password?: SortOrder
     role?: SortOrderInput | SortOrder
     refreshToken?: SortOrderInput | SortOrder
+    is_owner?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AdminsCountOrderByAggregateInput
@@ -50102,6 +52608,7 @@ export namespace Prisma {
     password?: StringWithAggregatesFilter<"Admins"> | string
     role?: StringNullableWithAggregatesFilter<"Admins"> | string | null
     refreshToken?: StringNullableWithAggregatesFilter<"Admins"> | string | null
+    is_owner?: BoolWithAggregatesFilter<"Admins"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Admins"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Admins"> | Date | string
   }
@@ -52717,6 +55224,147 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"FactoryCommissionRates"> | Date | string
   }
 
+  export type OwnerPasskeyWhereInput = {
+    AND?: OwnerPasskeyWhereInput | OwnerPasskeyWhereInput[]
+    OR?: OwnerPasskeyWhereInput[]
+    NOT?: OwnerPasskeyWhereInput | OwnerPasskeyWhereInput[]
+    id?: IntFilter<"OwnerPasskey"> | number
+    admin_id?: IntFilter<"OwnerPasskey"> | number
+    credential_id?: StringFilter<"OwnerPasskey"> | string
+    public_key?: BytesFilter<"OwnerPasskey"> | Bytes
+    counter?: BigIntFilter<"OwnerPasskey"> | bigint | number
+    transports?: StringFilter<"OwnerPasskey"> | string
+    device_name?: StringFilter<"OwnerPasskey"> | string
+    createdAt?: DateTimeFilter<"OwnerPasskey"> | Date | string
+    last_used_at?: DateTimeNullableFilter<"OwnerPasskey"> | Date | string | null
+    admin?: XOR<AdminsScalarRelationFilter, AdminsWhereInput>
+  }
+
+  export type OwnerPasskeyOrderByWithRelationInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    credential_id?: SortOrder
+    public_key?: SortOrder
+    counter?: SortOrder
+    transports?: SortOrder
+    device_name?: SortOrder
+    createdAt?: SortOrder
+    last_used_at?: SortOrderInput | SortOrder
+    admin?: AdminsOrderByWithRelationInput
+  }
+
+  export type OwnerPasskeyWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    credential_id?: string
+    AND?: OwnerPasskeyWhereInput | OwnerPasskeyWhereInput[]
+    OR?: OwnerPasskeyWhereInput[]
+    NOT?: OwnerPasskeyWhereInput | OwnerPasskeyWhereInput[]
+    admin_id?: IntFilter<"OwnerPasskey"> | number
+    public_key?: BytesFilter<"OwnerPasskey"> | Bytes
+    counter?: BigIntFilter<"OwnerPasskey"> | bigint | number
+    transports?: StringFilter<"OwnerPasskey"> | string
+    device_name?: StringFilter<"OwnerPasskey"> | string
+    createdAt?: DateTimeFilter<"OwnerPasskey"> | Date | string
+    last_used_at?: DateTimeNullableFilter<"OwnerPasskey"> | Date | string | null
+    admin?: XOR<AdminsScalarRelationFilter, AdminsWhereInput>
+  }, "id" | "credential_id">
+
+  export type OwnerPasskeyOrderByWithAggregationInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    credential_id?: SortOrder
+    public_key?: SortOrder
+    counter?: SortOrder
+    transports?: SortOrder
+    device_name?: SortOrder
+    createdAt?: SortOrder
+    last_used_at?: SortOrderInput | SortOrder
+    _count?: OwnerPasskeyCountOrderByAggregateInput
+    _avg?: OwnerPasskeyAvgOrderByAggregateInput
+    _max?: OwnerPasskeyMaxOrderByAggregateInput
+    _min?: OwnerPasskeyMinOrderByAggregateInput
+    _sum?: OwnerPasskeySumOrderByAggregateInput
+  }
+
+  export type OwnerPasskeyScalarWhereWithAggregatesInput = {
+    AND?: OwnerPasskeyScalarWhereWithAggregatesInput | OwnerPasskeyScalarWhereWithAggregatesInput[]
+    OR?: OwnerPasskeyScalarWhereWithAggregatesInput[]
+    NOT?: OwnerPasskeyScalarWhereWithAggregatesInput | OwnerPasskeyScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"OwnerPasskey"> | number
+    admin_id?: IntWithAggregatesFilter<"OwnerPasskey"> | number
+    credential_id?: StringWithAggregatesFilter<"OwnerPasskey"> | string
+    public_key?: BytesWithAggregatesFilter<"OwnerPasskey"> | Bytes
+    counter?: BigIntWithAggregatesFilter<"OwnerPasskey"> | bigint | number
+    transports?: StringWithAggregatesFilter<"OwnerPasskey"> | string
+    device_name?: StringWithAggregatesFilter<"OwnerPasskey"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"OwnerPasskey"> | Date | string
+    last_used_at?: DateTimeNullableWithAggregatesFilter<"OwnerPasskey"> | Date | string | null
+  }
+
+  export type OwnerAuditWhereInput = {
+    AND?: OwnerAuditWhereInput | OwnerAuditWhereInput[]
+    OR?: OwnerAuditWhereInput[]
+    NOT?: OwnerAuditWhereInput | OwnerAuditWhereInput[]
+    id?: IntFilter<"OwnerAudit"> | number
+    admin_id?: IntFilter<"OwnerAudit"> | number
+    action?: StringFilter<"OwnerAudit"> | string
+    target?: StringFilter<"OwnerAudit"> | string
+    ip?: StringFilter<"OwnerAudit"> | string
+    user_agent?: StringFilter<"OwnerAudit"> | string
+    createdAt?: DateTimeFilter<"OwnerAudit"> | Date | string
+  }
+
+  export type OwnerAuditOrderByWithRelationInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    action?: SortOrder
+    target?: SortOrder
+    ip?: SortOrder
+    user_agent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OwnerAuditWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: OwnerAuditWhereInput | OwnerAuditWhereInput[]
+    OR?: OwnerAuditWhereInput[]
+    NOT?: OwnerAuditWhereInput | OwnerAuditWhereInput[]
+    admin_id?: IntFilter<"OwnerAudit"> | number
+    action?: StringFilter<"OwnerAudit"> | string
+    target?: StringFilter<"OwnerAudit"> | string
+    ip?: StringFilter<"OwnerAudit"> | string
+    user_agent?: StringFilter<"OwnerAudit"> | string
+    createdAt?: DateTimeFilter<"OwnerAudit"> | Date | string
+  }, "id">
+
+  export type OwnerAuditOrderByWithAggregationInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    action?: SortOrder
+    target?: SortOrder
+    ip?: SortOrder
+    user_agent?: SortOrder
+    createdAt?: SortOrder
+    _count?: OwnerAuditCountOrderByAggregateInput
+    _avg?: OwnerAuditAvgOrderByAggregateInput
+    _max?: OwnerAuditMaxOrderByAggregateInput
+    _min?: OwnerAuditMinOrderByAggregateInput
+    _sum?: OwnerAuditSumOrderByAggregateInput
+  }
+
+  export type OwnerAuditScalarWhereWithAggregatesInput = {
+    AND?: OwnerAuditScalarWhereWithAggregatesInput | OwnerAuditScalarWhereWithAggregatesInput[]
+    OR?: OwnerAuditScalarWhereWithAggregatesInput[]
+    NOT?: OwnerAuditScalarWhereWithAggregatesInput | OwnerAuditScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"OwnerAudit"> | number
+    admin_id?: IntWithAggregatesFilter<"OwnerAudit"> | number
+    action?: StringWithAggregatesFilter<"OwnerAudit"> | string
+    target?: StringWithAggregatesFilter<"OwnerAudit"> | string
+    ip?: StringWithAggregatesFilter<"OwnerAudit"> | string
+    user_agent?: StringWithAggregatesFilter<"OwnerAudit"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"OwnerAudit"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     phone: string
@@ -52971,8 +55619,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
     access?: AccessCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
@@ -52986,8 +55636,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
     access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
@@ -53000,8 +55652,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
     access?: AccessUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
@@ -53015,8 +55669,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
     access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
@@ -53030,6 +55686,7 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -53041,6 +55698,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -53053,6 +55711,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -55745,6 +58404,153 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type OwnerPasskeyCreateInput = {
+    credential_id: string
+    public_key: Bytes
+    counter?: bigint | number
+    transports?: string
+    device_name?: string
+    createdAt?: Date | string
+    last_used_at?: Date | string | null
+    admin: AdminsCreateNestedOneWithoutPasskeysInput
+  }
+
+  export type OwnerPasskeyUncheckedCreateInput = {
+    id?: number
+    admin_id: number
+    credential_id: string
+    public_key: Bytes
+    counter?: bigint | number
+    transports?: string
+    device_name?: string
+    createdAt?: Date | string
+    last_used_at?: Date | string | null
+  }
+
+  export type OwnerPasskeyUpdateInput = {
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin?: AdminsUpdateOneRequiredWithoutPasskeysNestedInput
+  }
+
+  export type OwnerPasskeyUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    admin_id?: IntFieldUpdateOperationsInput | number
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type OwnerPasskeyCreateManyInput = {
+    id?: number
+    admin_id: number
+    credential_id: string
+    public_key: Bytes
+    counter?: bigint | number
+    transports?: string
+    device_name?: string
+    createdAt?: Date | string
+    last_used_at?: Date | string | null
+  }
+
+  export type OwnerPasskeyUpdateManyMutationInput = {
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type OwnerPasskeyUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    admin_id?: IntFieldUpdateOperationsInput | number
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type OwnerAuditCreateInput = {
+    admin_id: number
+    action: string
+    target?: string
+    ip?: string
+    user_agent?: string
+    createdAt?: Date | string
+  }
+
+  export type OwnerAuditUncheckedCreateInput = {
+    id?: number
+    admin_id: number
+    action: string
+    target?: string
+    ip?: string
+    user_agent?: string
+    createdAt?: Date | string
+  }
+
+  export type OwnerAuditUpdateInput = {
+    admin_id?: IntFieldUpdateOperationsInput | number
+    action?: StringFieldUpdateOperationsInput | string
+    target?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    user_agent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OwnerAuditUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    admin_id?: IntFieldUpdateOperationsInput | number
+    action?: StringFieldUpdateOperationsInput | string
+    target?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    user_agent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OwnerAuditCreateManyInput = {
+    id?: number
+    admin_id: number
+    action: string
+    target?: string
+    ip?: string
+    user_agent?: string
+    createdAt?: Date | string
+  }
+
+  export type OwnerAuditUpdateManyMutationInput = {
+    admin_id?: IntFieldUpdateOperationsInput | number
+    action?: StringFieldUpdateOperationsInput | string
+    target?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    user_agent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OwnerAuditUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    admin_id?: IntFieldUpdateOperationsInput | number
+    action?: StringFieldUpdateOperationsInput | string
+    target?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    user_agent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -56125,10 +58931,25 @@ export namespace Prisma {
     id?: SortOrder
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type OwnerPasskeyListRelationFilter = {
+    every?: OwnerPasskeyWhereInput
+    some?: OwnerPasskeyWhereInput
+    none?: OwnerPasskeyWhereInput
+  }
+
   export type AccessListRelationFilter = {
     every?: AccessWhereInput
     some?: AccessWhereInput
     none?: AccessWhereInput
+  }
+
+  export type OwnerPasskeyOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type AccessOrderByRelationAggregateInput = {
@@ -56143,6 +58964,7 @@ export namespace Prisma {
     password?: SortOrder
     role?: SortOrder
     refreshToken?: SortOrder
+    is_owner?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -56159,6 +58981,7 @@ export namespace Prisma {
     password?: SortOrder
     role?: SortOrder
     refreshToken?: SortOrder
+    is_owner?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -56171,12 +58994,21 @@ export namespace Prisma {
     password?: SortOrder
     role?: SortOrder
     refreshToken?: SortOrder
+    is_owner?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type AdminsSumOrderByAggregateInput = {
     id?: SortOrder
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type AdminsListRelationFilter = {
@@ -57508,11 +60340,6 @@ export namespace Prisma {
     not?: NestedEnumLegalTypeNullableFilter<$PrismaModel> | $Enums.LegalType | null
   }
 
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
   export type WorkersListRelationFilter = {
     every?: WorkersWhereInput
     some?: WorkersWhereInput
@@ -57723,14 +60550,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumLegalTypeNullableFilter<$PrismaModel>
     _max?: NestedEnumLegalTypeNullableFilter<$PrismaModel>
-  }
-
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type FactoriesScalarRelationFilter = {
@@ -58377,6 +61196,116 @@ export namespace Prisma {
     percent?: SortOrder
   }
 
+  export type BytesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesFilter<$PrismaModel> | Bytes
+  }
+
+  export type AdminsScalarRelationFilter = {
+    is?: AdminsWhereInput
+    isNot?: AdminsWhereInput
+  }
+
+  export type OwnerPasskeyCountOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    credential_id?: SortOrder
+    public_key?: SortOrder
+    counter?: SortOrder
+    transports?: SortOrder
+    device_name?: SortOrder
+    createdAt?: SortOrder
+    last_used_at?: SortOrder
+  }
+
+  export type OwnerPasskeyAvgOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    counter?: SortOrder
+  }
+
+  export type OwnerPasskeyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    credential_id?: SortOrder
+    public_key?: SortOrder
+    counter?: SortOrder
+    transports?: SortOrder
+    device_name?: SortOrder
+    createdAt?: SortOrder
+    last_used_at?: SortOrder
+  }
+
+  export type OwnerPasskeyMinOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    credential_id?: SortOrder
+    public_key?: SortOrder
+    counter?: SortOrder
+    transports?: SortOrder
+    device_name?: SortOrder
+    createdAt?: SortOrder
+    last_used_at?: SortOrder
+  }
+
+  export type OwnerPasskeySumOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    counter?: SortOrder
+  }
+
+  export type BytesWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesWithAggregatesFilter<$PrismaModel> | Bytes
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBytesFilter<$PrismaModel>
+    _max?: NestedBytesFilter<$PrismaModel>
+  }
+
+  export type OwnerAuditCountOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    action?: SortOrder
+    target?: SortOrder
+    ip?: SortOrder
+    user_agent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OwnerAuditAvgOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+  }
+
+  export type OwnerAuditMaxOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    action?: SortOrder
+    target?: SortOrder
+    ip?: SortOrder
+    user_agent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OwnerAuditMinOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    action?: SortOrder
+    target?: SortOrder
+    ip?: SortOrder
+    user_agent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OwnerAuditSumOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+  }
+
   export type HelpChatMessagesCreateNestedManyWithoutSenderInput = {
     create?: XOR<HelpChatMessagesCreateWithoutSenderInput, HelpChatMessagesUncheckedCreateWithoutSenderInput> | HelpChatMessagesCreateWithoutSenderInput[] | HelpChatMessagesUncheckedCreateWithoutSenderInput[]
     connectOrCreate?: HelpChatMessagesCreateOrConnectWithoutSenderInput | HelpChatMessagesCreateOrConnectWithoutSenderInput[]
@@ -58921,6 +61850,13 @@ export namespace Prisma {
     deleteMany?: AssistantMemoryScalarWhereInput | AssistantMemoryScalarWhereInput[]
   }
 
+  export type OwnerPasskeyCreateNestedManyWithoutAdminInput = {
+    create?: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput> | OwnerPasskeyCreateWithoutAdminInput[] | OwnerPasskeyUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: OwnerPasskeyCreateOrConnectWithoutAdminInput | OwnerPasskeyCreateOrConnectWithoutAdminInput[]
+    createMany?: OwnerPasskeyCreateManyAdminInputEnvelope
+    connect?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+  }
+
   export type AccessCreateNestedManyWithoutAdminsInput = {
     create?: XOR<AccessCreateWithoutAdminsInput, AccessUncheckedCreateWithoutAdminsInput> | AccessCreateWithoutAdminsInput[] | AccessUncheckedCreateWithoutAdminsInput[]
     connectOrCreate?: AccessCreateOrConnectWithoutAdminsInput | AccessCreateOrConnectWithoutAdminsInput[]
@@ -58941,6 +61877,13 @@ export namespace Prisma {
     connect?: AskForChatMessagesWhereUniqueInput | AskForChatMessagesWhereUniqueInput[]
   }
 
+  export type OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput = {
+    create?: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput> | OwnerPasskeyCreateWithoutAdminInput[] | OwnerPasskeyUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: OwnerPasskeyCreateOrConnectWithoutAdminInput | OwnerPasskeyCreateOrConnectWithoutAdminInput[]
+    createMany?: OwnerPasskeyCreateManyAdminInputEnvelope
+    connect?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+  }
+
   export type AccessUncheckedCreateNestedManyWithoutAdminsInput = {
     create?: XOR<AccessCreateWithoutAdminsInput, AccessUncheckedCreateWithoutAdminsInput> | AccessCreateWithoutAdminsInput[] | AccessUncheckedCreateWithoutAdminsInput[]
     connectOrCreate?: AccessCreateOrConnectWithoutAdminsInput | AccessCreateOrConnectWithoutAdminsInput[]
@@ -58959,6 +61902,24 @@ export namespace Prisma {
     connectOrCreate?: AskForChatMessagesCreateOrConnectWithoutAdminInput | AskForChatMessagesCreateOrConnectWithoutAdminInput[]
     createMany?: AskForChatMessagesCreateManyAdminInputEnvelope
     connect?: AskForChatMessagesWhereUniqueInput | AskForChatMessagesWhereUniqueInput[]
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type OwnerPasskeyUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput> | OwnerPasskeyCreateWithoutAdminInput[] | OwnerPasskeyUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: OwnerPasskeyCreateOrConnectWithoutAdminInput | OwnerPasskeyCreateOrConnectWithoutAdminInput[]
+    upsert?: OwnerPasskeyUpsertWithWhereUniqueWithoutAdminInput | OwnerPasskeyUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: OwnerPasskeyCreateManyAdminInputEnvelope
+    set?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    disconnect?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    delete?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    connect?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    update?: OwnerPasskeyUpdateWithWhereUniqueWithoutAdminInput | OwnerPasskeyUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: OwnerPasskeyUpdateManyWithWhereWithoutAdminInput | OwnerPasskeyUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: OwnerPasskeyScalarWhereInput | OwnerPasskeyScalarWhereInput[]
   }
 
   export type AccessUpdateManyWithoutAdminsNestedInput = {
@@ -59000,6 +61961,20 @@ export namespace Prisma {
     update?: AskForChatMessagesUpdateWithWhereUniqueWithoutAdminInput | AskForChatMessagesUpdateWithWhereUniqueWithoutAdminInput[]
     updateMany?: AskForChatMessagesUpdateManyWithWhereWithoutAdminInput | AskForChatMessagesUpdateManyWithWhereWithoutAdminInput[]
     deleteMany?: AskForChatMessagesScalarWhereInput | AskForChatMessagesScalarWhereInput[]
+  }
+
+  export type OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput> | OwnerPasskeyCreateWithoutAdminInput[] | OwnerPasskeyUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: OwnerPasskeyCreateOrConnectWithoutAdminInput | OwnerPasskeyCreateOrConnectWithoutAdminInput[]
+    upsert?: OwnerPasskeyUpsertWithWhereUniqueWithoutAdminInput | OwnerPasskeyUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: OwnerPasskeyCreateManyAdminInputEnvelope
+    set?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    disconnect?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    delete?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    connect?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    update?: OwnerPasskeyUpdateWithWhereUniqueWithoutAdminInput | OwnerPasskeyUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: OwnerPasskeyUpdateManyWithWhereWithoutAdminInput | OwnerPasskeyUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: OwnerPasskeyScalarWhereInput | OwnerPasskeyScalarWhereInput[]
   }
 
   export type AccessUncheckedUpdateManyWithoutAdminsNestedInput = {
@@ -60606,10 +63581,6 @@ export namespace Prisma {
     set?: $Enums.LegalType | null
   }
 
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
-  }
-
   export type ProductsUpdateManyWithoutFactoryNestedInput = {
     create?: XOR<ProductsCreateWithoutFactoryInput, ProductsUncheckedCreateWithoutFactoryInput> | ProductsCreateWithoutFactoryInput[] | ProductsUncheckedCreateWithoutFactoryInput[]
     connectOrCreate?: ProductsCreateOrConnectWithoutFactoryInput | ProductsCreateOrConnectWithoutFactoryInput[]
@@ -61064,6 +64035,24 @@ export namespace Prisma {
     update?: XOR<XOR<FactoriesUpdateToOneWithWhereWithoutCommission_ratesInput, FactoriesUpdateWithoutCommission_ratesInput>, FactoriesUncheckedUpdateWithoutCommission_ratesInput>
   }
 
+  export type AdminsCreateNestedOneWithoutPasskeysInput = {
+    create?: XOR<AdminsCreateWithoutPasskeysInput, AdminsUncheckedCreateWithoutPasskeysInput>
+    connectOrCreate?: AdminsCreateOrConnectWithoutPasskeysInput
+    connect?: AdminsWhereUniqueInput
+  }
+
+  export type BytesFieldUpdateOperationsInput = {
+    set?: Bytes
+  }
+
+  export type AdminsUpdateOneRequiredWithoutPasskeysNestedInput = {
+    create?: XOR<AdminsCreateWithoutPasskeysInput, AdminsUncheckedCreateWithoutPasskeysInput>
+    connectOrCreate?: AdminsCreateOrConnectWithoutPasskeysInput
+    upsert?: AdminsUpsertWithoutPasskeysInput
+    connect?: AdminsWhereUniqueInput
+    update?: XOR<XOR<AdminsUpdateToOneWithWhereWithoutPasskeysInput, AdminsUpdateWithoutPasskeysInput>, AdminsUncheckedUpdateWithoutPasskeysInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -61223,6 +64212,19 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedEnumFulfillmentTypeFilter<$PrismaModel = never> = {
@@ -61427,11 +64429,6 @@ export namespace Prisma {
     not?: NestedEnumLegalTypeNullableFilter<$PrismaModel> | $Enums.LegalType | null
   }
 
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
   export type NestedEnumPaymentDateForFactoriesWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentDateForFactories | EnumPaymentDateForFactoriesFieldRefInput<$PrismaModel>
     in?: $Enums.PaymentDateForFactories[] | ListEnumPaymentDateForFactoriesFieldRefInput<$PrismaModel>
@@ -61460,14 +64457,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumLegalTypeNullableFilter<$PrismaModel>
     _max?: NestedEnumLegalTypeNullableFilter<$PrismaModel>
-  }
-
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedEnumShipmentStateFilter<$PrismaModel = never> = {
@@ -61531,6 +64520,23 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedBytesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesFilter<$PrismaModel> | Bytes
+  }
+
+  export type NestedBytesWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesWithAggregatesFilter<$PrismaModel> | Bytes
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBytesFilter<$PrismaModel>
+    _max?: NestedBytesFilter<$PrismaModel>
   }
 
   export type HelpChatMessagesCreateWithoutSenderInput = {
@@ -62417,6 +65423,37 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"AssistantMemory"> | Date | string
   }
 
+  export type OwnerPasskeyCreateWithoutAdminInput = {
+    credential_id: string
+    public_key: Bytes
+    counter?: bigint | number
+    transports?: string
+    device_name?: string
+    createdAt?: Date | string
+    last_used_at?: Date | string | null
+  }
+
+  export type OwnerPasskeyUncheckedCreateWithoutAdminInput = {
+    id?: number
+    credential_id: string
+    public_key: Bytes
+    counter?: bigint | number
+    transports?: string
+    device_name?: string
+    createdAt?: Date | string
+    last_used_at?: Date | string | null
+  }
+
+  export type OwnerPasskeyCreateOrConnectWithoutAdminInput = {
+    where: OwnerPasskeyWhereUniqueInput
+    create: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput>
+  }
+
+  export type OwnerPasskeyCreateManyAdminInputEnvelope = {
+    data: OwnerPasskeyCreateManyAdminInput | OwnerPasskeyCreateManyAdminInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AccessCreateWithoutAdminsInput = {
     name: string
     createdAt?: Date | string
@@ -62491,6 +65528,37 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type OwnerPasskeyUpsertWithWhereUniqueWithoutAdminInput = {
+    where: OwnerPasskeyWhereUniqueInput
+    update: XOR<OwnerPasskeyUpdateWithoutAdminInput, OwnerPasskeyUncheckedUpdateWithoutAdminInput>
+    create: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput>
+  }
+
+  export type OwnerPasskeyUpdateWithWhereUniqueWithoutAdminInput = {
+    where: OwnerPasskeyWhereUniqueInput
+    data: XOR<OwnerPasskeyUpdateWithoutAdminInput, OwnerPasskeyUncheckedUpdateWithoutAdminInput>
+  }
+
+  export type OwnerPasskeyUpdateManyWithWhereWithoutAdminInput = {
+    where: OwnerPasskeyScalarWhereInput
+    data: XOR<OwnerPasskeyUpdateManyMutationInput, OwnerPasskeyUncheckedUpdateManyWithoutAdminInput>
+  }
+
+  export type OwnerPasskeyScalarWhereInput = {
+    AND?: OwnerPasskeyScalarWhereInput | OwnerPasskeyScalarWhereInput[]
+    OR?: OwnerPasskeyScalarWhereInput[]
+    NOT?: OwnerPasskeyScalarWhereInput | OwnerPasskeyScalarWhereInput[]
+    id?: IntFilter<"OwnerPasskey"> | number
+    admin_id?: IntFilter<"OwnerPasskey"> | number
+    credential_id?: StringFilter<"OwnerPasskey"> | string
+    public_key?: BytesFilter<"OwnerPasskey"> | Bytes
+    counter?: BigIntFilter<"OwnerPasskey"> | bigint | number
+    transports?: StringFilter<"OwnerPasskey"> | string
+    device_name?: StringFilter<"OwnerPasskey"> | string
+    createdAt?: DateTimeFilter<"OwnerPasskey"> | Date | string
+    last_used_at?: DateTimeNullableFilter<"OwnerPasskey"> | Date | string | null
+  }
+
   export type AccessUpsertWithWhereUniqueWithoutAdminsInput = {
     where: AccessWhereUniqueInput
     update: XOR<AccessUpdateWithoutAdminsInput, AccessUncheckedUpdateWithoutAdminsInput>
@@ -62556,8 +65624,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
   }
@@ -62570,8 +65640,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -62608,6 +65680,7 @@ export namespace Prisma {
     password?: StringFilter<"Admins"> | string
     role?: StringNullableFilter<"Admins"> | string | null
     refreshToken?: StringNullableFilter<"Admins"> | string | null
+    is_owner?: BoolFilter<"Admins"> | boolean
     createdAt?: DateTimeFilter<"Admins"> | Date | string
     updatedAt?: DateTimeFilter<"Admins"> | Date | string
   }
@@ -65738,8 +68811,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
     access?: AccessCreateNestedManyWithoutAdminsInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
   }
@@ -65752,8 +68827,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
     access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -65882,8 +68959,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
     access?: AccessUpdateManyWithoutAdminsNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
   }
@@ -65896,8 +68975,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
     access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -66187,8 +69268,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
     access?: AccessCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
   }
@@ -66201,8 +69284,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
     access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -66331,8 +69416,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
     access?: AccessUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
   }
@@ -66345,8 +69432,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
     access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -68833,6 +71922,84 @@ export namespace Prisma {
     payouts?: FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput
   }
 
+  export type AdminsCreateWithoutPasskeysInput = {
+    name: string
+    lastName: string
+    phone: string
+    password: string
+    role?: string | null
+    refreshToken?: string | null
+    is_owner?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    access?: AccessCreateNestedManyWithoutAdminsInput
+    helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
+    askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminsUncheckedCreateWithoutPasskeysInput = {
+    id?: number
+    name: string
+    lastName: string
+    phone: string
+    password: string
+    role?: string | null
+    refreshToken?: string | null
+    is_owner?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
+    helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminsCreateOrConnectWithoutPasskeysInput = {
+    where: AdminsWhereUniqueInput
+    create: XOR<AdminsCreateWithoutPasskeysInput, AdminsUncheckedCreateWithoutPasskeysInput>
+  }
+
+  export type AdminsUpsertWithoutPasskeysInput = {
+    update: XOR<AdminsUpdateWithoutPasskeysInput, AdminsUncheckedUpdateWithoutPasskeysInput>
+    create: XOR<AdminsCreateWithoutPasskeysInput, AdminsUncheckedCreateWithoutPasskeysInput>
+    where?: AdminsWhereInput
+  }
+
+  export type AdminsUpdateToOneWithWhereWithoutPasskeysInput = {
+    where?: AdminsWhereInput
+    data: XOR<AdminsUpdateWithoutPasskeysInput, AdminsUncheckedUpdateWithoutPasskeysInput>
+  }
+
+  export type AdminsUpdateWithoutPasskeysInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    access?: AccessUpdateManyWithoutAdminsNestedInput
+    helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
+    askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
+  }
+
+  export type AdminsUncheckedUpdateWithoutPasskeysInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
+    helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
   export type HelpChatMessagesCreateManySenderInput = {
     id?: number
     chat_id: number
@@ -69330,6 +72497,17 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type OwnerPasskeyCreateManyAdminInput = {
+    id?: number
+    credential_id: string
+    public_key: Bytes
+    counter?: bigint | number
+    transports?: string
+    device_name?: string
+    createdAt?: Date | string
+    last_used_at?: Date | string | null
+  }
+
   export type HelpChatMessagesCreateManyAdminInput = {
     id?: number
     chat_id: number
@@ -69347,6 +72525,38 @@ export namespace Prisma {
     photo?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type OwnerPasskeyUpdateWithoutAdminInput = {
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type OwnerPasskeyUncheckedUpdateWithoutAdminInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type OwnerPasskeyUncheckedUpdateManyWithoutAdminInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type AccessUpdateWithoutAdminsInput = {
@@ -69431,8 +72641,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
   }
@@ -69445,8 +72657,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -69459,6 +72673,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

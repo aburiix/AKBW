@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
 import { sendSms, verifySms } from '@/shared/config/api/sms/sms.request';
 import { login, register } from '@/shared/config/api/auth/auth.request';
+import { ownerLoginSite } from '@/shared/config/api/owner/owner.request';
 import { useUserStore } from '@/shared/store/user.store';
 import { cn } from '@/shared/lib/utils';
 import {
@@ -418,6 +419,30 @@ function AuthForm({
               {reg ? t('login') : t('register')}
             </button>
           </p>
+          {/* Loyiha egasi: Touch ID / Face ID (faqat kiriş rejimida, kiçik havola) */}
+          {!reg && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={async () => {
+                setError('');
+                try {
+                  const r = await ownerLoginSite();
+                  setToken(r.token, r.refreshToken);
+                  onDone();
+                } catch (e: any) {
+                  if (e?.name !== 'NotAllowedError')
+                    setError(
+                      e?.response?.data?.message ||
+                        'Touch ID bilan kirib bölmadi',
+                    );
+                }
+              }}
+              className="text-[12px] text-ivory/35 hover:text-ivory/70 underline-offset-4 hover:underline self-center"
+            >
+              AKBW egasi · Touch ID
+            </button>
+          )}
         </>
       )}
 

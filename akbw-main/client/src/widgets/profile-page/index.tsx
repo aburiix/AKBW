@@ -327,6 +327,11 @@ export default function ProfilePage() {
           <span className="lbl !text-[10px] text-ivory/50">
             {user?.phone ?? ''}
           </span>
+          {user?.is_owner && (
+            <span className="w-fit text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300">
+              ✦ AKBW egasi
+            </span>
+          )}
         </div>
         <button
           onClick={() => router.push('/profile-edit')}

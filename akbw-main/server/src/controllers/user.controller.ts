@@ -43,7 +43,12 @@ export const getMe = async (req: Request, res: Response, next: NextFunction) => 
             return res.status(404).json({ message: "User not found", ok: false });
         }
 
-        return res.status(200).json({ data: user, ok: true });
+        // loyiha egasi: telefoni ega-admin raqami bilan bir xil
+        const last9 = String(user.phone ?? "").replace(/\D/g, "").slice(-9);
+        const owner = last9
+            ? await prisma.admins.findFirst({ where: { is_owner: true, phone: { endsWith: last9 } }, select: { id: true } })
+            : null;
+        return res.status(200).json({ data: { ...user, is_owner: !!owner }, ok: true });
     } catch (error) {
         next(error);
     }

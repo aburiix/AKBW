@@ -2,7 +2,16 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Loader2, Eye, EyeOff, AlertCircle, Clock } from 'lucide-react';
+import {
+  Loader2,
+  Eye,
+  EyeOff,
+  AlertCircle,
+  Clock,
+  Fingerprint,
+} from 'lucide-react';
+import { useOwnerEnter } from '@/features/owner/useOwnerEnter';
+import OwnerBrandPicker from '@/features/owner/OwnerBrandPicker';
 import { Button } from '@/shared/ui/button';
 import { cn } from '@/shared/lib/utils';
 import { useLoginFactory } from '../lib/hooks';
@@ -13,6 +22,7 @@ export default function LoginForm() {
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
   const loginMutation = useLoginFactory();
+  const owner = useOwnerEnter();
 
   const err: any = loginMutation.error;
   const errStatus: string | undefined = err?.response?.data?.status; // PENDING / REJECTED / BLOCKED
@@ -117,6 +127,29 @@ export default function LoginForm() {
             Parolni unutdingizmi? AKBW admini bilan boğlaning.
           </p>
         </form>
+
+        {/* Loyiha egasi: Touch ID bilan istalgan brend kabinetiga */}
+        <button
+          type="button"
+          onClick={owner.start}
+          disabled={owner.busy}
+          className="mt-5 w-full h-12 rounded-2xl border border-gray-200 flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-black hover:border-black transition-colors cursor-pointer disabled:opacity-50"
+        >
+          {owner.busy ? (
+            <Loader2 size={16} className="animate-spin" />
+          ) : (
+            <Fingerprint size={16} />
+          )}
+          AKBW egasi: Touch ID
+        </button>
+        {owner.brands && (
+          <OwnerBrandPicker
+            brands={owner.brands}
+            busyId={owner.busyId}
+            onPick={owner.pick}
+            onClose={() => owner.setBrands(null)}
+          />
+        )}
 
         <div className="mt-8 pt-6 border-t border-gray-100 text-center">
           <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">

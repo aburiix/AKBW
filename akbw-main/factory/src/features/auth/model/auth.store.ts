@@ -18,7 +18,11 @@ export const useFactoryAuthStore = create<FactoryAuthState>()(
       token: null,
       factory: null,
       setAuth: (token, factory) => set({ token, factory }),
-      logout: () => set({ token: null, factory: null }),
+      logout: () => {
+        // ega rejimi ham tugaydi
+        if (typeof window !== 'undefined') sessionStorage.removeItem('akbw-owner-token');
+        set({ token: null, factory: null });
+      },
     }),
     {
       name: 'factory-auth-storage',

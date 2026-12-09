@@ -106,6 +106,8 @@ export const requireAccess = (...permissions: string[]) => {
       });
     }
 
+    // loyiha egasi — hamma huquq
+    if (admin.is_owner) return next();
     const adminAccessNames = admin.access.map((a: { name: string }) => a.name);
     const hasAccess = permissions.some((p) => adminAccessNames.includes(p));
 

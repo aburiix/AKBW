@@ -2,12 +2,13 @@
 
 import React, { useState } from 'react';
 import { useAdminAuthStore } from '@/shared/store/auth.store';
-import { Phone, Lock } from 'lucide-react';
+import { Phone, Lock, Fingerprint } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { toast } from 'sonner';
 import { extractError } from '@/shared/lib/extractError';
 import { adminLoginRequest } from '@/shared/config/api/admin/admin.request';
+import { ownerLoginAdmin } from '@/shared/config/api/owner/owner.request';
 
 export default function LoginPage() {
   const [phone, setPhone] = useState('');
@@ -19,12 +20,12 @@ export default function LoginPage() {
     e.preventDefault();
 
     if (!phone || phone.trim().length === 0) {
-      toast.error("Telefon raqami kiritilmadi");
+      toast.error('Telefon raqami kiritilmadi');
       return;
     }
 
     if (!password || password.trim().length === 0) {
-      toast.error("Parol kiritilmadi");
+      toast.error('Parol kiritilmadi');
       return;
     }
 
@@ -34,7 +35,7 @@ export default function LoginPage() {
       if (res.ok) {
         setAdminToken(res.token, res.refreshToken, res.admin?.access);
       } else {
-        toast.error(res.message || "Login xatolik");
+        toast.error(res.message || 'Login xatolik');
       }
     } catch (error: any) {
       console.error(error);
@@ -44,12 +45,30 @@ export default function LoginPage() {
     }
   };
 
+  const handleTouchId = async () => {
+    setIsLoading(true);
+    try {
+      const res = await ownerLoginAdmin();
+      if (res.ok) setAdminToken(res.token, res.refreshToken, res.admin?.access);
+      else toast.error(res.message || 'Kirib bölmadi');
+    } catch (error: any) {
+      if (error?.name === 'NotAllowedError') toast.error('Bekor qilindi');
+      else toast.error(extractError(error) || 'Touch ID bilan kirib bölmadi');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-bg flex items-center justify-center p-6">
       <div className="max-w-md w-full">
         <div className="text-center mb-10">
-          <div className="font-logo text-6xl leading-none tracking-wide mb-4">AKBW</div>
-          <span className="lbl inline-block border border-line2 rounded-md px-2 py-1.5 mb-5">Admin panel</span>
+          <div className="font-logo text-6xl leading-none tracking-wide mb-4">
+            AKBW
+          </div>
+          <span className="lbl inline-block border border-line2 rounded-md px-2 py-1.5 mb-5">
+            Admin panel
+          </span>
           <p className="text-sm text-mute">
             Boshqaruv paneliga telefon raqam va parol orqali kiring
           </p>
@@ -102,9 +121,20 @@ export default function LoginPage() {
               disabled={isLoading}
               className="w-full h-16 bg-black text-white rounded-xl font-black uppercase tracking-widest text-xs shadow-xl shadow-black/10 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isLoading ? "Tekshirilmoqda..." : "Kirish"}
+              {isLoading ? 'Tekshirilmoqda...' : 'Kirish'}
             </Button>
           </form>
+
+          {/* Loyiha egasi: Touch ID / Face ID (passkey) */}
+          <button
+            type="button"
+            onClick={handleTouchId}
+            disabled={isLoading}
+            className="mt-4 w-full h-14 rounded-xl border border-line2 flex items-center justify-center gap-2 text-xs font-black uppercase tracking-widest hover:bg-black/5 transition-colors cursor-pointer disabled:opacity-50"
+          >
+            <Fingerprint size={18} />
+            Touch ID bilan kiriş
+          </button>
 
           <div className="mt-8 text-center px-4">
             <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest leading-relaxed">

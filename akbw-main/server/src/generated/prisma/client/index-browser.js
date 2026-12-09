@@ -157,6 +157,7 @@ exports.Prisma.AdminsScalarFieldEnum = {
   password: 'password',
   role: 'role',
   refreshToken: 'refreshToken',
+  is_owner: 'is_owner',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -545,6 +546,28 @@ exports.Prisma.FactoryCommissionRatesScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.OwnerPasskeyScalarFieldEnum = {
+  id: 'id',
+  admin_id: 'admin_id',
+  credential_id: 'credential_id',
+  public_key: 'public_key',
+  counter: 'counter',
+  transports: 'transports',
+  device_name: 'device_name',
+  createdAt: 'createdAt',
+  last_used_at: 'last_used_at'
+};
+
+exports.Prisma.OwnerAuditScalarFieldEnum = {
+  id: 'id',
+  admin_id: 'admin_id',
+  action: 'action',
+  target: 'target',
+  ip: 'ip',
+  user_agent: 'user_agent',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -666,7 +689,9 @@ exports.Prisma.ModelName = {
   AssistantMessage: 'AssistantMessage',
   AssistantMemory: 'AssistantMemory',
   FactoryPayouts: 'FactoryPayouts',
-  FactoryCommissionRates: 'FactoryCommissionRates'
+  FactoryCommissionRates: 'FactoryCommissionRates',
+  OwnerPasskey: 'OwnerPasskey',
+  OwnerAudit: 'OwnerAudit'
 };
 
 /**

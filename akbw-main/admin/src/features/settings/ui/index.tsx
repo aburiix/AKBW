@@ -12,6 +12,7 @@ import {
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Select } from '@/shared/ui/select';
+import OwnerCard from './OwnerCard';
 
 export default function Settings() {
   return (
@@ -24,6 +25,8 @@ export default function Settings() {
           Sayt deklaratsiyasi va global sozlamalar
         </p>
       </div>
+
+      <OwnerCard />
 
       <div className="bg-white rounded-[32px] border border-gray-100 shadow-sm overflow-hidden">
         <div className="p-8 border-b border-gray-50 flex justify-between items-center bg-gray-50/10">
