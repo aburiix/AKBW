@@ -495,7 +495,10 @@
     "review_success": "Review submitted successfully!",
     "review_deleted_success": "Review deleted successfully!",
     "add_to_cart_success": "{name} added to cart",
-    "description": "Description"
+    "description": "Description",
+    "soldOut": "Sold out",
+    "onlyLeft": "Only {count} left",
+    "outOfStock": "This size/colour is sold out"
   },
   "SearchPage": {
     "placeholder": "Search...",

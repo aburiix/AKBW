@@ -1,6 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import { prisma } from "../db/client.js";
 import { removeProductPost, updateProductPost } from "../services/channel.service.js";
+import { saveStock, stockRows, totalAvailable, viewOf } from "../services/stock.service.js";
+import { validateStockInput, type StockRow } from "../utils/stock.util.js";
 
 /**
  * Brend (Factories) kabineti: o'z mahsulotlari.
@@ -18,6 +20,9 @@ const include = (lang: string) => ({
     translations: { select: { lang: true, name: true, description: true } },
     _count: { select: { orderItems: true } },
 });
+
+/** Qoldiq bilan: stock — variantlar (kiritilgan, sotilgan, mavjud), stock_total — jami mavjud (null — kiritilmagan) */
+const withStock = (p: any, rows?: StockRow[]) => ({ ...shape(p), stock: viewOf(rows), stock_total: totalAvailable(rows) });
 
 const shape = (p: any) => ({
     id: p.id,
@@ -86,7 +91,8 @@ export const listFactoryProducts = async (req: Request, res: Response, next: Nex
             include: include(lang),
             orderBy: { createdAt: "desc" },
         });
-        const data = products.map(shape);
+        const stock = await stockRows(products.map((p) => p.id));
+        const data = products.map((p) => withStock(p, stock.get(p.id)));
         const counts = {
             all: data.length,
             published: data.filter((p) => p.status === "PUBLISHED").length,
@@ -107,7 +113,8 @@ export const getFactoryProduct = async (req: Request, res: Response, next: NextF
             include: include(lang),
         });
         if (!p) return res.status(404).json({ ok: false, message: "Mahsulot topilmadi" });
-        return res.json({ ok: true, data: shape(p) });
+        const stock = await stockRows([p.id]);
+        return res.json({ ok: true, data: withStock(p, stock.get(p.id)) });
     } catch (error) {
         next(error);
     }
@@ -120,6 +127,9 @@ export const createFactoryProduct = async (req: Request, res: Response, next: Ne
         const b = req.body;
         const refErr = await checkRefs(b);
         if (refErr) return res.status(400).json({ ok: false, message: refErr });
+
+        const stockErr = validateStockInput(b.stock ?? [], b.sizes, b.colors);
+        if (stockErr) return res.status(400).json({ ok: false, message: stockErr });
 
         const translations = cleanTranslations(b.translations);
         const p = await prisma.products.create({
@@ -143,6 +153,9 @@ export const createFactoryProduct = async (req: Request, res: Response, next: Ne
             include: { ...include(lang), factory: { select: { name: true } } },
         });
 
+        await saveStock(p.id, b.stock);
+        const stock = await stockRows([p.id]);
+
         void notifyAdmin(
             `🛍 Yangi mahsulot tekshiruvga #${p.id}\nBrend: ${p.factory?.name ?? factoryId}\nNomi: ${translations[0]?.name}\nNarx: ${p.price.toLocaleString("ru-RU")} so'm\n\nAdmin → Mahsulotlar → «Kutishda».`,
         );
@@ -150,7 +163,7 @@ export const createFactoryProduct = async (req: Request, res: Response, next: Ne
         return res.status(201).json({
             ok: true,
             message: "Mahsulot tekşiruvga yuborildi. Admin tasdiqlagaç saytda çiqadi.",
-            data: shape(p),
+            data: withStock(p, stock.get(p.id)),
         });
     } catch (error) {
         next(error);
@@ -197,6 +210,21 @@ export const updateFactoryProduct = async (req: Request, res: Response, next: Ne
             include: { ...include(lang), factory: { select: { name: true } } },
         });
 
+        if (b.sizes || b.colors) {
+            // olib tashlangan o'lcham/rangning qoldig'i o'chadi (yangi qo'shilganini sotuvchi «Qoldiq» da kiritadi)
+            const sizes = p.sizes.map((s: any) => s.id);
+            const colors = p.colors.map((c: any) => c.id);
+            await prisma.productStock.deleteMany({
+                where: {
+                    productId: id,
+                    OR: [
+                        { sizeId: { notIn: sizes.length ? sizes : [-1] } },
+                        { colorId: { notIn: colors.length ? colors : [-1] } },
+                    ],
+                },
+            });
+        }
+
         if (wasPublished && backToReview) {
             // saytdan olindi — kanal posti ham olib tashlanadi (admin qayta tasdiqlaganda yangidan chiqadi)
             await removeProductPost(id).catch(() => {});
@@ -217,7 +245,7 @@ export const updateFactoryProduct = async (req: Request, res: Response, next: Ne
                     ? "Saqlandi. Özgarişlar admin tekşiruvidan keyin saytda çiqadi (şu vaqtgaça mahsulot sotuvda emas)."
                     : "Saqlandi va qayta tekşiruvga yuborildi."
                 : "Narx yangilandi.",
-            data: shape(p),
+            data: withStock(p, (await stockRows([id])).get(id)),
         });
     } catch (error) {
         next(error);
@@ -250,3 +278,24 @@ export const deleteFactoryProduct = async (req: Request, res: Response, next: Ne
         next(error);
     }
 };
+
+/**
+ * Qoldiqni yangilash (hozir nechta bor). Mahsulot qayta tekshiruvga ketmaydi.
+ * O'zgarmagan variant tegilmaydi — undan keyingi sotuvlar hisobi saqlanadi.
+ */
+export const updateFactoryProductStock = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const id = Number(req.params.id);
+        const lang = (req as any).languageCode || "uz";
+        const p = await prisma.products.findFirst({ where: { id, factory_id: factoryIdOf(req) }, include: include(lang) });
+        if (!p) return res.status(404).json({ ok: false, message: "Mahsulot topilmadi" });
+        const err = validateStockInput(req.body.stock ?? [], p.sizes.map((s) => s.id), p.colors.map((c) => c.id));
+        if (err) return res.status(400).json({ ok: false, message: err });
+        await saveStock(id, req.body.stock);
+        const stock = await stockRows([id]);
+        return res.json({ ok: true, message: "Qoldiq saqlandi", data: withStock(p, stock.get(id)) });
+    } catch (error) {
+        next(error);
+    }
+};
+

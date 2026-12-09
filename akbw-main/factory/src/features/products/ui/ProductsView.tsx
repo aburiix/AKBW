@@ -211,6 +211,23 @@ export default function ProductsView() {
                       </span>
                     )}
                   </div>
+                  {/* Qoldiq: sotilganini tizim ayiradi */}
+                  {p.stock_total === null ? (
+                    <span className="w-fit px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-[10px] font-black uppercase tracking-widest">
+                      Qoldiq kiritilmagan
+                    </span>
+                  ) : p.stock_total === 0 ? (
+                    <span className="w-fit px-2.5 py-1 rounded-full bg-red-50 text-red-600 text-[10px] font-black uppercase tracking-widest">
+                      Tugagan
+                    </span>
+                  ) : (
+                    <span className="text-xs text-gray-500">
+                      Qoldiq: <b className="text-black">{p.stock_total} dona</b>
+                      {p.stock.some((s) => s.available === 0) && (
+                        <span className="text-red-500">{" · ba'zi ölçam tugagan"}</span>
+                      )}
+                    </span>
+                  )}
                   {p.status === 'REJECTED' && p.reject_reason && (
                     <div className="flex gap-2 rounded-2xl bg-red-50 p-3 text-xs text-red-600">
                       <AlertCircle size={16} className="shrink-0 mt-0.5" />

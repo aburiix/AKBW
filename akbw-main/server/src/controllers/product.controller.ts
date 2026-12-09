@@ -1,3 +1,5 @@
+import { stockRows, totalAvailable, viewOf } from "../services/stock.service.js";
+import type { StockRow } from "../utils/stock.util.js";
 import { BRAND_SELECT, publicBrand } from "../services/brand.service.js";
 import type {
     NextFunction,
@@ -50,6 +52,19 @@ const localizeProduct = (p: any, lang: string) => ({
     colors: p.colors?.map((c: any) => localizeColor(c, lang)),
     rating: p.reviews?.reduce((acc: any, review: any) => acc + review.rating, 0) / p.reviews?.length,
 });
+
+/**
+ * Qoldiq maydonlari: stock — [{sizeId, colorId, available}] (mijoz shu bilan tugagan o'lcham/rangni o'chiradi),
+ * in_stock — biror variant bormi (null — qoldiq kuzatilmaydi). Admin sotilganini ham ko'radi.
+ */
+function stockFields(rows: StockRow[] | undefined, isAdmin: boolean) {
+    const total = totalAvailable(rows);
+    const view = viewOf(rows);
+    return {
+        stock: isAdmin ? view : view.map(({ sizeId, colorId, available }) => ({ sizeId, colorId, available })),
+        in_stock: total === null ? null : total > 0,
+    };
+}
 
 export const getProducts = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -183,9 +198,11 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
             prisma.products.count({ where })
         ]);
 
+        // qoldiq: in_stock — false bo'lsa hamma variant tugagan; null — qoldiq kuzatilmaydi
+        const stock = await stockRows(products.map((p) => p.id));
         return res.status(200).json({
             data: products.map(p => {
-                const lp = localizeProduct(p, languageCode);
+                const lp = { ...localizeProduct(p, languageCode), ...stockFields(stock.get(p.id), isAdmin) };
                 if (isAdmin) return lp;
                 // mijozga faqat brend (id, nom, slug, logotip) — rekvizit/login emas
                 return toPublicProduct({ ...lp, brand: publicBrand(p.factory), factory: undefined });
@@ -236,7 +253,8 @@ export const getProductById = async (req: Request, res: Response, next: NextFunc
         if (!product || (product.status === "DRAFT" && !isAdmin)) {
             return res.status(404).json({ message: "Product not found" });
         }
-        const lp = localizeProduct(product, languageCode);
+        const stock = await stockRows([product.id]);
+        const lp = { ...localizeProduct(product, languageCode), ...stockFields(stock.get(product.id), isAdmin) };
         return res.status(200).json(
             isAdmin ? lp : toPublicProduct({ ...lp, brand: publicBrand(product.factory), factory: undefined }),
         );

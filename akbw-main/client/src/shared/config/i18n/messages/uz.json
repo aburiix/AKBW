@@ -504,7 +504,10 @@
     "review_success": "Izoh muvaffaqiyatli joylandi!",
     "review_deleted_success": "Izoh muvaffaqiyatli öçirildi!",
     "add_to_cart_success": "{name} savatga qöşildi",
-    "description": "Tavsif"
+    "description": "Tavsif",
+    "soldOut": "Tugagan",
+    "onlyLeft": "Faqat {count} dona qoldi",
+    "outOfStock": "Bu ölçam/rang tugagan"
   },
   "SearchPage": {
     "placeholder": "Qidiriş...",

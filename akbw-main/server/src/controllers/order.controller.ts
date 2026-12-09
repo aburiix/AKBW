@@ -1,3 +1,5 @@
+import { stockRows } from "../services/stock.service.js";
+import { checkOrder } from "../utils/stock.util.js";
 import { escapeHtml } from "../utils/html.util.js";
 import { FulfillmentType, OrderState, ShipmentState } from "../generated/prisma/client/index.js";
 import { type Request, type Response, type NextFunction } from "express";
@@ -232,10 +234,43 @@ async function createShipmentsAfterPayment(orderId: number) {
     void Promise.allSettled(
       factoryShipmentsToNotify.map(({ shipmentId, factoryId }) => notifyFactoryWorkers(shipmentId, factoryId)),
     );
+    void notifySoldOut(order.orderItems.map((oi) => oi.productId));
 
     console.log(`Shipments created and notifications sent for order ${orderId}`);
   } catch (error) {
     console.error("Error creating shipments after payment:", error);
+  }
+}
+
+/** To'lovdan keyin: qaysidir variant tugagan bo'lsa — brendga kabinet + HST bot xabari */
+async function notifySoldOut(productIds: number[]) {
+  try {
+    const ids = [...new Set(productIds)];
+    const stock = await stockRows(ids);
+    const products = await prisma.products.findMany({
+      where: { id: { in: ids }, factory_id: { not: null } },
+      select: {
+        id: true,
+        factory_id: true,
+        translations: { where: { lang: "uz" }, select: { name: true } },
+        sizes: { select: { id: true, translations: { where: { lang: "uz" }, select: { name: true } } } },
+        colors: { select: { id: true, translations: { where: { lang: "uz" }, select: { name: true } } } },
+      },
+    });
+    for (const p of products) {
+      const empty = (stock.get(p.id) ?? []).filter((r) => r.quantity - r.sold <= 0);
+      if (!empty.length || !p.factory_id) continue;
+      const label = (r: { sizeId: number | null; colorId: number | null }) =>
+        [p.sizes.find((s) => s.id === r.sizeId)?.translations[0]?.name, p.colors.find((c) => c.id === r.colorId)?.translations[0]?.name]
+          .filter(Boolean)
+          .join(" / ") || "—";
+      const name = p.translations[0]?.name ?? `#${p.id}`;
+      const body = `«${name}»: ${empty.map(label).join(", ")} — qoldiq 0. Yangi tovar bölsa, kabinetda qoldiqni yangilang.`;
+      await addFactoryNotification(p.factory_id, { type: "STOCK", title: "Mahsulot tugadi", body, link: `/products/${p.id}` });
+      await sendToFactoryTelegram(p.factory_id, `📦 Mahsulot tugadi\n${body}`);
+    }
+  } catch (e: any) {
+    console.error("Qoldiq xabari:", e?.message);
   }
 }
 
@@ -284,6 +319,26 @@ export const reviewOrder = async (
     const products = await prisma.products.findMany({
       where: { id: { in: productIds }, status: "PUBLISHED" },
     });
+
+    // Qoldiq: sotuvchi kiritgan son − sotilgani; yetmasa buyurtma rad etiladi
+    const stock = await stockRows(products.map((p) => p.id));
+    const stockErrors = checkOrder(
+      items.map((i: IOrderItem) => ({ productId: i.productId, sizeId: i.sizeId ?? null, colorId: i.colorId ?? null, quantity: Number(i.quantity) || 1 })),
+      stock,
+      (pid) => `#${pid}`,
+    );
+    if (stockErrors.length) {
+      const names = await prisma.productTranslations.findMany({
+        where: { productId: { in: products.map((p) => p.id) }, lang: "uz" },
+        select: { productId: true, name: true },
+      });
+      const nameMap = new Map(names.map((n) => [`#${n.productId}`, n.name]));
+      return res.status(409).json({
+        ok: false,
+        code: "OUT_OF_STOCK",
+        message: stockErrors.map((e) => e.replace(/#\d+/, (m) => nameMap.get(m) ?? m)).join("; "),
+      });
+    }
 
     let grouped = new Map<string, GroupedItems>();
 

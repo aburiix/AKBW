@@ -39,6 +39,13 @@ export type Access = $Result.DefaultSelection<Prisma.$AccessPayload>
  */
 export type Products = $Result.DefaultSelection<Prisma.$ProductsPayload>
 /**
+ * Model ProductStock
+ * Mahsulot qoldig'i: sotuvchi set_at paytida `quantity` dona borligini kiritgan.
+ * Mavjud = quantity − set_at dan keyingi sotuvlar (to'langan buyurtma, jo'natmasi bekor qilinmagan).
+ * Sotilgani hisoblab chiqariladi (saqlanmaydi) — bekor qilinsa avtomatik qaytadi.
+ */
+export type ProductStock = $Result.DefaultSelection<Prisma.$ProductStockPayload>
+/**
  * Model ProductTranslations
  * 
  */
@@ -497,6 +504,16 @@ export class PrismaClient<
     * ```
     */
   get products(): Prisma.ProductsDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productStock`: Exposes CRUD operations for the **ProductStock** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductStocks
+    * const productStocks = await prisma.productStock.findMany()
+    * ```
+    */
+  get productStock(): Prisma.ProductStockDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.productTranslations`: Exposes CRUD operations for the **ProductTranslations** model.
@@ -1259,6 +1276,7 @@ export namespace Prisma {
     Admins: 'Admins',
     Access: 'Access',
     Products: 'Products',
+    ProductStock: 'ProductStock',
     ProductTranslations: 'ProductTranslations',
     Categories: 'Categories',
     Styles: 'Styles',
@@ -1305,7 +1323,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "verify" | "admins" | "access" | "products" | "productTranslations" | "categories" | "styles" | "categoryTranslations" | "sizes" | "sizeTranslations" | "colors" | "colorTranslations" | "reviews" | "coupons" | "orders" | "orderItem" | "notifications" | "helpChat" | "helpChatMessages" | "askForChat" | "askForChatMessages" | "transactions" | "factories" | "workers" | "factoryNotifications" | "adresses" | "senderConfig" | "shipment" | "importSettings" | "tryOn" | "assistantThread" | "assistantMessage" | "assistantMemory" | "factoryPayouts" | "factoryCommissionRates"
+      modelProps: "user" | "verify" | "admins" | "access" | "products" | "productStock" | "productTranslations" | "categories" | "styles" | "categoryTranslations" | "sizes" | "sizeTranslations" | "colors" | "colorTranslations" | "reviews" | "coupons" | "orders" | "orderItem" | "notifications" | "helpChat" | "helpChatMessages" | "askForChat" | "askForChatMessages" | "transactions" | "factories" | "workers" | "factoryNotifications" | "adresses" | "senderConfig" | "shipment" | "importSettings" | "tryOn" | "assistantThread" | "assistantMessage" | "assistantMemory" | "factoryPayouts" | "factoryCommissionRates"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1676,6 +1694,80 @@ export namespace Prisma {
           count: {
             args: Prisma.ProductsCountArgs<ExtArgs>
             result: $Utils.Optional<ProductsCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProductStock: {
+        payload: Prisma.$ProductStockPayload<ExtArgs>
+        fields: Prisma.ProductStockFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductStockFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductStockFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductStockFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductStockFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>
+          }
+          findMany: {
+            args: Prisma.ProductStockFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>[]
+          }
+          create: {
+            args: Prisma.ProductStockCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>
+          }
+          createMany: {
+            args: Prisma.ProductStockCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductStockCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductStockDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>
+          }
+          update: {
+            args: Prisma.ProductStockUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductStockDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductStockUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductStockUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductStockUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductStockAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductStock>
+          }
+          groupBy: {
+            args: Prisma.ProductStockGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductStockGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductStockCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductStockCountAggregateOutputType> | number
           }
         }
       }
@@ -4101,6 +4193,7 @@ export namespace Prisma {
     admins?: AdminsOmit
     access?: AccessOmit
     products?: ProductsOmit
+    productStock?: ProductStockOmit
     productTranslations?: ProductTranslationsOmit
     categories?: CategoriesOmit
     styles?: StylesOmit
@@ -4428,6 +4521,7 @@ export namespace Prisma {
     translations: number
     reviews: number
     orderItems: number
+    stock: number
   }
 
   export type ProductsCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4437,6 +4531,7 @@ export namespace Prisma {
     translations?: boolean | ProductsCountOutputTypeCountTranslationsArgs
     reviews?: boolean | ProductsCountOutputTypeCountReviewsArgs
     orderItems?: boolean | ProductsCountOutputTypeCountOrderItemsArgs
+    stock?: boolean | ProductsCountOutputTypeCountStockArgs
   }
 
   // Custom InputTypes
@@ -4490,6 +4585,13 @@ export namespace Prisma {
    */
   export type ProductsCountOutputTypeCountOrderItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrderItemWhereInput
+  }
+
+  /**
+   * ProductsCountOutputType without action
+   */
+  export type ProductsCountOutputTypeCountStockArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductStockWhereInput
   }
 
 
@@ -10282,6 +10384,7 @@ export namespace Prisma {
     factory?: boolean | Products$factoryArgs<ExtArgs>
     reviews?: boolean | Products$reviewsArgs<ExtArgs>
     orderItems?: boolean | Products$orderItemsArgs<ExtArgs>
+    stock?: boolean | Products$stockArgs<ExtArgs>
     _count?: boolean | ProductsCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["products"]>
 
@@ -10362,6 +10465,7 @@ export namespace Prisma {
     factory?: boolean | Products$factoryArgs<ExtArgs>
     reviews?: boolean | Products$reviewsArgs<ExtArgs>
     orderItems?: boolean | Products$orderItemsArgs<ExtArgs>
+    stock?: boolean | Products$stockArgs<ExtArgs>
     _count?: boolean | ProductsCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProductsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10381,6 +10485,10 @@ export namespace Prisma {
       factory: Prisma.$FactoriesPayload<ExtArgs> | null
       reviews: Prisma.$ReviewsPayload<ExtArgs>[]
       orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
+      /**
+       * Qoldiq (sotuvchi kiritadi, o'lcham × rang bo'yicha). Bo'sh bo'lsa — qoldiq kuzatilmaydi (import / eski mahsulot)
+       */
+      stock: Prisma.$ProductStockPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -10815,6 +10923,7 @@ export namespace Prisma {
     factory<T extends Products$factoryArgs<ExtArgs> = {}>(args?: Subset<T, Products$factoryArgs<ExtArgs>>): Prisma__FactoriesClient<$Result.GetResult<Prisma.$FactoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     reviews<T extends Products$reviewsArgs<ExtArgs> = {}>(args?: Subset<T, Products$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReviewsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orderItems<T extends Products$orderItemsArgs<ExtArgs> = {}>(args?: Subset<T, Products$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    stock<T extends Products$stockArgs<ExtArgs> = {}>(args?: Subset<T, Products$stockArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11427,6 +11536,30 @@ export namespace Prisma {
   }
 
   /**
+   * Products.stock
+   */
+  export type Products$stockArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    where?: ProductStockWhereInput
+    orderBy?: ProductStockOrderByWithRelationInput | ProductStockOrderByWithRelationInput[]
+    cursor?: ProductStockWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductStockScalarFieldEnum | ProductStockScalarFieldEnum[]
+  }
+
+  /**
    * Products without action
    */
   export type ProductsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -11442,6 +11575,1148 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ProductsInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProductStock
+   */
+
+  export type AggregateProductStock = {
+    _count: ProductStockCountAggregateOutputType | null
+    _avg: ProductStockAvgAggregateOutputType | null
+    _sum: ProductStockSumAggregateOutputType | null
+    _min: ProductStockMinAggregateOutputType | null
+    _max: ProductStockMaxAggregateOutputType | null
+  }
+
+  export type ProductStockAvgAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    sizeId: number | null
+    colorId: number | null
+    quantity: number | null
+  }
+
+  export type ProductStockSumAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    sizeId: number | null
+    colorId: number | null
+    quantity: number | null
+  }
+
+  export type ProductStockMinAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    sizeId: number | null
+    colorId: number | null
+    quantity: number | null
+    set_at: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductStockMaxAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    sizeId: number | null
+    colorId: number | null
+    quantity: number | null
+    set_at: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductStockCountAggregateOutputType = {
+    id: number
+    productId: number
+    sizeId: number
+    colorId: number
+    quantity: number
+    set_at: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProductStockAvgAggregateInputType = {
+    id?: true
+    productId?: true
+    sizeId?: true
+    colorId?: true
+    quantity?: true
+  }
+
+  export type ProductStockSumAggregateInputType = {
+    id?: true
+    productId?: true
+    sizeId?: true
+    colorId?: true
+    quantity?: true
+  }
+
+  export type ProductStockMinAggregateInputType = {
+    id?: true
+    productId?: true
+    sizeId?: true
+    colorId?: true
+    quantity?: true
+    set_at?: true
+    updatedAt?: true
+  }
+
+  export type ProductStockMaxAggregateInputType = {
+    id?: true
+    productId?: true
+    sizeId?: true
+    colorId?: true
+    quantity?: true
+    set_at?: true
+    updatedAt?: true
+  }
+
+  export type ProductStockCountAggregateInputType = {
+    id?: true
+    productId?: true
+    sizeId?: true
+    colorId?: true
+    quantity?: true
+    set_at?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProductStockAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductStock to aggregate.
+     */
+    where?: ProductStockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductStocks to fetch.
+     */
+    orderBy?: ProductStockOrderByWithRelationInput | ProductStockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductStockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductStocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductStocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductStocks
+    **/
+    _count?: true | ProductStockCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProductStockAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProductStockSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductStockMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductStockMaxAggregateInputType
+  }
+
+  export type GetProductStockAggregateType<T extends ProductStockAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductStock]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductStock[P]>
+      : GetScalarType<T[P], AggregateProductStock[P]>
+  }
+
+
+
+
+  export type ProductStockGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductStockWhereInput
+    orderBy?: ProductStockOrderByWithAggregationInput | ProductStockOrderByWithAggregationInput[]
+    by: ProductStockScalarFieldEnum[] | ProductStockScalarFieldEnum
+    having?: ProductStockScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductStockCountAggregateInputType | true
+    _avg?: ProductStockAvgAggregateInputType
+    _sum?: ProductStockSumAggregateInputType
+    _min?: ProductStockMinAggregateInputType
+    _max?: ProductStockMaxAggregateInputType
+  }
+
+  export type ProductStockGroupByOutputType = {
+    id: number
+    productId: number
+    sizeId: number | null
+    colorId: number | null
+    quantity: number
+    set_at: Date
+    updatedAt: Date
+    _count: ProductStockCountAggregateOutputType | null
+    _avg: ProductStockAvgAggregateOutputType | null
+    _sum: ProductStockSumAggregateOutputType | null
+    _min: ProductStockMinAggregateOutputType | null
+    _max: ProductStockMaxAggregateOutputType | null
+  }
+
+  type GetProductStockGroupByPayload<T extends ProductStockGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductStockGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductStockGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductStockGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductStockGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductStockSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    sizeId?: boolean
+    colorId?: boolean
+    quantity?: boolean
+    set_at?: boolean
+    updatedAt?: boolean
+    product?: boolean | ProductsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productStock"]>
+
+  export type ProductStockSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    sizeId?: boolean
+    colorId?: boolean
+    quantity?: boolean
+    set_at?: boolean
+    updatedAt?: boolean
+    product?: boolean | ProductsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productStock"]>
+
+  export type ProductStockSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    sizeId?: boolean
+    colorId?: boolean
+    quantity?: boolean
+    set_at?: boolean
+    updatedAt?: boolean
+    product?: boolean | ProductsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productStock"]>
+
+  export type ProductStockSelectScalar = {
+    id?: boolean
+    productId?: boolean
+    sizeId?: boolean
+    colorId?: boolean
+    quantity?: boolean
+    set_at?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProductStockOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "sizeId" | "colorId" | "quantity" | "set_at" | "updatedAt", ExtArgs["result"]["productStock"]>
+  export type ProductStockInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductsDefaultArgs<ExtArgs>
+  }
+  export type ProductStockIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductsDefaultArgs<ExtArgs>
+  }
+  export type ProductStockIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductsDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductStockPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductStock"
+    objects: {
+      product: Prisma.$ProductsPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      productId: number
+      /**
+       * null — mahsulotda o'lcham/rang yo'q
+       */
+      sizeId: number | null
+      colorId: number | null
+      quantity: number
+      set_at: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["productStock"]>
+    composites: {}
+  }
+
+  type ProductStockGetPayload<S extends boolean | null | undefined | ProductStockDefaultArgs> = $Result.GetResult<Prisma.$ProductStockPayload, S>
+
+  type ProductStockCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductStockFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductStockCountAggregateInputType | true
+    }
+
+  export interface ProductStockDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductStock'], meta: { name: 'ProductStock' } }
+    /**
+     * Find zero or one ProductStock that matches the filter.
+     * @param {ProductStockFindUniqueArgs} args - Arguments to find a ProductStock
+     * @example
+     * // Get one ProductStock
+     * const productStock = await prisma.productStock.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductStockFindUniqueArgs>(args: SelectSubset<T, ProductStockFindUniqueArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductStock that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductStockFindUniqueOrThrowArgs} args - Arguments to find a ProductStock
+     * @example
+     * // Get one ProductStock
+     * const productStock = await prisma.productStock.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductStockFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductStockFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductStock that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockFindFirstArgs} args - Arguments to find a ProductStock
+     * @example
+     * // Get one ProductStock
+     * const productStock = await prisma.productStock.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductStockFindFirstArgs>(args?: SelectSubset<T, ProductStockFindFirstArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductStock that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockFindFirstOrThrowArgs} args - Arguments to find a ProductStock
+     * @example
+     * // Get one ProductStock
+     * const productStock = await prisma.productStock.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductStockFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductStockFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductStocks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductStocks
+     * const productStocks = await prisma.productStock.findMany()
+     * 
+     * // Get first 10 ProductStocks
+     * const productStocks = await prisma.productStock.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const productStockWithIdOnly = await prisma.productStock.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProductStockFindManyArgs>(args?: SelectSubset<T, ProductStockFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductStock.
+     * @param {ProductStockCreateArgs} args - Arguments to create a ProductStock.
+     * @example
+     * // Create one ProductStock
+     * const ProductStock = await prisma.productStock.create({
+     *   data: {
+     *     // ... data to create a ProductStock
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductStockCreateArgs>(args: SelectSubset<T, ProductStockCreateArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductStocks.
+     * @param {ProductStockCreateManyArgs} args - Arguments to create many ProductStocks.
+     * @example
+     * // Create many ProductStocks
+     * const productStock = await prisma.productStock.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductStockCreateManyArgs>(args?: SelectSubset<T, ProductStockCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductStocks and returns the data saved in the database.
+     * @param {ProductStockCreateManyAndReturnArgs} args - Arguments to create many ProductStocks.
+     * @example
+     * // Create many ProductStocks
+     * const productStock = await prisma.productStock.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductStocks and only return the `id`
+     * const productStockWithIdOnly = await prisma.productStock.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductStockCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductStockCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductStock.
+     * @param {ProductStockDeleteArgs} args - Arguments to delete one ProductStock.
+     * @example
+     * // Delete one ProductStock
+     * const ProductStock = await prisma.productStock.delete({
+     *   where: {
+     *     // ... filter to delete one ProductStock
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductStockDeleteArgs>(args: SelectSubset<T, ProductStockDeleteArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductStock.
+     * @param {ProductStockUpdateArgs} args - Arguments to update one ProductStock.
+     * @example
+     * // Update one ProductStock
+     * const productStock = await prisma.productStock.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductStockUpdateArgs>(args: SelectSubset<T, ProductStockUpdateArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductStocks.
+     * @param {ProductStockDeleteManyArgs} args - Arguments to filter ProductStocks to delete.
+     * @example
+     * // Delete a few ProductStocks
+     * const { count } = await prisma.productStock.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductStockDeleteManyArgs>(args?: SelectSubset<T, ProductStockDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductStocks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductStocks
+     * const productStock = await prisma.productStock.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductStockUpdateManyArgs>(args: SelectSubset<T, ProductStockUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductStocks and returns the data updated in the database.
+     * @param {ProductStockUpdateManyAndReturnArgs} args - Arguments to update many ProductStocks.
+     * @example
+     * // Update many ProductStocks
+     * const productStock = await prisma.productStock.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductStocks and only return the `id`
+     * const productStockWithIdOnly = await prisma.productStock.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductStockUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductStockUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductStock.
+     * @param {ProductStockUpsertArgs} args - Arguments to update or create a ProductStock.
+     * @example
+     * // Update or create a ProductStock
+     * const productStock = await prisma.productStock.upsert({
+     *   create: {
+     *     // ... data to create a ProductStock
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductStock we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductStockUpsertArgs>(args: SelectSubset<T, ProductStockUpsertArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductStocks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockCountArgs} args - Arguments to filter ProductStocks to count.
+     * @example
+     * // Count the number of ProductStocks
+     * const count = await prisma.productStock.count({
+     *   where: {
+     *     // ... the filter for the ProductStocks we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductStockCountArgs>(
+      args?: Subset<T, ProductStockCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductStockCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductStock.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductStockAggregateArgs>(args: Subset<T, ProductStockAggregateArgs>): Prisma.PrismaPromise<GetProductStockAggregateType<T>>
+
+    /**
+     * Group by ProductStock.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductStockGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductStockGroupByArgs['orderBy'] }
+        : { orderBy?: ProductStockGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductStockGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductStockGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductStock model
+   */
+  readonly fields: ProductStockFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductStock.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductStockClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    product<T extends ProductsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductsDefaultArgs<ExtArgs>>): Prisma__ProductsClient<$Result.GetResult<Prisma.$ProductsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductStock model
+   */
+  interface ProductStockFieldRefs {
+    readonly id: FieldRef<"ProductStock", 'Int'>
+    readonly productId: FieldRef<"ProductStock", 'Int'>
+    readonly sizeId: FieldRef<"ProductStock", 'Int'>
+    readonly colorId: FieldRef<"ProductStock", 'Int'>
+    readonly quantity: FieldRef<"ProductStock", 'Int'>
+    readonly set_at: FieldRef<"ProductStock", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProductStock", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductStock findUnique
+   */
+  export type ProductStockFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductStock to fetch.
+     */
+    where: ProductStockWhereUniqueInput
+  }
+
+  /**
+   * ProductStock findUniqueOrThrow
+   */
+  export type ProductStockFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductStock to fetch.
+     */
+    where: ProductStockWhereUniqueInput
+  }
+
+  /**
+   * ProductStock findFirst
+   */
+  export type ProductStockFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductStock to fetch.
+     */
+    where?: ProductStockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductStocks to fetch.
+     */
+    orderBy?: ProductStockOrderByWithRelationInput | ProductStockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductStocks.
+     */
+    cursor?: ProductStockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductStocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductStocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductStocks.
+     */
+    distinct?: ProductStockScalarFieldEnum | ProductStockScalarFieldEnum[]
+  }
+
+  /**
+   * ProductStock findFirstOrThrow
+   */
+  export type ProductStockFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductStock to fetch.
+     */
+    where?: ProductStockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductStocks to fetch.
+     */
+    orderBy?: ProductStockOrderByWithRelationInput | ProductStockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductStocks.
+     */
+    cursor?: ProductStockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductStocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductStocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductStocks.
+     */
+    distinct?: ProductStockScalarFieldEnum | ProductStockScalarFieldEnum[]
+  }
+
+  /**
+   * ProductStock findMany
+   */
+  export type ProductStockFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductStocks to fetch.
+     */
+    where?: ProductStockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductStocks to fetch.
+     */
+    orderBy?: ProductStockOrderByWithRelationInput | ProductStockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductStocks.
+     */
+    cursor?: ProductStockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductStocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductStocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductStocks.
+     */
+    distinct?: ProductStockScalarFieldEnum | ProductStockScalarFieldEnum[]
+  }
+
+  /**
+   * ProductStock create
+   */
+  export type ProductStockCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductStock.
+     */
+    data: XOR<ProductStockCreateInput, ProductStockUncheckedCreateInput>
+  }
+
+  /**
+   * ProductStock createMany
+   */
+  export type ProductStockCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductStocks.
+     */
+    data: ProductStockCreateManyInput | ProductStockCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductStock createManyAndReturn
+   */
+  export type ProductStockCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductStocks.
+     */
+    data: ProductStockCreateManyInput | ProductStockCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductStock update
+   */
+  export type ProductStockUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductStock.
+     */
+    data: XOR<ProductStockUpdateInput, ProductStockUncheckedUpdateInput>
+    /**
+     * Choose, which ProductStock to update.
+     */
+    where: ProductStockWhereUniqueInput
+  }
+
+  /**
+   * ProductStock updateMany
+   */
+  export type ProductStockUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductStocks.
+     */
+    data: XOR<ProductStockUpdateManyMutationInput, ProductStockUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductStocks to update
+     */
+    where?: ProductStockWhereInput
+    /**
+     * Limit how many ProductStocks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductStock updateManyAndReturn
+   */
+  export type ProductStockUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductStocks.
+     */
+    data: XOR<ProductStockUpdateManyMutationInput, ProductStockUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductStocks to update
+     */
+    where?: ProductStockWhereInput
+    /**
+     * Limit how many ProductStocks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductStock upsert
+   */
+  export type ProductStockUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductStock to update in case it exists.
+     */
+    where: ProductStockWhereUniqueInput
+    /**
+     * In case the ProductStock found by the `where` argument doesn't exist, create a new ProductStock with this data.
+     */
+    create: XOR<ProductStockCreateInput, ProductStockUncheckedCreateInput>
+    /**
+     * In case the ProductStock was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductStockUpdateInput, ProductStockUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductStock delete
+   */
+  export type ProductStockDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * Filter which ProductStock to delete.
+     */
+    where: ProductStockWhereUniqueInput
+  }
+
+  /**
+   * ProductStock deleteMany
+   */
+  export type ProductStockDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductStocks to delete
+     */
+    where?: ProductStockWhereInput
+    /**
+     * Limit how many ProductStocks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductStock without action
+   */
+  export type ProductStockDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
   }
 
 
@@ -47643,6 +48918,19 @@ export namespace Prisma {
   export type ProductsScalarFieldEnum = (typeof ProductsScalarFieldEnum)[keyof typeof ProductsScalarFieldEnum]
 
 
+  export const ProductStockScalarFieldEnum: {
+    id: 'id',
+    productId: 'productId',
+    sizeId: 'sizeId',
+    colorId: 'colorId',
+    quantity: 'quantity',
+    set_at: 'set_at',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProductStockScalarFieldEnum = (typeof ProductStockScalarFieldEnum)[keyof typeof ProductStockScalarFieldEnum]
+
+
   export const ProductTranslationsScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -48692,6 +49980,7 @@ export namespace Prisma {
     factory?: XOR<FactoriesNullableScalarRelationFilter, FactoriesWhereInput> | null
     reviews?: ReviewsListRelationFilter
     orderItems?: OrderItemListRelationFilter
+    stock?: ProductStockListRelationFilter
   }
 
   export type ProductsOrderByWithRelationInput = {
@@ -48721,6 +50010,7 @@ export namespace Prisma {
     factory?: FactoriesOrderByWithRelationInput
     reviews?: ReviewsOrderByRelationAggregateInput
     orderItems?: OrderItemOrderByRelationAggregateInput
+    stock?: ProductStockOrderByRelationAggregateInput
   }
 
   export type ProductsWhereUniqueInput = Prisma.AtLeast<{
@@ -48753,6 +50043,7 @@ export namespace Prisma {
     factory?: XOR<FactoriesNullableScalarRelationFilter, FactoriesWhereInput> | null
     reviews?: ReviewsListRelationFilter
     orderItems?: OrderItemListRelationFilter
+    stock?: ProductStockListRelationFilter
   }, "id">
 
   export type ProductsOrderByWithAggregationInput = {
@@ -48805,6 +50096,74 @@ export namespace Prisma {
     channel_posted_at?: DateTimeNullableWithAggregatesFilter<"Products"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Products"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Products"> | Date | string
+  }
+
+  export type ProductStockWhereInput = {
+    AND?: ProductStockWhereInput | ProductStockWhereInput[]
+    OR?: ProductStockWhereInput[]
+    NOT?: ProductStockWhereInput | ProductStockWhereInput[]
+    id?: IntFilter<"ProductStock"> | number
+    productId?: IntFilter<"ProductStock"> | number
+    sizeId?: IntNullableFilter<"ProductStock"> | number | null
+    colorId?: IntNullableFilter<"ProductStock"> | number | null
+    quantity?: IntFilter<"ProductStock"> | number
+    set_at?: DateTimeFilter<"ProductStock"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductStock"> | Date | string
+    product?: XOR<ProductsScalarRelationFilter, ProductsWhereInput>
+  }
+
+  export type ProductStockOrderByWithRelationInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrderInput | SortOrder
+    colorId?: SortOrderInput | SortOrder
+    quantity?: SortOrder
+    set_at?: SortOrder
+    updatedAt?: SortOrder
+    product?: ProductsOrderByWithRelationInput
+  }
+
+  export type ProductStockWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    productId_sizeId_colorId?: ProductStockProductIdSizeIdColorIdCompoundUniqueInput
+    AND?: ProductStockWhereInput | ProductStockWhereInput[]
+    OR?: ProductStockWhereInput[]
+    NOT?: ProductStockWhereInput | ProductStockWhereInput[]
+    productId?: IntFilter<"ProductStock"> | number
+    sizeId?: IntNullableFilter<"ProductStock"> | number | null
+    colorId?: IntNullableFilter<"ProductStock"> | number | null
+    quantity?: IntFilter<"ProductStock"> | number
+    set_at?: DateTimeFilter<"ProductStock"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductStock"> | Date | string
+    product?: XOR<ProductsScalarRelationFilter, ProductsWhereInput>
+  }, "id" | "productId_sizeId_colorId">
+
+  export type ProductStockOrderByWithAggregationInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrderInput | SortOrder
+    colorId?: SortOrderInput | SortOrder
+    quantity?: SortOrder
+    set_at?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProductStockCountOrderByAggregateInput
+    _avg?: ProductStockAvgOrderByAggregateInput
+    _max?: ProductStockMaxOrderByAggregateInput
+    _min?: ProductStockMinOrderByAggregateInput
+    _sum?: ProductStockSumOrderByAggregateInput
+  }
+
+  export type ProductStockScalarWhereWithAggregatesInput = {
+    AND?: ProductStockScalarWhereWithAggregatesInput | ProductStockScalarWhereWithAggregatesInput[]
+    OR?: ProductStockScalarWhereWithAggregatesInput[]
+    NOT?: ProductStockScalarWhereWithAggregatesInput | ProductStockScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ProductStock"> | number
+    productId?: IntWithAggregatesFilter<"ProductStock"> | number
+    sizeId?: IntNullableWithAggregatesFilter<"ProductStock"> | number | null
+    colorId?: IntNullableWithAggregatesFilter<"ProductStock"> | number | null
+    quantity?: IntWithAggregatesFilter<"ProductStock"> | number
+    set_at?: DateTimeWithAggregatesFilter<"ProductStock"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductStock"> | Date | string
   }
 
   export type ProductTranslationsWhereInput = {
@@ -51510,6 +52869,7 @@ export namespace Prisma {
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateInput = {
@@ -51538,6 +52898,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUpdateInput = {
@@ -51565,6 +52926,7 @@ export namespace Prisma {
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateInput = {
@@ -51593,6 +52955,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsCreateManyInput = {
@@ -51656,6 +53019,72 @@ export namespace Prisma {
     channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductStockCreateInput = {
+    sizeId?: number | null
+    colorId?: number | null
+    quantity: number
+    set_at?: Date | string
+    updatedAt?: Date | string
+    product: ProductsCreateNestedOneWithoutStockInput
+  }
+
+  export type ProductStockUncheckedCreateInput = {
+    id?: number
+    productId: number
+    sizeId?: number | null
+    colorId?: number | null
+    quantity: number
+    set_at?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductStockUpdateInput = {
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    product?: ProductsUpdateOneRequiredWithoutStockNestedInput
+  }
+
+  export type ProductStockUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductStockCreateManyInput = {
+    id?: number
+    productId: number
+    sizeId?: number | null
+    colorId?: number | null
+    quantity: number
+    set_at?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductStockUpdateManyMutationInput = {
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductStockUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -54539,6 +55968,12 @@ export namespace Prisma {
     none?: OrderItemWhereInput
   }
 
+  export type ProductStockListRelationFilter = {
+    every?: ProductStockWhereInput
+    some?: ProductStockWhereInput
+    none?: ProductStockWhereInput
+  }
+
   export type CategoriesOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -54556,6 +55991,10 @@ export namespace Prisma {
   }
 
   export type OrderItemOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProductStockOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -54720,6 +56159,58 @@ export namespace Prisma {
   export type ProductsScalarRelationFilter = {
     is?: ProductsWhereInput
     isNot?: ProductsWhereInput
+  }
+
+  export type ProductStockProductIdSizeIdColorIdCompoundUniqueInput = {
+    productId: number
+    sizeId: number
+    colorId: number
+  }
+
+  export type ProductStockCountOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrder
+    colorId?: SortOrder
+    quantity?: SortOrder
+    set_at?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductStockAvgOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrder
+    colorId?: SortOrder
+    quantity?: SortOrder
+  }
+
+  export type ProductStockMaxOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrder
+    colorId?: SortOrder
+    quantity?: SortOrder
+    set_at?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductStockMinOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrder
+    colorId?: SortOrder
+    quantity?: SortOrder
+    set_at?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductStockSumOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrder
+    colorId?: SortOrder
+    quantity?: SortOrder
   }
 
   export type ProductTranslationsCountOrderByAggregateInput = {
@@ -57249,6 +58740,13 @@ export namespace Prisma {
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
   }
 
+  export type ProductStockCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductStockCreateWithoutProductInput, ProductStockUncheckedCreateWithoutProductInput> | ProductStockCreateWithoutProductInput[] | ProductStockUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductStockCreateOrConnectWithoutProductInput | ProductStockCreateOrConnectWithoutProductInput[]
+    createMany?: ProductStockCreateManyProductInputEnvelope
+    connect?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+  }
+
   export type CategoriesUncheckedCreateNestedManyWithoutProductsInput = {
     create?: XOR<CategoriesCreateWithoutProductsInput, CategoriesUncheckedCreateWithoutProductsInput> | CategoriesCreateWithoutProductsInput[] | CategoriesUncheckedCreateWithoutProductsInput[]
     connectOrCreate?: CategoriesCreateOrConnectWithoutProductsInput | CategoriesCreateOrConnectWithoutProductsInput[]
@@ -57286,6 +58784,13 @@ export namespace Prisma {
     connectOrCreate?: OrderItemCreateOrConnectWithoutProductInput | OrderItemCreateOrConnectWithoutProductInput[]
     createMany?: OrderItemCreateManyProductInputEnvelope
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+  }
+
+  export type ProductStockUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductStockCreateWithoutProductInput, ProductStockUncheckedCreateWithoutProductInput> | ProductStockCreateWithoutProductInput[] | ProductStockUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductStockCreateOrConnectWithoutProductInput | ProductStockCreateOrConnectWithoutProductInput[]
+    createMany?: ProductStockCreateManyProductInputEnvelope
+    connect?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
   }
 
   export type ProductsUpdateproduct_imagesInput = {
@@ -57416,6 +58921,20 @@ export namespace Prisma {
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
   }
 
+  export type ProductStockUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductStockCreateWithoutProductInput, ProductStockUncheckedCreateWithoutProductInput> | ProductStockCreateWithoutProductInput[] | ProductStockUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductStockCreateOrConnectWithoutProductInput | ProductStockCreateOrConnectWithoutProductInput[]
+    upsert?: ProductStockUpsertWithWhereUniqueWithoutProductInput | ProductStockUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductStockCreateManyProductInputEnvelope
+    set?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    disconnect?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    delete?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    connect?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    update?: ProductStockUpdateWithWhereUniqueWithoutProductInput | ProductStockUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductStockUpdateManyWithWhereWithoutProductInput | ProductStockUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductStockScalarWhereInput | ProductStockScalarWhereInput[]
+  }
+
   export type CategoriesUncheckedUpdateManyWithoutProductsNestedInput = {
     create?: XOR<CategoriesCreateWithoutProductsInput, CategoriesUncheckedCreateWithoutProductsInput> | CategoriesCreateWithoutProductsInput[] | CategoriesUncheckedCreateWithoutProductsInput[]
     connectOrCreate?: CategoriesCreateOrConnectWithoutProductsInput | CategoriesCreateOrConnectWithoutProductsInput[]
@@ -57495,6 +59014,34 @@ export namespace Prisma {
     update?: OrderItemUpdateWithWhereUniqueWithoutProductInput | OrderItemUpdateWithWhereUniqueWithoutProductInput[]
     updateMany?: OrderItemUpdateManyWithWhereWithoutProductInput | OrderItemUpdateManyWithWhereWithoutProductInput[]
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
+  }
+
+  export type ProductStockUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductStockCreateWithoutProductInput, ProductStockUncheckedCreateWithoutProductInput> | ProductStockCreateWithoutProductInput[] | ProductStockUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductStockCreateOrConnectWithoutProductInput | ProductStockCreateOrConnectWithoutProductInput[]
+    upsert?: ProductStockUpsertWithWhereUniqueWithoutProductInput | ProductStockUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductStockCreateManyProductInputEnvelope
+    set?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    disconnect?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    delete?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    connect?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    update?: ProductStockUpdateWithWhereUniqueWithoutProductInput | ProductStockUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductStockUpdateManyWithWhereWithoutProductInput | ProductStockUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductStockScalarWhereInput | ProductStockScalarWhereInput[]
+  }
+
+  export type ProductsCreateNestedOneWithoutStockInput = {
+    create?: XOR<ProductsCreateWithoutStockInput, ProductsUncheckedCreateWithoutStockInput>
+    connectOrCreate?: ProductsCreateOrConnectWithoutStockInput
+    connect?: ProductsWhereUniqueInput
+  }
+
+  export type ProductsUpdateOneRequiredWithoutStockNestedInput = {
+    create?: XOR<ProductsCreateWithoutStockInput, ProductsUncheckedCreateWithoutStockInput>
+    connectOrCreate?: ProductsCreateOrConnectWithoutStockInput
+    upsert?: ProductsUpsertWithoutStockInput
+    connect?: ProductsWhereUniqueInput
+    update?: XOR<XOR<ProductsUpdateToOneWithWhereWithoutStockInput, ProductsUpdateWithoutStockInput>, ProductsUncheckedUpdateWithoutStockInput>
   }
 
   export type ProductsCreateNestedOneWithoutTranslationsInput = {
@@ -60889,6 +62436,33 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ProductStockCreateWithoutProductInput = {
+    sizeId?: number | null
+    colorId?: number | null
+    quantity: number
+    set_at?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductStockUncheckedCreateWithoutProductInput = {
+    id?: number
+    sizeId?: number | null
+    colorId?: number | null
+    quantity: number
+    set_at?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductStockCreateOrConnectWithoutProductInput = {
+    where: ProductStockWhereUniqueInput
+    create: XOR<ProductStockCreateWithoutProductInput, ProductStockUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductStockCreateManyProductInputEnvelope = {
+    data: ProductStockCreateManyProductInput | ProductStockCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CategoriesUpsertWithWhereUniqueWithoutProductsInput = {
     where: CategoriesWhereUniqueInput
     update: XOR<CategoriesUpdateWithoutProductsInput, CategoriesUncheckedUpdateWithoutProductsInput>
@@ -61130,6 +62704,161 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"OrderItem"> | Date | string
   }
 
+  export type ProductStockUpsertWithWhereUniqueWithoutProductInput = {
+    where: ProductStockWhereUniqueInput
+    update: XOR<ProductStockUpdateWithoutProductInput, ProductStockUncheckedUpdateWithoutProductInput>
+    create: XOR<ProductStockCreateWithoutProductInput, ProductStockUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductStockUpdateWithWhereUniqueWithoutProductInput = {
+    where: ProductStockWhereUniqueInput
+    data: XOR<ProductStockUpdateWithoutProductInput, ProductStockUncheckedUpdateWithoutProductInput>
+  }
+
+  export type ProductStockUpdateManyWithWhereWithoutProductInput = {
+    where: ProductStockScalarWhereInput
+    data: XOR<ProductStockUpdateManyMutationInput, ProductStockUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type ProductStockScalarWhereInput = {
+    AND?: ProductStockScalarWhereInput | ProductStockScalarWhereInput[]
+    OR?: ProductStockScalarWhereInput[]
+    NOT?: ProductStockScalarWhereInput | ProductStockScalarWhereInput[]
+    id?: IntFilter<"ProductStock"> | number
+    productId?: IntFilter<"ProductStock"> | number
+    sizeId?: IntNullableFilter<"ProductStock"> | number | null
+    colorId?: IntNullableFilter<"ProductStock"> | number | null
+    quantity?: IntFilter<"ProductStock"> | number
+    set_at?: DateTimeFilter<"ProductStock"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductStock"> | Date | string
+  }
+
+  export type ProductsCreateWithoutStockInput = {
+    price: number
+    product_images?: ProductsCreateproduct_imagesInput | string[]
+    type: $Enums.FulfillmentType
+    actual_product_link: string
+    weight: number
+    volume_x: number
+    volume_y: number
+    volume_z: number
+    discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    categories?: CategoriesCreateNestedManyWithoutProductsInput
+    sizes?: SizesCreateNestedManyWithoutProductsInput
+    colors?: ColorsCreateNestedManyWithoutProductsInput
+    translations?: ProductTranslationsCreateNestedManyWithoutProductInput
+    factory?: FactoriesCreateNestedOneWithoutProductsInput
+    reviews?: ReviewsCreateNestedManyWithoutProductInput
+    orderItems?: OrderItemCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductsUncheckedCreateWithoutStockInput = {
+    id?: number
+    price: number
+    product_images?: ProductsCreateproduct_imagesInput | string[]
+    type: $Enums.FulfillmentType
+    actual_product_link: string
+    factory_id?: number | null
+    weight: number
+    volume_x: number
+    volume_y: number
+    volume_z: number
+    discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
+    sizes?: SizesUncheckedCreateNestedManyWithoutProductsInput
+    colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
+    translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
+    reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
+    orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductsCreateOrConnectWithoutStockInput = {
+    where: ProductsWhereUniqueInput
+    create: XOR<ProductsCreateWithoutStockInput, ProductsUncheckedCreateWithoutStockInput>
+  }
+
+  export type ProductsUpsertWithoutStockInput = {
+    update: XOR<ProductsUpdateWithoutStockInput, ProductsUncheckedUpdateWithoutStockInput>
+    create: XOR<ProductsCreateWithoutStockInput, ProductsUncheckedCreateWithoutStockInput>
+    where?: ProductsWhereInput
+  }
+
+  export type ProductsUpdateToOneWithWhereWithoutStockInput = {
+    where?: ProductsWhereInput
+    data: XOR<ProductsUpdateWithoutStockInput, ProductsUncheckedUpdateWithoutStockInput>
+  }
+
+  export type ProductsUpdateWithoutStockInput = {
+    price?: IntFieldUpdateOperationsInput | number
+    product_images?: ProductsUpdateproduct_imagesInput | string[]
+    type?: EnumFulfillmentTypeFieldUpdateOperationsInput | $Enums.FulfillmentType
+    actual_product_link?: StringFieldUpdateOperationsInput | string
+    weight?: FloatFieldUpdateOperationsInput | number
+    volume_x?: FloatFieldUpdateOperationsInput | number
+    volume_y?: FloatFieldUpdateOperationsInput | number
+    volume_z?: FloatFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    categories?: CategoriesUpdateManyWithoutProductsNestedInput
+    sizes?: SizesUpdateManyWithoutProductsNestedInput
+    colors?: ColorsUpdateManyWithoutProductsNestedInput
+    translations?: ProductTranslationsUpdateManyWithoutProductNestedInput
+    factory?: FactoriesUpdateOneWithoutProductsNestedInput
+    reviews?: ReviewsUpdateManyWithoutProductNestedInput
+    orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductsUncheckedUpdateWithoutStockInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    price?: IntFieldUpdateOperationsInput | number
+    product_images?: ProductsUpdateproduct_imagesInput | string[]
+    type?: EnumFulfillmentTypeFieldUpdateOperationsInput | $Enums.FulfillmentType
+    actual_product_link?: StringFieldUpdateOperationsInput | string
+    factory_id?: NullableIntFieldUpdateOperationsInput | number | null
+    weight?: FloatFieldUpdateOperationsInput | number
+    volume_x?: FloatFieldUpdateOperationsInput | number
+    volume_y?: FloatFieldUpdateOperationsInput | number
+    volume_z?: FloatFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
+    sizes?: SizesUncheckedUpdateManyWithoutProductsNestedInput
+    colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
+    translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
+    reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
+    orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  }
+
   export type ProductsCreateWithoutTranslationsInput = {
     price: number
     product_images?: ProductsCreateproduct_imagesInput | string[]
@@ -61154,6 +62883,7 @@ export namespace Prisma {
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutTranslationsInput = {
@@ -61181,6 +62911,7 @@ export namespace Prisma {
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutTranslationsInput = {
@@ -61223,6 +62954,7 @@ export namespace Prisma {
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutTranslationsInput = {
@@ -61250,6 +62982,7 @@ export namespace Prisma {
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsCreateWithoutCategoriesInput = {
@@ -61276,6 +63009,7 @@ export namespace Prisma {
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutCategoriesInput = {
@@ -61303,6 +63037,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutCategoriesInput = {
@@ -61685,6 +63420,7 @@ export namespace Prisma {
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutSizesInput = {
@@ -61712,6 +63448,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutSizesInput = {
@@ -61911,6 +63648,7 @@ export namespace Prisma {
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutColorsInput = {
@@ -61938,6 +63676,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutColorsInput = {
@@ -62206,6 +63945,7 @@ export namespace Prisma {
     translations?: ProductTranslationsCreateNestedManyWithoutProductInput
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutReviewsInput = {
@@ -62233,6 +63973,7 @@ export namespace Prisma {
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutReviewsInput = {
@@ -62350,6 +64091,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUpdateManyWithoutProductNestedInput
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutReviewsInput = {
@@ -62377,6 +64119,7 @@ export namespace Prisma {
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type OrdersCreateWithoutCouponInput = {
@@ -62941,6 +64684,7 @@ export namespace Prisma {
     translations?: ProductTranslationsCreateNestedManyWithoutProductInput
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutOrderItemsInput = {
@@ -62968,6 +64712,7 @@ export namespace Prisma {
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutOrderItemsInput = {
@@ -63126,6 +64871,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUpdateManyWithoutProductNestedInput
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutOrderItemsInput = {
@@ -63153,6 +64899,7 @@ export namespace Prisma {
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ColorsUpsertWithoutOrderItemsInput = {
@@ -64383,6 +66130,7 @@ export namespace Prisma {
     translations?: ProductTranslationsCreateNestedManyWithoutProductInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutFactoryInput = {
@@ -64410,6 +66158,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutFactoryInput = {
@@ -67071,6 +68820,15 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type ProductStockCreateManyProductInput = {
+    id?: number
+    sizeId?: number | null
+    colorId?: number | null
+    quantity: number
+    set_at?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type CategoriesUpdateWithoutProductsInput = {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -67232,6 +68990,32 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProductStockUpdateWithoutProductInput = {
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductStockUncheckedUpdateWithoutProductInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductStockUncheckedUpdateManyWithoutProductInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type CategoryTranslationsCreateManyCategoryInput = {
     id?: number
     name: string
@@ -67277,6 +69061,7 @@ export namespace Prisma {
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutCategoriesInput = {
@@ -67304,6 +69089,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateManyWithoutCategoriesInput = {
@@ -67442,6 +69228,7 @@ export namespace Prisma {
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutSizesInput = {
@@ -67469,6 +69256,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateManyWithoutSizesInput = {
@@ -67603,6 +69391,7 @@ export namespace Prisma {
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutColorsInput = {
@@ -67630,6 +69419,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateManyWithoutColorsInput = {
@@ -68062,6 +69852,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutFactoryInput = {
@@ -68089,6 +69880,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateManyWithoutFactoryInput = {

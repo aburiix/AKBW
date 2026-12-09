@@ -63,9 +63,25 @@ export default function ProductScreen() {
   const needColor = p.colors?.length > 0;
   const liked = fav.items.some((i) => i.id === p.id);
 
+  // Qoldiq: shu o'lcham/rangdan nechta bor (null — kuzatilmaydi)
+  const idOf = (list: { id: number; name: string }[], name?: string) => list?.find((x) => x.name === name)?.id ?? null;
+  const availableFor = (sizeId: number | null, colorId: number | null): number | null => {
+    if (!p.stock?.length) return null;
+    return p.stock
+      .filter(
+        (r) =>
+          (r.sizeId == null || sizeId == null || r.sizeId === sizeId) &&
+          (r.colorId == null || colorId == null || r.colorId === colorId),
+      )
+      .reduce((sum, r) => sum + r.available, 0);
+  };
+  const left = availableFor(idOf(p.sizes, size), idOf(p.colors, color));
+  const soldOut = p.in_stock === false || left === 0;
+
   const onAdd = () => {
     if (needSize && !size) return Alert.alert(t("O'lchamni tanlang"));
     if (needColor && !color) return Alert.alert(t('Rangni tanlang'));
+    if (soldOut) return Alert.alert(t("Bu o'lcham/rang tugagan"));
     add(p, size, color);
     Alert.alert(t("Savatga qo'shildi"), p.name, [
       { text: t('Xarid davom etsin'), style: 'cancel' },
@@ -142,9 +158,20 @@ export default function ProductScreen() {
             <Label>{t("O'lcham")}</Label>
             <View style={s.wrap}>
               {p.sizes.map((x) => (
-                <Chip key={x.id} label={x.name} active={size === x.name} onPress={() => setSize(x.name)} />
+                <Chip
+                  key={x.id}
+                  label={x.name}
+                  active={size === x.name}
+                  disabled={availableFor(x.id, idOf(p.colors, color)) === 0}
+                  onPress={() => setSize(x.name)}
+                />
               ))}
             </View>
+          </View>
+        )}
+        {left !== null && left > 0 && left <= 5 && (
+          <View style={s.block}>
+            <Text style={{ color: c.mute }}>{t('Faqat {count} dona qoldi', { count: left })}</Text>
           </View>
         )}
         {needColor && (
@@ -152,7 +179,13 @@ export default function ProductScreen() {
             <Label>{t("Rang")}</Label>
             <View style={s.wrap}>
               {p.colors.map((x) => (
-                <Chip key={x.id} label={x.name} active={color === x.name} onPress={() => setColor(x.name)} />
+                <Chip
+                  key={x.id}
+                  label={x.name}
+                  active={color === x.name}
+                  disabled={availableFor(idOf(p.sizes, size), x.id) === 0}
+                  onPress={() => setColor(x.name)}
+                />
               ))}
             </View>
           </View>
@@ -186,7 +219,7 @@ export default function ProductScreen() {
       </ScrollView>
 
       <View style={[s.bar, { paddingBottom: Math.max(insets.bottom, 12) }]}>
-        <Button title={t("Savatga qo'shish")} onPress={onAdd} />
+        <Button title={soldOut ? t('Tugagan') : t("Savatga qo'shish")} onPress={onAdd} disabled={soldOut} />
       </View>
     </Screen>
   );

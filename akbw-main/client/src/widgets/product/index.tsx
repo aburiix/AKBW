@@ -21,6 +21,7 @@ const SIZES = '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw';
 /** Mahsulot kartasi — v5 dizayn. Sevimlilar/login mantiqi o'zgarmagan. */
 export default React.memo(function Product({ product }: ProductProps) {
   const t = useTranslations('Brands');
+  const tProduct = useTranslations('ProductPage');
   const toggleWishlist = useWishlistStore((s) => s.toggleWishlist);
   const isInWishlist = useWishlistStore((s) => s.isInWishlist);
   const token = useUserStore((s) => s.token);
@@ -75,6 +76,11 @@ export default React.memo(function Product({ product }: ProductProps) {
           />
         )}
 
+        {product.in_stock === false && (
+          <span className="absolute z-10 inset-x-0 bottom-0 h-8 bg-night/75 backdrop-blur-sm text-ivory text-[11px] uppercase tracking-[0.14em] grid place-items-center">
+            {tProduct('soldOut')}
+          </span>
+        )}
         {product.discount > 0 && (
           <span className="absolute z-10 left-2.5 top-2.5 h-6 px-2.5 rounded-full bg-sale text-night text-[11px] font-semibold leading-6">
             −{product.discount}%

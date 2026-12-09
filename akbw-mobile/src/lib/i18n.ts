@@ -139,6 +139,9 @@ const D: Dict = {
   "O'lchamni so'rash": { ru: 'Спросить размер', en: 'Ask about size' },
   Tavsif: { ru: 'Описание', en: 'Description' },
   "Savatga qo'shish": { ru: 'В корзину', en: 'Add to cart' },
+  Tugagan: { ru: 'Нет в наличии', en: 'Sold out' },
+  "Faqat {count} dona qoldi": { ru: 'Осталось {count} шт.', en: 'Only {count} left' },
+  "Bu o'lcham/rang tugagan": { ru: 'Этот размер/цвет закончился', en: 'This size/colour is sold out' },
 
   // savat
   'AKBW · Savat': { ru: 'AKBW · Корзина', en: 'AKBW · Cart' },

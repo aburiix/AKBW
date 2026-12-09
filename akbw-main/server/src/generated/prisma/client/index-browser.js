@@ -190,6 +190,16 @@ exports.Prisma.ProductsScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.ProductStockScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  sizeId: 'sizeId',
+  colorId: 'colorId',
+  quantity: 'quantity',
+  set_at: 'set_at',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.ProductTranslationsScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -608,6 +618,7 @@ exports.Prisma.ModelName = {
   Admins: 'Admins',
   Access: 'Access',
   Products: 'Products',
+  ProductStock: 'ProductStock',
   ProductTranslations: 'ProductTranslations',
   Categories: 'Categories',
   Styles: 'Styles',

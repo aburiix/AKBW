@@ -21,6 +21,10 @@ export interface Product {
   rating: number | null;
   /** faol brend (hamkor) — bo'lmasa null */
   brand?: ProductBrand | null;
+  /** qoldiq: o'lcham × rang bo'yicha nechta bor (bo'sh — kuzatilmaydi) */
+  stock?: { sizeId: number | null; colorId: number | null; available: number }[];
+  /** false — hammasi tugagan; null — kuzatilmaydi */
+  in_stock?: boolean | null;
 }
 
 export interface ProductBrand {

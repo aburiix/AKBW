@@ -38,6 +38,10 @@ export interface IProduct {
   discount: number;
   /** sotuvchi brend (AKBW o'z mahsulotida — null) */
   brand?: IProductBrand | null;
+  /** qoldiq: har bir ölçam × rang uçun neçta bor (bo'sh — qoldiq kuzatilmaydi) */
+  stock?: { sizeId: number | null; colorId: number | null; available: number }[];
+  /** false — hammasi tugagan; null — qoldiq kuzatilmaydi */
+  in_stock?: boolean | null;
 }
 
 export interface IProductListResponse {

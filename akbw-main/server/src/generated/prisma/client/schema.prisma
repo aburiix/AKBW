@@ -103,9 +103,29 @@ model Products {
   createdAt           DateTime              @default(now())
   updatedAt           DateTime              @default(now()) @updatedAt
   orderItems          OrderItem[]
+  /// Qoldiq (sotuvchi kiritadi, o'lcham × rang bo'yicha). Bo'sh bo'lsa — qoldiq kuzatilmaydi (import / eski mahsulot)
+  stock               ProductStock[]
 
   @@index([factory_id])
   @@index([status])
+}
+
+/// Mahsulot qoldig'i: sotuvchi set_at paytida `quantity` dona borligini kiritgan.
+/// Mavjud = quantity − set_at dan keyingi sotuvlar (to'langan buyurtma, jo'natmasi bekor qilinmagan).
+/// Sotilgani hisoblab chiqariladi (saqlanmaydi) — bekor qilinsa avtomatik qaytadi.
+model ProductStock {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  product   Products @relation(fields: [productId], references: [id], onDelete: Cascade)
+  /// null — mahsulotda o'lcham/rang yo'q
+  sizeId    Int?
+  colorId   Int?
+  quantity  Int
+  set_at    DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@unique([productId, sizeId, colorId])
+  @@index([productId])
 }
 
 model ProductTranslations {

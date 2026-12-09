@@ -9,6 +9,7 @@ import {
   getFactoryProductsRequest,
   getSizesRequest,
   updateFactoryProductRequest,
+  updateStockRequest,
 } from '@/shared/config/api/factory/product.requests';
 
 const errText = (e: any) => e?.response?.data?.message || 'Xatolik yuz berdi';
@@ -82,6 +83,20 @@ export const useDeleteFactoryProduct = () => {
     onSuccess: (d) => {
       toast.success(d.message);
       qc.invalidateQueries({ queryKey: ['factory-products'] });
+    },
+    onError: (e) => toast.error(errText(e)),
+  });
+};
+
+/** Qoldiqni saqlaş (tekşiruvga ketmaydi) */
+export const useUpdateStock = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: updateStockRequest,
+    onSuccess: (d) => {
+      toast.success(d.message);
+      qc.invalidateQueries({ queryKey: ['factory-products'] });
+      qc.invalidateQueries({ queryKey: ['factory-product', d.data?.id] });
     },
     onError: (e) => toast.error(errText(e)),
   });

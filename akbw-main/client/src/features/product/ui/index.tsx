@@ -57,18 +57,37 @@ export default function Product({ id, initialProduct }: ProductProps) {
     return ['/assets/product.png'];
   }, [product?.product_images]);
 
+  /** Qoldiq: shu ölçam/rangdan neçta bor (null — qoldiq kuzatilmaydi, cheklovsiz) */
+  const availableFor = React.useCallback(
+    (sizeId: number | null, colorId: number | null): number | null => {
+      const rows = product?.stock;
+      if (!rows?.length) return null;
+      const hit = rows.filter(
+        (r) =>
+          (r.sizeId == null || sizeId == null || r.sizeId === sizeId) &&
+          (r.colorId == null || colorId == null || r.colorId === colorId),
+      );
+      return hit.reduce((s, r) => s + r.available, 0);
+    },
+    [product?.stock],
+  );
+
   const defaultsApplied = useRef(false);
   React.useEffect(() => {
     if (product && !defaultsApplied.current) {
       defaultsApplied.current = true;
-      if (product.colors?.length > 0) {
-        setSelectedColor(product.colors[0].id);
-      }
-      if (product.sizes?.length > 0) {
-        setSelectedSize(product.sizes[0].id);
-      }
+      // birinchi bor (tugamagan) rang va ölçam tanlanadi
+      const color =
+        product.colors?.find((c) => availableFor(null, c.id) !== 0) ??
+        product.colors?.[0];
+      if (color) setSelectedColor(color.id);
+      const size =
+        product.sizes?.find(
+          (s) => availableFor(s.id, color?.id ?? null) !== 0,
+        ) ?? product.sizes?.[0];
+      if (size) setSelectedSize(size.id);
     }
-  }, [product]);
+  }, [product, availableFor]);
 
   // AI yordamchi o'lcham tavsiya qilsa ("Tanlash" tugmasi) — sahifadagi o'lchamni belgilaydi
   React.useEffect(() => {
@@ -111,8 +130,19 @@ export default function Product({ id, initialProduct }: ProductProps) {
     );
   }
 
+  const left = product ? availableFor(selectedSize, selectedColor) : null;
+  const soldOut = left === 0 || product?.in_stock === false;
+
   const handleAddToCart = () => {
     if (!product) return;
+    if (soldOut) {
+      toast.error(t('outOfStock'));
+      return;
+    }
+    if (left !== null && quantity > left) {
+      toast.error(t('onlyLeft', { count: left }));
+      return;
+    }
 
     const colorName = product.colors?.find((c) => c.id === selectedColor)?.name;
     const sizeName = product.sizes?.find((s) => s.id === selectedSize)?.name;
@@ -355,6 +385,8 @@ export default function Product({ id, initialProduct }: ProductProps) {
                           selectedColor === color.id
                             ? 'ring-2 ring-ivory'
                             : 'hover:ring-1 hover:ring-ivory/40',
+                          availableFor(selectedSize, color.id) === 0 &&
+                            'opacity-35',
                         )}
                       >
                         <span
@@ -388,17 +420,30 @@ export default function Product({ id, initialProduct }: ProductProps) {
                         type="button"
                         key={size.id}
                         onClick={() => setSelectedSize(size.id)}
+                        disabled={availableFor(size.id, selectedColor) === 0}
+                        title={
+                          availableFor(size.id, selectedColor) === 0
+                            ? t('soldOut')
+                            : undefined
+                        }
                         className={cn(
                           'h-12 rounded-xl border text-[14px] transition-all cursor-pointer',
                           selectedSize === size.id
                             ? 'bg-ivory text-night border-ivory'
                             : 'border-line-2 text-ivory/70 hover:border-ivory/50 hover:text-ivory',
+                          availableFor(size.id, selectedColor) === 0 &&
+                            'line-through opacity-35 cursor-not-allowed hover:border-line-2 hover:text-ivory/70',
                         )}
                       >
                         {size.name}
                       </button>
                     ))}
                   </div>
+                  {left !== null && left > 0 && left <= 5 && (
+                    <p className="mt-2.5 text-[13px] text-amber-300/90">
+                      {t('onlyLeft', { count: left })}
+                    </p>
+                  )}
                   <button
                     type="button"
                     onClick={() =>
@@ -431,7 +476,11 @@ export default function Product({ id, initialProduct }: ProductProps) {
                   <button
                     type="button"
                     aria-label={t('quantity.increase')}
-                    onClick={() => setQuantity((q) => q + 1)}
+                    onClick={() =>
+                      setQuantity((q) =>
+                        left !== null ? Math.min(left, q + 1) : q + 1,
+                      )
+                    }
                     className="grid place-items-center size-9 rounded-full text-ivory/60 hover:text-ivory hover:bg-ivory/[0.06] cursor-pointer"
                   >
                     <Plus size={16} />
@@ -440,10 +489,11 @@ export default function Product({ id, initialProduct }: ProductProps) {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="pill pill-ivory flex-1 !h-[52px] cursor-pointer active:scale-[0.98]"
+                  disabled={soldOut}
+                  className="pill pill-ivory flex-1 !h-[52px] cursor-pointer active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <ShoppingBag size={16} />
-                  {t('addToCart')}
+                  {soldOut ? t('soldOut') : t('addToCart')}
                 </button>
               </div>
 
@@ -561,9 +611,10 @@ export default function Product({ id, initialProduct }: ProductProps) {
         <button
           type="button"
           onClick={handleAddToCart}
-          className="pill pill-ivory w-full cursor-pointer active:scale-[0.98] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)]"
+          disabled={soldOut}
+          className="pill pill-ivory w-full cursor-pointer active:scale-[0.98] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)] disabled:opacity-40"
         >
-          {t('addToCart')}
+          {soldOut ? t('soldOut') : t('addToCart')}
         </button>
       </div>
     </div>

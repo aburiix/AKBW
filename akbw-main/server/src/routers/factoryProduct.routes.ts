@@ -9,6 +9,7 @@ import {
     getFactoryProduct,
     listFactoryProducts,
     updateFactoryProduct,
+    updateFactoryProductStock,
 } from "../controllers/factoryProduct.controller.js";
 
 const ids = Joi.array().items(Joi.number().integer().positive()).min(1).max(60);
@@ -28,6 +29,14 @@ const translations = Joi.array()
         if (!uz?.name?.trim() || !uz?.description?.trim()) return h.message({ custom: "Özbekça nom va tavsif majburiy" });
         return v;
     });
+// qoldiq: har bir o'lcham × rang uchun hozir nechta bor
+const stockRow = Joi.object({
+    sizeId: Joi.number().integer().positive().allow(null).required(),
+    colorId: Joi.number().integer().positive().allow(null).required(),
+    quantity: Joi.number().integer().min(0).max(100000).required(),
+});
+const stock = Joi.array().items(stockRow).min(1).max(600);
+
 const fields = {
     price: Joi.number().integer().min(1000).max(100_000_000),
     discount: Joi.number().integer().min(0).max(90),
@@ -51,6 +60,7 @@ const createSchema = Joi.object({
     colors: fields.colors.required(),
     translations: fields.translations.required(),
     weight: fields.weight.required(),
+    stock: stock.required(),
 });
 const updateSchema = Joi.object(fields).min(1);
 
@@ -60,6 +70,7 @@ router.get("/", listFactoryProducts);
 router.post("/", validate(createSchema), createFactoryProduct);
 router.get("/:id", getFactoryProduct);
 router.patch("/:id", validate(updateSchema), updateFactoryProduct);
+router.put("/:id/stock", validate(Joi.object({ stock: stock.required() })), updateFactoryProductStock);
 router.delete("/:id", deleteFactoryProduct);
 
 export default router;

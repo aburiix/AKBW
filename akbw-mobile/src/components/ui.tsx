@@ -61,12 +61,15 @@ export function Button({ title, variant = 'ivory', size = 'md', loading, disable
   );
 }
 
-export function Chip({ label: text, active, onPress }: { label: string; active?: boolean; onPress?: () => void }) {
+export function Chip({ label: text, active, onPress, disabled }: { label: string; active?: boolean; onPress?: () => void; disabled?: boolean }) {
   const c = useColors();
   const s = useStyles(mk);
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [s.chip, active && { backgroundColor: c.ivory, borderColor: c.ivory }, pressed && { opacity: 0.7 }]}>
-      <Text style={[label(10.5), { color: active ? c.onIvory : c.text }]}>{text}</Text>
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      style={({ pressed }) => [s.chip, active && { backgroundColor: c.ivory, borderColor: c.ivory }, disabled && { opacity: 0.35 }, pressed && { opacity: 0.7 }]}>
+      <Text style={[label(10.5), { color: active ? c.onIvory : c.text }, disabled && { textDecorationLine: 'line-through' }]}>{text}</Text>
     </Pressable>
   );
 }

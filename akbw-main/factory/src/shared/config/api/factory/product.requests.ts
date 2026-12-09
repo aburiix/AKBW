@@ -32,11 +32,32 @@ export interface FactoryProduct {
   sizes: { id: number; name: string }[];
   colors: { id: number; name: string }[];
   orders_count: number;
+  /** Qoldiq: har bir ölçam × rang — kiritilgan, sotilgan, hozir bor */
+  stock: StockItem[];
+  /** jami bor (null — qoldiq kiritilmagan) */
+  stock_total: number | null;
   createdAt: string;
   updatedAt: string;
 }
 
+export interface StockItem {
+  sizeId: number | null;
+  colorId: number | null;
+  quantity: number;
+  sold: number;
+  available: number;
+}
+
+/** Sotuvçi yuboradigan qoldiq: hozir neçta bor */
+export interface StockInput {
+  sizeId: number | null;
+  colorId: number | null;
+  quantity: number;
+}
+
 export interface FactoryProductInput {
+  /** faqat yangi mahsulotda; keyin — updateStockRequest */
+  stock?: StockInput[];
   price?: number;
   discount?: number;
   product_images?: string[];
@@ -63,7 +84,9 @@ export const getFactoryProductsRequest = async (): Promise<{
   counts: { all: number; published: number; pending: number; rejected: number };
 }> => (await httpClient.get(ENDP_FACTORY_PRODUCTS)).data;
 
-export const getFactoryProductRequest = async (id: number): Promise<{ ok: boolean; data: FactoryProduct }> =>
+export const getFactoryProductRequest = async (
+  id: number,
+): Promise<{ ok: boolean; data: FactoryProduct }> =>
   (await httpClient.get(`${ENDP_FACTORY_PRODUCTS}/${id}`)).data;
 
 export const createFactoryProductRequest = async (
@@ -74,16 +97,23 @@ export const createFactoryProductRequest = async (
 export const updateFactoryProductRequest = async ({
   id,
   ...data
-}: FactoryProductInput & { id: number }): Promise<{ ok: boolean; message: string; data: FactoryProduct }> =>
-  (await httpClient.patch(`${ENDP_FACTORY_PRODUCTS}/${id}`, data)).data;
+}: FactoryProductInput & { id: number }): Promise<{
+  ok: boolean;
+  message: string;
+  data: FactoryProduct;
+}> => (await httpClient.patch(`${ENDP_FACTORY_PRODUCTS}/${id}`, data)).data;
 
-export const deleteFactoryProductRequest = async (id: number): Promise<{ ok: boolean; message: string }> =>
+export const deleteFactoryProductRequest = async (
+  id: number,
+): Promise<{ ok: boolean; message: string }> =>
   (await httpClient.delete(`${ENDP_FACTORY_PRODUCTS}/${id}`)).data;
 
 export const getCategoriesRequest = async (): Promise<CatalogItem[]> =>
   (await httpClient.get(ENDP_CATALOG_CATEGORIES)).data;
-export const getSizesRequest = async (): Promise<CatalogItem[]> => (await httpClient.get(ENDP_CATALOG_SIZES)).data;
-export const getColorsRequest = async (): Promise<CatalogItem[]> => (await httpClient.get(ENDP_CATALOG_COLORS)).data;
+export const getSizesRequest = async (): Promise<CatalogItem[]> =>
+  (await httpClient.get(ENDP_CATALOG_SIZES)).data;
+export const getColorsRequest = async (): Promise<CatalogItem[]> =>
+  (await httpClient.get(ENDP_CATALOG_COLORS)).data;
 
 /** Rasm yuklash: serverdagi /upload (har qanday kirgan foydalanuvchi tokeni bilan) */
 export const uploadImageRequest = async (file: File): Promise<string> => {
@@ -92,3 +122,14 @@ export const uploadImageRequest = async (file: File): Promise<string> => {
   const res = await httpClient.post(ENDP_UPLOAD, form, { timeout: 60_000 });
   return res.data.url as string;
 };
+
+/** Qoldiqni yangilaş — mahsulot qayta tekşiruvga ketmaydi */
+export const updateStockRequest = async ({
+  id,
+  stock,
+}: {
+  id: number;
+  stock: StockInput[];
+}): Promise<{ ok: boolean; message: string; data: FactoryProduct }> =>
+  (await httpClient.put(`${ENDP_FACTORY_PRODUCTS}/${id}/stock`, { stock }))
+    .data;

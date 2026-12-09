@@ -27,7 +27,13 @@ import {
   useCreateFactoryProduct,
   useFactoryProduct,
   useUpdateFactoryProduct,
+  useUpdateStock,
 } from '../lib/hooks';
+import StockEditor, {
+  draftFrom,
+  toStockInput,
+  type StockDraft,
+} from './StockEditor';
 import { STATUS_LABEL, STATUS_STYLE } from './ProductsView';
 
 const MAX_IMAGES = 10;
@@ -90,7 +96,9 @@ const fromProduct = (p: FactoryProduct): FormState => {
 };
 
 /** Forma → API ma'lumoti (raqamlar, bo'sh tarjimalarsiz) */
-const toPayload = (f: FormState): Required<FactoryProductInput> => ({
+const toPayload = (
+  f: FormState,
+): Required<Omit<FactoryProductInput, 'stock'>> => ({
   price: Math.round(Number(f.price.replace(/\s/g, ''))),
   discount: f.discount ? Math.round(Number(f.discount)) : 0,
   product_images: f.images,
@@ -113,11 +121,11 @@ const sameSet = (a: number[], b: number[]) =>
 
 /** Faqat o'zgargan maydonlar — server narx/chegirma o'zgarishini alohida ko'radi (sotuvda qoladi) */
 const diff = (
-  next: Required<FactoryProductInput>,
-  prev: Required<FactoryProductInput>,
+  next: Required<Omit<FactoryProductInput, 'stock'>>,
+  prev: Required<Omit<FactoryProductInput, 'stock'>>,
 ): FactoryProductInput => {
   const out: FactoryProductInput = {};
-  (Object.keys(next) as (keyof FactoryProductInput)[]).forEach((k) => {
+  (Object.keys(next) as (keyof typeof next)[]).forEach((k) => {
     const a = next[k] as any;
     const b = prev[k] as any;
     const changed =
@@ -209,6 +217,9 @@ export default function ProductForm({ productId }: { productId?: number }) {
   const catalog = useCatalog();
   const create = useCreateFactoryProduct();
   const update = useUpdateFactoryProduct();
+  const saveStock = useUpdateStock();
+  const [stock, setStock] = useState<StockDraft>({});
+  const stockInitial = useRef<string>('{}');
 
   const [f, setF] = useState<FormState>(empty);
   const [showOtherLangs, setShowOtherLangs] = useState(false);
@@ -222,6 +233,9 @@ export default function ProductForm({ productId }: { productId?: number }) {
       initial.current = s;
       setF(s);
       if (s.tr.ru.name || s.tr.en.name) setShowOtherLangs(true);
+      const d = draftFrom(product.stock ?? []);
+      stockInitial.current = JSON.stringify(d);
+      setStock(d);
     }
   }, [product]);
 
@@ -290,6 +304,41 @@ export default function ProductForm({ productId }: { productId?: number }) {
     : payload.price;
   const busy = create.isPending || update.isPending;
 
+  // Qoldiq jadvali: yangi mahsulotda — tanlangan ölçam/ranglar; tahrirda — saqlangani
+  const pick = (ids: number[], all: { id: number; name: string }[]) =>
+    ids.map((id) => all.find((x) => x.id === id)).filter(Boolean) as {
+      id: number;
+      name: string;
+    }[];
+  const stockSizes =
+    isEdit && product ? product.sizes : pick(f.sizes, catalog.sizes);
+  const stockColors =
+    isEdit && product ? product.colors : pick(f.colors, catalog.colors);
+  const stockChanged = isEdit && JSON.stringify(stock) !== stockInitial.current;
+  const dimsChanged =
+    isEdit &&
+    !!product &&
+    (!sameSet(
+      f.sizes,
+      product.sizes.map((s) => s.id),
+    ) ||
+      !sameSet(
+        f.colors,
+        product.colors.map((c) => c.id),
+      ));
+
+  const submitStock = async () => {
+    const input = toStockInput(stock, stockSizes, stockColors);
+    if (!input)
+      return toast.error(
+        'Har bir ölçam/rang uçun qoldiqni yozing (yöq bölsa — 0)',
+      );
+    const r = await saveStock.mutateAsync({ id: productId!, stock: input });
+    const d = draftFrom(r.data.stock ?? []);
+    stockInitial.current = JSON.stringify(d);
+    setStock(d);
+  };
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const err = validate(f);
@@ -299,7 +348,12 @@ export default function ProductForm({ productId }: { productId?: number }) {
       if (!changedKeys.length) return toast.info('Özgariş yöq');
       await update.mutateAsync({ id: productId!, ...changes });
     } else {
-      await create.mutateAsync(payload);
+      const input = toStockInput(stock, stockSizes, stockColors);
+      if (!input)
+        return toast.error(
+          'Qoldiqni kiriting: har bir ölçam/rang uçun neçta borligini (yöq bölsa — 0)',
+        );
+      await create.mutateAsync({ ...payload, stock: input });
     }
     router.push(`/${locale}/products`);
   };
@@ -605,6 +659,44 @@ export default function ProductForm({ productId }: { productId?: number }) {
             </Chip>
           ))}
         </div>
+      </Section>
+
+      <Section
+        title="Qoldiq *"
+        hint="Har bir ölçam va rangdan hozir neçta bor. Sotilganda tizim özi ayiradi; 0 bölgan variantni mijoz tanlay olmaydi."
+      >
+        <StockEditor
+          sizes={stockSizes}
+          colors={stockColors}
+          value={stock}
+          onChange={setStock}
+          current={product?.stock}
+        />
+        {isEdit && (
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              type="button"
+              onClick={() => void submitStock()}
+              disabled={!stockChanged || saveStock.isPending}
+              className="h-11 px-6 rounded-2xl bg-black text-white font-black uppercase tracking-widest text-[10px] cursor-pointer"
+            >
+              {saveStock.isPending ? (
+                <Loader2 size={16} className="animate-spin" />
+              ) : (
+                'Qoldiqni saqlaş'
+              )}
+            </Button>
+            <span className="text-xs text-gray-400">
+              Qoldiq alohida saqlanadi — mahsulot qayta tekşiruvga ketmaydi.
+            </span>
+            {dimsChanged && (
+              <span className="text-xs text-amber-600">
+                Yangi ölçam/rang qöşdingiz: avval mahsulotni saqlang, keyin
+                ularning qoldiğini kiriting.
+              </span>
+            )}
+          </div>
+        )}
       </Section>
 
       <Section

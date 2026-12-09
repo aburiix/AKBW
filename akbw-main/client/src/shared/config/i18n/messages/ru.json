@@ -498,7 +498,10 @@
     "review_success": "Отзыв успешно добавлен!",
     "review_deleted_success": "Отзыв успешно удалён!",
     "add_to_cart_success": "{name} добавлен в корзину",
-    "description": "Описание"
+    "description": "Описание",
+    "soldOut": "Нет в наличии",
+    "onlyLeft": "Осталось {count} шт.",
+    "outOfStock": "Этот размер/цвет закончился"
   },
   "SearchPage": {
     "placeholder": "Поиск...",
