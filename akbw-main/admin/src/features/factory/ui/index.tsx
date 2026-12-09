@@ -11,6 +11,8 @@ import {
   CheckCircle2,
   XCircle,
   Ban,
+  FileSignature,
+  MessageSquare,
 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
@@ -24,7 +26,13 @@ import {
 } from '@/shared/ui/dropdown-menu';
 import AddFactoryModal from './add-factory-modal';
 import DeleteConfirmModal from './delete-confirm-modal';
-import { useFactories, useDeleteFactory, useSetFactoryStatus } from '../lib/hooks';
+import {
+  useFactories,
+  useDeleteFactory,
+  useSetFactoryStatus,
+  useResendCredentials,
+  useSetFactoryContract,
+} from '../lib/hooks';
 import type { FactoryStatus, IFactory } from '@/shared/config/api/factory/factory.model';
 import Loading from '@/widgets/loading/ui';
 
@@ -42,6 +50,8 @@ export default function Factories() {
   const { data: factoriesData, isLoading } = useFactories();
   const deleteMutation = useDeleteFactory();
   const statusMutation = useSetFactoryStatus();
+  const resendMutation = useResendCredentials();
+  const contractMutation = useSetFactoryContract();
   const [tab, setTab] = useState<Tab>('all');
 
   const [open, setOpen] = useState(false);
@@ -88,6 +98,26 @@ export default function Factories() {
       reason = answer.trim();
     }
     statusMutation.mutate({ id: factory.id, status, reason });
+  };
+
+  /** Verifikatsiya: Didoxda imzolangan şartnomani belgilaş (raqami ixtiyoriy) */
+  const markContract = (factory: IFactory) => {
+    if (factory.contract_signed_at) {
+      if (!window.confirm(`«${factory.name}» şartnoma belgisini olib taşlaysizmi? Yangi mahsulotlari sotuvga çiqmay qoladi.`)) return;
+      contractMutation.mutate({ id: factory.id, signed: false });
+      return;
+    }
+    const number = window.prompt(
+      `«${factory.name}» bilan komissiya şartnomasi Didoxda imzolandimi?\nŞartnoma / Didox hujjat raqami (ixtiyoriy):`,
+      '',
+    );
+    if (number === null) return;
+    contractMutation.mutate({ id: factory.id, signed: true, number: number.trim() });
+  };
+
+  const resendCredentials = (factory: IFactory) => {
+    if (!window.confirm(`«${factory.name}» uçun yangi parol yaratilib ${factory.phone} raqamiga SMS qilinadi. Eski parol işlamay qoladi. Davom etasizmi?`)) return;
+    resendMutation.mutate(factory.id);
   };
 
   const handleDelete = (factory: IFactory) => {
@@ -232,6 +262,30 @@ export default function Factories() {
                     >
                       {STATUS_BADGE[factory.status ?? 'ACTIVE'].label}
                     </span>
+                    {factory.status === 'ACTIVE' && (
+                      <span
+                        title={
+                          factory.contract_signed_at
+                            ? `Şartnoma${factory.contract_number ? ` № ${factory.contract_number}` : ''}, ${new Date(factory.contract_signed_at).toLocaleDateString('ru-RU')}`
+                            : factory.contract_requested_at
+                              ? `Brend söragan: ${new Date(factory.contract_requested_at).toLocaleString('ru-RU')}`
+                              : 'Şartnoma imzolanmagan — mahsuloti sotuvga çiqmaydi'
+                        }
+                        className={`mt-1.5 block w-fit text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full ${
+                          factory.contract_signed_at
+                            ? 'bg-green-50 text-green-700'
+                            : factory.contract_requested_at
+                              ? 'bg-amber-50 text-amber-700'
+                              : 'bg-red-50 text-red-600'
+                        }`}
+                      >
+                        {factory.contract_signed_at
+                          ? 'Şartnoma ✓'
+                          : factory.contract_requested_at
+                            ? 'Şartnoma söralgan'
+                            : 'Şartnoma yöq'}
+                      </span>
+                    )}
                   </td>
                   <td className="px-6 py-4 text-sm font-bold">
                     {factory.phone}
@@ -287,6 +341,26 @@ export default function Factories() {
                           >
                             <XCircle size={16} className="text-gray-400" />
                             <span className="text-xs font-bold uppercase tracking-wider">Rad etish</span>
+                          </DropdownMenuItem>
+                        )}
+                        {factory.status === 'ACTIVE' && (
+                          <DropdownMenuItem
+                            onClick={() => markContract(factory)}
+                            className={`rounded-xl gap-3 px-3 py-2 cursor-pointer ${factory.contract_signed_at ? '' : 'text-green-700'}`}
+                          >
+                            <FileSignature size={16} />
+                            <span className="text-xs font-bold uppercase tracking-wider">
+                              {factory.contract_signed_at ? 'Şartnomani bekor qiliş' : 'Şartnoma imzolandi'}
+                            </span>
+                          </DropdownMenuItem>
+                        )}
+                        {factory.status === 'ACTIVE' && (
+                          <DropdownMenuItem
+                            onClick={() => resendCredentials(factory)}
+                            className="rounded-xl gap-3 px-3 py-2 cursor-pointer"
+                          >
+                            <MessageSquare size={16} className="text-gray-400" />
+                            <span className="text-xs font-bold uppercase tracking-wider">Login-parolni SMS qiliş</span>
                           </DropdownMenuItem>
                         )}
                         {factory.status === 'ACTIVE' && (

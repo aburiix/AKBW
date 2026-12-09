@@ -9,6 +9,7 @@ import {
     updateMyFactory,
     changeMyPassword,
     changeMyLogin,
+    requestContract,
 } from "../controllers/factoryAuth.controller.js";
 import { auth, factoryAuth } from "../middleware/auth.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
@@ -23,6 +24,8 @@ router.patch("/me", factoryAuth, validate(factoryProfileValidator), updateMyFact
 // parolni taxmin qilishga qarshi: login kabi IP cheklovi (faqat muvaffaqiyatsizlar sanaladi)
 router.post("/password", factoryAuth, loginLimiterByIp, validate(factoryPasswordValidator), changeMyPassword);
 router.post("/login-change", factoryAuth, loginLimiterByIp, validate(factoryLoginChangeValidator), changeMyLogin);
+// Verifikatsiya: shartnomani Didox orqali yuborishni so'rash
+router.post("/contract-request", factoryAuth, requestContract);
 router.post("/login", logFailedLogin("factory"), loginLimiterByIp, loginLimiterByAccount, loginFactory);
 
 export default router;

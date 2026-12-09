@@ -342,42 +342,54 @@ model Transactions {
 }
 
 model Factories {
-  id                  Int                     @id @default(autoincrement())
-  name                String
-  products            Products[]
-  createdAt           DateTime                @default(now())
-  updatedAt           DateTime                @default(now())
-  payment_type        PaymentDateForFactories @default(MONTH)
-  phone               String
-  address             String
-  workers             Workers[]
-  bts_region_code     String
-  bts_city_code       String
-  bts_branch_code     String
-  login               String                  @unique
-  password            String
-  bank_name           String?
-  bank_account        String?
-  bank_mfo            String?
-  bank_inn            String?
-  shipments           Shipment[]
+  id                    Int                      @id @default(autoincrement())
+  name                  String
+  products              Products[]
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @default(now())
+  payment_type          PaymentDateForFactories  @default(MONTH)
+  phone                 String
+  address               String
+  workers               Workers[]
+  bts_region_code       String
+  bts_city_code         String
+  bts_branch_code       String
+  login                 String                   @unique
+  password              String
+  bank_name             String?
+  bank_account          String?
+  bank_mfo              String?
+  bank_inn              String?
+  shipments             Shipment[]
   // Brend holati: o'zi ro'yxatdan o'tgan brend admin tasdiqlaguncha PENDING (kabinetga kira olmaydi)
-  status              FactoryStatus           @default(ACTIVE)
-  reject_reason       String?
+  status                FactoryStatus            @default(ACTIVE)
+  reject_reason         String?
   /// Brend logotipi (kabinet profilida yuklanadi) va qisqa tavsifi
-  logo                String?
-  description         String?
+  logo                  String?
+  description           String?
   /// «Xabarchi»: HST botga ulanish kodi (link ichida). Yangilansa eski link ishlamaydi
-  tg_link_code        String?                 @unique
-  notifications       FactoryNotifications[]
-  /// AKBW brendga o'tkazgan pullar (balans = yetkazilgan sotuv − to'langan)
-  payouts             FactoryPayouts[]
+  tg_link_code          String?                  @unique
+  notifications         FactoryNotifications[]
+  /// AKBW brendga o'tkazgan pullar (balans = yetkazilgan sotuv − komissiya − to'langan)
+  payouts               FactoryPayouts[]
+  /// AKBW komissiyasi, % — joriy stavka (komissiya shartnomasi 1-ilovasi; standart 5). Faqat admin o'zgartiradi
+  commission_percent    Float                    @default(5)
+  /// Stavka tarixi: mahsulot qo'shilgan kundagi stavka qo'llanadi (shartnoma 5.8–5.9)
+  commission_rates      FactoryCommissionRates[]
   /// Brend o'zi o'zgartirgan vaqt — 30 kunda 1 marta (admin uchun cheklov yo'q)
-  name_changed_at     DateTime?
-  logo_changed_at     DateTime?
-  login_changed_at    DateTime?
+  name_changed_at       DateTime?
+  logo_changed_at       DateTime?
+  login_changed_at      DateTime?
   /// Parol almashtirilgan vaqt: undan oldin berilgan tokenlar ishlamaydi (brend o'zi — 30 kunda 1 marta)
-  password_changed_at DateTime?
+  password_changed_at   DateTime?
+  /// Login-parol SMS bilan yuborilgan vaqt (admin arizani tasdiqlaganda / qayta yuborganda)
+  credentials_sent_at   DateTime?
+  /// Verifikatsiya = komissiya shartnomasi (Didox, ERI). Imzolanmaguncha brend mahsuloti sotuvga chiqmaydi
+  contract_signed_at    DateTime?
+  /// Shartnoma raqami / Didox hujjat raqami (admin kiritadi)
+  contract_number       String?
+  /// Brend kabinetdan «shartnoma yuboring» degan vaqt
+  contract_requested_at DateTime?
 
   @@index([status])
 }
@@ -605,4 +617,18 @@ model FactoryPayouts {
   createdAt  DateTime  @default(now())
 
   @@index([factory_id, paid_at])
+}
+
+/// Brend komissiya stavkasi tarixi (shartnoma 5.8–5.9): yangi stavka effective_from dan keyin
+/// qo'shilgan mahsulotlarga, eskilariga — ular qo'shilgan kundagi stavka
+model FactoryCommissionRates {
+  id             Int       @id @default(autoincrement())
+  factory_id     Int
+  factory        Factories @relation(fields: [factory_id], references: [id], onDelete: Cascade)
+  percent        Float
+  effective_from DateTime  @default(now())
+  admin_name     String?
+  createdAt      DateTime  @default(now())
+
+  @@index([factory_id, effective_from])
 }

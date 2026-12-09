@@ -382,10 +382,15 @@ exports.Prisma.FactoriesScalarFieldEnum = {
   logo: 'logo',
   description: 'description',
   tg_link_code: 'tg_link_code',
+  commission_percent: 'commission_percent',
   name_changed_at: 'name_changed_at',
   logo_changed_at: 'logo_changed_at',
   login_changed_at: 'login_changed_at',
-  password_changed_at: 'password_changed_at'
+  password_changed_at: 'password_changed_at',
+  credentials_sent_at: 'credentials_sent_at',
+  contract_signed_at: 'contract_signed_at',
+  contract_number: 'contract_number',
+  contract_requested_at: 'contract_requested_at'
 };
 
 exports.Prisma.WorkersScalarFieldEnum = {
@@ -510,6 +515,15 @@ exports.Prisma.FactoryPayoutsScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.FactoryCommissionRatesScalarFieldEnum = {
+  id: 'id',
+  factory_id: 'factory_id',
+  percent: 'percent',
+  effective_from: 'effective_from',
+  admin_name: 'admin_name',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -623,7 +637,8 @@ exports.Prisma.ModelName = {
   AssistantThread: 'AssistantThread',
   AssistantMessage: 'AssistantMessage',
   AssistantMemory: 'AssistantMemory',
-  FactoryPayouts: 'FactoryPayouts'
+  FactoryPayouts: 'FactoryPayouts',
+  FactoryCommissionRates: 'FactoryCommissionRates'
 };
 
 /**

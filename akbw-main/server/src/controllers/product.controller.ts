@@ -250,6 +250,13 @@ export const createProduct = async (req: Request, res: Response, next: NextFunct
         const { price, product_images, categories, sizes, colors, translations, discount, type, factory_id, weight, volume_x, volume_y, volume_z, actual_product_link } = req.body;
         const languageCode = (req as any).languageCode || 'uz';
 
+        // Shartnoma imzolamagan brend mahsuloti sotuvga chiqmaydi — qoralama (DRAFT) bo'lib qoladi
+        let unsignedBrand = false;
+        if (factory_id) {
+            const f = await prisma.factories.findUnique({ where: { id: Number(factory_id) }, select: { contract_signed_at: true } });
+            unsignedBrand = !!f && !f.contract_signed_at;
+        }
+
         const product = await prisma.$transaction(async (tx) => {
             const validCategories = await tx.categories.findMany({
                 where: { id: { in: categories } },
@@ -281,6 +288,7 @@ export const createProduct = async (req: Request, res: Response, next: NextFunct
                     volume_z,
                     actual_product_link: actual_product_link ?? "",
                     factory_id: factory_id || null,
+                    ...(unsignedBrand ? { status: "DRAFT" as const } : {}),
                     categories: {
                         connect: validCategories.map((c: any) => ({ id: c.id }))
                     },

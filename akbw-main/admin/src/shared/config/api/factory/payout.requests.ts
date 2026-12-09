@@ -1,12 +1,22 @@
 import httpClient from '../httpClient';
 
 export interface FactoryBalance {
+  /** yetkazilgan sotuv (narx × soni) */
   earned: number;
+  /** AKBW komissiyasi (so'mda) */
+  commission: number;
+  /** brendga tegishli: sotuv − komissiya */
+  net: number;
   paid: number;
+  /** AKBW qarzi: net − paid */
   debt: number;
 }
 
-export interface PayoutSummaryRow extends FactoryBalance {
+export interface FactoryBalanceWithRate extends FactoryBalance {
+  commission_percent: number;
+}
+
+export interface PayoutSummaryRow extends FactoryBalanceWithRate {
   id: number;
   name: string;
   logo: string | null;
@@ -48,15 +58,16 @@ export const getFactoryPayoutsRequest = async (
     | 'bank_account'
     | 'bank_mfo'
     | 'bank_inn'
+    | 'commission_percent'
   >;
-  balance: FactoryBalance;
+  balance: FactoryBalanceWithRate;
   payouts: Payout[];
 }> => (await httpClient.get(`/factory/${id}/payouts`)).data;
 
 export const createPayoutRequest = async (
   id: number,
   body: { amount: number; note?: string; paid_at?: string },
-): Promise<{ ok: boolean; message: string; balance: FactoryBalance }> =>
+): Promise<{ ok: boolean; message: string; balance: FactoryBalanceWithRate }> =>
   (await httpClient.post(`/factory/${id}/payouts`, body)).data;
 
 export const deletePayoutRequest = async (

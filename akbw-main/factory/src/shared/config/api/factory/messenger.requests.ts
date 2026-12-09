@@ -51,7 +51,17 @@ export const readNotificationsRequest = async (ids?: number[]) =>
 
 export interface MyPayouts {
   ok: boolean;
-  balance: { earned: number; paid: number; debt: number };
+  balance: {
+    /** yetkazilgan sotuv (narx × soni) */
+    earned: number;
+    /** AKBW komissiyasi, % va so'mda */
+    commission_percent: number;
+    commission: number;
+    /** brendga tegishli: sotuv − komissiya */
+    net: number;
+    paid: number;
+    debt: number;
+  };
   payouts: {
     id: number;
     amount: number;

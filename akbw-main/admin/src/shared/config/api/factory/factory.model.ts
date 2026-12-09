@@ -32,6 +32,8 @@ export interface IFactory {
   createdAt: Date;
   updatedAt: Date;
   payment_type: PaymentDateForFactories;
+  /** AKBW komissiyasi, % (standart 5) */
+  commission_percent?: number;
   phone: string;
   address: string;
   workers: IWorker[];
@@ -45,6 +47,23 @@ export interface IFactory {
   bank_mfo?: string;
   bank_inn?: string;
   shipments: IShipmnet[];
+  /** Login-parol SMS bilan yuborilgan vaqt */
+  credentials_sent_at?: string | null;
+  /** Verifikatsiya: komissiya şartnomasi imzolangan vaqt (Didox) */
+  contract_signed_at?: string | null;
+  contract_number?: string | null;
+  /** Brend kabinetdan şartnoma söragan vaqt */
+  contract_requested_at?: string | null;
+}
+
+/** Ariza tasdiqlanganda / qayta yuborilganda: login-parol SMS natijasi */
+export interface IssuedCredentials {
+  login: string;
+  phone: string;
+  sms_sent: boolean;
+  /** faqat SMS ketmaganda — brendga özingiz yetkazing */
+  password?: string;
+  sms_error?: string;
 }
 
 export interface ICreateFactory {
@@ -57,6 +76,8 @@ export interface ICreateFactory {
   login: string;
   password: string;
   payment_type: PaymentDateForFactories;
+  /** AKBW komissiyasi, % (0–50) */
+  commission_percent: number;
 }
 
 export interface IFactoryListResponse {

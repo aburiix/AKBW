@@ -2,14 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import {
-  Loader2,
-  Eye,
-  EyeOff,
-  CheckCircle2,
-  AlertCircle,
-  ChevronDown,
-} from 'lucide-react';
+import { Loader2, CheckCircle2, AlertCircle, ChevronDown } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { cn } from '@/shared/lib/utils';
 import { useRegisterFactory } from '../lib/hooks';
@@ -36,9 +29,6 @@ interface Form {
   name: string;
   phone: string;
   address: string;
-  login: string;
-  password: string;
-  password2: string;
   bank_name: string;
   bank_account: string;
   bank_mfo: string;
@@ -50,10 +40,6 @@ function check(f: Form): string | null {
   if (f.phone.replace(/\D/g, '').length !== 12)
     return 'Telefon raqamini töliq kiriting: +998 XX XXX XX XX';
   if (f.address.trim().length < 5) return 'Manzilni töliqroq yozing';
-  if (!/^[a-z0-9_.-]{3,32}$/i.test(f.login.trim()))
-    return 'Login 3–32 belgi: lotin harflari, raqam, _ . -';
-  if (f.password.length < 8) return 'Parol kamida 8 belgi bölsin';
-  if (f.password !== f.password2) return 'Parollar bir xil emas';
   if (f.bank_account && f.bank_account.length !== 20)
     return 'Hisob raqami 20 ta raqam bölsin';
   if (f.bank_mfo && f.bank_mfo.length !== 5) return 'MFO 5 ta raqam bölsin';
@@ -67,15 +53,11 @@ export default function RegistrationForm() {
     name: '',
     phone: '+998 ',
     address: '',
-    login: '',
-    password: '',
-    password2: '',
     bank_name: '',
     bank_account: '',
     bank_mfo: '',
     bank_inn: '',
   });
-  const [show, setShow] = useState(false);
   const [bankOpen, setBankOpen] = useState(false);
   const [localErr, setLocalErr] = useState<string | null>(null);
   const reg = useRegisterFactory();
@@ -96,12 +78,10 @@ export default function RegistrationForm() {
     const err = check(f);
     setLocalErr(err);
     if (err) return;
-    const { password2: _p2, ...rest } = f;
     reg.mutate({
-      ...rest,
+      ...f,
       name: f.name.trim(),
       address: f.address.trim(),
-      login: f.login.trim().toLowerCase(),
       phone: '+' + f.phone.replace(/\D/g, ''),
       bank_name: f.bank_name.trim(),
     });
@@ -116,8 +96,8 @@ export default function RegistrationForm() {
             Ariza qabul qilindi
           </h1>
           <p className="text-sm text-gray-500 mt-3 leading-relaxed">
-            Login: <b className="text-black">{f.login.trim().toLowerCase()}</b>.
-            Admin tasdiqlagaç şu login va parol bilan kirasiz.
+            Admin tasdiqlagaç login va parol{' '}
+            <b className="text-black">{f.phone}</b> raqamiga SMS bölib keladi.
           </p>
           <ol className="mt-8 space-y-4">
             {[
@@ -126,10 +106,17 @@ export default function RegistrationForm() {
                 'Kerak bölsa, siz bilan telefon orqali boğlanadi.',
               ],
               [
-                'Kabinetga kirib profilni töldirasiz',
-                'BTS jönatiş filiali va bank rekvizitlari.',
+                'SMS da login va parol keladi',
+                'hamkor.akbw.uz ga kirib, ularni terib tizimga kirasiz.',
               ],
-              ['Mahsulot qöşasiz', 'Admin tekşirgaç saytda sotuvga çiqadi.'],
+              [
+                'Profilda verifikatsiyadan ötasiz',
+                'AKBW bilan şartnomani Didox orqali ERI kalitingiz bilan imzolaysiz.',
+              ],
+              [
+                'Mahsulot qöşasiz va sotasiz',
+                'Şartnoma imzolangaç mahsulotlaringiz sotuvga çiqadi.',
+              ],
             ].map(([t, d], i) => (
               <li key={t} className="flex gap-4">
                 <span className="w-8 h-8 rounded-full bg-black text-white text-xs font-black flex items-center justify-center shrink-0">
@@ -209,55 +196,10 @@ export default function RegistrationForm() {
             </div>
           </div>
 
-          <div className="pt-6 border-t border-gray-100 grid sm:grid-cols-3 gap-5">
-            <div className="space-y-2">
-              <label className={authLabel}>Login *</label>
-              <input
-                className={authInput}
-                value={f.login}
-                maxLength={32}
-                autoCapitalize="none"
-                autoComplete="username"
-                onChange={(e) =>
-                  set('login', e.target.value.replace(/\s/g, ''))
-                }
-                placeholder="brend_nomi"
-              />
-            </div>
-            <div className="space-y-2">
-              <label className={authLabel}>Parol *</label>
-              <div className="relative">
-                <input
-                  type={show ? 'text' : 'password'}
-                  className={cn(authInput, 'pr-12')}
-                  value={f.password}
-                  maxLength={72}
-                  autoComplete="new-password"
-                  onChange={(e) => set('password', e.target.value)}
-                  placeholder="Kamida 8 belgi"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShow((v) => !v)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black cursor-pointer"
-                  aria-label={show ? 'Parolni yaşiriş' : 'Parolni körsatiş'}
-                >
-                  {show ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
-            </div>
-            <div className="space-y-2">
-              <label className={authLabel}>Parol (takror) *</label>
-              <input
-                type={show ? 'text' : 'password'}
-                className={authInput}
-                value={f.password2}
-                maxLength={72}
-                autoComplete="new-password"
-                onChange={(e) => set('password2', e.target.value)}
-              />
-            </div>
-          </div>
+          <p className="text-xs text-gray-500 leading-relaxed -mt-1">
+            Login va parolni özingiz tanlamaysiz: admin arizani tasdiqlagaç ular
+            şu telefon raqamiga <b className="text-black">SMS</b> bölib keladi.
+          </p>
 
           <div className="pt-6 border-t border-gray-100">
             <button
@@ -336,7 +278,7 @@ export default function RegistrationForm() {
             Hisobingiz bormi?{' '}
             <Link
               href="/uz/login"
-              className="text-black hover:underline underline-offset-4"
+              className="text-black underline decoration-1 underline-offset-4 hover:decoration-2"
             >
               Kiriş
             </Link>

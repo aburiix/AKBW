@@ -539,6 +539,13 @@ export async function publishDraft(id: number) {
     });
     if (!p) throw new ImportError("Mahsulot topilmadi", 404);
     if (p.status === "PUBLISHED") return { id, already: true };
+    // Verifikatsiya: brend komissiya shartnomasini imzolamaguncha sotuvga chiqmaydi
+    if (p.factory_id) {
+        const f = await prisma.factories.findUnique({ where: { id: p.factory_id }, select: { name: true, contract_signed_at: true } });
+        if (f && !f.contract_signed_at) {
+            throw new ImportError(`«${f.name}» brendi hali shartnoma imzolamagan (verifikatsiyadan ötmagan) — mahsulotini sotuvga çiqarib bölmaydi. Brendlar → Shartnoma.`, 409);
+        }
+    }
     const missing: string[] = [];
     if (!p.categories.length) missing.push("kategoriya");
     if (!p.sizes.length) missing.push("o'lcham");

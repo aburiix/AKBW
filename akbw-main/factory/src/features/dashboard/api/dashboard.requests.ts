@@ -16,9 +16,12 @@ export interface FactoryStatsResponse {
   };
   today: { orders: number; revenue: number; items: number; cancelled: number };
   money: {
-    /** AKBW brendga qarz: yetkazilgan − to'langan */
+    /** AKBW brendga qarz: yetkazilgan − komissiya − to'langan */
     balance: number;
     paid: number;
+    /** AKBW komissiyasi (so'm va %); eski server javobida bo'lmasligi mumkin */
+    commission?: number;
+    commission_percent?: number;
     delivered: number;
     in_progress: number;
     cancelled: number;

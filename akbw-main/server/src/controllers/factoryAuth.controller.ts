@@ -2,7 +2,9 @@ import type { NextFunction, Request, Response } from "express";
 import { prisma } from "../db/client.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
+import { randomBytes } from "node:crypto";
 import { factoryStatusMessage, forgetFactoryStatus } from "../utils/factoryStatus.util.js";
+import { uniqueLogin } from "../services/factoryCredentials.service.js";
 
 /**
  * Brendning o'zi ro'yxatdan o'tishi (ochiq). Hisob PENDING holatida yaratiladi —
@@ -12,21 +14,28 @@ export const registerFactory = async (req: Request, res: Response, next: NextFun
     try {
         const b = req.body ?? {};
         const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
-        const login = str(b.login).toLowerCase();
         const name = str(b.name);
         const phone = str(b.phone);
         const address = str(b.address) || str(b.adress);
 
-        const existingFactory = await prisma.factories.findFirst({ where: { login: { equals: login, mode: "insensitive" } }, select: { id: true } });
-        if (existingFactory) {
-            return res.status(409).json({ message: "Bu login band — boshqasini tanlang", ok: false });
+        // shu telefondan ko'rib chiqilayotgan ariza bo'lsa — takror yaratilmaydi
+        const digits = phone.replace(/\D/g, "");
+        const dup = await prisma.factories.findFirst({
+            where: { status: "PENDING", phone: { contains: digits.slice(-9) } },
+            select: { id: true },
+        });
+        if (dup) {
+            return res.status(409).json({ ok: false, message: "Bu raqamdan ariza allaqaçon yuborilgan — admin körib çiqmoqda" });
         }
 
+        // Login brend nomidan avtomatik; parol admin tasdiqlaganda yaratilib SMS bilan yuboriladi.
+        // Hozircha tasodifiy (hech kim bilmaydi) — PENDING brend baribir kira olmaydi.
+        const login = await uniqueLogin(name);
         const factory = await prisma.factories.create({
             data: {
                 status: "PENDING",
                 login,
-                password: await bcrypt.hash(String(b.password), 10),
+                password: await bcrypt.hash(randomBytes(24).toString("hex"), 10),
                 name,
                 phone,
                 address,
@@ -47,8 +56,8 @@ export const registerFactory = async (req: Request, res: Response, next: NextFun
         return res.status(201).json({
             ok: true,
             status: factory.status,
-            message: "Arizangiz qabul qilindi. Admin tasdiqlagach shu login va parol bilan kirishingiz mumkin.",
-            factory: { id: factory.id, name: factory.name, login: factory.login },
+            message: "Arizangiz qabul qilindi. Admin tasdiqlagaç login va parol telefoningizga SMS bilan keladi.",
+            factory: { id: factory.id, name: factory.name },
         });
     } catch (error) {
         next(error);
@@ -146,6 +155,7 @@ export const getMeFactory = async (req: Request, res: Response, next: NextFuncti
             ok: true,
             factory,
             profile_missing: missing,
+            verification: verificationOf(factory),
             limits: limitsOf(factory),
             stats: { products, published, orders, workers },
         });
@@ -313,3 +323,53 @@ async function notifyAdmin(text: string) {
         // xabar ketmasa ham saqlangan
     }
 }
+
+/**
+ * Verifikatsiya = komissiya shartnomasi (Didox, ERI). Imzolanmaguncha mahsulot sotuvga chiqmaydi.
+ * requisites_missing: shartnoma tuzish uchun kerakli rekvizitlar (STIR, bank, manzil).
+ */
+function verificationOf(f: {
+    contract_signed_at: Date | null;
+    contract_number: string | null;
+    contract_requested_at: Date | null;
+    bank_inn: string | null;
+    bank_account: string | null;
+    bank_mfo: string | null;
+    bank_name: string | null;
+    address: string;
+}) {
+    const requisites_missing: string[] = [];
+    if (!f.bank_inn) requisites_missing.push("STIR (INN)");
+    if (!f.bank_account || !f.bank_mfo || !f.bank_name) requisites_missing.push("bank rekvizitlari");
+    if (!f.address?.trim()) requisites_missing.push("manzil");
+    return {
+        verified: !!f.contract_signed_at,
+        signed_at: f.contract_signed_at,
+        contract_number: f.contract_number,
+        requested_at: f.contract_requested_at,
+        requisites_missing,
+    };
+}
+
+/** Brend: «shartnomani Didox orqali yuboring» — adminga xabar (1 soatda 1 marta) */
+export const requestContract = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const id = Number((req as any).user);
+        const f = await prisma.factories.findUnique({ where: { id } });
+        if (!f) return res.status(404).json({ ok: false, message: "Brend topilmadi" });
+        if (f.contract_signed_at) return res.json({ ok: true, message: "Şartnoma allaqaçon imzolangan", verification: verificationOf(f) });
+        const v = verificationOf(f);
+        if (v.requisites_missing.length) {
+            return res.status(422).json({ ok: false, message: `Avval Profilda töldiring: ${v.requisites_missing.join(", ")}` });
+        }
+        if (f.contract_requested_at && Date.now() - f.contract_requested_at.getTime() < 60 * 60 * 1000) {
+            return res.json({ ok: true, message: "Sörov yuborilgan — AKBW tez orada Didox orqali şartnoma yuboradi", verification: v });
+        }
+        const updated = await prisma.factories.update({ where: { id }, data: { contract_requested_at: new Date() } });
+        void notifyAdmin(`📝 Brend şartnoma söramoqda #${id} (${f.name})\nSTIR: ${f.bank_inn}\nTelefon: ${f.phone}\n\nDidox orqali komissiya şartnomasini yuboring, imzolangaç Admin → Brendlar → «Şartnoma imzolandi».`);
+        return res.json({ ok: true, message: "Sörov yuborildi. AKBW Didox orqali şartnoma yuboradi — ERI kalitingiz bilan imzolang.", verification: verificationOf(updated) });
+    } catch (error) {
+        next(error);
+    }
+};
+

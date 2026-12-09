@@ -5,8 +5,14 @@ import {
   updateFactoryRequest,
   deleteFactoryRequest,
   setFactoryStatusRequest,
+  resendCredentialsRequest,
+  setFactoryContractRequest,
 } from '@/shared/config/api/factory/factory.requests';
-import type { FactoryStatus, ICreateFactory } from '@/shared/config/api/factory/factory.model';
+import type {
+  FactoryStatus,
+  ICreateFactory,
+  IssuedCredentials,
+} from '@/shared/config/api/factory/factory.model';
 import {
   getRegionsRequest,
   getCitiesRequest,
@@ -52,8 +58,66 @@ export const useUpdateFactory = () => {
   });
 };
 
+/**
+ * Login-parol natijasi: SMS ketgan bo'lsa — xabar; ketmagan bo'lsa parol shu yerda BIR MARTA
+ * ko'rsatiladi (bazada faqat hash) — admin brendga o'zi yetkazadi.
+ */
+function reportCredentials(c: IssuedCredentials, title: string) {
+  if (c.sms_sent) {
+    toast.success(
+      `${title}. Login-parol ${c.phone} raqamiga SMS bilan yuborildi (login: ${c.login})`,
+    );
+    return;
+  }
+  window.alert(
+    `${title}, lekin SMS yuborilmadi${c.sms_error ? ` (${c.sms_error})` : ''}.\n\n` +
+      `Brendga özingiz yetkazing (${c.phone}):\nLogin: ${c.login}\nParol: ${c.password ?? '—'}\n\n` +
+      'Parol faqat hozir körinadi. Keyin «Login-parolni SMS qiliş» bilan yangisini yuboriş mumkin.',
+  );
+}
+
+export const useResendCredentials = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => resendCredentialsRequest(id),
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['factories'] });
+      reportCredentials(data.credentials, 'Yangi parol yaratildi');
+    },
+    onError: (error) => {
+      toast.error(extractError(error) || 'Login-parolni yuborib bölmadi');
+    },
+  });
+};
+
+export const useSetFactoryContract = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      id,
+      signed,
+      number,
+    }: {
+      id: number;
+      signed: boolean;
+      number?: string;
+    }) => setFactoryContractRequest(id, { signed, number }),
+    onSuccess: (_d, vars) => {
+      queryClient.invalidateQueries({ queryKey: ['factories'] });
+      toast.success(
+        vars.signed
+          ? 'Şartnoma imzolandi — brend verifikatsiyadan ötdi, mahsulotlarini sotuvga çiqariş mumkin'
+          : 'Şartnoma belgisi olib taşlandi',
+      );
+    },
+    onError: (error) => {
+      toast.error(extractError(error) || 'Saqlab bölmadi');
+    },
+  });
+};
+
 const STATUS_TOAST: Record<FactoryStatus, string> = {
-  ACTIVE: 'Brend tasdiqlandi — endi kabinetga kira oladi',
+  ACTIVE: 'Brend faollashtirildi',
   REJECTED: 'Ariza rad etildi',
   BLOCKED: 'Brend bloklandi',
   PENDING: 'Brend kutish holatiga qaytarildi',
@@ -62,11 +126,20 @@ const STATUS_TOAST: Record<FactoryStatus, string> = {
 export const useSetFactoryStatus = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, status, reason }: { id: number; status: FactoryStatus; reason?: string }) =>
-      setFactoryStatusRequest(id, status, reason),
-    onSuccess: (_data, vars) => {
+    mutationFn: ({
+      id,
+      status,
+      reason,
+    }: {
+      id: number;
+      status: FactoryStatus;
+      reason?: string;
+    }) => setFactoryStatusRequest(id, status, reason),
+    onSuccess: (data, vars) => {
       queryClient.invalidateQueries({ queryKey: ['factories'] });
-      toast.success(STATUS_TOAST[vars.status]);
+      if (data.credentials)
+        reportCredentials(data.credentials, 'Ariza tasdiqlandi');
+      else toast.success(STATUS_TOAST[vars.status]);
     },
     onError: (error) => {
       toast.error(extractError(error) || 'Holatni o‘zgartirib bo‘lmadi');

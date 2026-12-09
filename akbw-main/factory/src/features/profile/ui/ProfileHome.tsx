@@ -15,11 +15,15 @@ import {
   Truck,
   AlertCircle,
   Send,
+  FileSignature,
+  ShieldCheck,
+  Loader2,
 } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Skeleton } from '@/shared/ui/skeleton';
 import { cn } from '@/shared/lib/utils';
-import { useGetMeFactory } from '@/features/auth/lib/hooks';
+import { useGetMeFactory, useRequestContract } from '@/features/auth/lib/hooks';
+import type { FactoryVerification } from '@/shared/config/api/factory/factoryAuth.requests';
 import { useFactoryAuthStore } from '@/features/auth/model/auth.store';
 
 // akbw.uz profilidagi qahva rangli fon
@@ -171,6 +175,107 @@ function Row({
   );
 }
 
+/**
+ * Verifikatsiya = AKBW bilan komissiya şartnomasi (Didox, ERI kaliti bilan).
+ * Imzolanmaguncha qizil turadi va brend mahsuloti sotuvga çiqmaydi.
+ */
+function VerificationCard({
+  v,
+  bankHref,
+}: {
+  v: FactoryVerification;
+  bankHref: string;
+}) {
+  const req = useRequestContract();
+  if (v.verified) {
+    return (
+      <div className="flex gap-3 items-center rounded-[24px] bg-green-50 border border-green-100 p-5 text-sm text-green-800">
+        <ShieldCheck size={22} className="shrink-0" />
+        <p>
+          <b>Verifikatsiyadan ötgansiz.</b> Şartnoma imzolangan
+          {v.contract_number ? ` (№ ${v.contract_number})` : ''}
+          {v.signed_at ? `, ${fmtDate(v.signed_at)}` : ''}.
+        </p>
+      </div>
+    );
+  }
+  const needReq = v.requisites_missing.length > 0;
+  return (
+    <section className="rounded-[28px] border-2 border-red-200 bg-red-50 p-6 space-y-4">
+      <div className="flex gap-3">
+        <div className="grid place-items-center size-11 shrink-0 rounded-2xl bg-red-600 text-white">
+          <FileSignature size={20} />
+        </div>
+        <div>
+          <p className="text-[10px] font-black uppercase tracking-widest text-red-500">
+            Verifikatsiyadan ötilmagan
+          </p>
+          <h2 className="text-lg font-black text-red-700 leading-tight mt-0.5">
+            Şartnoma imzolanmaguncha sotuv boşlanmaydi
+          </h2>
+        </div>
+      </div>
+      <ol className="space-y-2 text-sm text-red-900/80 list-decimal ml-5">
+        <li>
+          Profilda STIR (INN) va bank rekvizitlarini töldiring
+          {needReq && (
+            <>
+              {' '}
+              — <b>yetişmayapti: {v.requisites_missing.join(', ')}</b>
+            </>
+          )}
+          .
+        </li>
+        <li>«Şartnoma söraş» tugmasini bosing.</li>
+        <li>
+          AKBW komissiya şartnomasini <b>Didox</b> orqali STIR ingizga yuboradi
+          — ERI (E-IMZO) kalitingiz bilan imzolang.
+        </li>
+        <li>
+          Imzolangaç profil yaşil böladi va mahsulotlaringiz sotuvga çiqadi.
+        </li>
+      </ol>
+      <div className="flex flex-wrap items-center gap-3 pt-1">
+        {needReq ? (
+          <Link
+            href={bankHref}
+            className="h-11 px-5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-[10px] font-black uppercase tracking-widest inline-flex items-center"
+          >
+            Rekvizitlarni töldiriş
+          </Link>
+        ) : (
+          <Button
+            onClick={() => req.mutate()}
+            disabled={req.isPending}
+            className="h-11 px-5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-[10px] font-black uppercase tracking-widest cursor-pointer"
+          >
+            {req.isPending ? (
+              <Loader2 className="animate-spin" size={16} />
+            ) : v.requested_at ? (
+              'Qayta söraş'
+            ) : (
+              'Şartnoma söraş'
+            )}
+          </Button>
+        )}
+        <a
+          href="https://didox.uz"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs font-bold text-red-700 underline underline-offset-4"
+        >
+          didox.uz
+        </a>
+        {v.requested_at && (
+          <span className="text-xs text-red-700/70">
+            Sörov yuborilgan: {fmtDate(v.requested_at)}
+          </span>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function ProfileHome() {
   const locale = (useParams()?.locale as string) || 'uz';
   const { data, isLoading, isError, refetch } = useGetMeFactory();
@@ -242,7 +347,7 @@ export default function ProfileHome() {
               )}
             </div>
           </div>
-          <span className="absolute bottom-0 right-0 size-8 rounded-full bg-[#EFE8DB] text-black grid place-items-center border-2 border-[#24180f] group-hover:bg-white">
+          <span className="absolute bottom-0 right-0 size-8 rounded-full bg-[#EFE8DB] text-[#13110f] grid place-items-center border-2 border-[#24180f] group-hover:bg-[#f6f0e6]">
             <Camera size={14} />
           </span>
         </Link>
@@ -279,7 +384,7 @@ export default function ProfileHome() {
           ) : (
             <Link
               href={to('/profile/edit')}
-              className="inline-block text-sm text-[#EFE8DB]/60 underline underline-offset-4 hover:text-white"
+              className="inline-block text-sm text-[#EFE8DB]/60 underline underline-offset-4 hover:text-[#f6f0e6]"
             >
               Brend haqida qisqaça yozing
             </Link>
@@ -289,6 +394,13 @@ export default function ProfileHome() {
           </p>
         </div>
       </section>
+
+      {data?.verification && (
+        <VerificationCard
+          v={data.verification}
+          bankHref={to('/profile/bank')}
+        />
+      )}
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <Stat

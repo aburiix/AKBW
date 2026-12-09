@@ -1,3 +1,4 @@
+import { issueCredentials, type IssuedCredentials } from "../services/factoryCredentials.service.js";
 import { prisma } from "../db/client.js";
 import bcrypt from "bcryptjs";
 import { forgetFactoryStatus } from "../utils/factoryStatus.util.js";
@@ -23,7 +24,8 @@ export const createFactory = async (req: Request, res: Response, next: NextFunct
             bank_name: bank_name = "",
             bank_account: bank_account = "",
             bank_mfo: bank_mfo = "",
-            bank_inn: bank_inn = ""
+            bank_inn: bank_inn = "",
+            commission_percent
         } = req.body;
 
         const existingFactory = await prisma.factories.findUnique({
@@ -49,7 +51,10 @@ export const createFactory = async (req: Request, res: Response, next: NextFunct
                 bank_name,
                 bank_account,
                 bank_mfo,
-                bank_inn
+                bank_inn,
+                payment_type,
+                // undefined bo'lsa bazadagi standart (5%) qo'yiladi
+                commission_percent
             }
         });
 
@@ -96,10 +101,10 @@ export const setFactoryStatus = async (req: Request, res: Response, next: NextFu
         const status = String(req.body.status) as "PENDING" | "ACTIVE" | "REJECTED" | "BLOCKED";
         const reason = typeof req.body.reason === "string" ? req.body.reason.trim() : "";
 
-        const current = await prisma.factories.findUnique({ where: { id }, select: { id: true } });
+        const current = await prisma.factories.findUnique({ where: { id }, select: { id: true, status: true } });
         if (!current) return res.status(404).json({ ok: false, message: "Brend topilmadi" });
 
-        const factory = await prisma.factories.update({
+        let factory = await prisma.factories.update({
             where: { id },
             data: {
                 status,
@@ -110,7 +115,15 @@ export const setFactoryStatus = async (req: Request, res: Response, next: NextFu
         });
         forgetFactoryStatus(id); // bloklansa eski token darhol ishlamay qoladi
 
-        res.status(200).json({ ok: true, factory });
+        // Ariza tasdiqlandi → login-parol yaratilib brend telefoniga SMS bilan ketadi
+        // (bloklangan brendni qayta faollashtirishda parol o'zgarmaydi)
+        let credentials: IssuedCredentials | undefined;
+        if (status === "ACTIVE" && (current.status === "PENDING" || current.status === "REJECTED")) {
+            credentials = await issueCredentials(id);
+            factory = (await prisma.factories.findUnique({ where: { id }, omit: { password: true } })) ?? factory;
+        }
+
+        res.status(200).json({ ok: true, factory, credentials });
     } catch (error) {
         next(error);
     }
@@ -132,7 +145,8 @@ export const updateFactory = async (req: Request, res: Response, next: NextFunct
             bank_name,
             bank_account,
             bank_mfo,
-            bank_inn
+            bank_inn,
+            commission_percent
          } = req.body;
 
         const data: any = {
@@ -147,16 +161,45 @@ export const updateFactory = async (req: Request, res: Response, next: NextFunct
             bank_name,
             bank_account,
             bank_mfo,
-            bank_inn
+            bank_inn,
+            commission_percent
         };
 
         if (password) {
             data.password = await bcrypt.hash(password, 10);
         }
 
-        const factory = await prisma.factories.update({
-            where: { id: Number(id) },
-            data
+        // Komissiya o'zgarsa — tarixga yoziladi: yangi stavka bundan keyin qo'shilgan mahsulotlarga,
+        // eskilariga qo'shilgan kundagi stavka qoladi (shartnoma 5.8–5.9)
+        const factoryId = Number(id);
+        const current = await prisma.factories.findUnique({
+            where: { id: factoryId },
+            select: { commission_percent: true, _count: { select: { commission_rates: true } } },
+        });
+        if (!current) return res.status(404).json({ ok: false, message: "Brend topilmadi" });
+        const newRate = commission_percent === undefined ? undefined : Number(commission_percent);
+        const rateChanged = newRate !== undefined && newRate !== current.commission_percent;
+        const admin = (req as any).admin as { name?: string; lastName?: string } | undefined;
+        const adminName = admin ? [admin.name, admin.lastName].filter(Boolean).join(" ") || null : null;
+
+        const factory = await prisma.$transaction(async (tx) => {
+            if (rateChanged) {
+                if (current._count.commission_rates === 0) {
+                    // tarix bo'sh: eski stavka avvalgi barcha mahsulotlar uchun saqlanadi
+                    await tx.factoryCommissionRates.create({
+                        data: {
+                            factory_id: factoryId,
+                            percent: current.commission_percent,
+                            effective_from: new Date(0),
+                            admin_name: "boshlang'ich",
+                        },
+                    });
+                }
+                await tx.factoryCommissionRates.create({
+                    data: { factory_id: factoryId, percent: newRate, admin_name: adminName },
+                });
+            }
+            return tx.factories.update({ where: { id: factoryId }, data });
         });
 
         res.status(200).json({ ok: true, factory });
@@ -178,3 +221,42 @@ export const deleteFactory = async (req: Request, res: Response, next: NextFunct
         next(error);
     }
 };
+
+/** Admin: login-parolni qayta yaratib SMS bilan yuborish (brend unutgan / SMS kelmagan) */
+export const resendFactoryCredentials = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const id = Number(req.params.id);
+        const f = await prisma.factories.findUnique({ where: { id }, select: { status: true } });
+        if (!f) return res.status(404).json({ ok: false, message: "Brend topilmadi" });
+        if (f.status !== "ACTIVE") return res.status(409).json({ ok: false, message: "Avval arizani tasdiqlang" });
+        const credentials = await issueCredentials(id);
+        res.json({ ok: true, credentials });
+    } catch (error) {
+        next(error);
+    }
+};
+
+/**
+ * Admin: verifikatsiya — komissiya shartnomasi Didoxda imzolandi (yoki bekor).
+ * Imzolanmagan brend mahsulotini sotuvga chiqarib bo'lmaydi (import.service publishDraft).
+ */
+export const setFactoryContract = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const id = Number(req.params.id);
+        const exists = await prisma.factories.findUnique({ where: { id }, select: { id: true } });
+        if (!exists) return res.status(404).json({ ok: false, message: "Brend topilmadi" });
+        const signed = req.body.signed === true;
+        const number = typeof req.body.number === "string" ? req.body.number.trim() : "";
+        const factory = await prisma.factories.update({
+            where: { id },
+            data: signed
+                ? { contract_signed_at: req.body.signed_at ? new Date(req.body.signed_at) : new Date(), contract_number: number || null }
+                : { contract_signed_at: null, contract_number: null },
+            omit: { password: true },
+        });
+        res.json({ ok: true, factory });
+    } catch (error) {
+        next(error);
+    }
+};
+

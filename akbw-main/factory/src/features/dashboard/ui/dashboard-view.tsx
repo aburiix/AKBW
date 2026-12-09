@@ -155,7 +155,7 @@ function Kpi({
         </span>
       </div>
       <p
-        className="text-xl font-black tracking-tight whitespace-nowrap"
+        className="text-[17px] md:text-xl font-black tracking-tight whitespace-nowrap"
         title={value}
       >
         {value}
@@ -286,7 +286,7 @@ export function DashboardView() {
       </div>
 
       {/* Bugun */}
-      <div className="flex flex-wrap items-center gap-x-8 gap-y-2 rounded-[24px] bg-[#F5F1EA] px-6 py-4 text-sm">
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-2 rounded-[24px] bg-s2 border border-line px-6 py-4 text-sm">
         <span className="text-[10px] font-black uppercase tracking-widest text-gray-500">
           Bugun
         </span>
@@ -391,14 +391,14 @@ export function DashboardView() {
               >
                 <defs>
                   <linearGradient id="hstSales" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#000" stopOpacity={0.12} />
-                    <stop offset="95%" stopColor="#000" stopOpacity={0} />
+                    <stop offset="5%" stopColor="var(--star)" stopOpacity={0.28} />
+                    <stop offset="95%" stopColor="var(--star)" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
                   strokeDasharray="3 3"
                   vertical={false}
-                  stroke="#f0f0f0"
+                  stroke="var(--line)"
                 />
                 <XAxis
                   dataKey="date"
@@ -406,7 +406,7 @@ export function DashboardView() {
                   axisLine={false}
                   tickLine={false}
                   minTickGap={24}
-                  tick={{ fill: '#9ca3af', fontSize: 10, fontWeight: 700 }}
+                  tick={{ fill: 'var(--mute2)', fontSize: 10, fontWeight: 700 }}
                   dy={8}
                 />
                 <YAxis
@@ -417,7 +417,7 @@ export function DashboardView() {
                   tickFormatter={(v: number) =>
                     metric === 'revenue' ? short(v) : String(v)
                   }
-                  tick={{ fill: '#9ca3af', fontSize: 10, fontWeight: 700 }}
+                  tick={{ fill: 'var(--mute2)', fontSize: 10, fontWeight: 700 }}
                 />
                 <Tooltip
                   labelFormatter={(l) => dayLabel(String(l))}
@@ -427,9 +427,11 @@ export function DashboardView() {
                       : [`${v} ta`, 'Buyurtma']
                   }
                   contentStyle={{
-                    borderRadius: 16,
-                    border: 'none',
-                    boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)',
+                    borderRadius: 12,
+                    border: '1px solid var(--line2)',
+                    background: 'var(--s1)',
+                    color: 'var(--text)',
+                    boxShadow: '0 20px 25px -5px rgba(0,0,0,0.25)',
                     padding: '10px 14px',
                   }}
                   labelStyle={{ fontWeight: 900, fontSize: 11 }}
@@ -437,7 +439,7 @@ export function DashboardView() {
                 <Area
                   type="monotone"
                   dataKey={metric}
-                  stroke="#000"
+                  stroke="var(--star)"
                   strokeWidth={2.5}
                   fill="url(#hstSales)"
                 />
@@ -471,7 +473,11 @@ export function DashboardView() {
                 {som(Math.max(0, money.balance))}
               </p>
               <p className="text-[10px] text-white/40 font-bold mt-1">
-                Yetkazilgan {som(money.delivered)} − tölangan {som(money.paid)}
+                Yetkazilgan {som(money.delivered)}
+                {money.commission
+                  ? ` − komissiya ${som(money.commission)}`
+                  : ''}{' '}
+                − tölangan {som(money.paid)}
               </p>
             </Link>
             <div className="rounded-2xl bg-gray-50 p-5">

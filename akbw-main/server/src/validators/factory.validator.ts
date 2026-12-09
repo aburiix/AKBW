@@ -3,6 +3,7 @@ import Joi from "joi";
 const factoryCreateValidator = Joi.object({
     name: Joi.string().required(),
     payment_type: Joi.string().valid('MONTH', 'THREEMONTH', 'SIXMONTH', 'YEAR').default('MONTH'),
+    commission_percent: Joi.number().min(0).max(50).default(5),
     phone: Joi.string().required(),
     address: Joi.string().required(),
     bts_region_code: Joi.string().required(),
@@ -19,6 +20,8 @@ const factoryCreateValidator = Joi.object({
 const factoryUpdateValidator = Joi.object({
     name: Joi.string().optional(),
     payment_type: Joi.string().valid('MONTH', 'THREEMONTH', 'SIXMONTH', 'YEAR').optional(),
+    // AKBW komissiyasi, % (shartnoma 1-ilovasi)
+    commission_percent: Joi.number().min(0).max(50).optional(),
     phone: Joi.string().optional(),
     address: Joi.string().optional(),
     bts_region_code: Joi.string().optional(),
@@ -41,10 +44,9 @@ const factorySelfRegisterValidator = Joi.object({
         .messages({ "string.pattern.base": "Telefon raqami noto'g'ri" }),
     address: Joi.string().trim().min(5).max(300),
     adress: Joi.string().trim().min(5).max(300), // eski forma nomi
-    login: Joi.string().trim().lowercase().pattern(/^[a-z0-9_.-]{3,32}$/).required()
-        .messages({ "string.pattern.base": "Login 3–32 belgi: lotin harflari, raqam, _ . -" }),
-    password: Joi.string().min(8).max(72).required()
-        .messages({ "string.min": "Parol kamida 8 belgi bo'lsin" }),
+    // login va parolni server beradi (SMS); eski formalar yuborsa — e'tiborsiz
+    login: Joi.any().strip(),
+    password: Joi.any().strip(),
     bank_name: Joi.string().trim().max(100).allow(""),
     bank_account: Joi.string().trim().pattern(/^\d{20}$/).allow("")
         .messages({ "string.pattern.base": "Hisob raqami 20 ta raqam bölsin" }),
@@ -53,6 +55,13 @@ const factorySelfRegisterValidator = Joi.object({
     bank_inn: Joi.string().trim().pattern(/^(\d{9}|\d{14})$/).allow("")
         .messages({ "string.pattern.base": "INN 9 yoki 14 raqam (JShShIR) bo'lsin" }),
 }).or("address", "adress");
+
+/** Admin: shartnoma (verifikatsiya) imzolangan / bekor */
+const factoryContractValidator = Joi.object({
+    signed: Joi.boolean().required(),
+    number: Joi.string().trim().max(100).allow("").optional(),
+    signed_at: Joi.date().iso().optional(),
+});
 
 /** Admin: arizani tasdiqlash / rad etish / bloklash */
 const factoryStatusValidator = Joi.object({
@@ -101,5 +110,6 @@ export {
     factoryCreateValidator,
     factoryUpdateValidator,
     factorySelfRegisterValidator,
-    factoryStatusValidator
+    factoryStatusValidator,
+    factoryContractValidator
 };

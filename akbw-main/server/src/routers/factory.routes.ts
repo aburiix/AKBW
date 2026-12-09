@@ -1,9 +1,9 @@
 import { checkAdmins } from "../middleware/admin.middleware.js";
 import { Router } from "express";
-import { createFactory, getAllFactories, updateFactory, deleteFactory, setFactoryStatus } from "../controllers/factory.controller.js";
+import { createFactory, getAllFactories, updateFactory, deleteFactory, setFactoryStatus, resendFactoryCredentials, setFactoryContract } from "../controllers/factory.controller.js";
 import { validate } from "../middleware/validate.middleware.js";
 import { adminCreatePayout, adminDeletePayout, adminFactoryPayouts, adminPayoutSummary } from "../controllers/factoryPayout.controller.js";
-import { factoryCreateValidator, factoryUpdateValidator, factoryStatusValidator } from "../validators/factory.validator.js";
+import { factoryCreateValidator, factoryUpdateValidator, factoryStatusValidator, factoryContractValidator } from "../validators/factory.validator.js";
 
 const router = Router();
 
@@ -16,6 +16,10 @@ router.get("/:id/payouts", checkAdmins, adminFactoryPayouts);
 router.post("/:id/payouts", checkAdmins, adminCreatePayout);
 // Ariza: tasdiqlash / rad etish / bloklash
 router.patch("/:id/status", checkAdmins, validate(factoryStatusValidator), setFactoryStatus);
+// Login-parolni qayta yaratib SMS bilan yuborish
+router.post("/:id/credentials", checkAdmins, resendFactoryCredentials);
+// Verifikatsiya: komissiya shartnomasi imzolandi / bekor
+router.patch("/:id/contract", checkAdmins, validate(factoryContractValidator), setFactoryContract);
 router.patch("/:id", checkAdmins, validate(factoryUpdateValidator), updateFactory);
 router.delete("/:id", checkAdmins, deleteFactory);
 

@@ -13,6 +13,22 @@ export const getMeFactoryRequest = async () => {
   return (await httpClient.get(`${ENDP_FACTORY_AUTH}/me`)).data;
 };
 
+/** Verifikatsiya = komissiya şartnomasi (Didox, ERI). Imzolanmaguncha mahsulot sotuvga çiqmaydi */
+export interface FactoryVerification {
+  verified: boolean;
+  signed_at: string | null;
+  contract_number: string | null;
+  requested_at: string | null;
+  /** şartnoma uçun yetişmayotgan rekvizitlar */
+  requisites_missing: string[];
+}
+
+export const requestContractRequest = async (): Promise<{
+  ok: boolean;
+  message: string;
+  verification?: FactoryVerification;
+}> => (await httpClient.post(`${ENDP_FACTORY_AUTH}/contract-request`)).data;
+
 export interface FactoryProfile {
   id: number;
   name: string;
@@ -70,15 +86,33 @@ export const changePasswordRequest = async (data: {
 export const changeLoginRequest = async (data: {
   new_login: string;
   current_password: string;
-}): Promise<{ ok: boolean; message: string; factory: FactoryProfile; limits: FactoryLimits }> => {
-  return (await httpClient.post(`${ENDP_FACTORY_AUTH}/login-change`, data)).data;
+}): Promise<{
+  ok: boolean;
+  message: string;
+  factory: FactoryProfile;
+  limits: FactoryLimits;
+}> => {
+  return (await httpClient.post(`${ENDP_FACTORY_AUTH}/login-change`, data))
+    .data;
 };
 
 type BtsItem = { code: string; name: string; address?: string };
 const items = (r: any): BtsItem[] => r?.data?.items ?? [];
 
-export const getBtsRegionsRequest = async () => items((await httpClient.get('/delivery/regions')).data);
+export const getBtsRegionsRequest = async () =>
+  items((await httpClient.get('/delivery/regions')).data);
 export const getBtsCitiesRequest = async (regionCode: string) =>
-  items((await httpClient.get('/delivery/cities', { params: { regionCode } })).data);
-export const getBtsBranchesRequest = async (regionCode: string, cityCode: string) =>
-  items((await httpClient.get('/delivery/branches', { params: { regionCode, cityCode } })).data);
+  items(
+    (await httpClient.get('/delivery/cities', { params: { regionCode } })).data,
+  );
+export const getBtsBranchesRequest = async (
+  regionCode: string,
+  cityCode: string,
+) =>
+  items(
+    (
+      await httpClient.get('/delivery/branches', {
+        params: { regionCode, cityCode },
+      })
+    ).data,
+  );

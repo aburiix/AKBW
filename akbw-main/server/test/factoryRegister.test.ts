@@ -7,19 +7,24 @@ import assert from "node:assert/strict";
 const { factorySelfRegisterValidator, factoryStatusValidator } = await import("../src/validators/factory.validator.js");
 const { factoryStatusMessage } = await import("../src/utils/factoryStatus.util.js");
 
-const ok = { name: "Mening Brendim", phone: "+998 90 123 45 67", address: "Toshkent, Chilonzor", login: "my_brand", password: "parol1234" };
+const ok = { name: "Mening Brendim", phone: "+998 90 123 45 67", address: "Toshkent, Chilonzor" };
 
 test("to'g'ri ariza o'tadi (BTS va bank shart emas)", () => {
     assert.equal(factorySelfRegisterValidator.validate(ok).error, undefined);
     assert.equal(factorySelfRegisterValidator.validate({ ...ok, address: undefined, adress: "Toshkent, Yunusobod" }).error, undefined);
 });
 
-test("qisqa parol, yomon login, manzilsiz ariza rad etiladi", () => {
-    assert.ok(factorySelfRegisterValidator.validate({ ...ok, password: "123" }).error);
-    assert.ok(factorySelfRegisterValidator.validate({ ...ok, login: "a b" }).error);
-    assert.ok(factorySelfRegisterValidator.validate({ ...ok, login: "x" }).error);
+test("manzilsiz yoki noto'g'ri telefonli ariza rad etiladi", () => {
     assert.ok(factorySelfRegisterValidator.validate({ ...ok, address: undefined }).error);
+    assert.ok(factorySelfRegisterValidator.validate({ ...ok, phone: "abc" }).error);
     assert.ok(factorySelfRegisterValidator.validate({ ...ok, bank_inn: "12345" }).error);
+});
+
+test("login va parolni brend tanlamaydi (server beradi, SMS) — yuborilsa olib tashlanadi", () => {
+    const r = factorySelfRegisterValidator.validate({ ...ok, login: "my_brand", password: "parol1234" });
+    assert.equal(r.error, undefined);
+    assert.equal(r.value.login, undefined);
+    assert.equal(r.value.password, undefined);
 });
 
 test("ariza orqali holat yoki to'lov shartini o'zi belgilab bo'lmaydi", () => {

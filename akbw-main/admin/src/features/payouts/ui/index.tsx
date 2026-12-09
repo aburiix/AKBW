@@ -147,7 +147,15 @@ function PayoutSheet({
                   {som(data.balance.earned)}
                 </p>
               </div>
-              <div className="rounded-2xl bg-gray-50 p-4 col-span-3 sm:col-span-2">
+              <div className="rounded-2xl bg-gray-50 p-4 col-span-3 sm:col-span-1">
+                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">
+                  Komissiya {data.balance.commission_percent}%
+                </p>
+                <p className="text-sm font-black mt-1">
+                  −{som(data.balance.commission)}
+                </p>
+              </div>
+              <div className="rounded-2xl bg-gray-50 p-4 col-span-3 sm:col-span-1">
                 <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">
                   Tölab berilgan
                 </p>
@@ -359,7 +367,13 @@ export default function Payouts() {
       </div>
     );
 
-  const totals = data?.totals ?? { earned: 0, paid: 0, debt: 0 };
+  const totals = data?.totals ?? {
+    earned: 0,
+    commission: 0,
+    net: 0,
+    paid: 0,
+    debt: 0,
+  };
   const debtCount = (data?.data ?? []).filter((f) => f.debt > 0).length;
 
   return (
@@ -369,17 +383,19 @@ export default function Payouts() {
           Brendlarga tölov
         </h1>
         <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">
-          AKBW qarzi = yetkazilgan sotuv (narx × soni) − tölab berilgan
+          AKBW qarzi = yetkazilgan sotuv (narx × soni) − komissiya − tölab
+          berilgan
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         <Total
           dark
           title={`Jami qarz · ${debtCount} ta brend`}
           value={totals.debt}
         />
         <Total title="Jami yetkazilgan sotuv" value={totals.earned} />
+        <Total title="AKBW komissiyasi" value={totals.commission} />
         <Total title="Jami tölab berilgan" value={totals.paid} />
       </div>
 
@@ -434,6 +450,7 @@ export default function Payouts() {
                 <tr className="text-[10px] font-black uppercase tracking-widest text-gray-400 text-left">
                   <th className="px-5 py-4">Brend</th>
                   <th className="px-5 py-4 text-right">Sotuv</th>
+                  <th className="px-5 py-4 text-right">Komissiya</th>
                   <th className="px-5 py-4 text-right">Tölangan</th>
                   <th className="px-5 py-4 text-right">Qarz</th>
                   <th className="px-5 py-4">Oxirgi tölov</th>
@@ -473,6 +490,12 @@ export default function Payouts() {
                     </td>
                     <td className="px-5 py-4 text-right whitespace-nowrap">
                       {som(f.earned)}
+                    </td>
+                    <td className="px-5 py-4 text-right whitespace-nowrap text-gray-500">
+                      {som(f.commission)}{' '}
+                      <span className="text-xs text-gray-400">
+                        {f.commission_percent}%
+                      </span>
                     </td>
                     <td className="px-5 py-4 text-right whitespace-nowrap text-gray-500">
                       {som(f.paid)}

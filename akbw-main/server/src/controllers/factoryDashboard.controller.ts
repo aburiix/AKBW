@@ -168,9 +168,11 @@ export const getFactoryStats = async (req: Request, res: Response, next: NextFun
             },
             today: { orders: today.orders, revenue: today.revenue, items: today.items, cancelled: today.cancelled },
             money: {
-                // balans = AKBW brendga qarz (yetkazilgan − to'langan)
+                // balans = AKBW brendga qarz (yetkazilgan − komissiya − to'langan)
                 balance: balance.debt,
                 paid: balance.paid,
+                commission: balance.commission,
+                commission_percent: balance.commission_percent,
                 delivered: moneyOf("delivered"),
                 in_progress: moneyOf("in_progress"),
                 cancelled: moneyOf("cancelled"),

@@ -11,7 +11,9 @@ import {
   type FactoryProfile,
   type FactoryStats,
   type FactoryLimits,
+  type FactoryVerification,
   changeLoginRequest,
+  requestContractRequest,
 } from '@/shared/config/api/factory/factoryAuth.requests';
 import { useFactoryAuthStore } from '../model/auth.store';
 import { useRouter } from 'next/navigation';
@@ -51,6 +53,7 @@ export const useGetMeFactory = () => {
     ok: boolean;
     factory: FactoryProfile;
     profile_missing?: string[];
+    verification?: FactoryVerification;
     stats?: FactoryStats;
     limits?: FactoryLimits;
   }>({
@@ -64,11 +67,13 @@ type MeData = {
   ok: boolean;
   factory: FactoryProfile;
   profile_missing?: string[];
+  verification?: FactoryVerification;
   stats?: FactoryStats;
   limits?: FactoryLimits;
 };
 const errText = (e: unknown) =>
-  (e as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Xatolik yuz berdi';
+  (e as { response?: { data?: { message?: string } } })?.response?.data
+    ?.message || 'Xatolik yuz berdi';
 
 export const useUpdateProfile = () => {
   const qc = useQueryClient();
@@ -144,3 +149,16 @@ export const useBtsBranches = (region: string, city: string) =>
     enabled: !!region && !!city,
     staleTime: day,
   });
+
+/** Verifikatsiya: AKBW dan Didox orqali şartnoma söraş */
+export const useRequestContract = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: requestContractRequest,
+    onSuccess: (d) => {
+      toast.success(d.message);
+      qc.invalidateQueries({ queryKey: ['factoryMe'] });
+    },
+    onError: (e) => toast.error(errText(e)),
+  });
+};

@@ -188,6 +188,12 @@ export type AssistantMemory = $Result.DefaultSelection<Prisma.$AssistantMemoryPa
  * AKBW → brend to'lovi. Balans (AKBW qarzi) = yetkazilgan sotuv (narx × soni) − shu to'lovlar yig'indisi
  */
 export type FactoryPayouts = $Result.DefaultSelection<Prisma.$FactoryPayoutsPayload>
+/**
+ * Model FactoryCommissionRates
+ * Brend komissiya stavkasi tarixi (shartnoma 5.8–5.9): yangi stavka effective_from dan keyin
+ * qo'shilgan mahsulotlarga, eskilariga — ular qo'shilgan kundagi stavka
+ */
+export type FactoryCommissionRates = $Result.DefaultSelection<Prisma.$FactoryCommissionRatesPayload>
 
 /**
  * Enums
@@ -791,6 +797,16 @@ export class PrismaClient<
     * ```
     */
   get factoryPayouts(): Prisma.FactoryPayoutsDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.factoryCommissionRates`: Exposes CRUD operations for the **FactoryCommissionRates** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FactoryCommissionRates
+    * const factoryCommissionRates = await prisma.factoryCommissionRates.findMany()
+    * ```
+    */
+  get factoryCommissionRates(): Prisma.FactoryCommissionRatesDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1272,7 +1288,8 @@ export namespace Prisma {
     AssistantThread: 'AssistantThread',
     AssistantMessage: 'AssistantMessage',
     AssistantMemory: 'AssistantMemory',
-    FactoryPayouts: 'FactoryPayouts'
+    FactoryPayouts: 'FactoryPayouts',
+    FactoryCommissionRates: 'FactoryCommissionRates'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1288,7 +1305,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "verify" | "admins" | "access" | "products" | "productTranslations" | "categories" | "styles" | "categoryTranslations" | "sizes" | "sizeTranslations" | "colors" | "colorTranslations" | "reviews" | "coupons" | "orders" | "orderItem" | "notifications" | "helpChat" | "helpChatMessages" | "askForChat" | "askForChatMessages" | "transactions" | "factories" | "workers" | "factoryNotifications" | "adresses" | "senderConfig" | "shipment" | "importSettings" | "tryOn" | "assistantThread" | "assistantMessage" | "assistantMemory" | "factoryPayouts"
+      modelProps: "user" | "verify" | "admins" | "access" | "products" | "productTranslations" | "categories" | "styles" | "categoryTranslations" | "sizes" | "sizeTranslations" | "colors" | "colorTranslations" | "reviews" | "coupons" | "orders" | "orderItem" | "notifications" | "helpChat" | "helpChatMessages" | "askForChat" | "askForChatMessages" | "transactions" | "factories" | "workers" | "factoryNotifications" | "adresses" | "senderConfig" | "shipment" | "importSettings" | "tryOn" | "assistantThread" | "assistantMessage" | "assistantMemory" | "factoryPayouts" | "factoryCommissionRates"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3882,6 +3899,80 @@ export namespace Prisma {
           }
         }
       }
+      FactoryCommissionRates: {
+        payload: Prisma.$FactoryCommissionRatesPayload<ExtArgs>
+        fields: Prisma.FactoryCommissionRatesFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FactoryCommissionRatesFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FactoryCommissionRatesFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>
+          }
+          findFirst: {
+            args: Prisma.FactoryCommissionRatesFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FactoryCommissionRatesFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>
+          }
+          findMany: {
+            args: Prisma.FactoryCommissionRatesFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>[]
+          }
+          create: {
+            args: Prisma.FactoryCommissionRatesCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>
+          }
+          createMany: {
+            args: Prisma.FactoryCommissionRatesCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FactoryCommissionRatesCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>[]
+          }
+          delete: {
+            args: Prisma.FactoryCommissionRatesDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>
+          }
+          update: {
+            args: Prisma.FactoryCommissionRatesUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>
+          }
+          deleteMany: {
+            args: Prisma.FactoryCommissionRatesDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FactoryCommissionRatesUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FactoryCommissionRatesUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>[]
+          }
+          upsert: {
+            args: Prisma.FactoryCommissionRatesUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>
+          }
+          aggregate: {
+            args: Prisma.FactoryCommissionRatesAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFactoryCommissionRates>
+          }
+          groupBy: {
+            args: Prisma.FactoryCommissionRatesGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FactoryCommissionRatesGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FactoryCommissionRatesCountArgs<ExtArgs>
+            result: $Utils.Optional<FactoryCommissionRatesCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4040,6 +4131,7 @@ export namespace Prisma {
     assistantMessage?: AssistantMessageOmit
     assistantMemory?: AssistantMemoryOmit
     factoryPayouts?: FactoryPayoutsOmit
+    factoryCommissionRates?: FactoryCommissionRatesOmit
   }
 
   /* Types for Logging */
@@ -4700,6 +4792,7 @@ export namespace Prisma {
     shipments: number
     notifications: number
     payouts: number
+    commission_rates: number
   }
 
   export type FactoriesCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4708,6 +4801,7 @@ export namespace Prisma {
     shipments?: boolean | FactoriesCountOutputTypeCountShipmentsArgs
     notifications?: boolean | FactoriesCountOutputTypeCountNotificationsArgs
     payouts?: boolean | FactoriesCountOutputTypeCountPayoutsArgs
+    commission_rates?: boolean | FactoriesCountOutputTypeCountCommission_ratesArgs
   }
 
   // Custom InputTypes
@@ -4754,6 +4848,13 @@ export namespace Prisma {
    */
   export type FactoriesCountOutputTypeCountPayoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FactoryPayoutsWhereInput
+  }
+
+  /**
+   * FactoriesCountOutputType without action
+   */
+  export type FactoriesCountOutputTypeCountCommission_ratesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FactoryCommissionRatesWhereInput
   }
 
 
@@ -32172,10 +32273,12 @@ export namespace Prisma {
 
   export type FactoriesAvgAggregateOutputType = {
     id: number | null
+    commission_percent: number | null
   }
 
   export type FactoriesSumAggregateOutputType = {
     id: number | null
+    commission_percent: number | null
   }
 
   export type FactoriesMinAggregateOutputType = {
@@ -32200,10 +32303,15 @@ export namespace Prisma {
     logo: string | null
     description: string | null
     tg_link_code: string | null
+    commission_percent: number | null
     name_changed_at: Date | null
     logo_changed_at: Date | null
     login_changed_at: Date | null
     password_changed_at: Date | null
+    credentials_sent_at: Date | null
+    contract_signed_at: Date | null
+    contract_number: string | null
+    contract_requested_at: Date | null
   }
 
   export type FactoriesMaxAggregateOutputType = {
@@ -32228,10 +32336,15 @@ export namespace Prisma {
     logo: string | null
     description: string | null
     tg_link_code: string | null
+    commission_percent: number | null
     name_changed_at: Date | null
     logo_changed_at: Date | null
     login_changed_at: Date | null
     password_changed_at: Date | null
+    credentials_sent_at: Date | null
+    contract_signed_at: Date | null
+    contract_number: string | null
+    contract_requested_at: Date | null
   }
 
   export type FactoriesCountAggregateOutputType = {
@@ -32256,20 +32369,27 @@ export namespace Prisma {
     logo: number
     description: number
     tg_link_code: number
+    commission_percent: number
     name_changed_at: number
     logo_changed_at: number
     login_changed_at: number
     password_changed_at: number
+    credentials_sent_at: number
+    contract_signed_at: number
+    contract_number: number
+    contract_requested_at: number
     _all: number
   }
 
 
   export type FactoriesAvgAggregateInputType = {
     id?: true
+    commission_percent?: true
   }
 
   export type FactoriesSumAggregateInputType = {
     id?: true
+    commission_percent?: true
   }
 
   export type FactoriesMinAggregateInputType = {
@@ -32294,10 +32414,15 @@ export namespace Prisma {
     logo?: true
     description?: true
     tg_link_code?: true
+    commission_percent?: true
     name_changed_at?: true
     logo_changed_at?: true
     login_changed_at?: true
     password_changed_at?: true
+    credentials_sent_at?: true
+    contract_signed_at?: true
+    contract_number?: true
+    contract_requested_at?: true
   }
 
   export type FactoriesMaxAggregateInputType = {
@@ -32322,10 +32447,15 @@ export namespace Prisma {
     logo?: true
     description?: true
     tg_link_code?: true
+    commission_percent?: true
     name_changed_at?: true
     logo_changed_at?: true
     login_changed_at?: true
     password_changed_at?: true
+    credentials_sent_at?: true
+    contract_signed_at?: true
+    contract_number?: true
+    contract_requested_at?: true
   }
 
   export type FactoriesCountAggregateInputType = {
@@ -32350,10 +32480,15 @@ export namespace Prisma {
     logo?: true
     description?: true
     tg_link_code?: true
+    commission_percent?: true
     name_changed_at?: true
     logo_changed_at?: true
     login_changed_at?: true
     password_changed_at?: true
+    credentials_sent_at?: true
+    contract_signed_at?: true
+    contract_number?: true
+    contract_requested_at?: true
     _all?: true
   }
 
@@ -32465,10 +32600,15 @@ export namespace Prisma {
     logo: string | null
     description: string | null
     tg_link_code: string | null
+    commission_percent: number
     name_changed_at: Date | null
     logo_changed_at: Date | null
     login_changed_at: Date | null
     password_changed_at: Date | null
+    credentials_sent_at: Date | null
+    contract_signed_at: Date | null
+    contract_number: string | null
+    contract_requested_at: Date | null
     _count: FactoriesCountAggregateOutputType | null
     _avg: FactoriesAvgAggregateOutputType | null
     _sum: FactoriesSumAggregateOutputType | null
@@ -32512,15 +32652,21 @@ export namespace Prisma {
     logo?: boolean
     description?: boolean
     tg_link_code?: boolean
+    commission_percent?: boolean
     name_changed_at?: boolean
     logo_changed_at?: boolean
     login_changed_at?: boolean
     password_changed_at?: boolean
+    credentials_sent_at?: boolean
+    contract_signed_at?: boolean
+    contract_number?: boolean
+    contract_requested_at?: boolean
     products?: boolean | Factories$productsArgs<ExtArgs>
     workers?: boolean | Factories$workersArgs<ExtArgs>
     shipments?: boolean | Factories$shipmentsArgs<ExtArgs>
     notifications?: boolean | Factories$notificationsArgs<ExtArgs>
     payouts?: boolean | Factories$payoutsArgs<ExtArgs>
+    commission_rates?: boolean | Factories$commission_ratesArgs<ExtArgs>
     _count?: boolean | FactoriesCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["factories"]>
 
@@ -32546,10 +32692,15 @@ export namespace Prisma {
     logo?: boolean
     description?: boolean
     tg_link_code?: boolean
+    commission_percent?: boolean
     name_changed_at?: boolean
     logo_changed_at?: boolean
     login_changed_at?: boolean
     password_changed_at?: boolean
+    credentials_sent_at?: boolean
+    contract_signed_at?: boolean
+    contract_number?: boolean
+    contract_requested_at?: boolean
   }, ExtArgs["result"]["factories"]>
 
   export type FactoriesSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -32574,10 +32725,15 @@ export namespace Prisma {
     logo?: boolean
     description?: boolean
     tg_link_code?: boolean
+    commission_percent?: boolean
     name_changed_at?: boolean
     logo_changed_at?: boolean
     login_changed_at?: boolean
     password_changed_at?: boolean
+    credentials_sent_at?: boolean
+    contract_signed_at?: boolean
+    contract_number?: boolean
+    contract_requested_at?: boolean
   }, ExtArgs["result"]["factories"]>
 
   export type FactoriesSelectScalar = {
@@ -32602,19 +32758,25 @@ export namespace Prisma {
     logo?: boolean
     description?: boolean
     tg_link_code?: boolean
+    commission_percent?: boolean
     name_changed_at?: boolean
     logo_changed_at?: boolean
     login_changed_at?: boolean
     password_changed_at?: boolean
+    credentials_sent_at?: boolean
+    contract_signed_at?: boolean
+    contract_number?: boolean
+    contract_requested_at?: boolean
   }
 
-  export type FactoriesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt" | "payment_type" | "phone" | "address" | "bts_region_code" | "bts_city_code" | "bts_branch_code" | "login" | "password" | "bank_name" | "bank_account" | "bank_mfo" | "bank_inn" | "status" | "reject_reason" | "logo" | "description" | "tg_link_code" | "name_changed_at" | "logo_changed_at" | "login_changed_at" | "password_changed_at", ExtArgs["result"]["factories"]>
+  export type FactoriesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt" | "payment_type" | "phone" | "address" | "bts_region_code" | "bts_city_code" | "bts_branch_code" | "login" | "password" | "bank_name" | "bank_account" | "bank_mfo" | "bank_inn" | "status" | "reject_reason" | "logo" | "description" | "tg_link_code" | "commission_percent" | "name_changed_at" | "logo_changed_at" | "login_changed_at" | "password_changed_at" | "credentials_sent_at" | "contract_signed_at" | "contract_number" | "contract_requested_at", ExtArgs["result"]["factories"]>
   export type FactoriesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | Factories$productsArgs<ExtArgs>
     workers?: boolean | Factories$workersArgs<ExtArgs>
     shipments?: boolean | Factories$shipmentsArgs<ExtArgs>
     notifications?: boolean | Factories$notificationsArgs<ExtArgs>
     payouts?: boolean | Factories$payoutsArgs<ExtArgs>
+    commission_rates?: boolean | Factories$commission_ratesArgs<ExtArgs>
     _count?: boolean | FactoriesCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type FactoriesIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -32628,9 +32790,13 @@ export namespace Prisma {
       shipments: Prisma.$ShipmentPayload<ExtArgs>[]
       notifications: Prisma.$FactoryNotificationsPayload<ExtArgs>[]
       /**
-       * AKBW brendga o'tkazgan pullar (balans = yetkazilgan sotuv − to'langan)
+       * AKBW brendga o'tkazgan pullar (balans = yetkazilgan sotuv − komissiya − to'langan)
        */
       payouts: Prisma.$FactoryPayoutsPayload<ExtArgs>[]
+      /**
+       * Stavka tarixi: mahsulot qo'shilgan kundagi stavka qo'llanadi (shartnoma 5.8–5.9)
+       */
+      commission_rates: Prisma.$FactoryCommissionRatesPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -32661,6 +32827,10 @@ export namespace Prisma {
        */
       tg_link_code: string | null
       /**
+       * AKBW komissiyasi, % — joriy stavka (komissiya shartnomasi 1-ilovasi; standart 5). Faqat admin o'zgartiradi
+       */
+      commission_percent: number
+      /**
        * Brend o'zi o'zgartirgan vaqt — 30 kunda 1 marta (admin uchun cheklov yo'q)
        */
       name_changed_at: Date | null
@@ -32670,6 +32840,22 @@ export namespace Prisma {
        * Parol almashtirilgan vaqt: undan oldin berilgan tokenlar ishlamaydi (brend o'zi — 30 kunda 1 marta)
        */
       password_changed_at: Date | null
+      /**
+       * Login-parol SMS bilan yuborilgan vaqt (admin arizani tasdiqlaganda / qayta yuborganda)
+       */
+      credentials_sent_at: Date | null
+      /**
+       * Verifikatsiya = komissiya shartnomasi (Didox, ERI). Imzolanmaguncha brend mahsuloti sotuvga chiqmaydi
+       */
+      contract_signed_at: Date | null
+      /**
+       * Shartnoma raqami / Didox hujjat raqami (admin kiritadi)
+       */
+      contract_number: string | null
+      /**
+       * Brend kabinetdan «shartnoma yuboring» degan vaqt
+       */
+      contract_requested_at: Date | null
     }, ExtArgs["result"]["factories"]>
     composites: {}
   }
@@ -33069,6 +33255,7 @@ export namespace Prisma {
     shipments<T extends Factories$shipmentsArgs<ExtArgs> = {}>(args?: Subset<T, Factories$shipmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notifications<T extends Factories$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, Factories$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryNotificationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     payouts<T extends Factories$payoutsArgs<ExtArgs> = {}>(args?: Subset<T, Factories$payoutsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryPayoutsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    commission_rates<T extends Factories$commission_ratesArgs<ExtArgs> = {}>(args?: Subset<T, Factories$commission_ratesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -33119,10 +33306,15 @@ export namespace Prisma {
     readonly logo: FieldRef<"Factories", 'String'>
     readonly description: FieldRef<"Factories", 'String'>
     readonly tg_link_code: FieldRef<"Factories", 'String'>
+    readonly commission_percent: FieldRef<"Factories", 'Float'>
     readonly name_changed_at: FieldRef<"Factories", 'DateTime'>
     readonly logo_changed_at: FieldRef<"Factories", 'DateTime'>
     readonly login_changed_at: FieldRef<"Factories", 'DateTime'>
     readonly password_changed_at: FieldRef<"Factories", 'DateTime'>
+    readonly credentials_sent_at: FieldRef<"Factories", 'DateTime'>
+    readonly contract_signed_at: FieldRef<"Factories", 'DateTime'>
+    readonly contract_number: FieldRef<"Factories", 'String'>
+    readonly contract_requested_at: FieldRef<"Factories", 'DateTime'>
   }
     
 
@@ -33633,6 +33825,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: FactoryPayoutsScalarFieldEnum | FactoryPayoutsScalarFieldEnum[]
+  }
+
+  /**
+   * Factories.commission_rates
+   */
+  export type Factories$commission_ratesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    where?: FactoryCommissionRatesWhereInput
+    orderBy?: FactoryCommissionRatesOrderByWithRelationInput | FactoryCommissionRatesOrderByWithRelationInput[]
+    cursor?: FactoryCommissionRatesWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FactoryCommissionRatesScalarFieldEnum | FactoryCommissionRatesScalarFieldEnum[]
   }
 
   /**
@@ -46211,6 +46427,1124 @@ export namespace Prisma {
 
 
   /**
+   * Model FactoryCommissionRates
+   */
+
+  export type AggregateFactoryCommissionRates = {
+    _count: FactoryCommissionRatesCountAggregateOutputType | null
+    _avg: FactoryCommissionRatesAvgAggregateOutputType | null
+    _sum: FactoryCommissionRatesSumAggregateOutputType | null
+    _min: FactoryCommissionRatesMinAggregateOutputType | null
+    _max: FactoryCommissionRatesMaxAggregateOutputType | null
+  }
+
+  export type FactoryCommissionRatesAvgAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    percent: number | null
+  }
+
+  export type FactoryCommissionRatesSumAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    percent: number | null
+  }
+
+  export type FactoryCommissionRatesMinAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    percent: number | null
+    effective_from: Date | null
+    admin_name: string | null
+    createdAt: Date | null
+  }
+
+  export type FactoryCommissionRatesMaxAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    percent: number | null
+    effective_from: Date | null
+    admin_name: string | null
+    createdAt: Date | null
+  }
+
+  export type FactoryCommissionRatesCountAggregateOutputType = {
+    id: number
+    factory_id: number
+    percent: number
+    effective_from: number
+    admin_name: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type FactoryCommissionRatesAvgAggregateInputType = {
+    id?: true
+    factory_id?: true
+    percent?: true
+  }
+
+  export type FactoryCommissionRatesSumAggregateInputType = {
+    id?: true
+    factory_id?: true
+    percent?: true
+  }
+
+  export type FactoryCommissionRatesMinAggregateInputType = {
+    id?: true
+    factory_id?: true
+    percent?: true
+    effective_from?: true
+    admin_name?: true
+    createdAt?: true
+  }
+
+  export type FactoryCommissionRatesMaxAggregateInputType = {
+    id?: true
+    factory_id?: true
+    percent?: true
+    effective_from?: true
+    admin_name?: true
+    createdAt?: true
+  }
+
+  export type FactoryCommissionRatesCountAggregateInputType = {
+    id?: true
+    factory_id?: true
+    percent?: true
+    effective_from?: true
+    admin_name?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type FactoryCommissionRatesAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FactoryCommissionRates to aggregate.
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryCommissionRates to fetch.
+     */
+    orderBy?: FactoryCommissionRatesOrderByWithRelationInput | FactoryCommissionRatesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FactoryCommissionRatesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryCommissionRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryCommissionRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned FactoryCommissionRates
+    **/
+    _count?: true | FactoryCommissionRatesCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: FactoryCommissionRatesAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FactoryCommissionRatesSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FactoryCommissionRatesMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FactoryCommissionRatesMaxAggregateInputType
+  }
+
+  export type GetFactoryCommissionRatesAggregateType<T extends FactoryCommissionRatesAggregateArgs> = {
+        [P in keyof T & keyof AggregateFactoryCommissionRates]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFactoryCommissionRates[P]>
+      : GetScalarType<T[P], AggregateFactoryCommissionRates[P]>
+  }
+
+
+
+
+  export type FactoryCommissionRatesGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FactoryCommissionRatesWhereInput
+    orderBy?: FactoryCommissionRatesOrderByWithAggregationInput | FactoryCommissionRatesOrderByWithAggregationInput[]
+    by: FactoryCommissionRatesScalarFieldEnum[] | FactoryCommissionRatesScalarFieldEnum
+    having?: FactoryCommissionRatesScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FactoryCommissionRatesCountAggregateInputType | true
+    _avg?: FactoryCommissionRatesAvgAggregateInputType
+    _sum?: FactoryCommissionRatesSumAggregateInputType
+    _min?: FactoryCommissionRatesMinAggregateInputType
+    _max?: FactoryCommissionRatesMaxAggregateInputType
+  }
+
+  export type FactoryCommissionRatesGroupByOutputType = {
+    id: number
+    factory_id: number
+    percent: number
+    effective_from: Date
+    admin_name: string | null
+    createdAt: Date
+    _count: FactoryCommissionRatesCountAggregateOutputType | null
+    _avg: FactoryCommissionRatesAvgAggregateOutputType | null
+    _sum: FactoryCommissionRatesSumAggregateOutputType | null
+    _min: FactoryCommissionRatesMinAggregateOutputType | null
+    _max: FactoryCommissionRatesMaxAggregateOutputType | null
+  }
+
+  type GetFactoryCommissionRatesGroupByPayload<T extends FactoryCommissionRatesGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FactoryCommissionRatesGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FactoryCommissionRatesGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FactoryCommissionRatesGroupByOutputType[P]>
+            : GetScalarType<T[P], FactoryCommissionRatesGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FactoryCommissionRatesSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    factory_id?: boolean
+    percent?: boolean
+    effective_from?: boolean
+    admin_name?: boolean
+    createdAt?: boolean
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["factoryCommissionRates"]>
+
+  export type FactoryCommissionRatesSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    factory_id?: boolean
+    percent?: boolean
+    effective_from?: boolean
+    admin_name?: boolean
+    createdAt?: boolean
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["factoryCommissionRates"]>
+
+  export type FactoryCommissionRatesSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    factory_id?: boolean
+    percent?: boolean
+    effective_from?: boolean
+    admin_name?: boolean
+    createdAt?: boolean
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["factoryCommissionRates"]>
+
+  export type FactoryCommissionRatesSelectScalar = {
+    id?: boolean
+    factory_id?: boolean
+    percent?: boolean
+    effective_from?: boolean
+    admin_name?: boolean
+    createdAt?: boolean
+  }
+
+  export type FactoryCommissionRatesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "factory_id" | "percent" | "effective_from" | "admin_name" | "createdAt", ExtArgs["result"]["factoryCommissionRates"]>
+  export type FactoryCommissionRatesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }
+  export type FactoryCommissionRatesIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }
+  export type FactoryCommissionRatesIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }
+
+  export type $FactoryCommissionRatesPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "FactoryCommissionRates"
+    objects: {
+      factory: Prisma.$FactoriesPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      factory_id: number
+      percent: number
+      effective_from: Date
+      admin_name: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["factoryCommissionRates"]>
+    composites: {}
+  }
+
+  type FactoryCommissionRatesGetPayload<S extends boolean | null | undefined | FactoryCommissionRatesDefaultArgs> = $Result.GetResult<Prisma.$FactoryCommissionRatesPayload, S>
+
+  type FactoryCommissionRatesCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FactoryCommissionRatesFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FactoryCommissionRatesCountAggregateInputType | true
+    }
+
+  export interface FactoryCommissionRatesDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FactoryCommissionRates'], meta: { name: 'FactoryCommissionRates' } }
+    /**
+     * Find zero or one FactoryCommissionRates that matches the filter.
+     * @param {FactoryCommissionRatesFindUniqueArgs} args - Arguments to find a FactoryCommissionRates
+     * @example
+     * // Get one FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FactoryCommissionRatesFindUniqueArgs>(args: SelectSubset<T, FactoryCommissionRatesFindUniqueArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one FactoryCommissionRates that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FactoryCommissionRatesFindUniqueOrThrowArgs} args - Arguments to find a FactoryCommissionRates
+     * @example
+     * // Get one FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FactoryCommissionRatesFindUniqueOrThrowArgs>(args: SelectSubset<T, FactoryCommissionRatesFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FactoryCommissionRates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesFindFirstArgs} args - Arguments to find a FactoryCommissionRates
+     * @example
+     * // Get one FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FactoryCommissionRatesFindFirstArgs>(args?: SelectSubset<T, FactoryCommissionRatesFindFirstArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FactoryCommissionRates that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesFindFirstOrThrowArgs} args - Arguments to find a FactoryCommissionRates
+     * @example
+     * // Get one FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FactoryCommissionRatesFindFirstOrThrowArgs>(args?: SelectSubset<T, FactoryCommissionRatesFindFirstOrThrowArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more FactoryCommissionRates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.findMany()
+     * 
+     * // Get first 10 FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const factoryCommissionRatesWithIdOnly = await prisma.factoryCommissionRates.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FactoryCommissionRatesFindManyArgs>(args?: SelectSubset<T, FactoryCommissionRatesFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a FactoryCommissionRates.
+     * @param {FactoryCommissionRatesCreateArgs} args - Arguments to create a FactoryCommissionRates.
+     * @example
+     * // Create one FactoryCommissionRates
+     * const FactoryCommissionRates = await prisma.factoryCommissionRates.create({
+     *   data: {
+     *     // ... data to create a FactoryCommissionRates
+     *   }
+     * })
+     * 
+     */
+    create<T extends FactoryCommissionRatesCreateArgs>(args: SelectSubset<T, FactoryCommissionRatesCreateArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many FactoryCommissionRates.
+     * @param {FactoryCommissionRatesCreateManyArgs} args - Arguments to create many FactoryCommissionRates.
+     * @example
+     * // Create many FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FactoryCommissionRatesCreateManyArgs>(args?: SelectSubset<T, FactoryCommissionRatesCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many FactoryCommissionRates and returns the data saved in the database.
+     * @param {FactoryCommissionRatesCreateManyAndReturnArgs} args - Arguments to create many FactoryCommissionRates.
+     * @example
+     * // Create many FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many FactoryCommissionRates and only return the `id`
+     * const factoryCommissionRatesWithIdOnly = await prisma.factoryCommissionRates.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FactoryCommissionRatesCreateManyAndReturnArgs>(args?: SelectSubset<T, FactoryCommissionRatesCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a FactoryCommissionRates.
+     * @param {FactoryCommissionRatesDeleteArgs} args - Arguments to delete one FactoryCommissionRates.
+     * @example
+     * // Delete one FactoryCommissionRates
+     * const FactoryCommissionRates = await prisma.factoryCommissionRates.delete({
+     *   where: {
+     *     // ... filter to delete one FactoryCommissionRates
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FactoryCommissionRatesDeleteArgs>(args: SelectSubset<T, FactoryCommissionRatesDeleteArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one FactoryCommissionRates.
+     * @param {FactoryCommissionRatesUpdateArgs} args - Arguments to update one FactoryCommissionRates.
+     * @example
+     * // Update one FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FactoryCommissionRatesUpdateArgs>(args: SelectSubset<T, FactoryCommissionRatesUpdateArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more FactoryCommissionRates.
+     * @param {FactoryCommissionRatesDeleteManyArgs} args - Arguments to filter FactoryCommissionRates to delete.
+     * @example
+     * // Delete a few FactoryCommissionRates
+     * const { count } = await prisma.factoryCommissionRates.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FactoryCommissionRatesDeleteManyArgs>(args?: SelectSubset<T, FactoryCommissionRatesDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FactoryCommissionRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FactoryCommissionRatesUpdateManyArgs>(args: SelectSubset<T, FactoryCommissionRatesUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FactoryCommissionRates and returns the data updated in the database.
+     * @param {FactoryCommissionRatesUpdateManyAndReturnArgs} args - Arguments to update many FactoryCommissionRates.
+     * @example
+     * // Update many FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more FactoryCommissionRates and only return the `id`
+     * const factoryCommissionRatesWithIdOnly = await prisma.factoryCommissionRates.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FactoryCommissionRatesUpdateManyAndReturnArgs>(args: SelectSubset<T, FactoryCommissionRatesUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one FactoryCommissionRates.
+     * @param {FactoryCommissionRatesUpsertArgs} args - Arguments to update or create a FactoryCommissionRates.
+     * @example
+     * // Update or create a FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.upsert({
+     *   create: {
+     *     // ... data to create a FactoryCommissionRates
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FactoryCommissionRates we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FactoryCommissionRatesUpsertArgs>(args: SelectSubset<T, FactoryCommissionRatesUpsertArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of FactoryCommissionRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesCountArgs} args - Arguments to filter FactoryCommissionRates to count.
+     * @example
+     * // Count the number of FactoryCommissionRates
+     * const count = await prisma.factoryCommissionRates.count({
+     *   where: {
+     *     // ... the filter for the FactoryCommissionRates we want to count
+     *   }
+     * })
+    **/
+    count<T extends FactoryCommissionRatesCountArgs>(
+      args?: Subset<T, FactoryCommissionRatesCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FactoryCommissionRatesCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FactoryCommissionRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FactoryCommissionRatesAggregateArgs>(args: Subset<T, FactoryCommissionRatesAggregateArgs>): Prisma.PrismaPromise<GetFactoryCommissionRatesAggregateType<T>>
+
+    /**
+     * Group by FactoryCommissionRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FactoryCommissionRatesGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FactoryCommissionRatesGroupByArgs['orderBy'] }
+        : { orderBy?: FactoryCommissionRatesGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FactoryCommissionRatesGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFactoryCommissionRatesGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the FactoryCommissionRates model
+   */
+  readonly fields: FactoryCommissionRatesFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for FactoryCommissionRates.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FactoryCommissionRatesClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    factory<T extends FactoriesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FactoriesDefaultArgs<ExtArgs>>): Prisma__FactoriesClient<$Result.GetResult<Prisma.$FactoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the FactoryCommissionRates model
+   */
+  interface FactoryCommissionRatesFieldRefs {
+    readonly id: FieldRef<"FactoryCommissionRates", 'Int'>
+    readonly factory_id: FieldRef<"FactoryCommissionRates", 'Int'>
+    readonly percent: FieldRef<"FactoryCommissionRates", 'Float'>
+    readonly effective_from: FieldRef<"FactoryCommissionRates", 'DateTime'>
+    readonly admin_name: FieldRef<"FactoryCommissionRates", 'String'>
+    readonly createdAt: FieldRef<"FactoryCommissionRates", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * FactoryCommissionRates findUnique
+   */
+  export type FactoryCommissionRatesFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryCommissionRates to fetch.
+     */
+    where: FactoryCommissionRatesWhereUniqueInput
+  }
+
+  /**
+   * FactoryCommissionRates findUniqueOrThrow
+   */
+  export type FactoryCommissionRatesFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryCommissionRates to fetch.
+     */
+    where: FactoryCommissionRatesWhereUniqueInput
+  }
+
+  /**
+   * FactoryCommissionRates findFirst
+   */
+  export type FactoryCommissionRatesFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryCommissionRates to fetch.
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryCommissionRates to fetch.
+     */
+    orderBy?: FactoryCommissionRatesOrderByWithRelationInput | FactoryCommissionRatesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FactoryCommissionRates.
+     */
+    cursor?: FactoryCommissionRatesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryCommissionRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryCommissionRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FactoryCommissionRates.
+     */
+    distinct?: FactoryCommissionRatesScalarFieldEnum | FactoryCommissionRatesScalarFieldEnum[]
+  }
+
+  /**
+   * FactoryCommissionRates findFirstOrThrow
+   */
+  export type FactoryCommissionRatesFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryCommissionRates to fetch.
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryCommissionRates to fetch.
+     */
+    orderBy?: FactoryCommissionRatesOrderByWithRelationInput | FactoryCommissionRatesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FactoryCommissionRates.
+     */
+    cursor?: FactoryCommissionRatesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryCommissionRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryCommissionRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FactoryCommissionRates.
+     */
+    distinct?: FactoryCommissionRatesScalarFieldEnum | FactoryCommissionRatesScalarFieldEnum[]
+  }
+
+  /**
+   * FactoryCommissionRates findMany
+   */
+  export type FactoryCommissionRatesFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryCommissionRates to fetch.
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryCommissionRates to fetch.
+     */
+    orderBy?: FactoryCommissionRatesOrderByWithRelationInput | FactoryCommissionRatesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing FactoryCommissionRates.
+     */
+    cursor?: FactoryCommissionRatesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryCommissionRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryCommissionRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FactoryCommissionRates.
+     */
+    distinct?: FactoryCommissionRatesScalarFieldEnum | FactoryCommissionRatesScalarFieldEnum[]
+  }
+
+  /**
+   * FactoryCommissionRates create
+   */
+  export type FactoryCommissionRatesCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * The data needed to create a FactoryCommissionRates.
+     */
+    data: XOR<FactoryCommissionRatesCreateInput, FactoryCommissionRatesUncheckedCreateInput>
+  }
+
+  /**
+   * FactoryCommissionRates createMany
+   */
+  export type FactoryCommissionRatesCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many FactoryCommissionRates.
+     */
+    data: FactoryCommissionRatesCreateManyInput | FactoryCommissionRatesCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FactoryCommissionRates createManyAndReturn
+   */
+  export type FactoryCommissionRatesCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * The data used to create many FactoryCommissionRates.
+     */
+    data: FactoryCommissionRatesCreateManyInput | FactoryCommissionRatesCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FactoryCommissionRates update
+   */
+  export type FactoryCommissionRatesUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * The data needed to update a FactoryCommissionRates.
+     */
+    data: XOR<FactoryCommissionRatesUpdateInput, FactoryCommissionRatesUncheckedUpdateInput>
+    /**
+     * Choose, which FactoryCommissionRates to update.
+     */
+    where: FactoryCommissionRatesWhereUniqueInput
+  }
+
+  /**
+   * FactoryCommissionRates updateMany
+   */
+  export type FactoryCommissionRatesUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update FactoryCommissionRates.
+     */
+    data: XOR<FactoryCommissionRatesUpdateManyMutationInput, FactoryCommissionRatesUncheckedUpdateManyInput>
+    /**
+     * Filter which FactoryCommissionRates to update
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * Limit how many FactoryCommissionRates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * FactoryCommissionRates updateManyAndReturn
+   */
+  export type FactoryCommissionRatesUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * The data used to update FactoryCommissionRates.
+     */
+    data: XOR<FactoryCommissionRatesUpdateManyMutationInput, FactoryCommissionRatesUncheckedUpdateManyInput>
+    /**
+     * Filter which FactoryCommissionRates to update
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * Limit how many FactoryCommissionRates to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FactoryCommissionRates upsert
+   */
+  export type FactoryCommissionRatesUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * The filter to search for the FactoryCommissionRates to update in case it exists.
+     */
+    where: FactoryCommissionRatesWhereUniqueInput
+    /**
+     * In case the FactoryCommissionRates found by the `where` argument doesn't exist, create a new FactoryCommissionRates with this data.
+     */
+    create: XOR<FactoryCommissionRatesCreateInput, FactoryCommissionRatesUncheckedCreateInput>
+    /**
+     * In case the FactoryCommissionRates was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FactoryCommissionRatesUpdateInput, FactoryCommissionRatesUncheckedUpdateInput>
+  }
+
+  /**
+   * FactoryCommissionRates delete
+   */
+  export type FactoryCommissionRatesDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * Filter which FactoryCommissionRates to delete.
+     */
+    where: FactoryCommissionRatesWhereUniqueInput
+  }
+
+  /**
+   * FactoryCommissionRates deleteMany
+   */
+  export type FactoryCommissionRatesDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FactoryCommissionRates to delete
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * Limit how many FactoryCommissionRates to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * FactoryCommissionRates without action
+   */
+  export type FactoryCommissionRatesDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -46555,10 +47889,15 @@ export namespace Prisma {
     logo: 'logo',
     description: 'description',
     tg_link_code: 'tg_link_code',
+    commission_percent: 'commission_percent',
     name_changed_at: 'name_changed_at',
     logo_changed_at: 'logo_changed_at',
     login_changed_at: 'login_changed_at',
-    password_changed_at: 'password_changed_at'
+    password_changed_at: 'password_changed_at',
+    credentials_sent_at: 'credentials_sent_at',
+    contract_signed_at: 'contract_signed_at',
+    contract_number: 'contract_number',
+    contract_requested_at: 'contract_requested_at'
   };
 
   export type FactoriesScalarFieldEnum = (typeof FactoriesScalarFieldEnum)[keyof typeof FactoriesScalarFieldEnum]
@@ -46717,6 +48056,18 @@ export namespace Prisma {
   };
 
   export type FactoryPayoutsScalarFieldEnum = (typeof FactoryPayoutsScalarFieldEnum)[keyof typeof FactoryPayoutsScalarFieldEnum]
+
+
+  export const FactoryCommissionRatesScalarFieldEnum: {
+    id: 'id',
+    factory_id: 'factory_id',
+    percent: 'percent',
+    effective_from: 'effective_from',
+    admin_name: 'admin_name',
+    createdAt: 'createdAt'
+  };
+
+  export type FactoryCommissionRatesScalarFieldEnum = (typeof FactoryCommissionRatesScalarFieldEnum)[keyof typeof FactoryCommissionRatesScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -48709,15 +50060,21 @@ export namespace Prisma {
     logo?: StringNullableFilter<"Factories"> | string | null
     description?: StringNullableFilter<"Factories"> | string | null
     tg_link_code?: StringNullableFilter<"Factories"> | string | null
+    commission_percent?: FloatFilter<"Factories"> | number
     name_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     logo_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     login_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     password_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    credentials_sent_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    contract_signed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    contract_number?: StringNullableFilter<"Factories"> | string | null
+    contract_requested_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     products?: ProductsListRelationFilter
     workers?: WorkersListRelationFilter
     shipments?: ShipmentListRelationFilter
     notifications?: FactoryNotificationsListRelationFilter
     payouts?: FactoryPayoutsListRelationFilter
+    commission_rates?: FactoryCommissionRatesListRelationFilter
   }
 
   export type FactoriesOrderByWithRelationInput = {
@@ -48742,15 +50099,21 @@ export namespace Prisma {
     logo?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     tg_link_code?: SortOrderInput | SortOrder
+    commission_percent?: SortOrder
     name_changed_at?: SortOrderInput | SortOrder
     logo_changed_at?: SortOrderInput | SortOrder
     login_changed_at?: SortOrderInput | SortOrder
     password_changed_at?: SortOrderInput | SortOrder
+    credentials_sent_at?: SortOrderInput | SortOrder
+    contract_signed_at?: SortOrderInput | SortOrder
+    contract_number?: SortOrderInput | SortOrder
+    contract_requested_at?: SortOrderInput | SortOrder
     products?: ProductsOrderByRelationAggregateInput
     workers?: WorkersOrderByRelationAggregateInput
     shipments?: ShipmentOrderByRelationAggregateInput
     notifications?: FactoryNotificationsOrderByRelationAggregateInput
     payouts?: FactoryPayoutsOrderByRelationAggregateInput
+    commission_rates?: FactoryCommissionRatesOrderByRelationAggregateInput
   }
 
   export type FactoriesWhereUniqueInput = Prisma.AtLeast<{
@@ -48778,15 +50141,21 @@ export namespace Prisma {
     reject_reason?: StringNullableFilter<"Factories"> | string | null
     logo?: StringNullableFilter<"Factories"> | string | null
     description?: StringNullableFilter<"Factories"> | string | null
+    commission_percent?: FloatFilter<"Factories"> | number
     name_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     logo_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     login_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     password_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    credentials_sent_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    contract_signed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    contract_number?: StringNullableFilter<"Factories"> | string | null
+    contract_requested_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
     products?: ProductsListRelationFilter
     workers?: WorkersListRelationFilter
     shipments?: ShipmentListRelationFilter
     notifications?: FactoryNotificationsListRelationFilter
     payouts?: FactoryPayoutsListRelationFilter
+    commission_rates?: FactoryCommissionRatesListRelationFilter
   }, "id" | "login" | "tg_link_code">
 
   export type FactoriesOrderByWithAggregationInput = {
@@ -48811,10 +50180,15 @@ export namespace Prisma {
     logo?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     tg_link_code?: SortOrderInput | SortOrder
+    commission_percent?: SortOrder
     name_changed_at?: SortOrderInput | SortOrder
     logo_changed_at?: SortOrderInput | SortOrder
     login_changed_at?: SortOrderInput | SortOrder
     password_changed_at?: SortOrderInput | SortOrder
+    credentials_sent_at?: SortOrderInput | SortOrder
+    contract_signed_at?: SortOrderInput | SortOrder
+    contract_number?: SortOrderInput | SortOrder
+    contract_requested_at?: SortOrderInput | SortOrder
     _count?: FactoriesCountOrderByAggregateInput
     _avg?: FactoriesAvgOrderByAggregateInput
     _max?: FactoriesMaxOrderByAggregateInput
@@ -48847,10 +50221,15 @@ export namespace Prisma {
     logo?: StringNullableWithAggregatesFilter<"Factories"> | string | null
     description?: StringNullableWithAggregatesFilter<"Factories"> | string | null
     tg_link_code?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    commission_percent?: FloatWithAggregatesFilter<"Factories"> | number
     name_changed_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
     logo_changed_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
     login_changed_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
     password_changed_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    credentials_sent_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    contract_signed_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    contract_number?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    contract_requested_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
   }
 
   export type WorkersWhereInput = {
@@ -49652,6 +51031,68 @@ export namespace Prisma {
     admin_name?: StringNullableWithAggregatesFilter<"FactoryPayouts"> | string | null
     paid_at?: DateTimeWithAggregatesFilter<"FactoryPayouts"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"FactoryPayouts"> | Date | string
+  }
+
+  export type FactoryCommissionRatesWhereInput = {
+    AND?: FactoryCommissionRatesWhereInput | FactoryCommissionRatesWhereInput[]
+    OR?: FactoryCommissionRatesWhereInput[]
+    NOT?: FactoryCommissionRatesWhereInput | FactoryCommissionRatesWhereInput[]
+    id?: IntFilter<"FactoryCommissionRates"> | number
+    factory_id?: IntFilter<"FactoryCommissionRates"> | number
+    percent?: FloatFilter<"FactoryCommissionRates"> | number
+    effective_from?: DateTimeFilter<"FactoryCommissionRates"> | Date | string
+    admin_name?: StringNullableFilter<"FactoryCommissionRates"> | string | null
+    createdAt?: DateTimeFilter<"FactoryCommissionRates"> | Date | string
+    factory?: XOR<FactoriesScalarRelationFilter, FactoriesWhereInput>
+  }
+
+  export type FactoryCommissionRatesOrderByWithRelationInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
+    effective_from?: SortOrder
+    admin_name?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    factory?: FactoriesOrderByWithRelationInput
+  }
+
+  export type FactoryCommissionRatesWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: FactoryCommissionRatesWhereInput | FactoryCommissionRatesWhereInput[]
+    OR?: FactoryCommissionRatesWhereInput[]
+    NOT?: FactoryCommissionRatesWhereInput | FactoryCommissionRatesWhereInput[]
+    factory_id?: IntFilter<"FactoryCommissionRates"> | number
+    percent?: FloatFilter<"FactoryCommissionRates"> | number
+    effective_from?: DateTimeFilter<"FactoryCommissionRates"> | Date | string
+    admin_name?: StringNullableFilter<"FactoryCommissionRates"> | string | null
+    createdAt?: DateTimeFilter<"FactoryCommissionRates"> | Date | string
+    factory?: XOR<FactoriesScalarRelationFilter, FactoriesWhereInput>
+  }, "id">
+
+  export type FactoryCommissionRatesOrderByWithAggregationInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
+    effective_from?: SortOrder
+    admin_name?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: FactoryCommissionRatesCountOrderByAggregateInput
+    _avg?: FactoryCommissionRatesAvgOrderByAggregateInput
+    _max?: FactoryCommissionRatesMaxOrderByAggregateInput
+    _min?: FactoryCommissionRatesMinOrderByAggregateInput
+    _sum?: FactoryCommissionRatesSumOrderByAggregateInput
+  }
+
+  export type FactoryCommissionRatesScalarWhereWithAggregatesInput = {
+    AND?: FactoryCommissionRatesScalarWhereWithAggregatesInput | FactoryCommissionRatesScalarWhereWithAggregatesInput[]
+    OR?: FactoryCommissionRatesScalarWhereWithAggregatesInput[]
+    NOT?: FactoryCommissionRatesScalarWhereWithAggregatesInput | FactoryCommissionRatesScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"FactoryCommissionRates"> | number
+    factory_id?: IntWithAggregatesFilter<"FactoryCommissionRates"> | number
+    percent?: FloatWithAggregatesFilter<"FactoryCommissionRates"> | number
+    effective_from?: DateTimeWithAggregatesFilter<"FactoryCommissionRates"> | Date | string
+    admin_name?: StringNullableWithAggregatesFilter<"FactoryCommissionRates"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"FactoryCommissionRates"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -51413,15 +52854,21 @@ export namespace Prisma {
     logo?: string | null
     description?: string | null
     tg_link_code?: string | null
+    commission_percent?: number
     name_changed_at?: Date | string | null
     logo_changed_at?: Date | string | null
     login_changed_at?: Date | string | null
     password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     workers?: WorkersCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
     payouts?: FactoryPayoutsCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesUncheckedCreateInput = {
@@ -51446,15 +52893,21 @@ export namespace Prisma {
     logo?: string | null
     description?: string | null
     tg_link_code?: string | null
+    commission_percent?: number
     name_changed_at?: Date | string | null
     logo_changed_at?: Date | string | null
     login_changed_at?: Date | string | null
     password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
     payouts?: FactoryPayoutsUncheckedCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesUpdateInput = {
@@ -51478,15 +52931,21 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
     payouts?: FactoryPayoutsUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput
   }
 
   export type FactoriesUncheckedUpdateInput = {
@@ -51511,15 +52970,21 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
     payouts?: FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput
   }
 
   export type FactoriesCreateManyInput = {
@@ -51544,10 +53009,15 @@ export namespace Prisma {
     logo?: string | null
     description?: string | null
     tg_link_code?: string | null
+    commission_percent?: number
     name_changed_at?: Date | string | null
     logo_changed_at?: Date | string | null
     login_changed_at?: Date | string | null
     password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
   }
 
   export type FactoriesUpdateManyMutationInput = {
@@ -51571,10 +53041,15 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type FactoriesUncheckedUpdateManyInput = {
@@ -51599,10 +53074,15 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type WorkersCreateInput = {
@@ -52434,6 +53914,65 @@ export namespace Prisma {
     admin_id?: NullableIntFieldUpdateOperationsInput | number | null
     admin_name?: NullableStringFieldUpdateOperationsInput | string | null
     paid_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryCommissionRatesCreateInput = {
+    percent: number
+    effective_from?: Date | string
+    admin_name?: string | null
+    createdAt?: Date | string
+    factory: FactoriesCreateNestedOneWithoutCommission_ratesInput
+  }
+
+  export type FactoryCommissionRatesUncheckedCreateInput = {
+    id?: number
+    factory_id: number
+    percent: number
+    effective_from?: Date | string
+    admin_name?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FactoryCommissionRatesUpdateInput = {
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    factory?: FactoriesUpdateOneRequiredWithoutCommission_ratesNestedInput
+  }
+
+  export type FactoryCommissionRatesUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    factory_id?: IntFieldUpdateOperationsInput | number
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryCommissionRatesCreateManyInput = {
+    id?: number
+    factory_id: number
+    percent: number
+    effective_from?: Date | string
+    admin_name?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FactoryCommissionRatesUpdateManyMutationInput = {
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryCommissionRatesUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    factory_id?: IntFieldUpdateOperationsInput | number
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -54149,6 +55688,12 @@ export namespace Prisma {
     none?: FactoryPayoutsWhereInput
   }
 
+  export type FactoryCommissionRatesListRelationFilter = {
+    every?: FactoryCommissionRatesWhereInput
+    some?: FactoryCommissionRatesWhereInput
+    none?: FactoryCommissionRatesWhereInput
+  }
+
   export type WorkersOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -54158,6 +55703,10 @@ export namespace Prisma {
   }
 
   export type FactoryPayoutsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type FactoryCommissionRatesOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -54183,14 +55732,20 @@ export namespace Prisma {
     logo?: SortOrder
     description?: SortOrder
     tg_link_code?: SortOrder
+    commission_percent?: SortOrder
     name_changed_at?: SortOrder
     logo_changed_at?: SortOrder
     login_changed_at?: SortOrder
     password_changed_at?: SortOrder
+    credentials_sent_at?: SortOrder
+    contract_signed_at?: SortOrder
+    contract_number?: SortOrder
+    contract_requested_at?: SortOrder
   }
 
   export type FactoriesAvgOrderByAggregateInput = {
     id?: SortOrder
+    commission_percent?: SortOrder
   }
 
   export type FactoriesMaxOrderByAggregateInput = {
@@ -54215,10 +55770,15 @@ export namespace Prisma {
     logo?: SortOrder
     description?: SortOrder
     tg_link_code?: SortOrder
+    commission_percent?: SortOrder
     name_changed_at?: SortOrder
     logo_changed_at?: SortOrder
     login_changed_at?: SortOrder
     password_changed_at?: SortOrder
+    credentials_sent_at?: SortOrder
+    contract_signed_at?: SortOrder
+    contract_number?: SortOrder
+    contract_requested_at?: SortOrder
   }
 
   export type FactoriesMinOrderByAggregateInput = {
@@ -54243,14 +55803,20 @@ export namespace Prisma {
     logo?: SortOrder
     description?: SortOrder
     tg_link_code?: SortOrder
+    commission_percent?: SortOrder
     name_changed_at?: SortOrder
     logo_changed_at?: SortOrder
     login_changed_at?: SortOrder
     password_changed_at?: SortOrder
+    credentials_sent_at?: SortOrder
+    contract_signed_at?: SortOrder
+    contract_number?: SortOrder
+    contract_requested_at?: SortOrder
   }
 
   export type FactoriesSumOrderByAggregateInput = {
     id?: SortOrder
+    commission_percent?: SortOrder
   }
 
   export type EnumPaymentDateForFactoriesWithAggregatesFilter<$PrismaModel = never> = {
@@ -54889,6 +56455,45 @@ export namespace Prisma {
     factory_id?: SortOrder
     amount?: SortOrder
     admin_id?: SortOrder
+  }
+
+  export type FactoryCommissionRatesCountOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
+    effective_from?: SortOrder
+    admin_name?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FactoryCommissionRatesAvgOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
+  }
+
+  export type FactoryCommissionRatesMaxOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
+    effective_from?: SortOrder
+    admin_name?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FactoryCommissionRatesMinOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
+    effective_from?: SortOrder
+    admin_name?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FactoryCommissionRatesSumOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
   }
 
   export type HelpChatMessagesCreateNestedManyWithoutSenderInput = {
@@ -57003,6 +58608,13 @@ export namespace Prisma {
     connect?: FactoryPayoutsWhereUniqueInput | FactoryPayoutsWhereUniqueInput[]
   }
 
+  export type FactoryCommissionRatesCreateNestedManyWithoutFactoryInput = {
+    create?: XOR<FactoryCommissionRatesCreateWithoutFactoryInput, FactoryCommissionRatesUncheckedCreateWithoutFactoryInput> | FactoryCommissionRatesCreateWithoutFactoryInput[] | FactoryCommissionRatesUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryCommissionRatesCreateOrConnectWithoutFactoryInput | FactoryCommissionRatesCreateOrConnectWithoutFactoryInput[]
+    createMany?: FactoryCommissionRatesCreateManyFactoryInputEnvelope
+    connect?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+  }
+
   export type ProductsUncheckedCreateNestedManyWithoutFactoryInput = {
     create?: XOR<ProductsCreateWithoutFactoryInput, ProductsUncheckedCreateWithoutFactoryInput> | ProductsCreateWithoutFactoryInput[] | ProductsUncheckedCreateWithoutFactoryInput[]
     connectOrCreate?: ProductsCreateOrConnectWithoutFactoryInput | ProductsCreateOrConnectWithoutFactoryInput[]
@@ -57036,6 +58648,13 @@ export namespace Prisma {
     connectOrCreate?: FactoryPayoutsCreateOrConnectWithoutFactoryInput | FactoryPayoutsCreateOrConnectWithoutFactoryInput[]
     createMany?: FactoryPayoutsCreateManyFactoryInputEnvelope
     connect?: FactoryPayoutsWhereUniqueInput | FactoryPayoutsWhereUniqueInput[]
+  }
+
+  export type FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput = {
+    create?: XOR<FactoryCommissionRatesCreateWithoutFactoryInput, FactoryCommissionRatesUncheckedCreateWithoutFactoryInput> | FactoryCommissionRatesCreateWithoutFactoryInput[] | FactoryCommissionRatesUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryCommissionRatesCreateOrConnectWithoutFactoryInput | FactoryCommissionRatesCreateOrConnectWithoutFactoryInput[]
+    createMany?: FactoryCommissionRatesCreateManyFactoryInputEnvelope
+    connect?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
   }
 
   export type EnumPaymentDateForFactoriesFieldUpdateOperationsInput = {
@@ -57116,6 +58735,20 @@ export namespace Prisma {
     deleteMany?: FactoryPayoutsScalarWhereInput | FactoryPayoutsScalarWhereInput[]
   }
 
+  export type FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput = {
+    create?: XOR<FactoryCommissionRatesCreateWithoutFactoryInput, FactoryCommissionRatesUncheckedCreateWithoutFactoryInput> | FactoryCommissionRatesCreateWithoutFactoryInput[] | FactoryCommissionRatesUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryCommissionRatesCreateOrConnectWithoutFactoryInput | FactoryCommissionRatesCreateOrConnectWithoutFactoryInput[]
+    upsert?: FactoryCommissionRatesUpsertWithWhereUniqueWithoutFactoryInput | FactoryCommissionRatesUpsertWithWhereUniqueWithoutFactoryInput[]
+    createMany?: FactoryCommissionRatesCreateManyFactoryInputEnvelope
+    set?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    disconnect?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    delete?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    connect?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    update?: FactoryCommissionRatesUpdateWithWhereUniqueWithoutFactoryInput | FactoryCommissionRatesUpdateWithWhereUniqueWithoutFactoryInput[]
+    updateMany?: FactoryCommissionRatesUpdateManyWithWhereWithoutFactoryInput | FactoryCommissionRatesUpdateManyWithWhereWithoutFactoryInput[]
+    deleteMany?: FactoryCommissionRatesScalarWhereInput | FactoryCommissionRatesScalarWhereInput[]
+  }
+
   export type ProductsUncheckedUpdateManyWithoutFactoryNestedInput = {
     create?: XOR<ProductsCreateWithoutFactoryInput, ProductsUncheckedCreateWithoutFactoryInput> | ProductsCreateWithoutFactoryInput[] | ProductsUncheckedCreateWithoutFactoryInput[]
     connectOrCreate?: ProductsCreateOrConnectWithoutFactoryInput | ProductsCreateOrConnectWithoutFactoryInput[]
@@ -57184,6 +58817,20 @@ export namespace Prisma {
     update?: FactoryPayoutsUpdateWithWhereUniqueWithoutFactoryInput | FactoryPayoutsUpdateWithWhereUniqueWithoutFactoryInput[]
     updateMany?: FactoryPayoutsUpdateManyWithWhereWithoutFactoryInput | FactoryPayoutsUpdateManyWithWhereWithoutFactoryInput[]
     deleteMany?: FactoryPayoutsScalarWhereInput | FactoryPayoutsScalarWhereInput[]
+  }
+
+  export type FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput = {
+    create?: XOR<FactoryCommissionRatesCreateWithoutFactoryInput, FactoryCommissionRatesUncheckedCreateWithoutFactoryInput> | FactoryCommissionRatesCreateWithoutFactoryInput[] | FactoryCommissionRatesUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryCommissionRatesCreateOrConnectWithoutFactoryInput | FactoryCommissionRatesCreateOrConnectWithoutFactoryInput[]
+    upsert?: FactoryCommissionRatesUpsertWithWhereUniqueWithoutFactoryInput | FactoryCommissionRatesUpsertWithWhereUniqueWithoutFactoryInput[]
+    createMany?: FactoryCommissionRatesCreateManyFactoryInputEnvelope
+    set?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    disconnect?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    delete?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    connect?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    update?: FactoryCommissionRatesUpdateWithWhereUniqueWithoutFactoryInput | FactoryCommissionRatesUpdateWithWhereUniqueWithoutFactoryInput[]
+    updateMany?: FactoryCommissionRatesUpdateManyWithWhereWithoutFactoryInput | FactoryCommissionRatesUpdateManyWithWhereWithoutFactoryInput[]
+    deleteMany?: FactoryCommissionRatesScalarWhereInput | FactoryCommissionRatesScalarWhereInput[]
   }
 
   export type FactoriesCreateNestedOneWithoutWorkersInput = {
@@ -57460,6 +59107,20 @@ export namespace Prisma {
     upsert?: FactoriesUpsertWithoutPayoutsInput
     connect?: FactoriesWhereUniqueInput
     update?: XOR<XOR<FactoriesUpdateToOneWithWhereWithoutPayoutsInput, FactoriesUpdateWithoutPayoutsInput>, FactoriesUncheckedUpdateWithoutPayoutsInput>
+  }
+
+  export type FactoriesCreateNestedOneWithoutCommission_ratesInput = {
+    create?: XOR<FactoriesCreateWithoutCommission_ratesInput, FactoriesUncheckedCreateWithoutCommission_ratesInput>
+    connectOrCreate?: FactoriesCreateOrConnectWithoutCommission_ratesInput
+    connect?: FactoriesWhereUniqueInput
+  }
+
+  export type FactoriesUpdateOneRequiredWithoutCommission_ratesNestedInput = {
+    create?: XOR<FactoriesCreateWithoutCommission_ratesInput, FactoriesUncheckedCreateWithoutCommission_ratesInput>
+    connectOrCreate?: FactoriesCreateOrConnectWithoutCommission_ratesInput
+    upsert?: FactoriesUpsertWithoutCommission_ratesInput
+    connect?: FactoriesWhereUniqueInput
+    update?: XOR<XOR<FactoriesUpdateToOneWithWhereWithoutCommission_ratesInput, FactoriesUpdateWithoutCommission_ratesInput>, FactoriesUncheckedUpdateWithoutCommission_ratesInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -59105,14 +60766,20 @@ export namespace Prisma {
     logo?: string | null
     description?: string | null
     tg_link_code?: string | null
+    commission_percent?: number
     name_changed_at?: Date | string | null
     logo_changed_at?: Date | string | null
     login_changed_at?: Date | string | null
     password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
     workers?: WorkersCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
     payouts?: FactoryPayoutsCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesUncheckedCreateWithoutProductsInput = {
@@ -59137,14 +60804,20 @@ export namespace Prisma {
     logo?: string | null
     description?: string | null
     tg_link_code?: string | null
+    commission_percent?: number
     name_changed_at?: Date | string | null
     logo_changed_at?: Date | string | null
     login_changed_at?: Date | string | null
     password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
     payouts?: FactoryPayoutsUncheckedCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesCreateOrConnectWithoutProductsInput = {
@@ -59353,14 +61026,20 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
     payouts?: FactoryPayoutsUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput
   }
 
   export type FactoriesUncheckedUpdateWithoutProductsInput = {
@@ -59385,14 +61064,20 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
     payouts?: FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput
   }
 
   export type ReviewsUpsertWithWhereUniqueWithoutProductInput = {
@@ -62871,6 +64556,31 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type FactoryCommissionRatesCreateWithoutFactoryInput = {
+    percent: number
+    effective_from?: Date | string
+    admin_name?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FactoryCommissionRatesUncheckedCreateWithoutFactoryInput = {
+    id?: number
+    percent: number
+    effective_from?: Date | string
+    admin_name?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FactoryCommissionRatesCreateOrConnectWithoutFactoryInput = {
+    where: FactoryCommissionRatesWhereUniqueInput
+    create: XOR<FactoryCommissionRatesCreateWithoutFactoryInput, FactoryCommissionRatesUncheckedCreateWithoutFactoryInput>
+  }
+
+  export type FactoryCommissionRatesCreateManyFactoryInputEnvelope = {
+    data: FactoryCommissionRatesCreateManyFactoryInput | FactoryCommissionRatesCreateManyFactoryInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ProductsUpsertWithWhereUniqueWithoutFactoryInput = {
     where: ProductsWhereUniqueInput
     update: XOR<ProductsUpdateWithoutFactoryInput, ProductsUncheckedUpdateWithoutFactoryInput>
@@ -62994,6 +64704,34 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"FactoryPayouts"> | Date | string
   }
 
+  export type FactoryCommissionRatesUpsertWithWhereUniqueWithoutFactoryInput = {
+    where: FactoryCommissionRatesWhereUniqueInput
+    update: XOR<FactoryCommissionRatesUpdateWithoutFactoryInput, FactoryCommissionRatesUncheckedUpdateWithoutFactoryInput>
+    create: XOR<FactoryCommissionRatesCreateWithoutFactoryInput, FactoryCommissionRatesUncheckedCreateWithoutFactoryInput>
+  }
+
+  export type FactoryCommissionRatesUpdateWithWhereUniqueWithoutFactoryInput = {
+    where: FactoryCommissionRatesWhereUniqueInput
+    data: XOR<FactoryCommissionRatesUpdateWithoutFactoryInput, FactoryCommissionRatesUncheckedUpdateWithoutFactoryInput>
+  }
+
+  export type FactoryCommissionRatesUpdateManyWithWhereWithoutFactoryInput = {
+    where: FactoryCommissionRatesScalarWhereInput
+    data: XOR<FactoryCommissionRatesUpdateManyMutationInput, FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryInput>
+  }
+
+  export type FactoryCommissionRatesScalarWhereInput = {
+    AND?: FactoryCommissionRatesScalarWhereInput | FactoryCommissionRatesScalarWhereInput[]
+    OR?: FactoryCommissionRatesScalarWhereInput[]
+    NOT?: FactoryCommissionRatesScalarWhereInput | FactoryCommissionRatesScalarWhereInput[]
+    id?: IntFilter<"FactoryCommissionRates"> | number
+    factory_id?: IntFilter<"FactoryCommissionRates"> | number
+    percent?: FloatFilter<"FactoryCommissionRates"> | number
+    effective_from?: DateTimeFilter<"FactoryCommissionRates"> | Date | string
+    admin_name?: StringNullableFilter<"FactoryCommissionRates"> | string | null
+    createdAt?: DateTimeFilter<"FactoryCommissionRates"> | Date | string
+  }
+
   export type FactoriesCreateWithoutWorkersInput = {
     name: string
     createdAt?: Date | string
@@ -63015,14 +64753,20 @@ export namespace Prisma {
     logo?: string | null
     description?: string | null
     tg_link_code?: string | null
+    commission_percent?: number
     name_changed_at?: Date | string | null
     logo_changed_at?: Date | string | null
     login_changed_at?: Date | string | null
     password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
     payouts?: FactoryPayoutsCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesUncheckedCreateWithoutWorkersInput = {
@@ -63047,14 +64791,20 @@ export namespace Prisma {
     logo?: string | null
     description?: string | null
     tg_link_code?: string | null
+    commission_percent?: number
     name_changed_at?: Date | string | null
     logo_changed_at?: Date | string | null
     login_changed_at?: Date | string | null
     password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
     payouts?: FactoryPayoutsUncheckedCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesCreateOrConnectWithoutWorkersInput = {
@@ -63094,14 +64844,20 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
     payouts?: FactoryPayoutsUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput
   }
 
   export type FactoriesUncheckedUpdateWithoutWorkersInput = {
@@ -63126,14 +64882,20 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
     payouts?: FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput
   }
 
   export type FactoriesCreateWithoutNotificationsInput = {
@@ -63157,14 +64919,20 @@ export namespace Prisma {
     logo?: string | null
     description?: string | null
     tg_link_code?: string | null
+    commission_percent?: number
     name_changed_at?: Date | string | null
     logo_changed_at?: Date | string | null
     login_changed_at?: Date | string | null
     password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     workers?: WorkersCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
     payouts?: FactoryPayoutsCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesUncheckedCreateWithoutNotificationsInput = {
@@ -63189,14 +64957,20 @@ export namespace Prisma {
     logo?: string | null
     description?: string | null
     tg_link_code?: string | null
+    commission_percent?: number
     name_changed_at?: Date | string | null
     logo_changed_at?: Date | string | null
     login_changed_at?: Date | string | null
     password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
     payouts?: FactoryPayoutsUncheckedCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesCreateOrConnectWithoutNotificationsInput = {
@@ -63236,14 +65010,20 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
     payouts?: FactoryPayoutsUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput
   }
 
   export type FactoriesUncheckedUpdateWithoutNotificationsInput = {
@@ -63268,14 +65048,20 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
     payouts?: FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput
   }
 
   export type UserCreateWithoutAdressesInput = {
@@ -63524,14 +65310,20 @@ export namespace Prisma {
     logo?: string | null
     description?: string | null
     tg_link_code?: string | null
+    commission_percent?: number
     name_changed_at?: Date | string | null
     logo_changed_at?: Date | string | null
     login_changed_at?: Date | string | null
     password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     workers?: WorkersCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
     payouts?: FactoryPayoutsCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesUncheckedCreateWithoutShipmentsInput = {
@@ -63556,14 +65348,20 @@ export namespace Prisma {
     logo?: string | null
     description?: string | null
     tg_link_code?: string | null
+    commission_percent?: number
     name_changed_at?: Date | string | null
     logo_changed_at?: Date | string | null
     login_changed_at?: Date | string | null
     password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
     payouts?: FactoryPayoutsUncheckedCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesCreateOrConnectWithoutShipmentsInput = {
@@ -63676,14 +65474,20 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
     payouts?: FactoryPayoutsUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput
   }
 
   export type FactoriesUncheckedUpdateWithoutShipmentsInput = {
@@ -63708,14 +65512,20 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
     payouts?: FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput
   }
 
   export type OrderItemUpsertWithWhereUniqueWithoutShipmentInput = {
@@ -64288,14 +66098,20 @@ export namespace Prisma {
     logo?: string | null
     description?: string | null
     tg_link_code?: string | null
+    commission_percent?: number
     name_changed_at?: Date | string | null
     logo_changed_at?: Date | string | null
     login_changed_at?: Date | string | null
     password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     workers?: WorkersCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesUncheckedCreateWithoutPayoutsInput = {
@@ -64320,14 +66136,20 @@ export namespace Prisma {
     logo?: string | null
     description?: string | null
     tg_link_code?: string | null
+    commission_percent?: number
     name_changed_at?: Date | string | null
     logo_changed_at?: Date | string | null
     login_changed_at?: Date | string | null
     password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
     notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesCreateOrConnectWithoutPayoutsInput = {
@@ -64367,14 +66189,20 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput
   }
 
   export type FactoriesUncheckedUpdateWithoutPayoutsInput = {
@@ -64399,14 +66227,186 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
     name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
     notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput
+  }
+
+  export type FactoriesCreateWithoutCommission_ratesInput = {
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    payment_type?: $Enums.PaymentDateForFactories
+    phone: string
+    address: string
+    bts_region_code: string
+    bts_city_code: string
+    bts_branch_code: string
+    login: string
+    password: string
+    bank_name?: string | null
+    bank_account?: string | null
+    bank_mfo?: string | null
+    bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    products?: ProductsCreateNestedManyWithoutFactoryInput
+    workers?: WorkersCreateNestedManyWithoutFactoryInput
+    shipments?: ShipmentCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsCreateNestedManyWithoutFactoryInput
+  }
+
+  export type FactoriesUncheckedCreateWithoutCommission_ratesInput = {
+    id?: number
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    payment_type?: $Enums.PaymentDateForFactories
+    phone: string
+    address: string
+    bts_region_code: string
+    bts_city_code: string
+    bts_branch_code: string
+    login: string
+    password: string
+    bank_name?: string | null
+    bank_account?: string | null
+    bank_mfo?: string | null
+    bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
+    workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
+    shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsUncheckedCreateNestedManyWithoutFactoryInput
+  }
+
+  export type FactoriesCreateOrConnectWithoutCommission_ratesInput = {
+    where: FactoriesWhereUniqueInput
+    create: XOR<FactoriesCreateWithoutCommission_ratesInput, FactoriesUncheckedCreateWithoutCommission_ratesInput>
+  }
+
+  export type FactoriesUpsertWithoutCommission_ratesInput = {
+    update: XOR<FactoriesUpdateWithoutCommission_ratesInput, FactoriesUncheckedUpdateWithoutCommission_ratesInput>
+    create: XOR<FactoriesCreateWithoutCommission_ratesInput, FactoriesUncheckedCreateWithoutCommission_ratesInput>
+    where?: FactoriesWhereInput
+  }
+
+  export type FactoriesUpdateToOneWithWhereWithoutCommission_ratesInput = {
+    where?: FactoriesWhereInput
+    data: XOR<FactoriesUpdateWithoutCommission_ratesInput, FactoriesUncheckedUpdateWithoutCommission_ratesInput>
+  }
+
+  export type FactoriesUpdateWithoutCommission_ratesInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment_type?: EnumPaymentDateForFactoriesFieldUpdateOperationsInput | $Enums.PaymentDateForFactories
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    bts_region_code?: StringFieldUpdateOperationsInput | string
+    bts_city_code?: StringFieldUpdateOperationsInput | string
+    bts_branch_code?: StringFieldUpdateOperationsInput | string
+    login?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    bank_name?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_account?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    products?: ProductsUpdateManyWithoutFactoryNestedInput
+    workers?: WorkersUpdateManyWithoutFactoryNestedInput
+    shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUpdateManyWithoutFactoryNestedInput
+  }
+
+  export type FactoriesUncheckedUpdateWithoutCommission_ratesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment_type?: EnumPaymentDateForFactoriesFieldUpdateOperationsInput | $Enums.PaymentDateForFactories
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    bts_region_code?: StringFieldUpdateOperationsInput | string
+    bts_city_code?: StringFieldUpdateOperationsInput | string
+    bts_branch_code?: StringFieldUpdateOperationsInput | string
+    login?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    bank_name?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_account?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
+    workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
+    shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput
   }
 
   export type HelpChatMessagesCreateManySenderInput = {
@@ -66030,6 +68030,14 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type FactoryCommissionRatesCreateManyFactoryInput = {
+    id?: number
+    percent: number
+    effective_from?: Date | string
+    admin_name?: string | null
+    createdAt?: Date | string
+  }
+
   export type ProductsUpdateWithoutFactoryInput = {
     price?: IntFieldUpdateOperationsInput | number
     product_images?: ProductsUpdateproduct_imagesInput | string[]
@@ -66243,6 +68251,29 @@ export namespace Prisma {
     admin_id?: NullableIntFieldUpdateOperationsInput | number | null
     admin_name?: NullableStringFieldUpdateOperationsInput | string | null
     paid_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryCommissionRatesUpdateWithoutFactoryInput = {
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryCommissionRatesUncheckedUpdateWithoutFactoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

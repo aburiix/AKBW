@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { prisma } from "../db/client.js";
-import { getAllBalances, getFactoryBalance } from "../services/factoryBalance.service.js";
+import { getAllBalances, getFactoryBalance, makeBalance } from "../services/factoryBalance.service.js";
 import { addFactoryNotification, sendToFactoryTelegram } from "../services/hstBot.service.js";
 
 const fmt = (n: number) => n.toLocaleString("ru-RU").replace(/,/g, " ");
@@ -18,7 +18,7 @@ const shapePayout = (p: {
 /** Barcha brendlar: ishlagan, to'langan, qarz (AKBW → brend) */
 export const adminPayoutSummary = async (_req: Request, res: Response, next: NextFunction) => {
     try {
-        const [factories, { earned, paid }] = await Promise.all([
+        const [factories, { sales, paid }] = await Promise.all([
             prisma.factories.findMany({
                 select: {
                     id: true,
@@ -30,6 +30,7 @@ export const adminPayoutSummary = async (_req: Request, res: Response, next: Nex
                     bank_account: true,
                     bank_mfo: true,
                     bank_inn: true,
+                    commission_percent: true,
                 },
                 orderBy: { id: "asc" },
             }),
@@ -37,20 +38,28 @@ export const adminPayoutSummary = async (_req: Request, res: Response, next: Nex
         ]);
         const data = factories
             .map((f) => {
-                const e = earned.get(f.id) ?? 0;
                 const p = paid.get(f.id);
                 return {
                     ...f,
-                    earned: e,
-                    paid: p?.paid ?? 0,
-                    debt: e - (p?.paid ?? 0),
+                    ...makeBalance(
+                        sales.get(f.id)?.earned ?? 0,
+                        sales.get(f.id)?.commission ?? 0,
+                        f.commission_percent,
+                        p?.paid ?? 0,
+                    ),
                     last_payout_at: p?.last ?? null,
                 };
             })
             .sort((a, b) => b.debt - a.debt || b.earned - a.earned);
         const totals = data.reduce(
-            (t, f) => ({ earned: t.earned + f.earned, paid: t.paid + f.paid, debt: t.debt + Math.max(0, f.debt) }),
-            { earned: 0, paid: 0, debt: 0 },
+            (t, f) => ({
+                earned: t.earned + f.earned,
+                commission: t.commission + f.commission,
+                net: t.net + f.net,
+                paid: t.paid + f.paid,
+                debt: t.debt + Math.max(0, f.debt),
+            }),
+            { earned: 0, commission: 0, net: 0, paid: 0, debt: 0 },
         );
         return res.json({ ok: true, data, totals });
     } catch (error) {
@@ -64,7 +73,17 @@ export const adminFactoryPayouts = async (req: Request, res: Response, next: Nex
         const id = Number(req.params.id);
         const factory = await prisma.factories.findUnique({
             where: { id },
-            select: { id: true, name: true, logo: true, phone: true, bank_name: true, bank_account: true, bank_mfo: true, bank_inn: true },
+            select: {
+                id: true,
+                name: true,
+                logo: true,
+                phone: true,
+                bank_name: true,
+                bank_account: true,
+                bank_mfo: true,
+                bank_inn: true,
+                commission_percent: true,
+            },
         });
         if (!factory) return res.status(404).json({ ok: false, message: "Brend topilmadi" });
         const [balance, payouts] = await Promise.all([
@@ -112,7 +131,7 @@ export const adminCreatePayout = async (req: Request, res: Response, next: NextF
                 admin_name: admin ? [admin.name, admin.lastName].filter(Boolean).join(" ") : null,
             },
         });
-        const after = { earned: balance.earned, paid: balance.paid + amount, debt: balance.debt - amount };
+        const after = { ...balance, paid: balance.paid + amount, debt: balance.debt - amount };
 
         // brendga xabar: kabinet + HST bot (fonda)
         const body = `${fmt(amount)} söm ötkazildi. Qolgan balans: ${fmt(after.debt)} söm`;

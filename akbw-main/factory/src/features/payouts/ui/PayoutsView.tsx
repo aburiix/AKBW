@@ -54,6 +54,8 @@ export default function PayoutsView() {
   }
 
   const { balance, payouts } = data;
+  // komissiya misoli: 1 000 000 söm sotuvdan
+  const exampleFee = Math.round((1_000_000 * balance.commission_percent) / 100);
 
   return (
     <div className="max-w-3xl space-y-6 py-10 pb-16">
@@ -78,12 +80,20 @@ export default function PayoutsView() {
             <CheckCircle2 size={16} /> Hammasi tölab berilgan
           </p>
         )}
-        <div className="grid grid-cols-2 gap-3 mt-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-6">
           <div className="rounded-2xl bg-white/10 p-4">
             <p className="text-[10px] font-black uppercase tracking-widest text-white/50">
               Jami sotuv (yetkazilgan)
             </p>
             <p className="text-lg font-black mt-1">{som(balance.earned)}</p>
+          </div>
+          <div className="rounded-2xl bg-white/10 p-4">
+            <p className="text-[10px] font-black uppercase tracking-widest text-white/50">
+              AKBW komissiyasi
+            </p>
+            <p className="text-lg font-black mt-1">
+              −{som(balance.commission)}
+            </p>
           </div>
           <div className="rounded-2xl bg-white/10 p-4">
             <p className="text-[10px] font-black uppercase tracking-widest text-white/50">
@@ -94,13 +104,17 @@ export default function PayoutsView() {
         </div>
       </section>
 
-      <div className="flex gap-3 rounded-[24px] bg-[#F5F1EA] p-5 text-sm text-gray-700">
+      <div className="flex gap-3 rounded-[24px] bg-s2 border border-line p-5 text-sm text-gray-700">
         <Info size={18} className="shrink-0 mt-0.5" />
         <p>
-          Mahsulot xaridorga <b>yetkazilganda</b> uning narxi (narx × soni)
-          balansga qöşiladi. AKBW pulni bank rekvizitlaringizga ötkazgaç, summa
-          balansdan ayriladi va pastdagi röyxatga tuşadi. Xabar kabinetga va HST
-          botga ham keladi.
+          Mahsulot xaridorga <b>yetkazilganda</b> uning narxi (narx × soni) AKBW
+          komissiyasi ({balance.commission_percent}%) ayirilib balansga
+          qöşiladi. Masalan, 1 000 000 söm sotuvdan {som(exampleFee)} komissiya,
+          sizga {som(1_000_000 - exampleFee)}. AKBW pulni bank
+          rekvizitlaringizga ötkazgaç, summa balansdan ayriladi va pastdagi
+          röyxatga tuşadi. Xabar kabinetga va HST botga ham keladi. Stavka
+          özgarsa, yangisi özgarişdan keyin qöşilgan mahsulotlarga qöllanadi;
+          oldingi mahsulotlar qöşilgan kundagi stavkada qoladi.
         </p>
       </div>
 
