@@ -1,11 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { downloadFactoriesExcel } from '@/shared/config/api/factory/factory.requests';
 import {
   Plus,
-  FileSpreadsheet,
-  Loader2 as XlLoader,
   Search,
   MoreHorizontal,
   Pencil,
@@ -95,8 +92,6 @@ export default function Factories({ section }: { section?: SellerSection }) {
   const resendMutation = useResendCredentials();
   const contractMutation = useSetFactoryContract();
   const [tab, setTab] = useState<Tab>('all');
-
-  const [xlBusy, setXlBusy] = useState(false);
 
   const [open, setOpen] = useState(false);
   const [selectedFactory, setSelectedFactory] = useState<IFactory | null>(null);
@@ -210,29 +205,6 @@ export default function Factories({ section }: { section?: SellerSection }) {
           </p>
         </div>
         <div className="flex gap-2">
-          <Button
-            variant="outline"
-            disabled={xlBusy}
-            onClick={async () => {
-              setXlBusy(true);
-              try {
-                await downloadFactoriesExcel();
-              } catch {
-                alert('Excel yuklab bölmadi. Qayta urinib köring.');
-              } finally {
-                setXlBusy(false);
-              }
-            }}
-            title="Barça hamkorlar va arizalar (pasport töliq körinadi — faylni begonaga bermang)"
-            className="rounded-2xl px-5 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 cursor-pointer"
-          >
-            {xlBusy ? (
-              <XlLoader size={18} className="animate-spin" />
-            ) : (
-              <FileSpreadsheet size={18} />
-            )}
-            Excel
-          </Button>
           <Button
             onClick={() => {
               setSelectedFactory(null);

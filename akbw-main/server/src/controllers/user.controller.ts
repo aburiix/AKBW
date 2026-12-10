@@ -1,3 +1,4 @@
+import { syncCustomerToSheet } from "../services/sheetsSync.service.js";
 import type {
     NextFunction,
     Request,
@@ -76,6 +77,7 @@ export const updateProfile = async (req: Request, res: Response, next: NextFunct
             data: data as any,
         });
 
+        syncCustomerToSheet(user.id);
         return res.status(200).json({ message: "Profile updated successfully", data: user, ok: true });
     } catch (error) {
         next(error);
@@ -126,6 +128,7 @@ export const deleteMe = async (req: Request, res: Response, next: NextFunction) 
             if (file && /^[\w-]+\.jpg$/.test(file)) fs.rm(path.join(dir, file), { force: true }, () => {});
         }
 
+        syncCustomerToSheet(id);
         return res.status(200).json({ message: "Account deleted", ok: true });
     } catch (error) {
         next(error);

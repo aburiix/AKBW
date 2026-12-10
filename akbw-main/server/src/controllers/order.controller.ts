@@ -1,3 +1,4 @@
+import { syncCustomerByOrder, syncCustomerToSheet } from "../services/sheetsSync.service.js";
 import { stockRows } from "../services/stock.service.js";
 import { checkOrder } from "../utils/stock.util.js";
 import { escapeHtml } from "../utils/html.util.js";
@@ -112,6 +113,7 @@ async function notifyAdminSelf(shipmentId: number) {
 }
 
 async function createShipmentsAfterPayment(orderId: number) {
+  syncCustomerByOrder(orderId);
   try {
     const order = await prisma.orders.findUnique({
       where: { id: orderId },
@@ -395,6 +397,7 @@ export const reviewOrder = async (
         coupon_id: coupon?.id ?? null,
       },
     });
+    syncCustomerToSheet(user_id);
 
     // Create order items without shipments (shipments will be created after payment)
     for (const [, group] of grouped) {
@@ -574,6 +577,7 @@ export const updateOrderStatus = async (
       where: { id: Number(id) },
       data: { state },
     });
+    syncCustomerToSheet(order.user_id);
 
     if (state === OrderState.PAID) {
       await createShipmentsAfterPayment(order.id);

@@ -1,5 +1,6 @@
 import { prisma } from "../db/client.js";
 import { loadFactoryRows, sheetPayload } from "./factoryExport.service.js";
+import { customerSheetPayload, loadCustomerRows } from "./customerExport.service.js";
 
 /**
  * Google Sheets: hamkorlar jadvali jonli yangilanadi (Apps Script web app — Google Cloud kerak emas).
@@ -40,11 +41,26 @@ async function post(url: string, body: unknown): Promise<{ ok: boolean; count?: 
     }
 }
 
-/** Hamma hamkorlarni yuborish (admin «Hammasini yuborish» tugmasi) */
+/** Hamma hamkorlar va mijozlarni yuborish (admin «Hammasini yuborish» tugmasi, ulaşda) */
 export async function syncAllToSheet(url?: string) {
     const u = url ?? (await getSheetsUrl());
     if (!u) return { ok: false, error: "Google Sheets havolasi kiritilmagan" };
-    return post(u, sheetPayload(await loadFactoryRows()));
+    const f = await post(u, sheetPayload(await loadFactoryRows()));
+    if (!f.ok) return f;
+    const c = await post(u, customerSheetPayload(await loadCustomerRows()));
+    if (!c.ok) return { ok: false, error: `Mijozlar: ${c.error}` };
+    return { ok: true, count: (f.count ?? 0) + (c.count ?? 0) };
+}
+
+/** Bitta mijoz o'zgarganda (röyxat, profil, buyurtma) — fonda */
+export function syncCustomerToSheet(id: string | null | undefined) {
+    if (!id) return;
+    void (async () => {
+        const u = await getSheetsUrl();
+        if (!u) return;
+        const rows = await loadCustomerRows({ id });
+        if (rows.length) await post(u, customerSheetPayload(rows));
+    })().catch(() => {});
 }
 
 /** Bitta hamkor o'zgarganda — fonda, xato bo'lsa jim (asosiy amalni to'xtatmaydi) */
@@ -55,4 +71,12 @@ export function syncFactoryToSheet(id: number) {
         const rows = await loadFactoryRows({ id });
         if (rows.length) await post(u, sheetPayload(rows));
     })().catch(() => {});
+}
+
+/** Buyurtma raqami orqali mijozni yangilash (tölov / holat özgarganda) */
+export function syncCustomerByOrder(orderId: number) {
+    void prisma.orders
+        .findUnique({ where: { id: orderId }, select: { user_id: true } })
+        .then((o) => syncCustomerToSheet(o?.user_id))
+        .catch(() => {});
 }

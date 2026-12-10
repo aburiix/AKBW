@@ -62,7 +62,7 @@ export const COLUMNS: Col[] = [
 ];
 
 /** Toshkent vaqti, matn: 09.12.2026 21:15 */
-const tashkent = (d: Date) =>
+export const tashkent = (d: Date) =>
     new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Tashkent", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })
         .format(d)
         .replace(",", "");
@@ -70,6 +70,11 @@ const tashkent = (d: Date) =>
 /** Google Sheets uchun: sarlavhalar va qatorlar (pasport niqoblangan, sanalar matn) */
 export function sheetPayload(rows: FactoryRow[]) {
     return {
+        sheet: "Hamkorlar",
+        // jadvalda: qator rangi — faoliyat turi, «Holati» katagi — holat; tartib: tur → holat → ID (yangisi tepada)
+        group: { col: "Faoliyat shakli", items: [["MChJ", "#E8EAF6"], ["YaTT", "#E1F5FE"], ["Jismoniy", "#FFF3E0"]], fallback: "#F5F5F5" },
+        status: { col: "Holati", items: [["Ariza", "#FFE082"], ["Faol", "#A5D6A7"], ["Bloklangan", "#CFD8DC"], ["Rad", "#EF9A9A"]] },
+        order: { col: "ID", desc: true },
         headers: COLUMNS.map((c) => c.header),
         rows: rows.map((f) =>
             COLUMNS.map((c) => {
