@@ -8,7 +8,12 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-export type NavItem = { name: string; short?: string; icon: LucideIcon; href: string };
+export type NavItem = {
+  name: string;
+  short?: string;
+  icon: LucideIcon;
+  href: string;
+};
 export type NavGroup = { title: string; items: NavItem[] };
 
 // Admin panel bilan bir xil tuzilma: guruhlar, chapda menyu, telefonda pastki panel
@@ -23,7 +28,14 @@ export const NAV_GROUPS: NavGroup[] = [
   },
   {
     title: 'Katalog',
-    items: [{ name: 'Mahsulotlar', short: 'Mahsulot', icon: Shirt, href: '/products' }],
+    items: [
+      {
+        name: 'Mahsulotlar',
+        short: 'Mahsulot',
+        icon: Shirt,
+        href: '/products',
+      },
+    ],
   },
   {
     title: 'Hisob',
@@ -37,7 +49,13 @@ export const NAV_GROUPS: NavGroup[] = [
 export const NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((g) => g.items);
 
 /** Telefondagi pastki panel — 5 ta bölim (yon menyu telefonda yöq; Xabarchi va Chiqiş — Profil ichida) */
-export const BOTTOM_NAV = ['/dashboard', '/orders', '/products', '/payouts', '/profile'];
+export const BOTTOM_NAV = [
+  '/dashboard',
+  '/orders',
+  '/products',
+  '/payouts',
+  '/profile',
+];
 
 /** /uz/products/12 → /products/12 */
 export const stripLocale = (path: string) => {
@@ -57,5 +75,9 @@ export const pageTitle = (path: string) => {
   if (path.startsWith('/products/new')) return 'Yangi mahsulot';
   if (/^\/products\/\d+/.test(path)) return 'Mahsulotni tahrirlaş';
   if (path.startsWith('/workers')) return 'Xabarchi';
-  return NAV_ITEMS.filter((i) => isActive(path, i.href)).sort((a, b) => b.href.length - a.href.length)[0]?.name ?? 'Statistika';
+  return (
+    NAV_ITEMS.filter((i) => isActive(path, i.href)).sort(
+      (a, b) => b.href.length - a.href.length,
+    )[0]?.name ?? 'Statistika'
+  );
 };
