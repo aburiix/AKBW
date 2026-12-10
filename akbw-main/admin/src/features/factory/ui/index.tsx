@@ -29,6 +29,7 @@ import {
 } from '@/shared/ui/dropdown-menu';
 import AddFactoryModal from './add-factory-modal';
 import SheetsCard from './SheetsCard';
+import { Link, useRouter } from '@/shared/config/i18n/navigation';
 import DeleteConfirmModal from './delete-confirm-modal';
 import {
   useFactories,
@@ -65,7 +66,28 @@ const STATUS_BADGE: Record<
 
 type Tab = 'all' | 'PENDING' | 'ACTIVE' | 'closed';
 
-export default function Factories() {
+/** Faoliyat şakli bo'yiça bölimlar (menyu: Sotuvçilar → MChJ / YaTT / ÖÖBQ) */
+export type SellerSection = 'mchj' | 'yatt' | 'oobq';
+const SECTION: Record<
+  SellerSection,
+  { legal: string; title: string; sub: string }
+> = {
+  mchj: {
+    legal: 'MCHJ',
+    title: 'MChJ',
+    sub: "Mas'uliyati çeklangan jamiyatlar",
+  },
+  yatt: { legal: 'YATT', title: 'YaTT', sub: 'Yakka tartibdagi tadbirkorlar' },
+  oobq: {
+    legal: 'JISMONIY',
+    title: 'ÖÖBQ',
+    sub: 'Özini özi band qilgan jismoniy şaxslar (pasport bilan)',
+  },
+};
+
+export default function Factories({ section }: { section?: SellerSection }) {
+  const sec = section ? SECTION[section] : null;
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState<string>('');
   const { data: factoriesData, isLoading } = useFactories();
   const deleteMutation = useDeleteFactory();
@@ -87,7 +109,9 @@ export default function Factories() {
       </div>
     );
 
-  const factories = factoriesData?.data || [];
+  const factories = (factoriesData?.data || []).filter(
+    (f) => !sec || f.legal_type === sec.legal,
+  );
 
   const pendingCount = factories.filter((f) => f.status === 'PENDING').length;
 
@@ -179,10 +203,10 @@ export default function Factories() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-black uppercase tracking-tight">
-            Brendlar
+            {sec ? sec.title : 'Sotuvçilar'}
           </h1>
           <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">
-            Sotuvchi brendlar va ularning arizalari
+            {sec ? sec.sub : 'Barça sotuvçilar va ularning arizalari'}
           </p>
         </div>
         <div className="flex gap-2">
@@ -222,7 +246,7 @@ export default function Factories() {
         </div>
       </div>
 
-      <SheetsCard />
+      {!sec && <SheetsCard />}
 
       <AddFactoryModal
         isOpen={open}
@@ -312,7 +336,18 @@ export default function Factories() {
               {filteredFactories.map((factory: IFactory) => (
                 <tr
                   key={factory.id}
-                  className="hover:bg-gray-50/50 transition-colors group"
+                  onClick={(e) => {
+                    // tugma / havola / maydon bosilsa — profilga ötmaymiz
+                    if (
+                      (e.target as HTMLElement).closest(
+                        'button,a,input,select,textarea,[role="menu"]',
+                      )
+                    )
+                      return;
+                    router.push(`/factory/profile/${factory.id}`);
+                  }}
+                  title="Profilni oçish"
+                  className="hover:bg-gray-50/50 transition-colors group cursor-pointer"
                 >
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-4">
@@ -320,9 +355,12 @@ export default function Factories() {
                         <Building2 size={20} />
                       </div>
                       <div>
-                        <p className="text-sm font-bold tracking-tight">
+                        <Link
+                          href={`/factory/profile/${factory.id}`}
+                          className="text-sm font-bold tracking-tight group-hover:underline underline-offset-4"
+                        >
                           {factory.name}
-                        </p>
+                        </Link>
                         <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
                           ID: #{factory.id} · {factory.login}
                         </p>

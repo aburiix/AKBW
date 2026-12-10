@@ -1,6 +1,7 @@
 import { syncFactoryToSheet } from "../services/sheetsSync.service.js";
 import { issueCredentials, type IssuedCredentials } from "../services/factoryCredentials.service.js";
 import { prisma } from "../db/client.js";
+import { getFactoryBalance } from "../services/factoryBalance.service.js";
 import { factoriesWorkbook } from "../services/factoryExport.service.js";
 import { maskPassport, decryptPii } from "../utils/pii.util.js";
 import logger from "../utils/loggers.js";
@@ -282,6 +283,114 @@ export const exportFactoriesExcel = async (req: Request, res: Response, next: Ne
         res.setHeader("Content-Disposition", `attachment; filename="akbw-hamkorlar-${stamp}.xlsx"`);
         res.setHeader("Cache-Control", "no-store");
         res.send(buf);
+    } catch (error) {
+        next(error);
+    }
+};
+
+/**
+ * Admin: bitta sotuvçining töliq profili — rekvizitlar, roziliklar, şartnoma, balans, mahsulotlar, buyurtmalar.
+ * Pasport — niqoblangan (töliq — faqat Excel da).
+ */
+export const getFactoryProfile = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ ok: false, message: "Notoğri ID" });
+        const f = await prisma.factories.findUnique({
+            where: { id },
+            omit: { passport: false },
+            include: {
+                commission_rates: { orderBy: { effective_from: "desc" } },
+                _count: { select: { workers: true, shipments: true } },
+            },
+        });
+        if (!f) return res.status(404).json({ ok: false, message: "Sotuvçi topilmadi" });
+
+        const [products, items, balance, payouts] = await Promise.all([
+            prisma.products.findMany({
+                where: { factory_id: id },
+                orderBy: { createdAt: "desc" },
+                select: {
+                    id: true, price: true, discount: true, status: true, product_images: true, createdAt: true,
+                    translations: { select: { name: true, lang: true } },
+                    stock: { select: { quantity: true } },
+                    orderItems: { select: { quantity: true } },
+                },
+            }),
+            prisma.orderItem.findMany({
+                where: { product: { factory_id: id } },
+                orderBy: { createdAt: "desc" },
+                take: 30,
+                select: {
+                    id: true, orderId: true, quantity: true, price: true, state: true, createdAt: true,
+                    order: { select: { state: true } },
+                    product: { select: { id: true, translations: { select: { name: true, lang: true } } } },
+                    size: { select: { translations: { select: { name: true, lang: true } } } },
+                    color: { select: { translations: { select: { name: true, lang: true } } } },
+                },
+            }),
+            getFactoryBalance(id),
+            prisma.factoryPayouts.findMany({ where: { factory_id: id }, orderBy: { paid_at: "desc" }, take: 10 }),
+        ]);
+
+        const nameOf = (t: { name: string; lang: string }[]) => (t.find((x) => x.lang === "uz") ?? t[0])?.name ?? "—";
+        const agg = await prisma.orderItem.aggregate({
+            where: { product: { factory_id: id } },
+            _sum: { quantity: true },
+            _count: { _all: true },
+        });
+        const orders = await prisma.orderItem.findMany({
+            where: { product: { factory_id: id } },
+            distinct: ["orderId"],
+            select: { orderId: true },
+        });
+
+        const { passport, tg_link_code, commission_rates, _count, ...rest } = f;
+        return res.json({
+            ok: true,
+            factory: {
+                ...rest,
+                passport_masked: maskPassport(decryptPii(passport)),
+                telegram_linked: !!tg_link_code,
+                workers_count: _count.workers,
+                shipments_count: _count.shipments,
+                commission_rates,
+            },
+            stats: {
+                products: products.length,
+                published: products.filter((p) => p.status === "PUBLISHED").length,
+                stock_units: products.reduce((s, p) => s + p.stock.reduce((a, x) => a + x.quantity, 0), 0),
+                orders: orders.length,
+                items_sold: agg._sum.quantity ?? 0,
+                last_order_at: items[0]?.createdAt ?? null,
+            },
+            balance,
+            payouts,
+            products: products.map((p) => ({
+                id: p.id,
+                name: nameOf(p.translations),
+                image: p.product_images[0] ?? null,
+                price: p.price,
+                discount: p.discount,
+                status: p.status,
+                createdAt: p.createdAt,
+                stock: p.stock.reduce((a, x) => a + x.quantity, 0),
+                sold: p.orderItems.reduce((a, x) => a + x.quantity, 0),
+            })),
+            recent_items: items.map((i) => ({
+                id: i.id,
+                orderId: i.orderId,
+                createdAt: i.createdAt,
+                product_id: i.product.id,
+                product: nameOf(i.product.translations),
+                size: i.size ? nameOf(i.size.translations) : null,
+                color: i.color ? nameOf(i.color.translations) : null,
+                quantity: i.quantity,
+                price: i.price,
+                item_state: i.state,
+                order_state: i.order.state,
+            })),
+        });
     } catch (error) {
         next(error);
     }

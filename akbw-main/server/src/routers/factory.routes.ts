@@ -1,6 +1,6 @@
 import { checkAdmins } from "../middleware/admin.middleware.js";
 import { Router } from "express";
-import { createFactory, getAllFactories, updateFactory, deleteFactory, setFactoryStatus, resendFactoryCredentials, setFactoryContract, exportFactoriesExcel } from "../controllers/factory.controller.js";
+import { createFactory, getAllFactories, updateFactory, deleteFactory, setFactoryStatus, resendFactoryCredentials, setFactoryContract, exportFactoriesExcel, getFactoryProfile } from "../controllers/factory.controller.js";
 import { validate } from "../middleware/validate.middleware.js";
 import { adminCreatePayout, adminDeletePayout, adminFactoryPayouts, adminPayoutSummary } from "../controllers/factoryPayout.controller.js";
 import { factoryCreateValidator, factoryUpdateValidator, factoryStatusValidator, factoryContractValidator } from "../validators/factory.validator.js";
@@ -15,6 +15,7 @@ router.get("/export.xlsx", checkAdmins, exportFactoriesExcel);
 router.get("/payouts/summary", checkAdmins, adminPayoutSummary);
 router.delete("/payouts/:payoutId", checkAdmins, adminDeletePayout);
 router.get("/:id/payouts", checkAdmins, adminFactoryPayouts);
+router.get("/:id/profile", checkAdmins, getFactoryProfile);
 router.post("/:id/payouts", checkAdmins, adminCreatePayout);
 // Ariza: tasdiqlash / rad etish / bloklash
 router.patch("/:id/status", checkAdmins, validate(factoryStatusValidator), setFactoryStatus);

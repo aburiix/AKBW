@@ -1,5 +1,8 @@
 import {
   Fingerprint,
+  Store,
+  Briefcase,
+  UserRound,
   LayoutDashboard,
   Package,
   ShoppingBag,
@@ -103,13 +106,31 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    title: 'Ishlab chiqarish',
+    title: 'Sotuvçilar',
     items: [
       {
-        name: 'Brendlar',
-        icon: Building2,
+        name: 'Barça sotuvçilar',
+        icon: Store,
         href: '/factory',
-        keywords: 'factory',
+        keywords: 'factory zavod brend hamkor excel ariza sheets',
+      },
+      {
+        name: 'MChJ',
+        icon: Building2,
+        href: '/factory/mchj',
+        keywords: 'mchj ooo yuridik firma brend',
+      },
+      {
+        name: 'YaTT',
+        icon: Briefcase,
+        href: '/factory/yatt',
+        keywords: 'yatt ip yakka tadbirkor',
+      },
+      {
+        name: 'ÖÖBQ',
+        icon: UserRound,
+        href: '/factory/oobq',
+        keywords: 'oobq ozini ozi band jismoniy shaxs pasport',
       },
       {
         name: 'Brendlarga tölov',
@@ -185,5 +206,8 @@ export const NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((g) => g.items);
 /** Mobil pastki panel */
 export const BOTTOM_NAV = ['/dashboard', '/orders', '/products', '/users'];
 
+/** Eng aniq mos bölim (/factory/mchj → MChJ, /factory emas) */
 export const findNavItem = (path: string) =>
-  NAV_ITEMS.find((i) => path === i.href || path.startsWith(i.href + '/'));
+  NAV_ITEMS.filter(
+    (i) => path === i.href || path.startsWith(i.href + '/'),
+  ).sort((a, b) => b.href.length - a.href.length)[0];

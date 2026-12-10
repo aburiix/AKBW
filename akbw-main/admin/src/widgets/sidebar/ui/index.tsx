@@ -6,7 +6,7 @@ import { cn } from '@/shared/lib/utils';
 import { LogOut } from 'lucide-react';
 import { useAdminAuthStore } from '@/shared/store/auth.store';
 import { useAdminMe } from '@/widgets/header/lib/hooks';
-import { NAV_GROUPS } from '@/widgets/layout/model/nav';
+import { NAV_GROUPS, findNavItem } from '@/widgets/layout/model/nav';
 import { useBadges } from '@/widgets/layout/model/use-badges';
 
 type Props = {
@@ -82,8 +82,7 @@ export default function Sidebar({ collapsed, mobileOpen, onNavigate }: Props) {
             </span>
             {group.items.map((item) => {
               const active =
-                pathname === item.href ||
-                pathname.startsWith(item.href + '/') ||
+                findNavItem(pathname)?.href === item.href ||
                 ((pathname === '/' || pathname === '') &&
                   item.href === '/dashboard');
               const Icon = item.icon;

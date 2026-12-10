@@ -75,3 +75,59 @@ export const setFactoryContractRequest = async (
 ): Promise<{ ok: boolean; factory: IFactory }> => {
   return (await httpClient.patch(`${ENDP_FACTORY}/${id}/contract`, body)).data;
 };
+
+/** Admin: bitta sotuvçining töliq profili */
+export const getFactoryProfileRequest = async (id: number) =>
+  (await httpClient.get(`${ENDP_FACTORY}/${id}/profile`))
+    .data as FactoryProfile;
+
+export interface FactoryProfile {
+  ok: boolean;
+  factory: IFactory & Record<string, any>;
+  stats: {
+    products: number;
+    published: number;
+    stock_units: number;
+    orders: number;
+    items_sold: number;
+    last_order_at: string | null;
+  };
+  balance: {
+    earned: number;
+    commission: number;
+    commission_percent: number;
+    net: number;
+    paid: number;
+    debt: number;
+  };
+  payouts: {
+    id: number;
+    amount: number;
+    paid_at: string;
+    note?: string | null;
+  }[];
+  products: {
+    id: number;
+    name: string;
+    image: string | null;
+    price: number;
+    discount: number;
+    status: string;
+    createdAt: string;
+    stock: number;
+    sold: number;
+  }[];
+  recent_items: {
+    id: number;
+    orderId: number;
+    createdAt: string;
+    product_id: number;
+    product: string;
+    size: string | null;
+    color: string | null;
+    quantity: number;
+    price: number;
+    item_state: string;
+    order_state: string;
+  }[];
+}
