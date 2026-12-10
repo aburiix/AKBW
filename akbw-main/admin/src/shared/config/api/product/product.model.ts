@@ -18,6 +18,8 @@ export interface ICreateProduct {
   volume_x: number;
   volume_y: number;
   volume_z: number;
+  /** yaratishda: Telegram kanalga ham yuborilsinmi */
+  post_to_channel?: boolean;
 }
 
 export interface ICreateCategoryTranslation {
@@ -57,6 +59,18 @@ export interface IProduct {
   volume_z: number;
   createdAt: string;
   updatedAt: string;
+  /** Telegram kanaldagi post (yuborilgan bo'lsa) */
+  channel_message_id?: number | null;
+  channel_posted_at?: string | null;
+  /** DRAFT — importdan kelgan qoralama (saytda ko'rinmaydi) */
+  status?: 'DRAFT' | 'PUBLISHED';
+  source_price?: number | null;
+  source_currency?: string | null;
+  actual_product_link?: string;
+  /** Brend mahsulotini admin rad etgan sabab (status DRAFT) */
+  reject_reason?: string | null;
+  /** Mahsulot egasi — brend (o'zi kabinetdan qo'shgan yoki admin biriktirgan) */
+  factory?: { id: number; name: string } | null;
 }
 
 export interface IProductListResponse {
@@ -76,4 +90,19 @@ export interface IProductFilters {
   categoryId?: string;
   sortBy?: string;
   sortOrder?: 'asc' | 'desc';
+  /** ALL — hammasi (qoralamalar ham), DRAFT — faqat qoralamalar */
+  status?: 'ALL' | 'DRAFT' | 'PUBLISHED' | 'REJECTED';
+}
+
+/** Import sozlamalari (narx formulasi va AI) */
+export interface IImportSettings {
+  cny_rate: number;
+  usd_rate: number;
+  cargo_per_kg: number;
+  default_weight: number;
+  markup_percent: number;
+  round_to: number;
+  max_images: number;
+  ai_enabled: boolean;
+  style_notes: string;
 }

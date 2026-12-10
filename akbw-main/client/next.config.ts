@@ -14,15 +14,16 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'api.akbw.uz',
-        pathname: '/**',
+        pathname: '/uploads/**',
       },
-
-      {
-        protocol: "https",
-        hostname: "**"
-      }
+      // "**" (har qanday sayt) olib tashlandi: aks holda begonalar serverimizni
+      // bepul rasm siqish xizmati sifatida ishlatib, CPU'ni band qilishi mumkin edi.
     ],
+    // Siqilgan rasm 30 kun keshda turadi (mahsulot rasmlari nomi har safar yangi)
+    minimumCacheTTL: 2592000,
   },
+  compress: true,
+  poweredByHeader: false,
   output: 'standalone',};
 
 const withNextIntl = createNextIntlPlugin({

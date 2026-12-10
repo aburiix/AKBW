@@ -20,6 +20,7 @@ const { signPhoneProof, checkPhoneProof } = await import("../src/utils/phoneProo
 const { safeEqual } = await import("../src/utils/safeEqual.util.js");
 const { checkSignatureToken } = await import("../src/utils/click.unit.js");
 const { userAuth, factoryAuth } = await import("../src/middleware/auth.middleware.js");
+const { prisma } = await import("../src/db/client.js");
 const { paymeMiddleware } = await import("../src/middleware/payme.middleware.js");
 const { basicAuth: paynetAuth } = await import("../src/middleware/paynet.middleware.js");
 const { checkBotSecret } = await import("../src/middleware/security.middleware.js");
@@ -65,16 +66,28 @@ test("telefon tasdig'i faqat o'sha raqam uchun ishlaydi", () => {
 
 // ── 2. Rollar aralashmasligi ──────────────────────────────────────
 test("userAuth: faqat mijoz tokeni", async () => {
+  // bazasiz test: foydalanuvchi qidiruvi soxtalashtiriladi
+  const users: Record<string, { phone: string }> = { "uuid-1": { phone: "+998 90 000 00 01" }, "uuid-del": { phone: "deleted:uuid-del" } };
+  (prisma.user as any).findUnique = async ({ where }: any) => users[where.id] ?? null;
   assert.equal((await run(userAuth, { headers: bearer({ id: "uuid-1" }) })).next, true);
+  assert.equal((await run(userAuth, { headers: bearer({ id: "uuid-del" }) })).status, 401, "o'chirilgan akkaunt tokeni");
+  assert.equal((await run(userAuth, { headers: bearer({ id: "uuid-yoq" }) })).status, 401, "mavjud bo'lmagan foydalanuvchi");
   assert.equal((await run(userAuth, { headers: bearer({ id: 1 }) })).status, 401, "admin tokeni");
   assert.equal((await run(userAuth, { headers: bearer({ id: 3, role: "factory" }) })).status, 401, "fabrika tokeni");
   assert.equal((await run(userAuth, { headers: { authorization: "Bearer " + jwt.sign({ id: "u" }, "boshqa") } })).status, 401);
 });
 
 test("factoryAuth: faqat fabrika tokeni", async () => {
+  // bazasiz: 3 — faol brend, 4 — tasdiq kutmoqda, 5 — bloklangan
+  const statuses: Record<number, string> = { 3: "ACTIVE", 4: "PENDING", 5: "BLOCKED" };
+  (prisma.factories as any).findUnique = async ({ where }: any) =>
+    statuses[where.id] ? { status: statuses[where.id] } : null;
   const ok = await run(factoryAuth, { headers: bearer({ id: 3, role: "factory" }) });
   assert.equal(ok.next, true);
   assert.equal(ok.req.factoryId, 3);
+  assert.equal((await run(factoryAuth, { headers: bearer({ id: 4, role: "factory" }) })).status, 403, "tasdiqlanmagan brend");
+  assert.equal((await run(factoryAuth, { headers: bearer({ id: 5, role: "factory" }) })).status, 403, "bloklangan brend");
+  assert.equal((await run(factoryAuth, { headers: bearer({ id: 99, role: "factory" }) })).status, 403, "o'chirilgan brend");
   assert.equal((await run(factoryAuth, { headers: bearer({ id: 3 }) })).status, 401, "admin tokeni");
   assert.equal((await run(factoryAuth, { headers: bearer({ id: "uuid" }) })).status, 401, "mijoz tokeni");
 });
@@ -136,4 +149,18 @@ test("CIDR tekshiruvi", async () => {
   assert.equal(isIpInCidrs("::ffff:91.196.76.52", L), true);
   assert.equal(isIpInCidrs("91.196.76.53", L), false);
   assert.equal(isIpInCidrs("soxta", L), false);
+});
+
+// ── Buyurtma summasi: chegirma va promokod ────────────────────────
+test("computeOrderTotal: mahsulot chegirmasi va promokod", async () => {
+  const { computeOrderTotal } = await import("../src/utils/orderTotal.util.js");
+  const products = [
+    { id: 1, price: 249000, discount: 0 },
+    { id: 2, price: 100000, discount: 20 },
+  ];
+  assert.equal(computeOrderTotal([{ productId: 1, quantity: 2 }], products), 498000);
+  assert.equal(computeOrderTotal([{ productId: 2, quantity: 1 }], products), 80000, "20% chegirma");
+  assert.equal(computeOrderTotal([{ productId: 1, quantity: 1 }, { productId: 2, quantity: 1 }], products, 10), 296100, "10% promokod");
+  assert.equal(computeOrderTotal([{ productId: 99, quantity: 1 }], products), 0, "yo'q mahsulot");
+  assert.equal(computeOrderTotal([{ productId: 1, quantity: 1 }], products, 150), 0, "promokod 100% dan oshmaydi");
 });

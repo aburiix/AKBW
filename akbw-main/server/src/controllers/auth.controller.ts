@@ -1,3 +1,4 @@
+import { syncCustomerToSheet } from "../services/sheetsSync.service.js";
 import type { NextFunction, Request, Response } from "express";
 import { prisma } from "../db/client.js";
 import jwt from "jsonwebtoken";
@@ -53,11 +54,16 @@ export const register = async (
         lastName: req.body.lastName,
         gender: req.body.gender,
         phone: req.body.phone,
+        birthDate: new Date(req.body.birthDate),
+        region: String(req.body.region).trim(),
+        district: String(req.body.district).trim(),
+        email: req.body.email ? String(req.body.email).trim().toLowerCase() : null,
         referredBy: referredBy,
         refreshToken: refreshToken,
       } as any,
     });
 
+    syncCustomerToSheet(newUser.id);
     const token = jwt.sign({ id: newUser.id }, jwtSecret, { expiresIn: "7d" });
 
     return res.status(201).json({

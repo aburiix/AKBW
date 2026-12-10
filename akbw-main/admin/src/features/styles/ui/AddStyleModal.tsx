@@ -95,7 +95,7 @@ export default function AddStyleModal({ isOpen, onClose }: Props) {
               className="w-full h-32 rounded-xl border-2 border-dashed border-gray-100 flex flex-col items-center justify-center cursor-pointer hover:bg-gray-50 transition-colors group"
             >
               {previewUrl ? (
-                <img
+                <img loading="lazy" decoding="async"
                   src={previewUrl}
                   alt="Preview"
                   className="w-full h-full object-cover rounded-xl"

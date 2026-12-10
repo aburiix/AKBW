@@ -10,6 +10,7 @@ import { useUserStore } from '@/shared/store/user.store';
 import { useCoordinatedModal } from '@/shared/hooks/use-coordinated-modal';
 import { Link } from '@/shared/config/i18n/navigation';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
 interface ProductProps {
   product?: IProduct;
@@ -19,6 +20,8 @@ const SIZES = '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw';
 
 /** Mahsulot kartasi — v5 dizayn. Sevimlilar/login mantiqi o'zgarmagan. */
 export default React.memo(function Product({ product }: ProductProps) {
+  const t = useTranslations('Brands');
+  const tProduct = useTranslations('ProductPage');
   const toggleWishlist = useWishlistStore((s) => s.toggleWishlist);
   const isInWishlist = useWishlistStore((s) => s.isInWishlist);
   const token = useUserStore((s) => s.token);
@@ -44,7 +47,7 @@ export default React.memo(function Product({ product }: ProductProps) {
     }
     toggleWishlist(product);
     if (!isFavorite) {
-      toast.success(`${product.name} sevimlilarga qo'shildi`);
+      toast.success(`${product.name} sevimlilarga qöşildi`);
     } else {
       toast.info(`${product.name} sevimlilardan olib tashlandi`);
     }
@@ -73,6 +76,11 @@ export default React.memo(function Product({ product }: ProductProps) {
           />
         )}
 
+        {product.in_stock === false && (
+          <span className="absolute z-10 inset-x-0 bottom-0 h-8 bg-night/75 backdrop-blur-sm text-ivory text-[11px] uppercase tracking-[0.14em] grid place-items-center">
+            {tProduct('soldOut')}
+          </span>
+        )}
         {product.discount > 0 && (
           <span className="absolute z-10 left-2.5 top-2.5 h-6 px-2.5 rounded-full bg-sale text-night text-[11px] font-semibold leading-6">
             −{product.discount}%
@@ -104,17 +112,29 @@ export default React.memo(function Product({ product }: ProductProps) {
           </span>
         )}
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-1 md:gap-3">
-          <h3 className="text-sm text-ivory line-clamp-1">{product.name}</h3>
+          <div className="min-w-0">
+            <h3 className="text-sm text-ivory line-clamp-1">{product.name}</h3>
+            {product.brand && (
+              <span className="block text-[11px] text-star/90 line-clamp-1 mt-0.5">
+                {product.brand.name}
+                {product.brand.seller_type === 'PERSON' ? (
+                  <span className="text-ivory/45"> · {t('seller_person')}</span>
+                ) : (
+                  <span title={t('seller_brand')}> ✓</span>
+                )}
+              </span>
+            )}
+          </div>
           <div
             className={cn(
               'text-[15px] font-semibold whitespace-nowrap md:text-right',
               product.discount > 0 && 'text-sale',
             )}
           >
-            {product.price.toLocaleString()} so&apos;m
+            {product.price.toLocaleString()} söm
             {oldPrice > 0 && (
               <s className="block text-xs font-normal text-ivory/40">
-                {oldPrice.toLocaleString()} so&apos;m
+                {oldPrice.toLocaleString()} söm
               </s>
             )}
           </div>
@@ -125,7 +145,7 @@ export default React.memo(function Product({ product }: ProductProps) {
             <span>{Number(product.rating).toFixed(1)}</span>
           ) : (
             <span className="lbl !text-[9.5px] text-ivory/40">
-              Baholanmagan
+              {t('no_rating')}
             </span>
           )}
         </div>

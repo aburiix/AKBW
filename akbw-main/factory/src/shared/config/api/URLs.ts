@@ -11,3 +11,8 @@ export const ENDP_DELIVERY_REGIONS = '/delivery/regions';
 export const ENDP_DELIVERY_CITIES = '/delivery/cities';
 export const ENDP_DELIVERY_BRANCHES = "/delivery/branches";
 export const ENDP_SHIPMENT_UPDATE_STATUS = (shipment_id: number) => `/shipment/${shipment_id}/status`;
+export const ENDP_FACTORY_PRODUCTS = '/factory/products';
+export const ENDP_CATALOG_CATEGORIES = '/product/categories';
+export const ENDP_CATALOG_SIZES = '/product/sizes';
+export const ENDP_CATALOG_COLORS = '/product/colors';
+export const ENDP_UPLOAD = '/upload';

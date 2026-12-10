@@ -122,7 +122,7 @@ export default function ProductSupportChat() {
           >
             <X size={32} />
           </button>
-          <img
+          <img loading="lazy" decoding="async"
             src={previewImage}
             ref={previewImageRef}
             id="preview-image"
@@ -169,7 +169,7 @@ export default function ProductSupportChat() {
             >
               <div className="w-12 h-12 rounded-xl bg-gray-100 overflow-hidden shrink-0 border border-gray-100 flex items-center justify-center">
                 {chat.user.profile_picture.length > 0 ? (
-                  <img src={user.profile_picture} alt="some point " />
+                  <img loading="lazy" decoding="async" src={user.profile_picture} alt="some point " />
                 ) : (
                   <span className="text-gray-400 font-bold text-xl">
                     {user.name.charAt(0).toUpperCase()}
@@ -272,7 +272,7 @@ export default function ProductSupportChat() {
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all rounded-3xl flex items-center justify-center">
                       <Maximize2 className="text-white" size={24} />
                     </div>
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={msg.photo}
                       className="rounded-3xl border-4 border-white shadow-xl max-w-[300px]"
                     />

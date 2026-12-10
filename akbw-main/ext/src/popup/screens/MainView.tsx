@@ -27,6 +27,7 @@ import { useCandidates } from "@/hooks/useCandidates";
 import { useCatalog } from "@/hooks/useCatalog";
 import { storage } from "@/storage";
 import { parsePrice } from "@/utils/text";
+import { previewPrice } from "@/services/api";
 import {
   applyMarkup,
   convertToUzs,
@@ -41,6 +42,7 @@ interface MainViewProps {
   loaded: boolean;
   onOpenSettings: () => void;
   onOpenHistory: () => void;
+  onOpenBulk: () => void;
 }
 
 const TEXT_FIELDS: Array<{
@@ -55,10 +57,9 @@ const TEXT_FIELDS: Array<{
   {
     field: "price",
     mono: true,
-    unit: "¥",
     description:
-      "Avtomatik o'zbek so'miga o'tkazilib, narxga +20% ustama qo'shiladi",
-    placeholder: "Masalan: 99",
+      "Valyuta belgisi bilan (¥ yoki $). So'mga serverda o'giriladi: kurs + kargo + ustama — admin panel → Import sozlamalari",
+    placeholder: "Masalan: ¥89 yoki $12.50",
   },
   {
     field: "description",
@@ -73,6 +74,7 @@ export function MainView({
   loaded,
   onOpenSettings,
   onOpenHistory,
+  onOpenBulk,
 }: MainViewProps) {
   const { data, setField, clear } = useProductData(
     tab,
@@ -129,7 +131,10 @@ export function MainView({
     if (!data.description.trim() && candidates.description[0]) {
       patch.description = candidates.description[0].value;
     }
-    if (data.images.length === 0 && candidates.images[0]) {
+    if (data.images.length === 0 && candidates.extra?.gallery?.length) {
+      // 1688: mahsulotning o'z galereyasi to'liq tanlanadi
+      patch.images = candidates.extra.gallery.slice(0, 10);
+    } else if (data.images.length === 0 && candidates.images[0]) {
       patch.images = [candidates.images[0]];
     }
     for (const [field, value] of Object.entries(patch)) {
@@ -163,11 +168,23 @@ export function MainView({
       list.push(FIELD_LABELS.price.toLowerCase());
     }
     if (data.images.length === 0) list.push("kamida bitta rasm");
-    if (data.categoryIds.length === 0) list.push("kamida bitta kategoriya");
-    if (data.sizeIds.length === 0) list.push("kamida bitta o'lcham");
-    if (data.colorIds.length === 0) list.push("kamida bitta rang");
+    // kategoriya / o'lcham / rang majburiy emas: mahsulot "Kutishda" ga tushadi, admin panelda to'ldiriladi
     return list;
   }, [data]);
+
+  // server formulasi bo'yicha yakuniy narx (kurs + kargo + ustama) — 0.6 s kechikish bilan
+  const [pricePreview, setPricePreview] = useState<number | null>(null);
+  useEffect(() => {
+    const raw = data.price.trim();
+    if (!raw || parsePrice(raw) <= 0) {
+      setPricePreview(null);
+      return;
+    }
+    const t = window.setTimeout(() => {
+      void previewPrice(raw, settings, candidates.extra?.weightKg ?? null).then(setPricePreview);
+    }, 600);
+    return () => window.clearTimeout(t);
+  }, [data.price, settings, candidates.extra?.weightKg]);
 
   const canImport =
     missing.length === 0 &&
@@ -219,6 +236,8 @@ export function MainView({
       colorIds: data.colorIds,
       url: data.url || tab.url,
       ...(discountRaw !== "" ? { discount: Math.round(discountValue) } : {}),
+      ...(candidates.extra?.skuText ? { skuText: candidates.extra.skuText } : {}),
+      ...(candidates.extra?.weightKg ? { weightKg: candidates.extra.weightKg } : {}),
     };
 
     try {
@@ -295,6 +314,15 @@ export function MainView({
           title="Qayta yuklash"
         >
           <Icon name="refresh" size={16} />
+        </button>
+        <button
+          type="button"
+          onClick={onOpenBulk}
+          className="rounded-lg p-2 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+          aria-label="Ommaviy import"
+          title="Ommaviy import (havolalar ro'yxati)"
+        >
+          <Icon name="layers" size={16} />
         </button>
         <button
           type="button"
@@ -446,7 +474,7 @@ export function MainView({
 
           <SectionCard
             title={FIELD_LABELS.categories}
-            description="Backenddagi kategoriyalardan bir yoki bir nechtasini tanlang"
+            description="Bo'sh qoldirsangiz AI rasmga qarab o'zi tanlaydi (serverda AI kaliti bo'lsa). Tanlasangiz — sizniki ustun."
             badge={
               <Badge tone={data.categoryIds.length > 0 ? "success" : "neutral"}>
                 {data.categoryIds.length} ta
@@ -463,7 +491,7 @@ export function MainView({
 
           <SectionCard
             title={FIELD_LABELS.colors}
-            description="Backenddagi ranglardan tanlang"
+            description="Odatda bo'sh qoldiring — AI rasmdan, bo'lmasa 1688 variantlaridan avtomatik olinadi"
             badge={
               <Badge tone={data.colorIds.length > 0 ? "success" : "neutral"}>
                 {data.colorIds.length} ta
@@ -481,7 +509,7 @@ export function MainView({
 
           <SectionCard
             title={FIELD_LABELS.sizes}
-            description="Backenddagi o'lchamlardan tanlang"
+            description="Odatda bo'sh qoldiring — o'lchamlar mahsulotning o'zidan (1688 variantlari) avtomatik olinadi"
             badge={
               <Badge tone={data.sizeIds.length > 0 ? "success" : "neutral"}>
                 {data.sizeIds.length} ta
@@ -499,6 +527,11 @@ export function MainView({
       )}
 
       <footer className="space-y-1.5 border-t border-zinc-200 bg-white px-3.5 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
+        {pricePreview !== null && (
+          <p className="text-[12px] font-medium text-zinc-700 dark:text-zinc-200">
+            Saytdagi narx: <b>{pricePreview.toLocaleString("ru-RU")} söm</b>
+          </p>
+        )}
         {missing.length > 0 && (
           <p className="text-[11px] text-amber-600 dark:text-amber-400">
             To'ldirilishi shart: {missing.join(", ")}
@@ -526,7 +559,7 @@ export function MainView({
             disabled={!canImport}
             onClick={() => void runImport()}
           >
-            Mahsulotni qo'shish
+            Kutishga qo'shish
           </Button>
         </div>
         {importState.status === "loading" && (

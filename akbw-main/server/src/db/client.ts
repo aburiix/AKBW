@@ -25,7 +25,8 @@ const prisma = new PrismaClient({
   omit: {
     user: { refreshToken: true },
     admins: { password: true, refreshToken: true },
-    factories: { password: true },
+    // pasport (shifrlangan) va uning xeshi hech qachon API javobiga tushmasin; kerak joyda omit: { passport: false }
+    factories: { password: true, passport: true, passport_hash: true },
   },
 })
 

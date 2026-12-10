@@ -1,8 +1,6 @@
 /**
- * Build-time injected credentials (ext/.env → Vite envPrefix "ADMIN_").
- * Used to obtain a JWT automatically via POST /api/admin/login.
+ * Avval bu yerda admin login/paroli build vaqtida kengaytma ichiga yozilardi (xavfli: kengaytma fayli
+ * kimning qo'liga tushsa, admin panelga kira olardi). Endi parol saqlanmaydi: Sozlamalar → "Admin hisobi"
+ * orqali bir marta kirasiz, kengaytma faqat vaqtinchalik tokenni (JWT) saqlaydi.
  */
-export const ADMIN_CREDENTIALS = {
-  login: import.meta.env.ADMIN_LOGIN ?? "",
-  password: import.meta.env.ADMIN_PASSWORD ?? "",
-} as const;
+export {};

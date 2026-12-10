@@ -6,6 +6,7 @@ import {
   getHistory,
   handleOrderAction,
   handleShipmentStatusUpdate,
+  linkTelegram,
 } from "../controllers/bot.controller.js";
 
 const router = Router();
@@ -22,6 +23,8 @@ router.use((req, _res, next) => {
 });
 
 router.get("/isWorker", isWorker);
+// «Xabarchi»: kabinetdagi link orqali Telegram'ni brendga ulash
+router.post("/link", linkTelegram);
 router.get("/orders", getOrders);
 router.get("/history", getHistory);
 router.post("/order-action", handleOrderAction);

@@ -3,7 +3,8 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { routing } from '@/shared/config/i18n/routing';
 import { PRODUCT_INFO } from '@/shared/constants/data';
-import { getProductByIdRequest } from '@/shared/config/api/product/product.request';
+import { getProductForPage } from '@/shared/config/api/product/product.server';
+import { notFound } from 'next/navigation';
 import Script from 'next/script';
 
 interface ProductPageProps {
@@ -20,13 +21,15 @@ export async function generateMetadata({
   const baseUrl = 'https://akbw.uz';
   const canonicalUrl = `${baseUrl}/${locale}/product/${id}`;
 
-  try {
-    const product = await getProductByIdRequest(id);
+  // notFound() try'dan tashqarida: aks holda catch uni yutib yuboradi
+  const product = await getProductForPage(id, locale);
+  if (product === 'not-found') notFound();
 
+  try {
     if (!product) {
       return {
-        title: 'Product Not Found',
-        description: 'The requested product could not be found.',
+        title: PRODUCT_INFO.name,
+        description: PRODUCT_INFO.description,
       };
     }
 
@@ -82,7 +85,7 @@ export async function generateMetadata({
     };
   } catch (_error) {
     return {
-      title: 'Product - AKBW',
+      title: PRODUCT_INFO.name,
       description: PRODUCT_INFO.description,
     };
   }
@@ -91,8 +94,11 @@ export async function generateMetadata({
 export default async function ProductPage({ params }: ProductPageProps) {
   const { id, locale } = await params;
   const baseUrl = 'https://akbw.uz';
-  // Mahsulot topilmasa (404) yoki API xato bersa sahifa yiqilmaydi — klient "topilmadi" holatini ko'rsatadi
-  const product = await getProductByIdRequest(id).catch(() => null);
+  // Mahsulot yo'q — haqiqiy 404 (Google uni oddiy sahifa deb indekslamaydi).
+  // API javob bermasa (null) sahifa yiqilmaydi — klient o'zi qayta yuklaydi.
+  const result = await getProductForPage(id, locale);
+  if (result === 'not-found') notFound();
+  const product = result;
 
   const jsonLd = product
     ? {
@@ -174,7 +180,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
         />
       )}
-      <Product id={id} />
+      {/* serverda olingan ma'lumot klientga beriladi: ikkinchi so'rov va skelet yo'q, HTML'da mahsulot matni bor */}
+      <Product id={id} initialProduct={product ?? undefined} />
     </>
   );
 }

@@ -2,127 +2,122 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useParams, usePathname } from 'next/navigation';
+import { LogOut } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
-import {
-  LayoutDashboard,
-  ShoppingBag,
-  Users,
-  LogOut,
-  ChevronLeft,
-  ChevronRight,
-  User,
-  Settings,
-  CreditCard
-} from 'lucide-react';
 import { useFactoryAuthStore } from '@/features/auth/model/auth.store';
+import { useGetMeFactory } from '@/features/auth/lib/hooks';
+import { NAV_GROUPS, isActive, stripLocale } from '@/widgets/layout/model/nav';
 
-const sidebarItems = [
-  { name: 'Dashboard', icon: LayoutDashboard, href: '/dashboard' },
-  { name: 'Buyurtmalar', icon: ShoppingBag, href: '/orders' },
-  { name: 'Ishchilar', icon: Users, href: '/workers' },
-  //   { name: 'Miyaning bank rekvizitlari', icon: CreditCard, href: '/profile' },
-  //   { name: 'Sozlamalar', icon: Settings, href: '/settings' },
-];
+type Props = {
+  collapsed: boolean;
+};
 
-export default function Sidebar() {
+const onNavigate = () => {};
+
+// Admin panel yon menyusi bilan bir xil uslub
+export default function Sidebar({ collapsed }: Props) {
   const pathname = usePathname();
-  const [isCollapsed, setIsCollapsed] = React.useState(false);
+  const locale = (useParams()?.locale as string) || 'uz';
+  const path = stripLocale(pathname);
+  const { logout } = useFactoryAuthStore();
+  const { data } = useGetMeFactory();
+  const factory = data?.factory;
 
-  // Extract locale from pathname (e.g., /uz/dashboard -> /dashboard)
-  const getPathWithoutLocale = (path: string) => {
-    const parts = path.split('/');
-    if (parts.length > 2) {
-      return '/' + parts.slice(2).join('/');
-    }
-    return path;
-  };
-
-  const currentPath = getPathWithoutLocale(pathname);
-  const { logout, factory } = useFactoryAuthStore();
+  const name: string = factory?.name || 'Hamkor';
+  const initials = name
+    .split(' ')
+    .map((p: string) => p[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
 
   return (
     <aside
       className={cn(
-        'fixed left-0 top-0 h-screen bg-white border-r border-gray-100 transition-all duration-300 z-50 flex flex-col',
-        isCollapsed ? 'w-[80px]' : 'w-[280px]',
+        'hidden md:flex sticky left-0 top-0 z-30 h-dvh flex-col bg-s1 border-r border-line overflow-hidden shrink-0',
+        'transition-[width] duration-300',
+        collapsed ? 'w-[76px]' : 'w-[264px]',
       )}
     >
-      {/* Logo Section */}
-      <div className="p-6 mb-4 flex items-center justify-between">
-        {!isCollapsed && (
-          <span className="text-2xl font-black uppercase tracking-tighter">
-            HST<span className="text-gray-400 font-medium"> DASHBOARD</span>
-          </span>
+      {/* Logo */}
+      <Link
+        href={`/${locale}/dashboard`}
+        onClick={onNavigate}
+        className={cn(
+          'flex items-center gap-2.5 px-[22px] pt-[22px] pb-[18px] whitespace-nowrap',
+          collapsed && 'md:justify-center md:px-0',
         )}
-        {isCollapsed && (
-          <span className="text-xl font-black uppercase tracking-tighter mx-auto text-black">
-            AK
-          </span>
-        )}
-      </div>
+      >
+        <span className={cn('font-logo leading-none tracking-wide', collapsed ? 'text-[26px] md:text-[20px]' : 'text-[26px]')}>
+          HST
+        </span>
+      </Link>
 
-      {/* Nav Items */}
-      <nav className="flex-1 px-4 space-y-1 overflow-y-auto no-scrollbar">
-        {sidebarItems.map((item) => {
-          const isActive =
-            currentPath === item.href ||
-            (currentPath === '' && item.href === '/dashboard') ||
-            (currentPath === '/' && item.href === '/dashboard');
-          const Icon = item.icon;
-
-          return (
-            <Link
-              key={item.href}
-              href={`/uz${item.href}`}
-              className={cn(
-                'flex items-center gap-4 px-4 py-3.5 rounded-2xl transition-all duration-200 group',
-                isActive
-                  ? 'bg-black text-white shadow-lg shadow-black/10'
-                  : 'text-gray-500 hover:bg-gray-50 hover:text-black',
-              )}
-            >
-              <Icon
-                size={22}
-                className={cn(
-                  'shrink-0 transition-transform duration-200 group-hover:scale-110',
-                  isActive
-                    ? 'text-white'
-                    : 'text-gray-400 group-hover:text-black',
-                )}
-              />
-              {!isCollapsed && (
-                <span className="font-bold text-sm uppercase tracking-wider">
-                  {item.name}
-                </span>
-              )}
-            </Link>
-          );
-        })}
+      {/* Navigatsiya */}
+      <nav className="flex-1 overflow-y-auto no-scrollbar px-3 pb-3">
+        {NAV_GROUPS.map((group) => (
+          <div
+            key={group.title}
+            className={cn('mt-[18px]', collapsed && 'md:mt-2.5 md:pt-2.5 md:border-t md:border-line')}
+          >
+            <span className={cn('lbl block px-3 pb-2 whitespace-nowrap', collapsed && 'md:hidden')}>
+              {group.title}
+            </span>
+            {group.items.map((item) => {
+              const active = isActive(path, item.href);
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={`/${locale}${item.href}`}
+                  onClick={onNavigate}
+                  title={collapsed ? item.name : undefined}
+                  className={cn(
+                    'relative flex items-center gap-3 h-[38px] px-3 rounded-[10px] whitespace-nowrap text-[14px] transition-colors',
+                    active ? 'bg-ivory text-on-ivory' : 'text-mute hover:bg-s2 hover:text-ink',
+                    collapsed && 'md:justify-center md:px-0',
+                  )}
+                >
+                  <Icon size={18} strokeWidth={1.6} className="shrink-0" />
+                  <span className={cn(collapsed && 'md:hidden')}>{item.name}</span>
+                </Link>
+              );
+            })}
+          </div>
+        ))}
       </nav>
 
-      {/* Bottom Section */}
-      <div className="p-4 border-t border-gray-50 space-y-2">
-        <button
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          className="w-full flex items-center gap-4 px-4 py-3 text-gray-400 hover:text-black transition-colors rounded-xl hover:bg-gray-50 cursor-pointer"
+      {/* Pastki qism */}
+      <div className="border-t border-line p-3 grid gap-1">
+        <Link
+          href={`/${locale}/profile`}
+          onClick={onNavigate}
+          className={cn('flex items-center gap-2.5 p-2 rounded-xl whitespace-nowrap hover:bg-s2', collapsed && 'md:justify-center')}
         >
-          {isCollapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
-          {!isCollapsed && (
-            <span className="text-sm font-medium">Yopish</span>
-          )}
-        </button>
-
+          <div className="w-[34px] h-[34px] rounded-full bg-bronze text-[#f6f0e6] grid place-items-center text-xs font-semibold shrink-0 overflow-hidden">
+            {factory?.logo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={factory.logo} alt="" className="w-full h-full object-cover" />
+            ) : (
+              initials
+            )}
+          </div>
+          <div className={cn('min-w-0', collapsed && 'md:hidden')}>
+            <b className="block text-[13px] font-semibold truncate">{name}</b>
+            <small className="text-mute2 text-[11.5px]">{factory?.phone || ''}</small>
+          </div>
+        </Link>
         <button
           onClick={logout}
-          className="w-full flex items-center gap-4 px-4 py-3 text-red-500 hover:bg-red-50 transition-all rounded-xl cursor-pointer"
-        >
-          <LogOut size={20} />
-          {!isCollapsed && (
-            <span className="text-sm font-bold uppercase tracking-wider">
-              Chiqish
-            </span>
+          title="Chiqiş"
+          className={cn(
+            'flex items-center gap-3 h-[38px] px-3 rounded-[10px] text-sale hover:bg-s2 cursor-pointer whitespace-nowrap',
+            collapsed && 'md:justify-center md:px-0',
           )}
+        >
+          <LogOut size={18} strokeWidth={1.6} />
+          <span className={cn(collapsed && 'md:hidden')}>Chiqiş</span>
         </button>
       </div>
     </aside>

@@ -67,7 +67,7 @@ export const createTryOn = async (req: Request, res: Response) => {
     return res.status(400).json({ ok: false, code: "BAD_PRODUCT", message: "Mahsulot tanlanmadi" });
   }
 
-  const product = await prisma.products.findUnique({ where: { id: productId }, select: { id: true, product_images: true } });
+  const product = await prisma.products.findFirst({ where: { id: productId, status: "PUBLISHED" }, select: { id: true, product_images: true } });
   const garment = product?.product_images?.[imageIndex] || product?.product_images?.[0];
   if (!garment) {
     return res.status(404).json({ ok: false, code: "NO_PRODUCT", message: "Mahsulot topilmadi" });

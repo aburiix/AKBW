@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0d0b">
+<title>AKBW yordamchi — maket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Kenao"; src: url("../akbw-design/client/public/fonts/Kenao.otf"); font-display: swap; }
+@font-face { font-family: "Didot"; src: url("../akbw-design/client/public/fonts/DidotBold.otf"); font-display: swap; }
+@font-face { font-family: "Futura"; src: url("../akbw-design/client/public/fonts/futuralight.ttf"); font-display: swap; }
+:root {
+  --bg: #0e0d0b; --s1: #161512; --s2: #1d1b18; --s3: #26231f;
+  --line: rgba(246,240,230,.1); --line2: rgba(246,240,230,.2);
+  --text: #f6f0e6; --mute: rgba(246,240,230,.6); --mute2: rgba(246,240,230,.38);
+  --ivory: #efe8db; --ink: #13110f; --bronze: #8a6243; --ok: #a9c49a; --sale: #e0896f;
+  --serif: "Didot", Georgia, serif; --label: "Futura", "Inter", sans-serif; --sans: "Inter", -apple-system, sans-serif; --logo: "Kenao", serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--text); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; min-height: 100dvh; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(80% 50% at 50% -10%, rgba(138,98,67,.35), transparent 70%); }
+button, input { font: inherit; color: inherit; } button { background: none; border: 0; cursor: pointer; }
+img { display: block; }
+.lbl { font: 400 11px/1.2 var(--label); letter-spacing: .2em; text-transform: uppercase; }
+.glass { background: linear-gradient(140deg, rgba(255,255,255,.1), rgba(255,255,255,.03)); backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); border: 1px solid var(--line2); }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; font: 400 10.5px/1 var(--label); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; transition: .2s; }
+.pill.iv { background: var(--ivory); color: var(--ink); } .pill.gh { border: 1px solid var(--line2); } .pill.gh:hover { background: rgba(255,255,255,.06); }
+
+/* Fon: mahsulot sahifasi (maket) */
+.hdr { position: sticky; top: 0; z-index: 5; background: rgba(14,13,11,.78); backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); }
+.hdr .in { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px,3.4vw,40px); height: 64px; display: flex; align-items: center; gap: 16px; }
+.logo { font: 400 26px/1 var(--logo); letter-spacing: .05em; }
+.pg { max-width: 1320px; margin: 0 auto; padding: 24px clamp(16px,3.4vw,40px) 120px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.pg .ph { border-radius: 24px; overflow: hidden; aspect-ratio: 4/5; background: var(--s2); }
+.pg .ph img { width: 100%; height: 100%; object-fit: cover; }
+.pg h1 { font: 400 clamp(30px,3.6vw,48px)/1.05 var(--serif); margin: 10px 0 12px; }
+.pg .pr { font-size: 24px; font-weight: 600; }
+.sizes { display: flex; gap: 8px; margin: 22px 0 10px; }
+.sizes button { width: 52px; height: 44px; border-radius: 12px; border: 1px solid var(--line2); font-weight: 500; }
+.sizes button.on { background: var(--ivory); color: var(--ink); border-color: var(--ivory); }
+.fit-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ivory); font-size: 13.5px; border-bottom: 1px dashed var(--line2); padding-bottom: 2px; }
+.fit-link b { font-weight: 600; }
+.desc { color: var(--mute); margin-top: 22px; max-width: 520px; }
+
+/* ---------- Yordamchi: tugma ---------- */
+.fab { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px 0 8px; border-radius: 999px; background: var(--ivory); color: var(--ink); box-shadow: 0 18px 40px -12px rgba(0,0,0,.7); transition: transform .2s; }
+.fab:hover { transform: translateY(-2px); }
+.fab .orb { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6e2c8, #8a6243 60%, #3a2414); display: grid; place-items: center; color: #fff; font-size: 17px; box-shadow: inset 0 0 12px rgba(255,255,255,.25); animation: glow 3s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: inset 0 0 12px rgba(255,255,255,.25), 0 0 18px rgba(138,98,67,.6); } }
+.fab span { font: 400 11px/1 var(--label); letter-spacing: .18em; text-transform: uppercase; }
+.fab .new { position: absolute; top: -6px; right: 10px; height: 18px; padding: 0 7px; border-radius: 999px; background: var(--sale); color: var(--ink); font: 600 9.5px/18px var(--sans); }
+
+/* ---------- Yordamchi: panel ---------- */
+.as { position: fixed; right: 22px; bottom: 22px; z-index: 50; width: 410px; height: min(700px, calc(100dvh - 44px)); display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: rgba(20,18,16,.96); border: 1px solid var(--line2); box-shadow: 0 30px 80px -20px rgba(0,0,0,.85); transform-origin: bottom right; animation: pop .28s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes pop { from { opacity: 0; transform: scale(.9) translateY(10px); } }
+.as-h { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(138,98,67,.18), transparent); }
+.as-h .orb { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6e2c8, #8a6243 60%, #3a2414); display: grid; place-items: center; color: #fff; flex: none; }
+.as-h b { display: block; font: 400 20px/1 var(--serif); }
+.as-h small { color: var(--ok); font-size: 12px; display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.as-h small i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+.as-h .x { margin-left: auto; display: flex; gap: 4px; }
+.as-h .x button { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--mute); }
+.as-h .x button:hover { background: rgba(255,255,255,.07); color: var(--text); }
+.ctx { display: flex; align-items: center; gap: 10px; margin: 10px 14px 0; padding: 8px 10px; border-radius: 14px; background: var(--s2); border: 1px solid var(--line); font-size: 12.5px; color: var(--mute); }
+.ctx img { width: 34px; height: 42px; border-radius: 8px; object-fit: cover; }
+.ctx b { color: var(--text); font-weight: 500; display: block; font-size: 13px; }
+.feed { flex: 1; overflow-y: auto; padding: 16px 14px 10px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+.feed > * { flex-shrink: 0; }
+.m { max-width: 86%; padding: 11px 14px; border-radius: 18px; font-size: 14.5px; line-height: 1.45; animation: in .25s ease; white-space: pre-line; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } }
+.m.ai { background: var(--s2); border: 1px solid var(--line); border-bottom-left-radius: 6px; align-self: flex-start; }
+.m.me { background: var(--ivory); color: var(--ink); border-bottom-right-radius: 6px; align-self: flex-end; }
+.m b { font-weight: 600; }
+.typing { display: inline-flex; gap: 4px; padding: 14px 16px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--mute); animation: tp 1s infinite; } .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes tp { 50% { opacity: .25; transform: translateY(-3px); } }
+.cards { display: flex; gap: 8px; overflow-x: auto; align-self: stretch; padding-bottom: 4px; animation: in .25s ease; }
+.pc { flex: 0 0 150px; border-radius: 14px; overflow: hidden; background: var(--s2); border: 1px solid var(--line); }
+.pc img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.pc div { padding: 8px 10px 10px; font-size: 12.5px; line-height: 1.3; }
+.pc b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc span { color: var(--mute2); }
+.pc .a { display: flex; gap: 6px; padding: 0 10px 10px; }
+.pc .a button { flex: 1; height: 30px; border-radius: 9px; background: rgba(239,232,219,.1); font-size: 11.5px; }
+.pc .a button:first-child { background: var(--ivory); color: var(--ink); }
+/* O'lcham natijasi */
+.fit { align-self: stretch; border-radius: 18px; border: 1px solid var(--line2); background: linear-gradient(140deg, rgba(138,98,67,.22), rgba(255,255,255,.02)); padding: 16px; animation: in .25s ease; }
+.fit .top { display: flex; align-items: center; gap: 14px; }
+.fit .big { width: 64px; height: 64px; border-radius: 18px; background: var(--ivory); color: var(--ink); display: grid; place-items: center; font: 400 30px/1 var(--serif); flex: none; }
+.fit .top b { display: block; font: 400 19px/1.15 var(--serif); }
+.fit .top span { color: var(--mute); font-size: 12.5px; }
+.meter { display: flex; gap: 4px; margin: 14px 0 6px; }
+.meter i { flex: 1; height: 6px; border-radius: 3px; background: var(--line2); }
+.meter i.on { background: var(--ok); }
+.fit .row { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--mute); padding: 6px 0; border-top: 1px solid var(--line); }
+.fit .row b { color: var(--text); font-weight: 500; }
+.fit .acts { display: flex; gap: 8px; margin-top: 10px; } .fit .acts .pill { flex: 1; height: 38px; padding: 0 10px; }
+/* Buyurtma holati */
+.ord { align-self: stretch; border-radius: 18px; border: 1px solid var(--line); background: var(--s2); padding: 14px 16px; animation: in .25s ease; }
+.ord .h { display: flex; justify-content: space-between; font-size: 13px; color: var(--mute); margin-bottom: 12px; } .ord .h b { color: var(--text); }
+.tl { display: grid; gap: 0; }
+.tl div { position: relative; padding: 0 0 14px 24px; font-size: 13px; color: var(--mute2); }
+.tl div::before { content: ""; position: absolute; left: 5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--line2); background: var(--s2); }
+.tl div::after { content: ""; position: absolute; left: 9px; top: 16px; bottom: 0; width: 1px; background: var(--line2); }
+.tl div:last-child::after { display: none; } .tl div:last-child { padding-bottom: 0; }
+.tl div.done { color: var(--text); } .tl div.done::before { background: var(--ok); border-color: var(--ok); }
+.tl div.now { color: var(--text); font-weight: 500; } .tl div.now::before { background: var(--ivory); border-color: var(--ivory); box-shadow: 0 0 0 4px rgba(239,232,219,.15); }
+.tl small { display: block; font-weight: 400; color: var(--mute2); font-size: 11.5px; }
+/* Tez tugmalar */
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 4px 14px 10px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line2); font-size: 13px; color: var(--mute); display: inline-flex; align-items: center; gap: 6px; transition: .2s; }
+.chip:hover { color: var(--text); background: rgba(255,255,255,.05); }
+.chip.hi { border-color: rgba(239,232,219,.5); color: var(--text); }
+.inp { display: flex; align-items: center; gap: 8px; margin: 0 12px 12px; padding: 6px 6px 6px 16px; border-radius: 999px; background: var(--s2); border: 1px solid var(--line2); }
+.inp input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; font-size: 14.5px; }
+.inp button { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--mute); }
+.inp button.send { background: var(--ivory); color: var(--ink); }
+.foot { text-align: center; font-size: 10.5px; color: var(--mute2); padding: 0 0 10px; }
+/* O'lcham so'rovnomasi (chat ichida) */
+.form { align-self: stretch; border-radius: 18px; border: 1px solid var(--line); background: var(--s2); padding: 14px; display: grid; gap: 12px; animation: in .25s ease; }
+.form .r { display: grid; grid-template-columns: 70px 1fr 64px; align-items: center; gap: 10px; font-size: 13px; color: var(--mute); }
+.form .r b { color: var(--text); text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+.form input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 3px; border-radius: 3px; background: var(--line2); }
+.form input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ivory); }
+.seg { display: flex; gap: 6px; } .seg button { flex: 1; height: 36px; border-radius: 10px; border: 1px solid var(--line2); font-size: 12.5px; color: var(--mute); }
+.seg button.on { background: var(--ivory); color: var(--ink); border-color: var(--ivory); }
+
+@media (max-width: 760px) {
+  .pg { grid-template-columns: 1fr; gap: 20px; }
+  .fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 52px; }
+  .as { inset: 0; width: auto; height: 100dvh; border-radius: 0; border: 0; background: #141210; animation: up .3s cubic-bezier(.2,.9,.3,1); }
+  @keyframes up { from { transform: translateY(30px); opacity: 0; } }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr"><div class="in"><div class="logo">AKBW</div><span style="color:var(--mute2);font-size:13px">Maket · AKBW yordamchi</span></div></header>
+
+<main class="pg">
+  <div class="ph"><img src="../akbw-design/client/public/assets/product.png" alt=""></div>
+  <div>
+    <span class="lbl" style="color:var(--mute)">Kardigan · Oversize</span>
+    <h1>Oversize kardigan «Kraft»</h1>
+    <div class="pr">249 000 so'm</div>
+    <div class="sizes" id="sizes"><button>S</button><button>M</button><button>L</button><button>XL</button></div>
+    <button class="fit-link" id="fitLink">✦ <span>O'lchamimni AI topsin</span></button>
+    <p class="desc">Yumshoq to'qilgan, keng yengli oversize kardigan. Tarkibi: 70% paxta, 30% akril. Model bo'yi 172 sm, kiygan o'lchami — S.</p>
+  </div>
+</main>
+
+<button class="fab" id="fab"><span class="orb">✦</span><span>AKBW yordamchi</span><b class="new">AI</b></button>
+
+<section class="as" id="as" hidden aria-label="AKBW yordamchi">
+  <div class="as-h">
+    <div class="orb">✦</div>
+    <div><b>AKBW yordamchi</b><small><i></i>Onlayn · o'zbek, rus, ingliz</small></div>
+    <div class="x">
+      <button title="Yangi suhbat" id="reset"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button>
+      <button title="Yopish" id="close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="ctx"><img src="../akbw-design/client/public/assets/product.png" alt=""><div><span>Hozir ko'rayotganingiz</span><b>Oversize kardigan «Kraft»</b></div></div>
+  <div class="feed" id="feed"></div>
+  <div class="chips" id="chips"></div>
+  <form class="inp" id="form">
+    <input id="q" placeholder="Savolingizni yozing…" autocomplete="off">
+    <button type="button" title="Ovozli xabar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="send" title="Yuborish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <div class="foot">AI xato qilishi mumkin · Murakkab savolda operatorga ulaymiz</div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const A = "../akbw-design/client/public/assets/";
+const PRODUCTS = [
+  { n: "Old money palto", p: "590 000", i: A + "oldmoney.jpg" },
+  { n: "Minimal kardigan", p: "289 000", i: A + "minimalistik.jpg" },
+  { n: "Sport to'plam", p: "420 000", i: A + "sport-style.jpg" },
+  { n: "Oversize xudi", p: "349 000", i: A + "oversize.jpg" },
+];
+const CHIPS = [
+  { t: "📏 O'lchamimni top", k: "size", hi: 1 },
+  { t: "🎁 To'yga nima kiysam?", k: "rec" },
+  { t: "📦 Buyurtmam qayerda?", k: "order" },
+  { t: "🚚 Yetkazish", k: "ship" },
+  { t: "💳 To'lov", k: "pay" },
+  { t: "↩️ Qaytarish", k: "ret" },
+];
+const feed = $("feed");
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const scroll = () => feed.scrollTop = feed.scrollHeight;
+function me(t) { const d = document.createElement("div"); d.className = "m me"; d.textContent = t; feed.appendChild(d); scroll(); }
+async function ai(html, ms = 700) {
+  const t = document.createElement("div"); t.className = "m ai typing"; t.innerHTML = "<i></i><i></i><i></i>"; feed.appendChild(t); scroll();
+  await wait(ms); t.remove();
+  const d = document.createElement("div"); d.className = "m ai"; d.innerHTML = html; feed.appendChild(d); scroll(); return d;
+}
+function block(html) { const d = document.createElement("div"); d.innerHTML = html; const el = d.firstElementChild; feed.appendChild(el); scroll(); return el; }
+function chips(list = CHIPS) { $("chips").innerHTML = ""; list.forEach(c => { const b = document.createElement("button"); b.className = "chip" + (c.hi ? " hi" : ""); b.textContent = c.t; b.onclick = () => run(c.k, c.t); $("chips").appendChild(b); }); }
+
+async function hello() {
+  feed.innerHTML = "";
+  await ai("Assalomu alaykum, <b>Jasur</b>! 👋\nMen AKBW yordamchisiman. Kiyim tanlash, o'lcham topish, buyurtma va yetkazish bo'yicha yordam beraman.", 500);
+  await ai("Siz hozir <b>Oversize kardigan «Kraft»</b>ni ko'ryapsiz. O'lchamingizni topib beraymi?", 600);
+  chips();
+}
+
+/* ---- Ssenariylar (maket: haqiqiy saytda AI javob beradi) ---- */
+const S = { h: 175, w: 72, fit: "oddiy" };
+async function run(k, label) {
+  if (label) me(label.replace(/^\S+\s/, ""));
+  $("chips").innerHTML = "";
+  if (k === "size") {
+    await ai("Zo'r! Bo'yingiz, vazningiz va qanday o'tirishini yoqtirishingizni belgilang 👇");
+    const f = block(`<div class="form">
+      <div class="r"><span>Bo'y</span><input type="range" min="150" max="200" value="${S.h}" id="fh"><b id="fhv">${S.h} sm</b></div>
+      <div class="r"><span>Vazn</span><input type="range" min="40" max="130" value="${S.w}" id="fw"><b id="fwv">${S.w} kg</b></div>
+      <div><div style="font-size:13px;color:var(--mute);margin-bottom:8px">Qanday o'tirsin?</div>
+        <div class="seg" id="seg"><button data-v="tor">Tanaga yopishiq</button><button data-v="oddiy" class="on">Oddiy</button><button data-v="keng">Erkin, keng</button></div></div>
+      <button class="pill iv" id="fgo" style="width:100%;height:44px">O'lchamni aniqlash</button></div>`);
+    f.querySelector("#fh").oninput = e => { S.h = +e.target.value; f.querySelector("#fhv").textContent = S.h + " sm"; };
+    f.querySelector("#fw").oninput = e => { S.w = +e.target.value; f.querySelector("#fwv").textContent = S.w + " kg"; };
+    f.querySelectorAll("#seg button").forEach(b => b.onclick = () => { f.querySelectorAll("#seg button").forEach(x => x.classList.remove("on")); b.classList.add("on"); S.fit = b.dataset.v; });
+    f.querySelector("#fgo").onclick = async () => {
+      f.querySelector("#fgo").disabled = true; me(`${S.h} sm, ${S.w} kg, ${S.fit}`);
+      const bmi = S.w / ((S.h / 100) ** 2); let i = bmi < 20 ? 0 : bmi < 23.5 ? 1 : bmi < 27 ? 2 : 3; if (S.fit === "keng") i = Math.min(3, i + 1); if (S.fit === "tor") i = Math.max(0, i - 1);
+      const sz = ["S", "M", "L", "XL"][i], conf = S.fit === "oddiy" ? 4 : 3;
+      await ai("Kardigan o'lchamlar jadvali va shu modelni olgan xaridorlarning fikrlarini solishtirdim…", 900);
+      block(`<div class="fit"><div class="top"><div class="big">${sz}</div><div><b>Sizga ${sz} o'lcham mos</b><span>Bu model oversize — ${S.fit === "keng" ? "erkinroq bo'lishi uchun bir o'lcham kattasini tanladim" : "odatdagi o'lchamingiz yetarli"}</span></div></div>
+        <div class="meter">${[1,2,3,4,5].map(n => `<i class="${n <= conf ? "on" : ""}"></i>`).join("")}</div>
+        <div class="row"><span>Ishonch</span><b>${conf === 4 ? "Yuqori" : "O'rtacha"}</b></div>
+        <div class="row"><span>Ko'krak / yelka</span><b>Erkin, ~8 sm zaxira</b></div>
+        <div class="row"><span>Uzunligi</span><b>Son o'rtasigacha</b></div>
+        <div class="acts"><button class="pill iv" id="pick">${sz} ni tanlash</button><button class="pill gh">Kiyib ko'rish ✦</button></div></div>`)
+        .querySelector("#pick").onclick = () => { document.querySelectorAll("#sizes button").forEach(b => b.classList.toggle("on", b.textContent === sz)); ai(`✓ Sahifada <b>${sz}</b> o'lcham tanlandi. Savatga qo'shaymi?`, 400); };
+      await wait(300); chips([{ t: "🛍 Savatga qo'sh", k: "cart" }, { t: "🎁 Bunga nima mos keladi?", k: "rec" }, { t: "↩️ To'g'ri kelmasa-chi?", k: "ret" }]);
+    };
+    return;
+  }
+  if (k === "rec") {
+    await ai("To'y uchun nafis, lekin qulay obrazlar. Byudjetingizga mos 4 ta variant 👇", 900);
+    block(`<div class="cards">${PRODUCTS.map(p => `<div class="pc"><img src="${p.i}" alt=""><div><b>${p.n}</b><span>${p.p} so'm</span></div><div class="a"><button>Savatga</button><button>✦ Kiyib</button></div></div>`).join("")}</div>`);
+    await ai("Eng ko'p tanlanadigani — <b>Old money palto</b>. Ostiga kardiganni qo'shsangiz, to'liq obraz bo'ladi. Narxi bo'yicha saralaymi?", 600);
+    chips([{ t: "💰 500 mingacha", k: "cheap" }, { t: "📏 O'lchamimni top", k: "size", hi: 1 }, { t: "📦 Buyurtmam qayerda?", k: "order" }]);
+    return;
+  }
+  if (k === "cheap") { await ai("500 000 so'mgacha: <b>Minimal kardigan</b> (289 000), <b>Oversize xudi</b> (349 000), <b>Sport to'plam</b> (420 000). Birini kiyib ko'rasizmi?", 800); chips(); return; }
+  if (k === "order") {
+    await ai("Buyurtmangizni topdim 👇", 700);
+    block(`<div class="ord"><div class="h"><span>Buyurtma <b>#A-1042</b></span><span>2 ta mahsulot</span></div><div class="tl">
+      <div class="done">Qabul qilindi<small>12-noyabr, 14:20</small></div>
+      <div class="done">To'landi · Payme<small>12-noyabr, 14:22</small></div>
+      <div class="now">Fabrikada tikilmoqda<small>Taxminan 1–2 kun</small></div>
+      <div>BTS'ga topshiriladi</div><div>Yetkazildi</div></div></div>`);
+    await ai("Taxminiy yetkazish: <b>17–18-noyabr</b>, Toshkent shahri. Kuryer chiqqanda Telegram'ga xabar keladi.", 600);
+    chips([{ t: "🚚 Yetkazish shartlari", k: "ship" }, { t: "👤 Operator bilan gaplashish", k: "human" }]);
+    return;
+  }
+  if (k === "ship") { await ai("🚚 <b>BTS</b> orqali butun O'zbekiston bo'ylab:\n• Toshkent — 1–2 kun\n• Viloyatlar — 2–4 kun\nNarxi og'irlik va manzilga qarab, buyurtma berishda aniq hisoblanadi.", 800); chips(); return; }
+  if (k === "pay") { await ai("💳 To'lov: <b>Payme, Click, Uzum, Paynet</b>. Karta ma'lumotlari faqat to'lov tizimi sahifasida kiritiladi — men hech qachon karta raqami yoki SMS kod so'ramayman.", 800); chips(); return; }
+  if (k === "ret") { await ai("↩️ O'lcham to'g'ri kelmasa, <b>14 kun</b> ichida almashtirish mumkin: kiyim yorlig'i saqlangan, kiyilmagan bo'lishi kerak. Almashtirishni shu yerdan boshlaymanmi?", 800); chips(); return; }
+  if (k === "cart") { await ai("✓ <b>Oversize kardigan «Kraft»</b> savatga qo'shildi. Rasmiylashtirishga o'tasizmi?", 600); chips([{ t: "🧺 Savatga o'tish", k: "ship" }, { t: "🎁 Yana nima mos?", k: "rec" }]); return; }
+  if (k === "human") { await ai("Operatorga ulayapman — odatda 5 daqiqa ichida javob beradi (9:00–21:00). Suhbat tarixi unga ham ko'rinadi.", 700); chips(); return; }
+  await ai("Tushundim. (Maket: saytda bu yerda AI sizning savolingizga javob beradi — mahsulot bazasi, buyurtmalaringiz va do'kon qoidalariga tayangan holda.)", 900); chips();
+}
+
+$("fab").onclick = () => { $("as").hidden = false; $("fab").hidden = true; if (!feed.children.length) hello(); };
+$("close").onclick = () => { $("as").hidden = true; $("fab").hidden = false; };
+$("reset").onclick = hello;
+$("fitLink").onclick = () => { $("as").hidden = false; $("fab").hidden = true; feed.innerHTML = ""; run("size", "📏 O'lchamimni top"); };
+$("form").onsubmit = e => { e.preventDefault(); const v = $("q").value.trim(); if (!v) return; $("q").value = ""; me(v);
+  const l = v.toLowerCase(); run(/o'lcham|razmer|размер|size/.test(l) ? "size" : /buyurtma|заказ|order/.test(l) ? "order" : /yetkaz|доставк/.test(l) ? "ship" : /to'y|тавсия|tavsiya|nima kiy/.test(l) ? "rec" : "x"); };
+</script>
+</body>
+</html>

@@ -45,6 +45,7 @@ export default function AddFactoryModal({
     login: '',
     password: '',
     payment_type: PaymentDateForFactories.MONTH,
+    commission_percent: 5,
   });
 
   const [region, setRegion] = useState('');
@@ -67,6 +68,7 @@ export default function AddFactoryModal({
         bts_branch_code: factory.bts_branch_code,
         login: factory.login,
         payment_type: factory.payment_type,
+        commission_percent: factory.commission_percent ?? 5,
         password: '',
       });
       setRegion(factory.bts_region_code);
@@ -82,6 +84,7 @@ export default function AddFactoryModal({
         login: '',
         password: '',
         payment_type: PaymentDateForFactories.MONTH,
+        commission_percent: 5,
       });
       setRegion('');
       setDistrict('');
@@ -92,7 +95,10 @@ export default function AddFactoryModal({
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({
+      ...prev,
+      [name]: name === 'commission_percent' ? Number(value) : value,
+    }));
   };
 
   const handleSave = async () => {
@@ -340,6 +346,31 @@ export default function AddFactoryModal({
                     Yiliga bir
                   </option>
                 </Select>
+              </div>
+              <div className="space-y-2">
+                <label
+                  htmlFor="commission_percent"
+                  className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1"
+                >
+                  AKBW komissiyasi, %
+                </label>
+                <Input
+                  id="commission_percent"
+                  name="commission_percent"
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  max={50}
+                  step={0.5}
+                  value={formData.commission_percent}
+                  onChange={handleChange}
+                  className="h-12 border-gray-100 rounded-2xl font-bold"
+                />
+                <p className="text-[11px] text-gray-400 ml-1">
+                  Şartnoma 1-ilovasidagi stavka. Özgartirilsa, yangi stavka
+                  bundan keyin qöşilgan mahsulotlarga qöllanadi; eskilari eski
+                  stavkada qoladi.
+                </p>
               </div>
             </div>
           </div>

@@ -1,113 +1,72 @@
+import { syncCustomerByOrder, syncCustomerToSheet } from "../services/sheetsSync.service.js";
+import { stockRows } from "../services/stock.service.js";
+import { checkOrder } from "../utils/stock.util.js";
 import { escapeHtml } from "../utils/html.util.js";
 import { FulfillmentType, OrderState, ShipmentState } from "../generated/prisma/client/index.js";
 import { type Request, type Response, type NextFunction } from "express";
 import type { GroupedItems, IOrderItem } from "../types/order.types.js";
 import axios, { isAxiosError } from "axios";
+import { computeOrderTotal } from "../utils/orderTotal.util.js";
 import { prisma } from "../db/client.js";
+import { addFactoryNotification, sendToFactoryTelegram } from "../services/hstBot.service.js";
+import { stripSourcePrice, toPublicProduct } from "../utils/productText.util.js";
 
 async function notifyFactoryWorkers(shipmentId: number, factoryId: number | null) {
   if (!factoryId) return;
 
   try {
-    const workers = await prisma.workers.findMany({
-      where: { factory_id: factoryId },
-      select: { tg_id: true },
-    });
-
-    if (workers.length === 0) return;
-
-    console.log(`Found ${workers.length} workers to notify for shipment ${shipmentId}`);
-
+    // Telegram ulanmagan bo'lsa ham kabinetga xabar tushadi (pastda)
     const shipment = await prisma.shipment.findUnique({
-      where: {
-        id: Number(shipmentId),
-      },
-      include: {
-        order: {
-          include: {
-            user: true,
-          }
-        },
+      where: { id: Number(shipmentId) },
+      select: {
+        id: true,
+        order: { select: { id: true, user: { select: { name: true, lastName: true, phone: true } } } },
         orderItems: {
-          include: {
-            product: {
-              include: {
-                translations: true,
-              }
-            },
-          }
+          select: {
+            productId: true,
+            quantity: true,
+            product: { select: { price: true, translations: { select: { name: true }, take: 1 } } },
+          },
         },
-      }
-    })
-
-    console.log("shipment: ", shipment);
-
+      },
+    });
     if (!shipment) return;
 
     const user = shipment.order.user;
+    const total = shipment.orderItems.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
     let message = `🆕 Yangi buyurtma!\n\n`;
     message += `Buyurtma raqami: #${shipment.order.id}\n`;
     message += `Mijoz: ${escapeHtml(user.name)} ${escapeHtml(user.lastName)}\n`;
     message += `Telefon: ${user.phone}\n`;
-    message += `Umumiy summa: ${shipment.orderItems.reduce((acc, item) => acc + item.product.price * item.quantity, 0)} so'm\n\n`;
+    message += `Umumiy summa: ${total} so'm\n\n`;
     message += `Mahsulotlar:\n`;
-
     shipment.orderItems.forEach((item, idx) => {
-      console.log("item: ", item);
-      const productName =
-        item?.product?.translations?.[0]?.name || `Mahsulot ${item.productId}`;
+      const productName = item.product.translations[0]?.name || `Mahsulot ${item.productId}`;
       message += `${idx + 1}. ${escapeHtml(productName)} - ${item.quantity} ta\n`;
     });
 
-    const keyboard = {
-      inline_keyboard: [
-        [
-          {
-            text: "Yuborishga tayyor",
-            callback_data: `ready_to_bts_${shipment.id}`,
-          },
-          { text: "❌ Rad etildi", callback_data: `cancel_${shipment.id}` },
+    // HST kabinetidagi qo'ng'iroqcha
+    await addFactoryNotification(factoryId, {
+      type: "NEW_ORDER",
+      title: `Yangi buyurtma #${shipment.order.id}`,
+      body: `${shipment.orderItems.length} ta mahsulot · ${total.toLocaleString("ru-RU")} söm`,
+      link: "/orders",
+    });
+
+    // HST bot: barcha ulangan Telegram'larga parallel, 8 s timeout bilan
+    await sendToFactoryTelegram(
+      factoryId,
+      message,
+      {
+        inline_keyboard: [
+          [
+            { text: "Yuborishga tayyor", callback_data: `ready_to_bts_${shipment.id}` },
+            { text: "❌ Rad etildi", callback_data: `cancel_${shipment.id}` },
+          ],
         ],
-      ],
-    };
-
-    const botToken = process.env.TELEGRAM_BOT_TOKEN;
-    if (!botToken) {
-      console.error("TELEGRAM_BOT_TOKEN is not set");
-      return;
-    }
-
-    for (const worker of workers) {
-      if (!worker.tg_id) continue;
-
-      try {
-        const response = await axios.post(
-          `https://api.telegram.org/bot${botToken}/sendMessage`,
-          {
-            chat_id: worker.tg_id,
-            text: message,
-            reply_markup: keyboard,
-            parse_mode: "HTML",
-          },
-        );
-
-        if (response.data.ok) {
-          console.log(
-            `Notification sent to worker ${worker.tg_id} for shipment ${shipment.id}`,
-          );
-        } else {
-          console.error(
-            `Failed to send Telegram notification to worker ${worker.tg_id}:`,
-            response.data.description,
-          );
-        }
-      } catch (error: any) {
-        console.error(
-          `Failed to send Telegram notification to worker ${worker.tg_id}:`,
-          error?.response?.data?.description || error.message,
-        );
-      }
-    }
+      },
+      "HTML",
+    );
   } catch (error) {
     console.error("Error notifying factory workers:", error);
   }
@@ -154,6 +113,7 @@ async function notifyAdminSelf(shipmentId: number) {
 }
 
 async function createShipmentsAfterPayment(orderId: number) {
+  syncCustomerByOrder(orderId);
   try {
     const order = await prisma.orders.findUnique({
       where: { id: orderId },
@@ -272,14 +232,47 @@ async function createShipmentsAfterPayment(orderId: number) {
       }
     }
 
-    // Notify factory workers
-    for (const { shipmentId, factoryId } of factoryShipmentsToNotify) {
-      await notifyFactoryWorkers(shipmentId, factoryId);
-    }
+    // Brendlarga xabar — fonda: to'lov tizimi (Payme/Click/Paynet) javobi Telegram'ni kutmaydi
+    void Promise.allSettled(
+      factoryShipmentsToNotify.map(({ shipmentId, factoryId }) => notifyFactoryWorkers(shipmentId, factoryId)),
+    );
+    void notifySoldOut(order.orderItems.map((oi) => oi.productId));
 
     console.log(`Shipments created and notifications sent for order ${orderId}`);
   } catch (error) {
     console.error("Error creating shipments after payment:", error);
+  }
+}
+
+/** To'lovdan keyin: qaysidir variant tugagan bo'lsa — brendga kabinet + HST bot xabari */
+async function notifySoldOut(productIds: number[]) {
+  try {
+    const ids = [...new Set(productIds)];
+    const stock = await stockRows(ids);
+    const products = await prisma.products.findMany({
+      where: { id: { in: ids }, factory_id: { not: null } },
+      select: {
+        id: true,
+        factory_id: true,
+        translations: { where: { lang: "uz" }, select: { name: true } },
+        sizes: { select: { id: true, translations: { where: { lang: "uz" }, select: { name: true } } } },
+        colors: { select: { id: true, translations: { where: { lang: "uz" }, select: { name: true } } } },
+      },
+    });
+    for (const p of products) {
+      const empty = (stock.get(p.id) ?? []).filter((r) => r.quantity - r.sold <= 0);
+      if (!empty.length || !p.factory_id) continue;
+      const label = (r: { sizeId: number | null; colorId: number | null }) =>
+        [p.sizes.find((s) => s.id === r.sizeId)?.translations[0]?.name, p.colors.find((c) => c.id === r.colorId)?.translations[0]?.name]
+          .filter(Boolean)
+          .join(" / ") || "—";
+      const name = p.translations[0]?.name ?? `#${p.id}`;
+      const body = `«${name}»: ${empty.map(label).join(", ")} — qoldiq 0. Yangi tovar bölsa, kabinetda qoldiqni yangilang.`;
+      await addFactoryNotification(p.factory_id, { type: "STOCK", title: "Mahsulot tugadi", body, link: `/products/${p.id}` });
+      await sendToFactoryTelegram(p.factory_id, `📦 Mahsulot tugadi\n${body}`);
+    }
+  } catch (e: any) {
+    console.error("Qoldiq xabari:", e?.message);
   }
 }
 
@@ -311,19 +304,43 @@ export const reviewOrder = async (
       });
     }
 
-    const couponId = coupon_id || null;
-    let finalCouponId = couponId;
-    if (!finalCouponId && coupon_code) {
-      const coupon = await prisma.coupons.findUnique({
-        where: { code: coupon_code },
-      });
-      if (coupon) finalCouponId = coupon.id;
-    };
+    // Promokod: id yoki kod bo'yicha topiladi; muddati o'tgan/yo'q bo'lsa — buyurtma rad etiladi
+    let coupon: { id: number; discount: number } | null = null;
+    if (coupon_id || coupon_code) {
+      const found = coupon_id
+        ? await prisma.coupons.findUnique({ where: { id: Number(coupon_id) } })
+        : await prisma.coupons.findUnique({ where: { code: String(coupon_code) } });
+      if (!found || found.expiry.getTime() < Date.now()) {
+        return res.status(400).json({ ok: false, message: "Promokod topilmadi yoki muddati tugagan" });
+      }
+      coupon = { id: found.id, discount: found.discount };
+    }
 
     const productIds = items.map((i: IOrderItem) => i.productId);
+    // qoralama (tekshirilmagan) mahsulotga buyurtma berilmaydi
     const products = await prisma.products.findMany({
-      where: { id: { in: productIds } },
+      where: { id: { in: productIds }, status: "PUBLISHED" },
     });
+
+    // Qoldiq: sotuvchi kiritgan son − sotilgani; yetmasa buyurtma rad etiladi
+    const stock = await stockRows(products.map((p) => p.id));
+    const stockErrors = checkOrder(
+      items.map((i: IOrderItem) => ({ productId: i.productId, sizeId: i.sizeId ?? null, colorId: i.colorId ?? null, quantity: Number(i.quantity) || 1 })),
+      stock,
+      (pid) => `#${pid}`,
+    );
+    if (stockErrors.length) {
+      const names = await prisma.productTranslations.findMany({
+        where: { productId: { in: products.map((p) => p.id) }, lang: "uz" },
+        select: { productId: true, name: true },
+      });
+      const nameMap = new Map(names.map((n) => [`#${n.productId}`, n.name]));
+      return res.status(409).json({
+        ok: false,
+        code: "OUT_OF_STOCK",
+        message: stockErrors.map((e) => e.replace(/#\d+/, (m) => nameMap.get(m) ?? m)).join("; "),
+      });
+    }
 
     let grouped = new Map<string, GroupedItems>();
 
@@ -360,13 +377,8 @@ export const reviewOrder = async (
       });
     };
 
-    const total_price = items.reduce((acc: number, item: IOrderItem) => {
-      const product = products.find(p => p.id === item.productId);
-
-      if (!product) return acc;
-
-      return acc + product.price * item.quantity;
-    }, 0);
+    // Summa: mahsulot chegirmasi (discount %) va promokod hisobga olinadi — mijoz saytda/ilovada ko'rgan narx
+    const total_price = computeOrderTotal(items, products, coupon?.discount ?? 0);
 
     const address = await prisma.adresses.create({
       data: {
@@ -382,8 +394,10 @@ export const reviewOrder = async (
         user_id: user_id,
         total_price: total_price,
         addressId: address.id,
+        coupon_id: coupon?.id ?? null,
       },
     });
+    syncCustomerToSheet(user_id);
 
     // Create order items without shipments (shipments will be created after payment)
     for (const [, group] of grouped) {
@@ -524,8 +538,25 @@ export const getOrders = async (
       },
     });
 
+    // mijozga yetkazib beruvchi havolasi, manba narxi (¥) ko'rsatilmaydi
+    const data = updatedOrders.map((order) => ({
+      ...order,
+      orderItems: order.orderItems.map(({ actual_product_link: _link, ...item }) => ({
+        ...item,
+        product: item.product
+          ? {
+              ...toPublicProduct(item.product),
+              translations: item.product.translations.map((t) => ({
+                ...t,
+                description: stripSourcePrice(t.description),
+              })),
+            }
+          : item.product,
+      })),
+    }));
+
     res.status(200).json({
-      data: updatedOrders,
+      data,
       ok: true,
     });
   } catch (error) {
@@ -546,6 +577,7 @@ export const updateOrderStatus = async (
       where: { id: Number(id) },
       data: { state },
     });
+    syncCustomerToSheet(order.user_id);
 
     if (state === OrderState.PAID) {
       await createShipmentsAfterPayment(order.id);

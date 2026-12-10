@@ -1,9 +1,8 @@
 import type { Catalog, CategoryNode, CatalogItem, ImportPayload } from "@/types/product";
 import type { AppSettings } from "@/types/settings";
 import { ApiError } from "@/utils/errors";
-import { ADMIN_CREDENTIALS } from "@/env";
 import { storage } from "@/storage";
-import { ADMIN_LOGIN_ENDPOINT, CATALOG_ENDPOINTS, IMPORT_TIMEOUT_MS, PRODUCT_ENDPOINT } from "@/constants";
+import { ADMIN_LOGIN_ENDPOINT, CATALOG_ENDPOINTS, IMPORT_ENDPOINT, IMPORT_TIMEOUT_MS, PRICE_PREVIEW_ENDPOINT, PRODUCT_ENDPOINT } from "@/constants";
 
 export interface ImportResult {
   ok: boolean;
@@ -27,9 +26,10 @@ async function request(
   baseUrl: string,
   path: string,
   init: RequestInit = {},
+  timeoutMs: number = IMPORT_TIMEOUT_MS,
 ): Promise<unknown> {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), IMPORT_TIMEOUT_MS);
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
   let response: Response;
   try {
@@ -182,38 +182,106 @@ export async function adminLogin(
 }
 
 /**
- * Resolve an authorization token for import requests:
- * 1. manually entered JWT in Settings wins;
- * 2. otherwise the last auto-login token is reused;
- * 3. otherwise the extension logs in with ADMIN_LOGIN/ADMIN_PASSWORD (.env).
+ * Import so'rovlari uchun token:
+ * 1) Sozlamalarda qo'lda kiritilgan JWT;
+ * 2) Sozlamalar → "Admin hisobi" orqali kirilganda saqlangan token.
+ * Parol hech qayerda saqlanmaydi. Token muddati tugasa — qayta kirish so'raladi.
  */
-export async function ensureAuthToken(
-  settings: AppSettings,
-  force = false,
-): Promise<string> {
+export async function ensureAuthToken(settings: AppSettings): Promise<string> {
   const manual = settings.token.trim();
   if (manual) return manual;
+  const cached = (await storage.getAuthToken()).trim();
+  if (cached) return cached;
+  throw new ApiError(
+    "NOT_CONFIGURED",
+    "Avval kiring: Sozlamalar → «Admin hisobi» (telefon va parol).",
+    undefined,
+  );
+}
 
-  if (!force) {
-    const cached = await storage.getAuthToken();
-    if (cached.trim()) return cached.trim();
-  }
+export interface RawImport {
+  url: string;
+  title: string;
+  description: string;
+  price: string;
+  images: string[];
+  sku_text?: string;
+  weight_kg?: number;
+  categories?: number[];
+  sizes?: number[];
+  colors?: number[];
+}
 
+export interface ServerImportResult {
+  ok: boolean;
+  id: number;
+  price: number;
+  name: string;
+  images: number;
+  warnings: string[];
+  message: string;
+  breakdown?: Record<string, unknown>;
+}
+
+function baseOf(settings: AppSettings): string {
   const baseUrl = settings.backendUrl.trim().replace(/\/+$/, "");
-  if (!baseUrl) {
-    throw new ApiError("NOT_CONFIGURED", "", undefined);
-  }
+  if (!baseUrl) throw new ApiError("NOT_CONFIGURED", "", undefined);
+  return baseUrl;
+}
 
-  const { login, password } = ADMIN_CREDENTIALS;
-  if (!login.trim() || !password.trim()) {
-    throw new ApiError(
-      "NOT_CONFIGURED",
-      "JWT token kiritilmagan va ADMIN_LOGIN/ADMIN_PASSWORD (.env) to'ldirilmagan. Sozlamalarda tokenni kiriting yoki .env faylini to'ldiring.",
-      undefined,
+/**
+ * Xom ma'lumotni serverga yuboradi. Narx (kurs + kargo + ustama), tarjima (AI) va rasmlarni
+ * ko'chirish serverda bajariladi; mahsulot QORALAMA bo'lib saqlanadi.
+ */
+export async function importRaw(
+  raw: RawImport,
+  settings: AppSettings,
+): Promise<ServerImportResult> {
+  const token = await ensureAuthToken(settings);
+  try {
+    return (await request(
+      baseOf(settings),
+      IMPORT_ENDPOINT,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(raw),
+      },
+      180_000,
+    )) as ServerImportResult;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) {
+      await storage.clearAuthToken();
+      throw new ApiError(
+        "HTTP",
+        "Kirish muddati tugadi. Sozlamalar → «Admin hisobi» orqali qayta kiring.",
+        401,
+      );
+    }
+    throw error;
+  }
+}
+
+/** Server formulasi bo'yicha yakuniy narxni oldindan ko'rsatish */
+export async function previewPrice(
+  price: string,
+  settings: AppSettings,
+  weightKg: number | null = null,
+): Promise<number | null> {
+  try {
+    const token = await ensureAuthToken(settings);
+    const body = asRecord(
+      await request(baseOf(settings), PRICE_PREVIEW_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ price, ...(weightKg ? { weight_kg: weightKg } : {}) }),
+      }, 15_000),
     );
+    return typeof body?.price === "number" ? body.price : null;
+  } catch {
+    return null;
   }
-
-  const token = await adminLogin(baseUrl, login.trim(), password);
-  await storage.setAuthToken(token);
-  return token;
 }

@@ -4,7 +4,8 @@ import { ThemeProvider } from '@/shared/config/theme-provider';
 import { PRODUCT_INFO } from '@/shared/constants/data';
 import { routing } from '@/shared/config/i18n/routing';
 import { setRequestLocale } from 'next-intl/server';
-import { golosText } from '@/shared/config/fonts';
+import { golosText, kenao, didot, futura } from '@/shared/config/fonts';
+import TelegramProvider from '@/shared/config/telegram-provider';
 import { notFound } from 'next/navigation';
 import Footer from '@/widgets/footer/ui';
 import Navbar from '@/widgets/navbar/ui';
@@ -42,43 +43,24 @@ export default async function RootLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={`${golosText.variable} antialiased`}>
+      <body className={`${golosText.variable} ${kenao.variable} ${didot.variable} ${futura.variable} font-sans antialiased`}>
+        {/* Telegram Mini App: HST bot ichida ochilganda ishlaydi, oddiy brauzerda jim turadi */}
+        <Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />
         <NextIntlClientProvider locale={locale}>
           <ThemeProvider
             attribute={'class'}
-            defaultTheme="light"
-            enableSystem
+            defaultTheme="dark"
+            enableSystem={false}
             disableTransitionOnChange
           >
             <QueryProvider>
               <FactoryAuthGuard>{children}</FactoryAuthGuard>
-              <Toaster toastOptions={{
-                style: {
-                  background: '#ffffff',
-                  color: '#000000',
-                  border: '1px solid #E5E7EB',
-                  borderRadius: '16px',
-                  padding: '16px',
-                  fontSize: '14px',
-                  fontWeight: '600',
-                  boxShadow:
-                    '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
-                },
-              }}
-                position="bottom-right"
-                richColors
-                closeButton
-              />
+              <TelegramProvider />
+              <Toaster position="top-right" richColors closeButton duration={4000} />
             </QueryProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
-      <Script
-        src="https://buttons.github.io/buttons.js"
-        strategy="lazyOnload"
-        async
-        defer
-      />
     </html>
   );
 }

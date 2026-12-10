@@ -98,7 +98,7 @@ export const chat = async (req: Request, res: Response) => {
   const content: Anthropic.Beta.BetaContentBlockParam[] = [...pending];
   const productId = Number(req.body?.productId);
   if (Number.isInteger(productId) && productId > 0) {
-    const p = await prisma.products.findUnique({ where: { id: productId }, include: { translations: true } });
+    const p = await prisma.products.findFirst({ where: { id: productId, status: "PUBLISHED" }, include: { translations: true } });
     const name = p?.translations.find((t) => t.lang === lang)?.name ?? p?.translations[0]?.name;
     if (p && name) content.push({ type: "text", text: `[Kontekst: mijoz hozir #${p.id} «${name}» (${p.price} so'm) mahsulot sahifasini ko'ryapti]` });
   }

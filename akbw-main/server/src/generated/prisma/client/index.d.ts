@@ -39,6 +39,13 @@ export type Access = $Result.DefaultSelection<Prisma.$AccessPayload>
  */
 export type Products = $Result.DefaultSelection<Prisma.$ProductsPayload>
 /**
+ * Model ProductStock
+ * Mahsulot qoldig'i: sotuvchi set_at paytida `quantity` dona borligini kiritgan.
+ * Mavjud = quantity − set_at dan keyingi sotuvlar (to'langan buyurtma, jo'natmasi bekor qilinmagan).
+ * Sotilgani hisoblab chiqariladi (saqlanmaydi) — bekor qilinsa avtomatik qaytadi.
+ */
+export type ProductStock = $Result.DefaultSelection<Prisma.$ProductStockPayload>
+/**
  * Model ProductTranslations
  * 
  */
@@ -139,6 +146,11 @@ export type Factories = $Result.DefaultSelection<Prisma.$FactoriesPayload>
  */
 export type Workers = $Result.DefaultSelection<Prisma.$WorkersPayload>
 /**
+ * Model FactoryNotifications
+ * HST kabinetidagi xabarlar (yangi buyurtma, Telegram ulandi va h.k.)
+ */
+export type FactoryNotifications = $Result.DefaultSelection<Prisma.$FactoryNotificationsPayload>
+/**
  * Model Adresses
  * 
  */
@@ -153,6 +165,11 @@ export type SenderConfig = $Result.DefaultSelection<Prisma.$SenderConfigPayload>
  * 
  */
 export type Shipment = $Result.DefaultSelection<Prisma.$ShipmentPayload>
+/**
+ * Model ImportSettings
+ * Import sozlamalari (bitta qator, id = 1): narx formulasi va AI uslubi
+ */
+export type ImportSettings = $Result.DefaultSelection<Prisma.$ImportSettingsPayload>
 /**
  * Model TryOn
  * 
@@ -173,6 +190,32 @@ export type AssistantMessage = $Result.DefaultSelection<Prisma.$AssistantMessage
  * 
  */
 export type AssistantMemory = $Result.DefaultSelection<Prisma.$AssistantMemoryPayload>
+/**
+ * Model FactoryPayouts
+ * AKBW → brend to'lovi. Balans (AKBW qarzi) = yetkazilgan sotuv (narx × soni) − shu to'lovlar yig'indisi
+ */
+export type FactoryPayouts = $Result.DefaultSelection<Prisma.$FactoryPayoutsPayload>
+/**
+ * Model FactoryCommissionRates
+ * Brend komissiya stavkasi tarixi (shartnoma 5.8–5.9): yangi stavka effective_from dan keyin
+ * qo'shilgan mahsulotlarga, eskilariga — ular qo'shilgan kundagi stavka
+ */
+export type FactoryCommissionRates = $Result.DefaultSelection<Prisma.$FactoryCommissionRatesPayload>
+/**
+ * Model OwnerPasskey
+ * Loyiha egasining passkey'lari (Touch ID / Face ID). Serverda faqat ochiq kalit; barmoq izi qurilmadan chiqmaydi
+ */
+export type OwnerPasskey = $Result.DefaultSelection<Prisma.$OwnerPasskeyPayload>
+/**
+ * Model OwnerAudit
+ * Ega harakatlari jurnali: qachon, qayerga (admin / HST qaysi brend / sayt) kirdi
+ */
+export type OwnerAudit = $Result.DefaultSelection<Prisma.$OwnerAuditPayload>
+/**
+ * Model AppSetting
+ * Oddiy kalit-qiymat sozlamalar (masalan, Google Sheets web app havolasi)
+ */
+export type AppSetting = $Result.DefaultSelection<Prisma.$AppSettingPayload>
 
 /**
  * Enums
@@ -186,6 +229,25 @@ export namespace $Enums {
 };
 
 export type BonusType = (typeof BonusType)[keyof typeof BonusType]
+
+
+export const LegalType: {
+  MCHJ: 'MCHJ',
+  YATT: 'YATT',
+  JISMONIY: 'JISMONIY'
+};
+
+export type LegalType = (typeof LegalType)[keyof typeof LegalType]
+
+
+export const FactoryStatus: {
+  PENDING: 'PENDING',
+  ACTIVE: 'ACTIVE',
+  REJECTED: 'REJECTED',
+  BLOCKED: 'BLOCKED'
+};
+
+export type FactoryStatus = (typeof FactoryStatus)[keyof typeof FactoryStatus]
 
 
 export const PaymentDateForFactories: {
@@ -226,6 +288,14 @@ export const OrderItemState: {
 export type OrderItemState = (typeof OrderItemState)[keyof typeof OrderItemState]
 
 
+export const ProductStatus: {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED'
+};
+
+export type ProductStatus = (typeof ProductStatus)[keyof typeof ProductStatus]
+
+
 export const OrderState: {
   PENDING: 'PENDING',
   PAID: 'PAID',
@@ -256,6 +326,14 @@ export type BonusType = $Enums.BonusType
 
 export const BonusType: typeof $Enums.BonusType
 
+export type LegalType = $Enums.LegalType
+
+export const LegalType: typeof $Enums.LegalType
+
+export type FactoryStatus = $Enums.FactoryStatus
+
+export const FactoryStatus: typeof $Enums.FactoryStatus
+
 export type PaymentDateForFactories = $Enums.PaymentDateForFactories
 
 export const PaymentDateForFactories: typeof $Enums.PaymentDateForFactories
@@ -271,6 +349,10 @@ export const TransactionState: typeof $Enums.TransactionState
 export type OrderItemState = $Enums.OrderItemState
 
 export const OrderItemState: typeof $Enums.OrderItemState
+
+export type ProductStatus = $Enums.ProductStatus
+
+export const ProductStatus: typeof $Enums.ProductStatus
 
 export type OrderState = $Enums.OrderState
 
@@ -320,7 +402,7 @@ export class PrismaClient<
    * Read more in our [docs](https://pris.ly/d/client).
    */
 
-  constructor(optionsArg ?: Prisma.Subset<ClientOptions, Prisma.PrismaClientOptions>);
+  constructor(optionsArg ?: Prisma.PrismaClientConstructorArgs<ClientOptions>);
   $on<V extends U>(eventType: V, callback: (event: V extends 'query' ? Prisma.QueryEvent : Prisma.LogEvent) => void): PrismaClient;
 
   /**
@@ -450,6 +532,16 @@ export class PrismaClient<
     * ```
     */
   get products(): Prisma.ProductsDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.productStock`: Exposes CRUD operations for the **ProductStock** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProductStocks
+    * const productStocks = await prisma.productStock.findMany()
+    * ```
+    */
+  get productStock(): Prisma.ProductStockDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.productTranslations`: Exposes CRUD operations for the **ProductTranslations** model.
@@ -652,6 +744,16 @@ export class PrismaClient<
   get workers(): Prisma.WorkersDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.factoryNotifications`: Exposes CRUD operations for the **FactoryNotifications** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FactoryNotifications
+    * const factoryNotifications = await prisma.factoryNotifications.findMany()
+    * ```
+    */
+  get factoryNotifications(): Prisma.FactoryNotificationsDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.adresses`: Exposes CRUD operations for the **Adresses** model.
     * Example usage:
     * ```ts
@@ -680,6 +782,16 @@ export class PrismaClient<
     * ```
     */
   get shipment(): Prisma.ShipmentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.importSettings`: Exposes CRUD operations for the **ImportSettings** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ImportSettings
+    * const importSettings = await prisma.importSettings.findMany()
+    * ```
+    */
+  get importSettings(): Prisma.ImportSettingsDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.tryOn`: Exposes CRUD operations for the **TryOn** model.
@@ -720,6 +832,56 @@ export class PrismaClient<
     * ```
     */
   get assistantMemory(): Prisma.AssistantMemoryDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.factoryPayouts`: Exposes CRUD operations for the **FactoryPayouts** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FactoryPayouts
+    * const factoryPayouts = await prisma.factoryPayouts.findMany()
+    * ```
+    */
+  get factoryPayouts(): Prisma.FactoryPayoutsDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.factoryCommissionRates`: Exposes CRUD operations for the **FactoryCommissionRates** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FactoryCommissionRates
+    * const factoryCommissionRates = await prisma.factoryCommissionRates.findMany()
+    * ```
+    */
+  get factoryCommissionRates(): Prisma.FactoryCommissionRatesDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.ownerPasskey`: Exposes CRUD operations for the **OwnerPasskey** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OwnerPasskeys
+    * const ownerPasskeys = await prisma.ownerPasskey.findMany()
+    * ```
+    */
+  get ownerPasskey(): Prisma.OwnerPasskeyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.ownerAudit`: Exposes CRUD operations for the **OwnerAudit** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OwnerAudits
+    * const ownerAudits = await prisma.ownerAudit.findMany()
+    * ```
+    */
+  get ownerAudit(): Prisma.OwnerAuditDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.appSetting`: Exposes CRUD operations for the **AppSetting** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AppSettings
+    * const appSettings = await prisma.appSetting.findMany()
+    * ```
+    */
+  get appSetting(): Prisma.AppSettingDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -770,8 +932,8 @@ export namespace Prisma {
   export import Exact = $Public.Exact
 
   /**
-   * Prisma Client JS version: 7.8.0
-   * Query Engine version: 3c6e192761c0362d496ed980de936e2f3cebcd3a
+   * Prisma Client JS version: 7.10.1
+   * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
    */
   export type PrismaVersion = {
     client: string
@@ -906,6 +1068,19 @@ export namespace Prisma {
   };
 
   /**
+   * Resolved type of the argument passed to the `PrismaClient` constructor.
+   *
+   * When called without a narrower options type (the common case), this resolves
+   * to `PrismaClientOptions` directly, which produces a clear TypeScript error
+   * message (`not assignable to parameter of type 'PrismaClientOptions'`) when
+   * the argument is missing or incomplete. When the user supplies a narrower
+   * options type (e.g. via a literal), it falls back to `Subset` to keep
+   * filtering out unknown properties.
+   */
+  export type PrismaClientConstructorArgs<Options extends PrismaClientOptions> =
+    [PrismaClientOptions] extends [Options] ? PrismaClientOptions : Subset<Options, PrismaClientOptions>;
+
+  /**
    * SelectSubset
    * @desc From `T` pick properties that exist in `U`. Simple version of Intersection.
    * Additionally, it validates, if both select and include are present. If the case, it errors.
@@ -937,7 +1112,7 @@ export namespace Prisma {
   type XOR<T, U> =
     T extends object ?
     U extends object ?
-      (Without<T, U> & U) | (Without<U, T> & T)
+      ((Without<T, U> & U) | (Without<U, T> & T)) & object
     : U : T
 
 
@@ -1159,6 +1334,7 @@ export namespace Prisma {
     Admins: 'Admins',
     Access: 'Access',
     Products: 'Products',
+    ProductStock: 'ProductStock',
     ProductTranslations: 'ProductTranslations',
     Categories: 'Categories',
     Styles: 'Styles',
@@ -1179,13 +1355,20 @@ export namespace Prisma {
     Transactions: 'Transactions',
     Factories: 'Factories',
     Workers: 'Workers',
+    FactoryNotifications: 'FactoryNotifications',
     Adresses: 'Adresses',
     SenderConfig: 'SenderConfig',
     Shipment: 'Shipment',
+    ImportSettings: 'ImportSettings',
     TryOn: 'TryOn',
     AssistantThread: 'AssistantThread',
     AssistantMessage: 'AssistantMessage',
-    AssistantMemory: 'AssistantMemory'
+    AssistantMemory: 'AssistantMemory',
+    FactoryPayouts: 'FactoryPayouts',
+    FactoryCommissionRates: 'FactoryCommissionRates',
+    OwnerPasskey: 'OwnerPasskey',
+    OwnerAudit: 'OwnerAudit',
+    AppSetting: 'AppSetting'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1201,7 +1384,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "verify" | "admins" | "access" | "products" | "productTranslations" | "categories" | "styles" | "categoryTranslations" | "sizes" | "sizeTranslations" | "colors" | "colorTranslations" | "reviews" | "coupons" | "orders" | "orderItem" | "notifications" | "helpChat" | "helpChatMessages" | "askForChat" | "askForChatMessages" | "transactions" | "factories" | "workers" | "adresses" | "senderConfig" | "shipment" | "tryOn" | "assistantThread" | "assistantMessage" | "assistantMemory"
+      modelProps: "user" | "verify" | "admins" | "access" | "products" | "productStock" | "productTranslations" | "categories" | "styles" | "categoryTranslations" | "sizes" | "sizeTranslations" | "colors" | "colorTranslations" | "reviews" | "coupons" | "orders" | "orderItem" | "notifications" | "helpChat" | "helpChatMessages" | "askForChat" | "askForChatMessages" | "transactions" | "factories" | "workers" | "factoryNotifications" | "adresses" | "senderConfig" | "shipment" | "importSettings" | "tryOn" | "assistantThread" | "assistantMessage" | "assistantMemory" | "factoryPayouts" | "factoryCommissionRates" | "ownerPasskey" | "ownerAudit" | "appSetting"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1572,6 +1755,80 @@ export namespace Prisma {
           count: {
             args: Prisma.ProductsCountArgs<ExtArgs>
             result: $Utils.Optional<ProductsCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProductStock: {
+        payload: Prisma.$ProductStockPayload<ExtArgs>
+        fields: Prisma.ProductStockFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProductStockFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProductStockFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>
+          }
+          findFirst: {
+            args: Prisma.ProductStockFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProductStockFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>
+          }
+          findMany: {
+            args: Prisma.ProductStockFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>[]
+          }
+          create: {
+            args: Prisma.ProductStockCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>
+          }
+          createMany: {
+            args: Prisma.ProductStockCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProductStockCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>[]
+          }
+          delete: {
+            args: Prisma.ProductStockDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>
+          }
+          update: {
+            args: Prisma.ProductStockUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProductStockDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProductStockUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProductStockUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProductStockUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProductStockPayload>
+          }
+          aggregate: {
+            args: Prisma.ProductStockAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProductStock>
+          }
+          groupBy: {
+            args: Prisma.ProductStockGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProductStockGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProductStockCountArgs<ExtArgs>
+            result: $Utils.Optional<ProductStockCountAggregateOutputType> | number
           }
         }
       }
@@ -3055,6 +3312,80 @@ export namespace Prisma {
           }
         }
       }
+      FactoryNotifications: {
+        payload: Prisma.$FactoryNotificationsPayload<ExtArgs>
+        fields: Prisma.FactoryNotificationsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FactoryNotificationsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryNotificationsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FactoryNotificationsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryNotificationsPayload>
+          }
+          findFirst: {
+            args: Prisma.FactoryNotificationsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryNotificationsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FactoryNotificationsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryNotificationsPayload>
+          }
+          findMany: {
+            args: Prisma.FactoryNotificationsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryNotificationsPayload>[]
+          }
+          create: {
+            args: Prisma.FactoryNotificationsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryNotificationsPayload>
+          }
+          createMany: {
+            args: Prisma.FactoryNotificationsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FactoryNotificationsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryNotificationsPayload>[]
+          }
+          delete: {
+            args: Prisma.FactoryNotificationsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryNotificationsPayload>
+          }
+          update: {
+            args: Prisma.FactoryNotificationsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryNotificationsPayload>
+          }
+          deleteMany: {
+            args: Prisma.FactoryNotificationsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FactoryNotificationsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FactoryNotificationsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryNotificationsPayload>[]
+          }
+          upsert: {
+            args: Prisma.FactoryNotificationsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryNotificationsPayload>
+          }
+          aggregate: {
+            args: Prisma.FactoryNotificationsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFactoryNotifications>
+          }
+          groupBy: {
+            args: Prisma.FactoryNotificationsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FactoryNotificationsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FactoryNotificationsCountArgs<ExtArgs>
+            result: $Utils.Optional<FactoryNotificationsCountAggregateOutputType> | number
+          }
+        }
+      }
       Adresses: {
         payload: Prisma.$AdressesPayload<ExtArgs>
         fields: Prisma.AdressesFieldRefs
@@ -3274,6 +3605,80 @@ export namespace Prisma {
           count: {
             args: Prisma.ShipmentCountArgs<ExtArgs>
             result: $Utils.Optional<ShipmentCountAggregateOutputType> | number
+          }
+        }
+      }
+      ImportSettings: {
+        payload: Prisma.$ImportSettingsPayload<ExtArgs>
+        fields: Prisma.ImportSettingsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ImportSettingsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImportSettingsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ImportSettingsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImportSettingsPayload>
+          }
+          findFirst: {
+            args: Prisma.ImportSettingsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImportSettingsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ImportSettingsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImportSettingsPayload>
+          }
+          findMany: {
+            args: Prisma.ImportSettingsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImportSettingsPayload>[]
+          }
+          create: {
+            args: Prisma.ImportSettingsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImportSettingsPayload>
+          }
+          createMany: {
+            args: Prisma.ImportSettingsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ImportSettingsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImportSettingsPayload>[]
+          }
+          delete: {
+            args: Prisma.ImportSettingsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImportSettingsPayload>
+          }
+          update: {
+            args: Prisma.ImportSettingsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImportSettingsPayload>
+          }
+          deleteMany: {
+            args: Prisma.ImportSettingsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ImportSettingsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ImportSettingsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImportSettingsPayload>[]
+          }
+          upsert: {
+            args: Prisma.ImportSettingsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImportSettingsPayload>
+          }
+          aggregate: {
+            args: Prisma.ImportSettingsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateImportSettings>
+          }
+          groupBy: {
+            args: Prisma.ImportSettingsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ImportSettingsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ImportSettingsCountArgs<ExtArgs>
+            result: $Utils.Optional<ImportSettingsCountAggregateOutputType> | number
           }
         }
       }
@@ -3573,6 +3978,376 @@ export namespace Prisma {
           }
         }
       }
+      FactoryPayouts: {
+        payload: Prisma.$FactoryPayoutsPayload<ExtArgs>
+        fields: Prisma.FactoryPayoutsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FactoryPayoutsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryPayoutsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FactoryPayoutsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryPayoutsPayload>
+          }
+          findFirst: {
+            args: Prisma.FactoryPayoutsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryPayoutsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FactoryPayoutsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryPayoutsPayload>
+          }
+          findMany: {
+            args: Prisma.FactoryPayoutsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryPayoutsPayload>[]
+          }
+          create: {
+            args: Prisma.FactoryPayoutsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryPayoutsPayload>
+          }
+          createMany: {
+            args: Prisma.FactoryPayoutsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FactoryPayoutsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryPayoutsPayload>[]
+          }
+          delete: {
+            args: Prisma.FactoryPayoutsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryPayoutsPayload>
+          }
+          update: {
+            args: Prisma.FactoryPayoutsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryPayoutsPayload>
+          }
+          deleteMany: {
+            args: Prisma.FactoryPayoutsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FactoryPayoutsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FactoryPayoutsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryPayoutsPayload>[]
+          }
+          upsert: {
+            args: Prisma.FactoryPayoutsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryPayoutsPayload>
+          }
+          aggregate: {
+            args: Prisma.FactoryPayoutsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFactoryPayouts>
+          }
+          groupBy: {
+            args: Prisma.FactoryPayoutsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FactoryPayoutsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FactoryPayoutsCountArgs<ExtArgs>
+            result: $Utils.Optional<FactoryPayoutsCountAggregateOutputType> | number
+          }
+        }
+      }
+      FactoryCommissionRates: {
+        payload: Prisma.$FactoryCommissionRatesPayload<ExtArgs>
+        fields: Prisma.FactoryCommissionRatesFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FactoryCommissionRatesFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FactoryCommissionRatesFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>
+          }
+          findFirst: {
+            args: Prisma.FactoryCommissionRatesFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FactoryCommissionRatesFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>
+          }
+          findMany: {
+            args: Prisma.FactoryCommissionRatesFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>[]
+          }
+          create: {
+            args: Prisma.FactoryCommissionRatesCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>
+          }
+          createMany: {
+            args: Prisma.FactoryCommissionRatesCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FactoryCommissionRatesCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>[]
+          }
+          delete: {
+            args: Prisma.FactoryCommissionRatesDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>
+          }
+          update: {
+            args: Prisma.FactoryCommissionRatesUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>
+          }
+          deleteMany: {
+            args: Prisma.FactoryCommissionRatesDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FactoryCommissionRatesUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FactoryCommissionRatesUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>[]
+          }
+          upsert: {
+            args: Prisma.FactoryCommissionRatesUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FactoryCommissionRatesPayload>
+          }
+          aggregate: {
+            args: Prisma.FactoryCommissionRatesAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFactoryCommissionRates>
+          }
+          groupBy: {
+            args: Prisma.FactoryCommissionRatesGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FactoryCommissionRatesGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FactoryCommissionRatesCountArgs<ExtArgs>
+            result: $Utils.Optional<FactoryCommissionRatesCountAggregateOutputType> | number
+          }
+        }
+      }
+      OwnerPasskey: {
+        payload: Prisma.$OwnerPasskeyPayload<ExtArgs>
+        fields: Prisma.OwnerPasskeyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OwnerPasskeyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OwnerPasskeyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>
+          }
+          findFirst: {
+            args: Prisma.OwnerPasskeyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OwnerPasskeyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>
+          }
+          findMany: {
+            args: Prisma.OwnerPasskeyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>[]
+          }
+          create: {
+            args: Prisma.OwnerPasskeyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>
+          }
+          createMany: {
+            args: Prisma.OwnerPasskeyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OwnerPasskeyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>[]
+          }
+          delete: {
+            args: Prisma.OwnerPasskeyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>
+          }
+          update: {
+            args: Prisma.OwnerPasskeyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>
+          }
+          deleteMany: {
+            args: Prisma.OwnerPasskeyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OwnerPasskeyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OwnerPasskeyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>[]
+          }
+          upsert: {
+            args: Prisma.OwnerPasskeyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerPasskeyPayload>
+          }
+          aggregate: {
+            args: Prisma.OwnerPasskeyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOwnerPasskey>
+          }
+          groupBy: {
+            args: Prisma.OwnerPasskeyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OwnerPasskeyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OwnerPasskeyCountArgs<ExtArgs>
+            result: $Utils.Optional<OwnerPasskeyCountAggregateOutputType> | number
+          }
+        }
+      }
+      OwnerAudit: {
+        payload: Prisma.$OwnerAuditPayload<ExtArgs>
+        fields: Prisma.OwnerAuditFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OwnerAuditFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OwnerAuditFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>
+          }
+          findFirst: {
+            args: Prisma.OwnerAuditFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OwnerAuditFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>
+          }
+          findMany: {
+            args: Prisma.OwnerAuditFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>[]
+          }
+          create: {
+            args: Prisma.OwnerAuditCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>
+          }
+          createMany: {
+            args: Prisma.OwnerAuditCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OwnerAuditCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>[]
+          }
+          delete: {
+            args: Prisma.OwnerAuditDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>
+          }
+          update: {
+            args: Prisma.OwnerAuditUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>
+          }
+          deleteMany: {
+            args: Prisma.OwnerAuditDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OwnerAuditUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OwnerAuditUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>[]
+          }
+          upsert: {
+            args: Prisma.OwnerAuditUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OwnerAuditPayload>
+          }
+          aggregate: {
+            args: Prisma.OwnerAuditAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOwnerAudit>
+          }
+          groupBy: {
+            args: Prisma.OwnerAuditGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OwnerAuditGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OwnerAuditCountArgs<ExtArgs>
+            result: $Utils.Optional<OwnerAuditCountAggregateOutputType> | number
+          }
+        }
+      }
+      AppSetting: {
+        payload: Prisma.$AppSettingPayload<ExtArgs>
+        fields: Prisma.AppSettingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AppSettingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AppSettingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          findFirst: {
+            args: Prisma.AppSettingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AppSettingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          findMany: {
+            args: Prisma.AppSettingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>[]
+          }
+          create: {
+            args: Prisma.AppSettingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          createMany: {
+            args: Prisma.AppSettingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AppSettingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>[]
+          }
+          delete: {
+            args: Prisma.AppSettingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          update: {
+            args: Prisma.AppSettingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          deleteMany: {
+            args: Prisma.AppSettingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AppSettingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AppSettingUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>[]
+          }
+          upsert: {
+            args: Prisma.AppSettingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          aggregate: {
+            args: Prisma.AppSettingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAppSetting>
+          }
+          groupBy: {
+            args: Prisma.AppSettingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AppSettingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AppSettingCountArgs<ExtArgs>
+            result: $Utils.Optional<AppSettingCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3641,11 +4416,26 @@ export namespace Prisma {
       isolationLevel?: Prisma.TransactionIsolationLevel
     }
     /**
-     * Instance of a Driver Adapter, e.g., like one provided by `@prisma/adapter-planetscale`
+     * A driver adapter that PrismaClient uses to connect to your database, such as the ones provided by `@prisma/adapter-pg`, `@prisma/adapter-libsql`, `@prisma/adapter-planetscale`, etc.
+     * 
+     * A driver adapter is **required** unless you connect to your database through Prisma Accelerate (in which case use `accelerateUrl` instead).
+     * 
+     * Learn more: https://pris.ly/d/driver-adapters
+     * 
+     * @example
+     * ```ts
+     * import { PrismaPg } from '@prisma/adapter-pg'
+     * import { PrismaClient } from './generated/prisma/client'
+     * 
+     * const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+     * const prisma = new PrismaClient({ adapter })
+     * ```
      */
     adapter?: runtime.SqlDriverAdapterFactory
     /**
-     * Prisma Accelerate URL allowing the client to connect through Accelerate instead of a direct database.
+     * The Prisma Accelerate connection URL. Use this option to connect to your database through Prisma Accelerate instead of using a driver adapter to connect directly.
+     * 
+     * Learn more: https://pris.ly/d/accelerate
      */
     accelerateUrl?: string
     /**
@@ -3686,6 +4476,7 @@ export namespace Prisma {
     admins?: AdminsOmit
     access?: AccessOmit
     products?: ProductsOmit
+    productStock?: ProductStockOmit
     productTranslations?: ProductTranslationsOmit
     categories?: CategoriesOmit
     styles?: StylesOmit
@@ -3706,13 +4497,20 @@ export namespace Prisma {
     transactions?: TransactionsOmit
     factories?: FactoriesOmit
     workers?: WorkersOmit
+    factoryNotifications?: FactoryNotificationsOmit
     adresses?: AdressesOmit
     senderConfig?: SenderConfigOmit
     shipment?: ShipmentOmit
+    importSettings?: ImportSettingsOmit
     tryOn?: TryOnOmit
     assistantThread?: AssistantThreadOmit
     assistantMessage?: AssistantMessageOmit
     assistantMemory?: AssistantMemoryOmit
+    factoryPayouts?: FactoryPayoutsOmit
+    factoryCommissionRates?: FactoryCommissionRatesOmit
+    ownerPasskey?: OwnerPasskeyOmit
+    ownerAudit?: OwnerAuditOmit
+    appSetting?: AppSettingOmit
   }
 
   /* Types for Logging */
@@ -3923,12 +4721,14 @@ export namespace Prisma {
    */
 
   export type AdminsCountOutputType = {
+    passkeys: number
     access: number
     helpChatMessages: number
     askForChatMessages: number
   }
 
   export type AdminsCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    passkeys?: boolean | AdminsCountOutputTypeCountPasskeysArgs
     access?: boolean | AdminsCountOutputTypeCountAccessArgs
     helpChatMessages?: boolean | AdminsCountOutputTypeCountHelpChatMessagesArgs
     askForChatMessages?: boolean | AdminsCountOutputTypeCountAskForChatMessagesArgs
@@ -3943,6 +4743,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the AdminsCountOutputType
      */
     select?: AdminsCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AdminsCountOutputType without action
+   */
+  export type AdminsCountOutputTypeCountPasskeysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OwnerPasskeyWhereInput
   }
 
   /**
@@ -4009,6 +4816,7 @@ export namespace Prisma {
     translations: number
     reviews: number
     orderItems: number
+    stock: number
   }
 
   export type ProductsCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4018,6 +4826,7 @@ export namespace Prisma {
     translations?: boolean | ProductsCountOutputTypeCountTranslationsArgs
     reviews?: boolean | ProductsCountOutputTypeCountReviewsArgs
     orderItems?: boolean | ProductsCountOutputTypeCountOrderItemsArgs
+    stock?: boolean | ProductsCountOutputTypeCountStockArgs
   }
 
   // Custom InputTypes
@@ -4071,6 +4880,13 @@ export namespace Prisma {
    */
   export type ProductsCountOutputTypeCountOrderItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrderItemWhereInput
+  }
+
+  /**
+   * ProductsCountOutputType without action
+   */
+  export type ProductsCountOutputTypeCountStockArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductStockWhereInput
   }
 
 
@@ -4371,12 +5187,18 @@ export namespace Prisma {
     products: number
     workers: number
     shipments: number
+    notifications: number
+    payouts: number
+    commission_rates: number
   }
 
   export type FactoriesCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | FactoriesCountOutputTypeCountProductsArgs
     workers?: boolean | FactoriesCountOutputTypeCountWorkersArgs
     shipments?: boolean | FactoriesCountOutputTypeCountShipmentsArgs
+    notifications?: boolean | FactoriesCountOutputTypeCountNotificationsArgs
+    payouts?: boolean | FactoriesCountOutputTypeCountPayoutsArgs
+    commission_rates?: boolean | FactoriesCountOutputTypeCountCommission_ratesArgs
   }
 
   // Custom InputTypes
@@ -4409,6 +5231,27 @@ export namespace Prisma {
    */
   export type FactoriesCountOutputTypeCountShipmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ShipmentWhereInput
+  }
+
+  /**
+   * FactoriesCountOutputType without action
+   */
+  export type FactoriesCountOutputTypeCountNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FactoryNotificationsWhereInput
+  }
+
+  /**
+   * FactoriesCountOutputType without action
+   */
+  export type FactoriesCountOutputTypeCountPayoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FactoryPayoutsWhereInput
+  }
+
+  /**
+   * FactoriesCountOutputType without action
+   */
+  export type FactoriesCountOutputTypeCountCommission_ratesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FactoryCommissionRatesWhereInput
   }
 
 
@@ -4540,6 +5383,10 @@ export namespace Prisma {
     name: string | null
     lastName: string | null
     gender: string | null
+    birthDate: Date | null
+    region: string | null
+    district: string | null
+    email: string | null
     profile_picture: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -4557,6 +5404,10 @@ export namespace Prisma {
     name: string | null
     lastName: string | null
     gender: string | null
+    birthDate: Date | null
+    region: string | null
+    district: string | null
+    email: string | null
     profile_picture: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -4574,6 +5425,10 @@ export namespace Prisma {
     name: number
     lastName: number
     gender: number
+    birthDate: number
+    region: number
+    district: number
+    email: number
     profile_picture: number
     createdAt: number
     updatedAt: number
@@ -4605,6 +5460,10 @@ export namespace Prisma {
     name?: true
     lastName?: true
     gender?: true
+    birthDate?: true
+    region?: true
+    district?: true
+    email?: true
     profile_picture?: true
     createdAt?: true
     updatedAt?: true
@@ -4622,6 +5481,10 @@ export namespace Prisma {
     name?: true
     lastName?: true
     gender?: true
+    birthDate?: true
+    region?: true
+    district?: true
+    email?: true
     profile_picture?: true
     createdAt?: true
     updatedAt?: true
@@ -4639,6 +5502,10 @@ export namespace Prisma {
     name?: true
     lastName?: true
     gender?: true
+    birthDate?: true
+    region?: true
+    district?: true
+    email?: true
     profile_picture?: true
     createdAt?: true
     updatedAt?: true
@@ -4743,6 +5610,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate: Date | null
+    region: string | null
+    district: string | null
+    email: string | null
     profile_picture: string
     createdAt: Date
     updatedAt: Date
@@ -4779,6 +5650,10 @@ export namespace Prisma {
     name?: boolean
     lastName?: boolean
     gender?: boolean
+    birthDate?: boolean
+    region?: boolean
+    district?: boolean
+    email?: boolean
     profile_picture?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -4810,6 +5685,10 @@ export namespace Prisma {
     name?: boolean
     lastName?: boolean
     gender?: boolean
+    birthDate?: boolean
+    region?: boolean
+    district?: boolean
+    email?: boolean
     profile_picture?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -4828,6 +5707,10 @@ export namespace Prisma {
     name?: boolean
     lastName?: boolean
     gender?: boolean
+    birthDate?: boolean
+    region?: boolean
+    district?: boolean
+    email?: boolean
     profile_picture?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -4846,6 +5729,10 @@ export namespace Prisma {
     name?: boolean
     lastName?: boolean
     gender?: boolean
+    birthDate?: boolean
+    region?: boolean
+    district?: boolean
+    email?: boolean
     profile_picture?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -4856,7 +5743,7 @@ export namespace Prisma {
     totalUsedBonus?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "phone" | "refreshToken" | "name" | "lastName" | "gender" | "profile_picture" | "createdAt" | "updatedAt" | "referralCode" | "referredBy" | "availableBonus" | "totalEarnedBonus" | "totalUsedBonus", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "phone" | "refreshToken" | "name" | "lastName" | "gender" | "birthDate" | "region" | "district" | "email" | "profile_picture" | "createdAt" | "updatedAt" | "referralCode" | "referredBy" | "availableBonus" | "totalEarnedBonus" | "totalUsedBonus", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     helpChatMessages?: boolean | User$helpChatMessagesArgs<ExtArgs>
     askForChatMessages?: boolean | User$askForChatMessagesArgs<ExtArgs>
@@ -4904,6 +5791,10 @@ export namespace Prisma {
       name: string
       lastName: string
       gender: string
+      birthDate: Date | null
+      region: string | null
+      district: string | null
+      email: string | null
       profile_picture: string
       createdAt: Date
       updatedAt: Date
@@ -5354,6 +6245,10 @@ export namespace Prisma {
     readonly name: FieldRef<"User", 'String'>
     readonly lastName: FieldRef<"User", 'String'>
     readonly gender: FieldRef<"User", 'String'>
+    readonly birthDate: FieldRef<"User", 'DateTime'>
+    readonly region: FieldRef<"User", 'String'>
+    readonly district: FieldRef<"User", 'String'>
+    readonly email: FieldRef<"User", 'String'>
     readonly profile_picture: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
@@ -7150,6 +8045,7 @@ export namespace Prisma {
     password: string | null
     role: string | null
     refreshToken: string | null
+    is_owner: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7162,6 +8058,7 @@ export namespace Prisma {
     password: string | null
     role: string | null
     refreshToken: string | null
+    is_owner: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7174,6 +8071,7 @@ export namespace Prisma {
     password: number
     role: number
     refreshToken: number
+    is_owner: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -7196,6 +8094,7 @@ export namespace Prisma {
     password?: true
     role?: true
     refreshToken?: true
+    is_owner?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7208,6 +8107,7 @@ export namespace Prisma {
     password?: true
     role?: true
     refreshToken?: true
+    is_owner?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7220,6 +8120,7 @@ export namespace Prisma {
     password?: true
     role?: true
     refreshToken?: true
+    is_owner?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -7319,6 +8220,7 @@ export namespace Prisma {
     password: string
     role: string | null
     refreshToken: string | null
+    is_owner: boolean
     createdAt: Date
     updatedAt: Date
     _count: AdminsCountAggregateOutputType | null
@@ -7350,8 +8252,10 @@ export namespace Prisma {
     password?: boolean
     role?: boolean
     refreshToken?: boolean
+    is_owner?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    passkeys?: boolean | Admins$passkeysArgs<ExtArgs>
     access?: boolean | Admins$accessArgs<ExtArgs>
     helpChatMessages?: boolean | Admins$helpChatMessagesArgs<ExtArgs>
     askForChatMessages?: boolean | Admins$askForChatMessagesArgs<ExtArgs>
@@ -7366,6 +8270,7 @@ export namespace Prisma {
     password?: boolean
     role?: boolean
     refreshToken?: boolean
+    is_owner?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["admins"]>
@@ -7378,6 +8283,7 @@ export namespace Prisma {
     password?: boolean
     role?: boolean
     refreshToken?: boolean
+    is_owner?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["admins"]>
@@ -7390,12 +8296,14 @@ export namespace Prisma {
     password?: boolean
     role?: boolean
     refreshToken?: boolean
+    is_owner?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AdminsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "lastName" | "phone" | "password" | "role" | "refreshToken" | "createdAt" | "updatedAt", ExtArgs["result"]["admins"]>
+  export type AdminsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "lastName" | "phone" | "password" | "role" | "refreshToken" | "is_owner" | "createdAt" | "updatedAt", ExtArgs["result"]["admins"]>
   export type AdminsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    passkeys?: boolean | Admins$passkeysArgs<ExtArgs>
     access?: boolean | Admins$accessArgs<ExtArgs>
     helpChatMessages?: boolean | Admins$helpChatMessagesArgs<ExtArgs>
     askForChatMessages?: boolean | Admins$askForChatMessagesArgs<ExtArgs>
@@ -7407,6 +8315,7 @@ export namespace Prisma {
   export type $AdminsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Admins"
     objects: {
+      passkeys: Prisma.$OwnerPasskeyPayload<ExtArgs>[]
       access: Prisma.$AccessPayload<ExtArgs>[]
       helpChatMessages: Prisma.$HelpChatMessagesPayload<ExtArgs>[]
       askForChatMessages: Prisma.$AskForChatMessagesPayload<ExtArgs>[]
@@ -7419,6 +8328,10 @@ export namespace Prisma {
       password: string
       role: string | null
       refreshToken: string | null
+      /**
+       * Loyiha egasi: hamma huquq (requireAccess chetlab o'tiladi), Touch ID (passkey) bilan admin / HST / akbw.uz ga kiradi
+       */
+      is_owner: boolean
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["admins"]>
@@ -7815,6 +8728,7 @@ export namespace Prisma {
    */
   export interface Prisma__AdminsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    passkeys<T extends Admins$passkeysArgs<ExtArgs> = {}>(args?: Subset<T, Admins$passkeysArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     access<T extends Admins$accessArgs<ExtArgs> = {}>(args?: Subset<T, Admins$accessArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     helpChatMessages<T extends Admins$helpChatMessagesArgs<ExtArgs> = {}>(args?: Subset<T, Admins$helpChatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HelpChatMessagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     askForChatMessages<T extends Admins$askForChatMessagesArgs<ExtArgs> = {}>(args?: Subset<T, Admins$askForChatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AskForChatMessagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7854,6 +8768,7 @@ export namespace Prisma {
     readonly password: FieldRef<"Admins", 'String'>
     readonly role: FieldRef<"Admins", 'String'>
     readonly refreshToken: FieldRef<"Admins", 'String'>
+    readonly is_owner: FieldRef<"Admins", 'Boolean'>
     readonly createdAt: FieldRef<"Admins", 'DateTime'>
     readonly updatedAt: FieldRef<"Admins", 'DateTime'>
   }
@@ -8246,6 +9161,30 @@ export namespace Prisma {
      * Limit how many Admins to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Admins.passkeys
+   */
+  export type Admins$passkeysArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    where?: OwnerPasskeyWhereInput
+    orderBy?: OwnerPasskeyOrderByWithRelationInput | OwnerPasskeyOrderByWithRelationInput[]
+    cursor?: OwnerPasskeyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OwnerPasskeyScalarFieldEnum | OwnerPasskeyScalarFieldEnum[]
   }
 
   /**
@@ -9456,6 +10395,8 @@ export namespace Prisma {
     volume_y: number | null
     volume_z: number | null
     discount: number | null
+    source_price: number | null
+    channel_message_id: number | null
   }
 
   export type ProductsSumAggregateOutputType = {
@@ -9467,6 +10408,8 @@ export namespace Prisma {
     volume_y: number | null
     volume_z: number | null
     discount: number | null
+    source_price: number | null
+    channel_message_id: number | null
   }
 
   export type ProductsMinAggregateOutputType = {
@@ -9480,6 +10423,12 @@ export namespace Prisma {
     volume_y: number | null
     volume_z: number | null
     discount: number | null
+    status: $Enums.ProductStatus | null
+    reject_reason: string | null
+    source_price: number | null
+    source_currency: string | null
+    channel_message_id: number | null
+    channel_posted_at: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -9495,6 +10444,12 @@ export namespace Prisma {
     volume_y: number | null
     volume_z: number | null
     discount: number | null
+    status: $Enums.ProductStatus | null
+    reject_reason: string | null
+    source_price: number | null
+    source_currency: string | null
+    channel_message_id: number | null
+    channel_posted_at: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -9511,6 +10466,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount: number
+    status: number
+    reject_reason: number
+    source_price: number
+    source_currency: number
+    channel_message_id: number
+    channel_posted_at: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -9526,6 +10487,8 @@ export namespace Prisma {
     volume_y?: true
     volume_z?: true
     discount?: true
+    source_price?: true
+    channel_message_id?: true
   }
 
   export type ProductsSumAggregateInputType = {
@@ -9537,6 +10500,8 @@ export namespace Prisma {
     volume_y?: true
     volume_z?: true
     discount?: true
+    source_price?: true
+    channel_message_id?: true
   }
 
   export type ProductsMinAggregateInputType = {
@@ -9550,6 +10515,12 @@ export namespace Prisma {
     volume_y?: true
     volume_z?: true
     discount?: true
+    status?: true
+    reject_reason?: true
+    source_price?: true
+    source_currency?: true
+    channel_message_id?: true
+    channel_posted_at?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -9565,6 +10536,12 @@ export namespace Prisma {
     volume_y?: true
     volume_z?: true
     discount?: true
+    status?: true
+    reject_reason?: true
+    source_price?: true
+    source_currency?: true
+    channel_message_id?: true
+    channel_posted_at?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -9581,6 +10558,12 @@ export namespace Prisma {
     volume_y?: true
     volume_z?: true
     discount?: true
+    status?: true
+    reject_reason?: true
+    source_price?: true
+    source_currency?: true
+    channel_message_id?: true
+    channel_posted_at?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -9684,6 +10667,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount: number
+    status: $Enums.ProductStatus
+    reject_reason: string | null
+    source_price: number | null
+    source_currency: string | null
+    channel_message_id: number | null
+    channel_posted_at: Date | null
     createdAt: Date
     updatedAt: Date
     _count: ProductsCountAggregateOutputType | null
@@ -9719,6 +10708,12 @@ export namespace Prisma {
     volume_y?: boolean
     volume_z?: boolean
     discount?: boolean
+    status?: boolean
+    reject_reason?: boolean
+    source_price?: boolean
+    source_currency?: boolean
+    channel_message_id?: boolean
+    channel_posted_at?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     categories?: boolean | Products$categoriesArgs<ExtArgs>
@@ -9728,6 +10723,7 @@ export namespace Prisma {
     factory?: boolean | Products$factoryArgs<ExtArgs>
     reviews?: boolean | Products$reviewsArgs<ExtArgs>
     orderItems?: boolean | Products$orderItemsArgs<ExtArgs>
+    stock?: boolean | Products$stockArgs<ExtArgs>
     _count?: boolean | ProductsCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["products"]>
 
@@ -9743,6 +10739,12 @@ export namespace Prisma {
     volume_y?: boolean
     volume_z?: boolean
     discount?: boolean
+    status?: boolean
+    reject_reason?: boolean
+    source_price?: boolean
+    source_currency?: boolean
+    channel_message_id?: boolean
+    channel_posted_at?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     factory?: boolean | Products$factoryArgs<ExtArgs>
@@ -9760,6 +10762,12 @@ export namespace Prisma {
     volume_y?: boolean
     volume_z?: boolean
     discount?: boolean
+    status?: boolean
+    reject_reason?: boolean
+    source_price?: boolean
+    source_currency?: boolean
+    channel_message_id?: boolean
+    channel_posted_at?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     factory?: boolean | Products$factoryArgs<ExtArgs>
@@ -9777,11 +10785,17 @@ export namespace Prisma {
     volume_y?: boolean
     volume_z?: boolean
     discount?: boolean
+    status?: boolean
+    reject_reason?: boolean
+    source_price?: boolean
+    source_currency?: boolean
+    channel_message_id?: boolean
+    channel_posted_at?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ProductsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "price" | "product_images" | "type" | "actual_product_link" | "factory_id" | "weight" | "volume_x" | "volume_y" | "volume_z" | "discount" | "createdAt" | "updatedAt", ExtArgs["result"]["products"]>
+  export type ProductsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "price" | "product_images" | "type" | "actual_product_link" | "factory_id" | "weight" | "volume_x" | "volume_y" | "volume_z" | "discount" | "status" | "reject_reason" | "source_price" | "source_currency" | "channel_message_id" | "channel_posted_at" | "createdAt" | "updatedAt", ExtArgs["result"]["products"]>
   export type ProductsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     categories?: boolean | Products$categoriesArgs<ExtArgs>
     sizes?: boolean | Products$sizesArgs<ExtArgs>
@@ -9790,6 +10804,7 @@ export namespace Prisma {
     factory?: boolean | Products$factoryArgs<ExtArgs>
     reviews?: boolean | Products$reviewsArgs<ExtArgs>
     orderItems?: boolean | Products$orderItemsArgs<ExtArgs>
+    stock?: boolean | Products$stockArgs<ExtArgs>
     _count?: boolean | ProductsCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProductsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9809,6 +10824,10 @@ export namespace Prisma {
       factory: Prisma.$FactoriesPayload<ExtArgs> | null
       reviews: Prisma.$ReviewsPayload<ExtArgs>[]
       orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
+      /**
+       * Qoldiq (sotuvchi kiritadi, o'lcham × rang bo'yicha). Bo'sh bo'lsa — qoldiq kuzatilmaydi (import / eski mahsulot)
+       */
+      stock: Prisma.$ProductStockPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -9822,6 +10841,24 @@ export namespace Prisma {
       volume_y: number
       volume_z: number
       discount: number
+      /**
+       * DRAFT — importdan kelgan, admin tekshirmagan (saytda/ilovada/botda ko'rinmaydi)
+       */
+      status: $Enums.ProductStatus
+      /**
+       * Admin brend mahsulotini rad etgan sabab (status DRAFT qoladi; brend tuzatib qayta yuborsa — null)
+       */
+      reject_reason: string | null
+      /**
+       * Import manbasi: asl narx va valyuta (masalan 89 CNY)
+       */
+      source_price: number | null
+      source_currency: string | null
+      /**
+       * Telegram kanaldagi post (mahsulot kanalga yuborilgan bo'lsa)
+       */
+      channel_message_id: number | null
+      channel_posted_at: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["products"]>
@@ -10225,6 +11262,7 @@ export namespace Prisma {
     factory<T extends Products$factoryArgs<ExtArgs> = {}>(args?: Subset<T, Products$factoryArgs<ExtArgs>>): Prisma__FactoriesClient<$Result.GetResult<Prisma.$FactoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     reviews<T extends Products$reviewsArgs<ExtArgs> = {}>(args?: Subset<T, Products$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReviewsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orderItems<T extends Products$orderItemsArgs<ExtArgs> = {}>(args?: Subset<T, Products$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    stock<T extends Products$stockArgs<ExtArgs> = {}>(args?: Subset<T, Products$stockArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10265,6 +11303,12 @@ export namespace Prisma {
     readonly volume_y: FieldRef<"Products", 'Float'>
     readonly volume_z: FieldRef<"Products", 'Float'>
     readonly discount: FieldRef<"Products", 'Int'>
+    readonly status: FieldRef<"Products", 'ProductStatus'>
+    readonly reject_reason: FieldRef<"Products", 'String'>
+    readonly source_price: FieldRef<"Products", 'Float'>
+    readonly source_currency: FieldRef<"Products", 'String'>
+    readonly channel_message_id: FieldRef<"Products", 'Int'>
+    readonly channel_posted_at: FieldRef<"Products", 'DateTime'>
     readonly createdAt: FieldRef<"Products", 'DateTime'>
     readonly updatedAt: FieldRef<"Products", 'DateTime'>
   }
@@ -10831,6 +11875,30 @@ export namespace Prisma {
   }
 
   /**
+   * Products.stock
+   */
+  export type Products$stockArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    where?: ProductStockWhereInput
+    orderBy?: ProductStockOrderByWithRelationInput | ProductStockOrderByWithRelationInput[]
+    cursor?: ProductStockWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProductStockScalarFieldEnum | ProductStockScalarFieldEnum[]
+  }
+
+  /**
    * Products without action
    */
   export type ProductsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10846,6 +11914,1148 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ProductsInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProductStock
+   */
+
+  export type AggregateProductStock = {
+    _count: ProductStockCountAggregateOutputType | null
+    _avg: ProductStockAvgAggregateOutputType | null
+    _sum: ProductStockSumAggregateOutputType | null
+    _min: ProductStockMinAggregateOutputType | null
+    _max: ProductStockMaxAggregateOutputType | null
+  }
+
+  export type ProductStockAvgAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    sizeId: number | null
+    colorId: number | null
+    quantity: number | null
+  }
+
+  export type ProductStockSumAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    sizeId: number | null
+    colorId: number | null
+    quantity: number | null
+  }
+
+  export type ProductStockMinAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    sizeId: number | null
+    colorId: number | null
+    quantity: number | null
+    set_at: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductStockMaxAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    sizeId: number | null
+    colorId: number | null
+    quantity: number | null
+    set_at: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProductStockCountAggregateOutputType = {
+    id: number
+    productId: number
+    sizeId: number
+    colorId: number
+    quantity: number
+    set_at: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProductStockAvgAggregateInputType = {
+    id?: true
+    productId?: true
+    sizeId?: true
+    colorId?: true
+    quantity?: true
+  }
+
+  export type ProductStockSumAggregateInputType = {
+    id?: true
+    productId?: true
+    sizeId?: true
+    colorId?: true
+    quantity?: true
+  }
+
+  export type ProductStockMinAggregateInputType = {
+    id?: true
+    productId?: true
+    sizeId?: true
+    colorId?: true
+    quantity?: true
+    set_at?: true
+    updatedAt?: true
+  }
+
+  export type ProductStockMaxAggregateInputType = {
+    id?: true
+    productId?: true
+    sizeId?: true
+    colorId?: true
+    quantity?: true
+    set_at?: true
+    updatedAt?: true
+  }
+
+  export type ProductStockCountAggregateInputType = {
+    id?: true
+    productId?: true
+    sizeId?: true
+    colorId?: true
+    quantity?: true
+    set_at?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProductStockAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductStock to aggregate.
+     */
+    where?: ProductStockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductStocks to fetch.
+     */
+    orderBy?: ProductStockOrderByWithRelationInput | ProductStockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProductStockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductStocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductStocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProductStocks
+    **/
+    _count?: true | ProductStockCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProductStockAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProductStockSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProductStockMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProductStockMaxAggregateInputType
+  }
+
+  export type GetProductStockAggregateType<T extends ProductStockAggregateArgs> = {
+        [P in keyof T & keyof AggregateProductStock]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProductStock[P]>
+      : GetScalarType<T[P], AggregateProductStock[P]>
+  }
+
+
+
+
+  export type ProductStockGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductStockWhereInput
+    orderBy?: ProductStockOrderByWithAggregationInput | ProductStockOrderByWithAggregationInput[]
+    by: ProductStockScalarFieldEnum[] | ProductStockScalarFieldEnum
+    having?: ProductStockScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProductStockCountAggregateInputType | true
+    _avg?: ProductStockAvgAggregateInputType
+    _sum?: ProductStockSumAggregateInputType
+    _min?: ProductStockMinAggregateInputType
+    _max?: ProductStockMaxAggregateInputType
+  }
+
+  export type ProductStockGroupByOutputType = {
+    id: number
+    productId: number
+    sizeId: number | null
+    colorId: number | null
+    quantity: number
+    set_at: Date
+    updatedAt: Date
+    _count: ProductStockCountAggregateOutputType | null
+    _avg: ProductStockAvgAggregateOutputType | null
+    _sum: ProductStockSumAggregateOutputType | null
+    _min: ProductStockMinAggregateOutputType | null
+    _max: ProductStockMaxAggregateOutputType | null
+  }
+
+  type GetProductStockGroupByPayload<T extends ProductStockGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProductStockGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProductStockGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProductStockGroupByOutputType[P]>
+            : GetScalarType<T[P], ProductStockGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProductStockSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    sizeId?: boolean
+    colorId?: boolean
+    quantity?: boolean
+    set_at?: boolean
+    updatedAt?: boolean
+    product?: boolean | ProductsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productStock"]>
+
+  export type ProductStockSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    sizeId?: boolean
+    colorId?: boolean
+    quantity?: boolean
+    set_at?: boolean
+    updatedAt?: boolean
+    product?: boolean | ProductsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productStock"]>
+
+  export type ProductStockSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    sizeId?: boolean
+    colorId?: boolean
+    quantity?: boolean
+    set_at?: boolean
+    updatedAt?: boolean
+    product?: boolean | ProductsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["productStock"]>
+
+  export type ProductStockSelectScalar = {
+    id?: boolean
+    productId?: boolean
+    sizeId?: boolean
+    colorId?: boolean
+    quantity?: boolean
+    set_at?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProductStockOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "sizeId" | "colorId" | "quantity" | "set_at" | "updatedAt", ExtArgs["result"]["productStock"]>
+  export type ProductStockInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductsDefaultArgs<ExtArgs>
+  }
+  export type ProductStockIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductsDefaultArgs<ExtArgs>
+  }
+  export type ProductStockIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | ProductsDefaultArgs<ExtArgs>
+  }
+
+  export type $ProductStockPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProductStock"
+    objects: {
+      product: Prisma.$ProductsPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      productId: number
+      /**
+       * null — mahsulotda o'lcham/rang yo'q
+       */
+      sizeId: number | null
+      colorId: number | null
+      quantity: number
+      set_at: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["productStock"]>
+    composites: {}
+  }
+
+  type ProductStockGetPayload<S extends boolean | null | undefined | ProductStockDefaultArgs> = $Result.GetResult<Prisma.$ProductStockPayload, S>
+
+  type ProductStockCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProductStockFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProductStockCountAggregateInputType | true
+    }
+
+  export interface ProductStockDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProductStock'], meta: { name: 'ProductStock' } }
+    /**
+     * Find zero or one ProductStock that matches the filter.
+     * @param {ProductStockFindUniqueArgs} args - Arguments to find a ProductStock
+     * @example
+     * // Get one ProductStock
+     * const productStock = await prisma.productStock.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProductStockFindUniqueArgs>(args: SelectSubset<T, ProductStockFindUniqueArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ProductStock that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProductStockFindUniqueOrThrowArgs} args - Arguments to find a ProductStock
+     * @example
+     * // Get one ProductStock
+     * const productStock = await prisma.productStock.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProductStockFindUniqueOrThrowArgs>(args: SelectSubset<T, ProductStockFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductStock that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockFindFirstArgs} args - Arguments to find a ProductStock
+     * @example
+     * // Get one ProductStock
+     * const productStock = await prisma.productStock.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProductStockFindFirstArgs>(args?: SelectSubset<T, ProductStockFindFirstArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ProductStock that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockFindFirstOrThrowArgs} args - Arguments to find a ProductStock
+     * @example
+     * // Get one ProductStock
+     * const productStock = await prisma.productStock.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProductStockFindFirstOrThrowArgs>(args?: SelectSubset<T, ProductStockFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ProductStocks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProductStocks
+     * const productStocks = await prisma.productStock.findMany()
+     * 
+     * // Get first 10 ProductStocks
+     * const productStocks = await prisma.productStock.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const productStockWithIdOnly = await prisma.productStock.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProductStockFindManyArgs>(args?: SelectSubset<T, ProductStockFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ProductStock.
+     * @param {ProductStockCreateArgs} args - Arguments to create a ProductStock.
+     * @example
+     * // Create one ProductStock
+     * const ProductStock = await prisma.productStock.create({
+     *   data: {
+     *     // ... data to create a ProductStock
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProductStockCreateArgs>(args: SelectSubset<T, ProductStockCreateArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ProductStocks.
+     * @param {ProductStockCreateManyArgs} args - Arguments to create many ProductStocks.
+     * @example
+     * // Create many ProductStocks
+     * const productStock = await prisma.productStock.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProductStockCreateManyArgs>(args?: SelectSubset<T, ProductStockCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProductStocks and returns the data saved in the database.
+     * @param {ProductStockCreateManyAndReturnArgs} args - Arguments to create many ProductStocks.
+     * @example
+     * // Create many ProductStocks
+     * const productStock = await prisma.productStock.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProductStocks and only return the `id`
+     * const productStockWithIdOnly = await prisma.productStock.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProductStockCreateManyAndReturnArgs>(args?: SelectSubset<T, ProductStockCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ProductStock.
+     * @param {ProductStockDeleteArgs} args - Arguments to delete one ProductStock.
+     * @example
+     * // Delete one ProductStock
+     * const ProductStock = await prisma.productStock.delete({
+     *   where: {
+     *     // ... filter to delete one ProductStock
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProductStockDeleteArgs>(args: SelectSubset<T, ProductStockDeleteArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ProductStock.
+     * @param {ProductStockUpdateArgs} args - Arguments to update one ProductStock.
+     * @example
+     * // Update one ProductStock
+     * const productStock = await prisma.productStock.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProductStockUpdateArgs>(args: SelectSubset<T, ProductStockUpdateArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ProductStocks.
+     * @param {ProductStockDeleteManyArgs} args - Arguments to filter ProductStocks to delete.
+     * @example
+     * // Delete a few ProductStocks
+     * const { count } = await prisma.productStock.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProductStockDeleteManyArgs>(args?: SelectSubset<T, ProductStockDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductStocks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProductStocks
+     * const productStock = await prisma.productStock.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProductStockUpdateManyArgs>(args: SelectSubset<T, ProductStockUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProductStocks and returns the data updated in the database.
+     * @param {ProductStockUpdateManyAndReturnArgs} args - Arguments to update many ProductStocks.
+     * @example
+     * // Update many ProductStocks
+     * const productStock = await prisma.productStock.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ProductStocks and only return the `id`
+     * const productStockWithIdOnly = await prisma.productStock.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProductStockUpdateManyAndReturnArgs>(args: SelectSubset<T, ProductStockUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ProductStock.
+     * @param {ProductStockUpsertArgs} args - Arguments to update or create a ProductStock.
+     * @example
+     * // Update or create a ProductStock
+     * const productStock = await prisma.productStock.upsert({
+     *   create: {
+     *     // ... data to create a ProductStock
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProductStock we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProductStockUpsertArgs>(args: SelectSubset<T, ProductStockUpsertArgs<ExtArgs>>): Prisma__ProductStockClient<$Result.GetResult<Prisma.$ProductStockPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ProductStocks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockCountArgs} args - Arguments to filter ProductStocks to count.
+     * @example
+     * // Count the number of ProductStocks
+     * const count = await prisma.productStock.count({
+     *   where: {
+     *     // ... the filter for the ProductStocks we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProductStockCountArgs>(
+      args?: Subset<T, ProductStockCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProductStockCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProductStock.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProductStockAggregateArgs>(args: Subset<T, ProductStockAggregateArgs>): Prisma.PrismaPromise<GetProductStockAggregateType<T>>
+
+    /**
+     * Group by ProductStock.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProductStockGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProductStockGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProductStockGroupByArgs['orderBy'] }
+        : { orderBy?: ProductStockGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProductStockGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProductStockGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProductStock model
+   */
+  readonly fields: ProductStockFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProductStock.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProductStockClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    product<T extends ProductsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductsDefaultArgs<ExtArgs>>): Prisma__ProductsClient<$Result.GetResult<Prisma.$ProductsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProductStock model
+   */
+  interface ProductStockFieldRefs {
+    readonly id: FieldRef<"ProductStock", 'Int'>
+    readonly productId: FieldRef<"ProductStock", 'Int'>
+    readonly sizeId: FieldRef<"ProductStock", 'Int'>
+    readonly colorId: FieldRef<"ProductStock", 'Int'>
+    readonly quantity: FieldRef<"ProductStock", 'Int'>
+    readonly set_at: FieldRef<"ProductStock", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProductStock", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProductStock findUnique
+   */
+  export type ProductStockFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductStock to fetch.
+     */
+    where: ProductStockWhereUniqueInput
+  }
+
+  /**
+   * ProductStock findUniqueOrThrow
+   */
+  export type ProductStockFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductStock to fetch.
+     */
+    where: ProductStockWhereUniqueInput
+  }
+
+  /**
+   * ProductStock findFirst
+   */
+  export type ProductStockFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductStock to fetch.
+     */
+    where?: ProductStockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductStocks to fetch.
+     */
+    orderBy?: ProductStockOrderByWithRelationInput | ProductStockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductStocks.
+     */
+    cursor?: ProductStockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductStocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductStocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductStocks.
+     */
+    distinct?: ProductStockScalarFieldEnum | ProductStockScalarFieldEnum[]
+  }
+
+  /**
+   * ProductStock findFirstOrThrow
+   */
+  export type ProductStockFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductStock to fetch.
+     */
+    where?: ProductStockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductStocks to fetch.
+     */
+    orderBy?: ProductStockOrderByWithRelationInput | ProductStockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProductStocks.
+     */
+    cursor?: ProductStockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductStocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductStocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductStocks.
+     */
+    distinct?: ProductStockScalarFieldEnum | ProductStockScalarFieldEnum[]
+  }
+
+  /**
+   * ProductStock findMany
+   */
+  export type ProductStockFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * Filter, which ProductStocks to fetch.
+     */
+    where?: ProductStockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProductStocks to fetch.
+     */
+    orderBy?: ProductStockOrderByWithRelationInput | ProductStockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProductStocks.
+     */
+    cursor?: ProductStockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProductStocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProductStocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProductStocks.
+     */
+    distinct?: ProductStockScalarFieldEnum | ProductStockScalarFieldEnum[]
+  }
+
+  /**
+   * ProductStock create
+   */
+  export type ProductStockCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ProductStock.
+     */
+    data: XOR<ProductStockCreateInput, ProductStockUncheckedCreateInput>
+  }
+
+  /**
+   * ProductStock createMany
+   */
+  export type ProductStockCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProductStocks.
+     */
+    data: ProductStockCreateManyInput | ProductStockCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProductStock createManyAndReturn
+   */
+  export type ProductStockCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * The data used to create many ProductStocks.
+     */
+    data: ProductStockCreateManyInput | ProductStockCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductStock update
+   */
+  export type ProductStockUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ProductStock.
+     */
+    data: XOR<ProductStockUpdateInput, ProductStockUncheckedUpdateInput>
+    /**
+     * Choose, which ProductStock to update.
+     */
+    where: ProductStockWhereUniqueInput
+  }
+
+  /**
+   * ProductStock updateMany
+   */
+  export type ProductStockUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProductStocks.
+     */
+    data: XOR<ProductStockUpdateManyMutationInput, ProductStockUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductStocks to update
+     */
+    where?: ProductStockWhereInput
+    /**
+     * Limit how many ProductStocks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductStock updateManyAndReturn
+   */
+  export type ProductStockUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * The data used to update ProductStocks.
+     */
+    data: XOR<ProductStockUpdateManyMutationInput, ProductStockUncheckedUpdateManyInput>
+    /**
+     * Filter which ProductStocks to update
+     */
+    where?: ProductStockWhereInput
+    /**
+     * Limit how many ProductStocks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ProductStock upsert
+   */
+  export type ProductStockUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ProductStock to update in case it exists.
+     */
+    where: ProductStockWhereUniqueInput
+    /**
+     * In case the ProductStock found by the `where` argument doesn't exist, create a new ProductStock with this data.
+     */
+    create: XOR<ProductStockCreateInput, ProductStockUncheckedCreateInput>
+    /**
+     * In case the ProductStock was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProductStockUpdateInput, ProductStockUncheckedUpdateInput>
+  }
+
+  /**
+   * ProductStock delete
+   */
+  export type ProductStockDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
+    /**
+     * Filter which ProductStock to delete.
+     */
+    where: ProductStockWhereUniqueInput
+  }
+
+  /**
+   * ProductStock deleteMany
+   */
+  export type ProductStockDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProductStocks to delete
+     */
+    where?: ProductStockWhereInput
+    /**
+     * Limit how many ProductStocks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ProductStock without action
+   */
+  export type ProductStockDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProductStock
+     */
+    select?: ProductStockSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ProductStock
+     */
+    omit?: ProductStockOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProductStockInclude<ExtArgs> | null
   }
 
 
@@ -31677,10 +33887,12 @@ export namespace Prisma {
 
   export type FactoriesAvgAggregateOutputType = {
     id: number | null
+    commission_percent: number | null
   }
 
   export type FactoriesSumAggregateOutputType = {
     id: number | null
+    commission_percent: number | null
   }
 
   export type FactoriesMinAggregateOutputType = {
@@ -31700,6 +33912,31 @@ export namespace Prisma {
     bank_account: string | null
     bank_mfo: string | null
     bank_inn: string | null
+    status: $Enums.FactoryStatus | null
+    reject_reason: string | null
+    logo: string | null
+    description: string | null
+    tg_link_code: string | null
+    commission_percent: number | null
+    name_changed_at: Date | null
+    logo_changed_at: Date | null
+    login_changed_at: Date | null
+    password_changed_at: Date | null
+    credentials_sent_at: Date | null
+    contract_signed_at: Date | null
+    contract_number: string | null
+    contract_requested_at: Date | null
+    legal_type: $Enums.LegalType | null
+    legal_name: string | null
+    director_name: string | null
+    passport: string | null
+    passport_hash: string | null
+    self_employed: boolean | null
+    pd_consent_at: Date | null
+    passport_consent_at: Date | null
+    terms_accepted_at: Date | null
+    terms_version: string | null
+    terms_accepted_ip: string | null
   }
 
   export type FactoriesMaxAggregateOutputType = {
@@ -31719,6 +33956,31 @@ export namespace Prisma {
     bank_account: string | null
     bank_mfo: string | null
     bank_inn: string | null
+    status: $Enums.FactoryStatus | null
+    reject_reason: string | null
+    logo: string | null
+    description: string | null
+    tg_link_code: string | null
+    commission_percent: number | null
+    name_changed_at: Date | null
+    logo_changed_at: Date | null
+    login_changed_at: Date | null
+    password_changed_at: Date | null
+    credentials_sent_at: Date | null
+    contract_signed_at: Date | null
+    contract_number: string | null
+    contract_requested_at: Date | null
+    legal_type: $Enums.LegalType | null
+    legal_name: string | null
+    director_name: string | null
+    passport: string | null
+    passport_hash: string | null
+    self_employed: boolean | null
+    pd_consent_at: Date | null
+    passport_consent_at: Date | null
+    terms_accepted_at: Date | null
+    terms_version: string | null
+    terms_accepted_ip: string | null
   }
 
   export type FactoriesCountAggregateOutputType = {
@@ -31738,16 +34000,43 @@ export namespace Prisma {
     bank_account: number
     bank_mfo: number
     bank_inn: number
+    status: number
+    reject_reason: number
+    logo: number
+    description: number
+    tg_link_code: number
+    commission_percent: number
+    name_changed_at: number
+    logo_changed_at: number
+    login_changed_at: number
+    password_changed_at: number
+    credentials_sent_at: number
+    contract_signed_at: number
+    contract_number: number
+    contract_requested_at: number
+    legal_type: number
+    legal_name: number
+    director_name: number
+    passport: number
+    passport_hash: number
+    self_employed: number
+    pd_consent_at: number
+    passport_consent_at: number
+    terms_accepted_at: number
+    terms_version: number
+    terms_accepted_ip: number
     _all: number
   }
 
 
   export type FactoriesAvgAggregateInputType = {
     id?: true
+    commission_percent?: true
   }
 
   export type FactoriesSumAggregateInputType = {
     id?: true
+    commission_percent?: true
   }
 
   export type FactoriesMinAggregateInputType = {
@@ -31767,6 +34056,31 @@ export namespace Prisma {
     bank_account?: true
     bank_mfo?: true
     bank_inn?: true
+    status?: true
+    reject_reason?: true
+    logo?: true
+    description?: true
+    tg_link_code?: true
+    commission_percent?: true
+    name_changed_at?: true
+    logo_changed_at?: true
+    login_changed_at?: true
+    password_changed_at?: true
+    credentials_sent_at?: true
+    contract_signed_at?: true
+    contract_number?: true
+    contract_requested_at?: true
+    legal_type?: true
+    legal_name?: true
+    director_name?: true
+    passport?: true
+    passport_hash?: true
+    self_employed?: true
+    pd_consent_at?: true
+    passport_consent_at?: true
+    terms_accepted_at?: true
+    terms_version?: true
+    terms_accepted_ip?: true
   }
 
   export type FactoriesMaxAggregateInputType = {
@@ -31786,6 +34100,31 @@ export namespace Prisma {
     bank_account?: true
     bank_mfo?: true
     bank_inn?: true
+    status?: true
+    reject_reason?: true
+    logo?: true
+    description?: true
+    tg_link_code?: true
+    commission_percent?: true
+    name_changed_at?: true
+    logo_changed_at?: true
+    login_changed_at?: true
+    password_changed_at?: true
+    credentials_sent_at?: true
+    contract_signed_at?: true
+    contract_number?: true
+    contract_requested_at?: true
+    legal_type?: true
+    legal_name?: true
+    director_name?: true
+    passport?: true
+    passport_hash?: true
+    self_employed?: true
+    pd_consent_at?: true
+    passport_consent_at?: true
+    terms_accepted_at?: true
+    terms_version?: true
+    terms_accepted_ip?: true
   }
 
   export type FactoriesCountAggregateInputType = {
@@ -31805,6 +34144,31 @@ export namespace Prisma {
     bank_account?: true
     bank_mfo?: true
     bank_inn?: true
+    status?: true
+    reject_reason?: true
+    logo?: true
+    description?: true
+    tg_link_code?: true
+    commission_percent?: true
+    name_changed_at?: true
+    logo_changed_at?: true
+    login_changed_at?: true
+    password_changed_at?: true
+    credentials_sent_at?: true
+    contract_signed_at?: true
+    contract_number?: true
+    contract_requested_at?: true
+    legal_type?: true
+    legal_name?: true
+    director_name?: true
+    passport?: true
+    passport_hash?: true
+    self_employed?: true
+    pd_consent_at?: true
+    passport_consent_at?: true
+    terms_accepted_at?: true
+    terms_version?: true
+    terms_accepted_ip?: true
     _all?: true
   }
 
@@ -31911,6 +34275,31 @@ export namespace Prisma {
     bank_account: string | null
     bank_mfo: string | null
     bank_inn: string | null
+    status: $Enums.FactoryStatus
+    reject_reason: string | null
+    logo: string | null
+    description: string | null
+    tg_link_code: string | null
+    commission_percent: number
+    name_changed_at: Date | null
+    logo_changed_at: Date | null
+    login_changed_at: Date | null
+    password_changed_at: Date | null
+    credentials_sent_at: Date | null
+    contract_signed_at: Date | null
+    contract_number: string | null
+    contract_requested_at: Date | null
+    legal_type: $Enums.LegalType | null
+    legal_name: string | null
+    director_name: string | null
+    passport: string | null
+    passport_hash: string | null
+    self_employed: boolean
+    pd_consent_at: Date | null
+    passport_consent_at: Date | null
+    terms_accepted_at: Date | null
+    terms_version: string | null
+    terms_accepted_ip: string | null
     _count: FactoriesCountAggregateOutputType | null
     _avg: FactoriesAvgAggregateOutputType | null
     _sum: FactoriesSumAggregateOutputType | null
@@ -31949,9 +34338,37 @@ export namespace Prisma {
     bank_account?: boolean
     bank_mfo?: boolean
     bank_inn?: boolean
+    status?: boolean
+    reject_reason?: boolean
+    logo?: boolean
+    description?: boolean
+    tg_link_code?: boolean
+    commission_percent?: boolean
+    name_changed_at?: boolean
+    logo_changed_at?: boolean
+    login_changed_at?: boolean
+    password_changed_at?: boolean
+    credentials_sent_at?: boolean
+    contract_signed_at?: boolean
+    contract_number?: boolean
+    contract_requested_at?: boolean
+    legal_type?: boolean
+    legal_name?: boolean
+    director_name?: boolean
+    passport?: boolean
+    passport_hash?: boolean
+    self_employed?: boolean
+    pd_consent_at?: boolean
+    passport_consent_at?: boolean
+    terms_accepted_at?: boolean
+    terms_version?: boolean
+    terms_accepted_ip?: boolean
     products?: boolean | Factories$productsArgs<ExtArgs>
     workers?: boolean | Factories$workersArgs<ExtArgs>
     shipments?: boolean | Factories$shipmentsArgs<ExtArgs>
+    notifications?: boolean | Factories$notificationsArgs<ExtArgs>
+    payouts?: boolean | Factories$payoutsArgs<ExtArgs>
+    commission_rates?: boolean | Factories$commission_ratesArgs<ExtArgs>
     _count?: boolean | FactoriesCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["factories"]>
 
@@ -31972,6 +34389,31 @@ export namespace Prisma {
     bank_account?: boolean
     bank_mfo?: boolean
     bank_inn?: boolean
+    status?: boolean
+    reject_reason?: boolean
+    logo?: boolean
+    description?: boolean
+    tg_link_code?: boolean
+    commission_percent?: boolean
+    name_changed_at?: boolean
+    logo_changed_at?: boolean
+    login_changed_at?: boolean
+    password_changed_at?: boolean
+    credentials_sent_at?: boolean
+    contract_signed_at?: boolean
+    contract_number?: boolean
+    contract_requested_at?: boolean
+    legal_type?: boolean
+    legal_name?: boolean
+    director_name?: boolean
+    passport?: boolean
+    passport_hash?: boolean
+    self_employed?: boolean
+    pd_consent_at?: boolean
+    passport_consent_at?: boolean
+    terms_accepted_at?: boolean
+    terms_version?: boolean
+    terms_accepted_ip?: boolean
   }, ExtArgs["result"]["factories"]>
 
   export type FactoriesSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -31991,6 +34433,31 @@ export namespace Prisma {
     bank_account?: boolean
     bank_mfo?: boolean
     bank_inn?: boolean
+    status?: boolean
+    reject_reason?: boolean
+    logo?: boolean
+    description?: boolean
+    tg_link_code?: boolean
+    commission_percent?: boolean
+    name_changed_at?: boolean
+    logo_changed_at?: boolean
+    login_changed_at?: boolean
+    password_changed_at?: boolean
+    credentials_sent_at?: boolean
+    contract_signed_at?: boolean
+    contract_number?: boolean
+    contract_requested_at?: boolean
+    legal_type?: boolean
+    legal_name?: boolean
+    director_name?: boolean
+    passport?: boolean
+    passport_hash?: boolean
+    self_employed?: boolean
+    pd_consent_at?: boolean
+    passport_consent_at?: boolean
+    terms_accepted_at?: boolean
+    terms_version?: boolean
+    terms_accepted_ip?: boolean
   }, ExtArgs["result"]["factories"]>
 
   export type FactoriesSelectScalar = {
@@ -32010,13 +34477,41 @@ export namespace Prisma {
     bank_account?: boolean
     bank_mfo?: boolean
     bank_inn?: boolean
+    status?: boolean
+    reject_reason?: boolean
+    logo?: boolean
+    description?: boolean
+    tg_link_code?: boolean
+    commission_percent?: boolean
+    name_changed_at?: boolean
+    logo_changed_at?: boolean
+    login_changed_at?: boolean
+    password_changed_at?: boolean
+    credentials_sent_at?: boolean
+    contract_signed_at?: boolean
+    contract_number?: boolean
+    contract_requested_at?: boolean
+    legal_type?: boolean
+    legal_name?: boolean
+    director_name?: boolean
+    passport?: boolean
+    passport_hash?: boolean
+    self_employed?: boolean
+    pd_consent_at?: boolean
+    passport_consent_at?: boolean
+    terms_accepted_at?: boolean
+    terms_version?: boolean
+    terms_accepted_ip?: boolean
   }
 
-  export type FactoriesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt" | "payment_type" | "phone" | "address" | "bts_region_code" | "bts_city_code" | "bts_branch_code" | "login" | "password" | "bank_name" | "bank_account" | "bank_mfo" | "bank_inn", ExtArgs["result"]["factories"]>
+  export type FactoriesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "createdAt" | "updatedAt" | "payment_type" | "phone" | "address" | "bts_region_code" | "bts_city_code" | "bts_branch_code" | "login" | "password" | "bank_name" | "bank_account" | "bank_mfo" | "bank_inn" | "status" | "reject_reason" | "logo" | "description" | "tg_link_code" | "commission_percent" | "name_changed_at" | "logo_changed_at" | "login_changed_at" | "password_changed_at" | "credentials_sent_at" | "contract_signed_at" | "contract_number" | "contract_requested_at" | "legal_type" | "legal_name" | "director_name" | "passport" | "passport_hash" | "self_employed" | "pd_consent_at" | "passport_consent_at" | "terms_accepted_at" | "terms_version" | "terms_accepted_ip", ExtArgs["result"]["factories"]>
   export type FactoriesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | Factories$productsArgs<ExtArgs>
     workers?: boolean | Factories$workersArgs<ExtArgs>
     shipments?: boolean | Factories$shipmentsArgs<ExtArgs>
+    notifications?: boolean | Factories$notificationsArgs<ExtArgs>
+    payouts?: boolean | Factories$payoutsArgs<ExtArgs>
+    commission_rates?: boolean | Factories$commission_ratesArgs<ExtArgs>
     _count?: boolean | FactoriesCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type FactoriesIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -32028,6 +34523,15 @@ export namespace Prisma {
       products: Prisma.$ProductsPayload<ExtArgs>[]
       workers: Prisma.$WorkersPayload<ExtArgs>[]
       shipments: Prisma.$ShipmentPayload<ExtArgs>[]
+      notifications: Prisma.$FactoryNotificationsPayload<ExtArgs>[]
+      /**
+       * AKBW brendga o'tkazgan pullar (balans = yetkazilgan sotuv − komissiya − to'langan)
+       */
+      payouts: Prisma.$FactoryPayoutsPayload<ExtArgs>[]
+      /**
+       * Stavka tarixi: mahsulot qo'shilgan kundagi stavka qo'llanadi (shartnoma 5.8–5.9)
+       */
+      commission_rates: Prisma.$FactoryCommissionRatesPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -32046,6 +34550,85 @@ export namespace Prisma {
       bank_account: string | null
       bank_mfo: string | null
       bank_inn: string | null
+      status: $Enums.FactoryStatus
+      reject_reason: string | null
+      /**
+       * Brend logotipi (kabinet profilida yuklanadi) va qisqa tavsifi
+       */
+      logo: string | null
+      description: string | null
+      /**
+       * «Xabarchi»: HST botga ulanish kodi (link ichida). Yangilansa eski link ishlamaydi
+       */
+      tg_link_code: string | null
+      /**
+       * AKBW komissiyasi, % — joriy stavka (komissiya shartnomasi 1-ilovasi; standart 5). Faqat admin o'zgartiradi
+       */
+      commission_percent: number
+      /**
+       * Brend o'zi o'zgartirgan vaqt — 30 kunda 1 marta (admin uchun cheklov yo'q)
+       */
+      name_changed_at: Date | null
+      logo_changed_at: Date | null
+      login_changed_at: Date | null
+      /**
+       * Parol almashtirilgan vaqt: undan oldin berilgan tokenlar ishlamaydi (brend o'zi — 30 kunda 1 marta)
+       */
+      password_changed_at: Date | null
+      /**
+       * Login-parol SMS bilan yuborilgan vaqt (admin arizani tasdiqlaganda / qayta yuborganda)
+       */
+      credentials_sent_at: Date | null
+      /**
+       * Verifikatsiya = komissiya shartnomasi (Didox, ERI). Imzolanmaguncha brend mahsuloti sotuvga chiqmaydi
+       */
+      contract_signed_at: Date | null
+      /**
+       * Shartnoma raqami / Didox hujjat raqami (admin kiritadi)
+       */
+      contract_number: string | null
+      /**
+       * Brend kabinetdan «shartnoma yuboring» degan vaqt
+       */
+      contract_requested_at: Date | null
+      /**
+       * Huquqiy shakl (ro'yxatda tanlanadi): MChJ / YATT / jismoniy shaxs. STIR yoki JShShIR — bank_inn da
+       */
+      legal_type: $Enums.LegalType | null
+      /**
+       * MChJ: korxonaning rasmiy nomi; YATT va jismoniy shaxs — F.I.Sh.
+       */
+      legal_name: string | null
+      /**
+       * MChJ: direktor F.I.Sh. (shartnomani imzolaydi)
+       */
+      director_name: string | null
+      /**
+       * Jismoniy shaxs: pasport seriya va raqami — AES-256-GCM bilan SHIFRLANGAN (utils/pii.util.ts). Global omit: API ga chiqmaydi
+       */
+      passport: string | null
+      /**
+       * Pasport xeshi — bir pasport bilan ikki marta ro'yxatdan o'tishni tekshirish uchun (shifrni ochmasdan)
+       */
+      passport_hash: string | null
+      /**
+       * Jismoniy shaxs «o'zini o'zi band qilgan» sifatida ro'yxatdan o'tganini tasdiqlagan (Soliq ilovasi)
+       */
+      self_employed: boolean
+      /**
+       * Shaxsga doir ma'lumotlarni qayta ishlashga alohida rozilik vaqti («Shaxsga doir ma'lumotlar to'g'risida»gi qonun)
+       */
+      pd_consent_at: Date | null
+      /**
+       * Jismoniy shaxs: pasport ma'lumotlarini yig'ish va qayta ishlashga ALOHIDA rozilik vaqti (pasport maydoni yonidagi belgi)
+       */
+      passport_consent_at: Date | null
+      /**
+       * Ro'yxatda «Hamkorlik shartlari (oferta) bilan tanishdim va roziman» belgisi: vaqt, oferta tahriri, IP (aksept, FK 370)
+       */
+      terms_accepted_at: Date | null
+      terms_version: string | null
+      terms_accepted_ip: string | null
     }, ExtArgs["result"]["factories"]>
     composites: {}
   }
@@ -32443,6 +35026,9 @@ export namespace Prisma {
     products<T extends Factories$productsArgs<ExtArgs> = {}>(args?: Subset<T, Factories$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     workers<T extends Factories$workersArgs<ExtArgs> = {}>(args?: Subset<T, Factories$workersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     shipments<T extends Factories$shipmentsArgs<ExtArgs> = {}>(args?: Subset<T, Factories$shipmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ShipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    notifications<T extends Factories$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, Factories$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryNotificationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    payouts<T extends Factories$payoutsArgs<ExtArgs> = {}>(args?: Subset<T, Factories$payoutsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryPayoutsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    commission_rates<T extends Factories$commission_ratesArgs<ExtArgs> = {}>(args?: Subset<T, Factories$commission_ratesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -32488,6 +35074,31 @@ export namespace Prisma {
     readonly bank_account: FieldRef<"Factories", 'String'>
     readonly bank_mfo: FieldRef<"Factories", 'String'>
     readonly bank_inn: FieldRef<"Factories", 'String'>
+    readonly status: FieldRef<"Factories", 'FactoryStatus'>
+    readonly reject_reason: FieldRef<"Factories", 'String'>
+    readonly logo: FieldRef<"Factories", 'String'>
+    readonly description: FieldRef<"Factories", 'String'>
+    readonly tg_link_code: FieldRef<"Factories", 'String'>
+    readonly commission_percent: FieldRef<"Factories", 'Float'>
+    readonly name_changed_at: FieldRef<"Factories", 'DateTime'>
+    readonly logo_changed_at: FieldRef<"Factories", 'DateTime'>
+    readonly login_changed_at: FieldRef<"Factories", 'DateTime'>
+    readonly password_changed_at: FieldRef<"Factories", 'DateTime'>
+    readonly credentials_sent_at: FieldRef<"Factories", 'DateTime'>
+    readonly contract_signed_at: FieldRef<"Factories", 'DateTime'>
+    readonly contract_number: FieldRef<"Factories", 'String'>
+    readonly contract_requested_at: FieldRef<"Factories", 'DateTime'>
+    readonly legal_type: FieldRef<"Factories", 'LegalType'>
+    readonly legal_name: FieldRef<"Factories", 'String'>
+    readonly director_name: FieldRef<"Factories", 'String'>
+    readonly passport: FieldRef<"Factories", 'String'>
+    readonly passport_hash: FieldRef<"Factories", 'String'>
+    readonly self_employed: FieldRef<"Factories", 'Boolean'>
+    readonly pd_consent_at: FieldRef<"Factories", 'DateTime'>
+    readonly passport_consent_at: FieldRef<"Factories", 'DateTime'>
+    readonly terms_accepted_at: FieldRef<"Factories", 'DateTime'>
+    readonly terms_version: FieldRef<"Factories", 'String'>
+    readonly terms_accepted_ip: FieldRef<"Factories", 'String'>
   }
     
 
@@ -32953,6 +35564,78 @@ export namespace Prisma {
   }
 
   /**
+   * Factories.notifications
+   */
+  export type Factories$notificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryNotifications
+     */
+    select?: FactoryNotificationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryNotifications
+     */
+    omit?: FactoryNotificationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryNotificationsInclude<ExtArgs> | null
+    where?: FactoryNotificationsWhereInput
+    orderBy?: FactoryNotificationsOrderByWithRelationInput | FactoryNotificationsOrderByWithRelationInput[]
+    cursor?: FactoryNotificationsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FactoryNotificationsScalarFieldEnum | FactoryNotificationsScalarFieldEnum[]
+  }
+
+  /**
+   * Factories.payouts
+   */
+  export type Factories$payoutsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryPayouts
+     */
+    select?: FactoryPayoutsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryPayouts
+     */
+    omit?: FactoryPayoutsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryPayoutsInclude<ExtArgs> | null
+    where?: FactoryPayoutsWhereInput
+    orderBy?: FactoryPayoutsOrderByWithRelationInput | FactoryPayoutsOrderByWithRelationInput[]
+    cursor?: FactoryPayoutsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FactoryPayoutsScalarFieldEnum | FactoryPayoutsScalarFieldEnum[]
+  }
+
+  /**
+   * Factories.commission_rates
+   */
+  export type Factories$commission_ratesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    where?: FactoryCommissionRatesWhereInput
+    orderBy?: FactoryCommissionRatesOrderByWithRelationInput | FactoryCommissionRatesOrderByWithRelationInput[]
+    cursor?: FactoryCommissionRatesWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FactoryCommissionRatesScalarFieldEnum | FactoryCommissionRatesScalarFieldEnum[]
+  }
+
+  /**
    * Factories without action
    */
   export type FactoriesDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -33000,6 +35683,7 @@ export namespace Prisma {
     phone: string | null
     role: string | null
     tg_id: string | null
+    tg_username: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -33011,6 +35695,7 @@ export namespace Prisma {
     phone: string | null
     role: string | null
     tg_id: string | null
+    tg_username: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -33022,6 +35707,7 @@ export namespace Prisma {
     phone: number
     role: number
     tg_id: number
+    tg_username: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -33045,6 +35731,7 @@ export namespace Prisma {
     phone?: true
     role?: true
     tg_id?: true
+    tg_username?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -33056,6 +35743,7 @@ export namespace Prisma {
     phone?: true
     role?: true
     tg_id?: true
+    tg_username?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -33067,6 +35755,7 @@ export namespace Prisma {
     phone?: true
     role?: true
     tg_id?: true
+    tg_username?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -33165,6 +35854,7 @@ export namespace Prisma {
     phone: string
     role: string
     tg_id: string
+    tg_username: string | null
     createdAt: Date
     updatedAt: Date
     _count: WorkersCountAggregateOutputType | null
@@ -33195,6 +35885,7 @@ export namespace Prisma {
     phone?: boolean
     role?: boolean
     tg_id?: boolean
+    tg_username?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     factory?: boolean | FactoriesDefaultArgs<ExtArgs>
@@ -33207,6 +35898,7 @@ export namespace Prisma {
     phone?: boolean
     role?: boolean
     tg_id?: boolean
+    tg_username?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     factory?: boolean | FactoriesDefaultArgs<ExtArgs>
@@ -33219,6 +35911,7 @@ export namespace Prisma {
     phone?: boolean
     role?: boolean
     tg_id?: boolean
+    tg_username?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     factory?: boolean | FactoriesDefaultArgs<ExtArgs>
@@ -33231,11 +35924,12 @@ export namespace Prisma {
     phone?: boolean
     role?: boolean
     tg_id?: boolean
+    tg_username?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type WorkersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "factory_id" | "name" | "phone" | "role" | "tg_id" | "createdAt" | "updatedAt", ExtArgs["result"]["workers"]>
+  export type WorkersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "factory_id" | "name" | "phone" | "role" | "tg_id" | "tg_username" | "createdAt" | "updatedAt", ExtArgs["result"]["workers"]>
   export type WorkersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     factory?: boolean | FactoriesDefaultArgs<ExtArgs>
   }
@@ -33258,6 +35952,10 @@ export namespace Prisma {
       phone: string
       role: string
       tg_id: string
+      /**
+       * Telegram @username (HST botga ulanganda)
+       */
+      tg_username: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["workers"]>
@@ -33690,6 +36388,7 @@ export namespace Prisma {
     readonly phone: FieldRef<"Workers", 'String'>
     readonly role: FieldRef<"Workers", 'String'>
     readonly tg_id: FieldRef<"Workers", 'String'>
+    readonly tg_username: FieldRef<"Workers", 'String'>
     readonly createdAt: FieldRef<"Workers", 'DateTime'>
     readonly updatedAt: FieldRef<"Workers", 'DateTime'>
   }
@@ -34108,6 +36807,1146 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: WorkersInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model FactoryNotifications
+   */
+
+  export type AggregateFactoryNotifications = {
+    _count: FactoryNotificationsCountAggregateOutputType | null
+    _avg: FactoryNotificationsAvgAggregateOutputType | null
+    _sum: FactoryNotificationsSumAggregateOutputType | null
+    _min: FactoryNotificationsMinAggregateOutputType | null
+    _max: FactoryNotificationsMaxAggregateOutputType | null
+  }
+
+  export type FactoryNotificationsAvgAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+  }
+
+  export type FactoryNotificationsSumAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+  }
+
+  export type FactoryNotificationsMinAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    type: string | null
+    title: string | null
+    body: string | null
+    link: string | null
+    read_at: Date | null
+    createdAt: Date | null
+  }
+
+  export type FactoryNotificationsMaxAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    type: string | null
+    title: string | null
+    body: string | null
+    link: string | null
+    read_at: Date | null
+    createdAt: Date | null
+  }
+
+  export type FactoryNotificationsCountAggregateOutputType = {
+    id: number
+    factory_id: number
+    type: number
+    title: number
+    body: number
+    link: number
+    read_at: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type FactoryNotificationsAvgAggregateInputType = {
+    id?: true
+    factory_id?: true
+  }
+
+  export type FactoryNotificationsSumAggregateInputType = {
+    id?: true
+    factory_id?: true
+  }
+
+  export type FactoryNotificationsMinAggregateInputType = {
+    id?: true
+    factory_id?: true
+    type?: true
+    title?: true
+    body?: true
+    link?: true
+    read_at?: true
+    createdAt?: true
+  }
+
+  export type FactoryNotificationsMaxAggregateInputType = {
+    id?: true
+    factory_id?: true
+    type?: true
+    title?: true
+    body?: true
+    link?: true
+    read_at?: true
+    createdAt?: true
+  }
+
+  export type FactoryNotificationsCountAggregateInputType = {
+    id?: true
+    factory_id?: true
+    type?: true
+    title?: true
+    body?: true
+    link?: true
+    read_at?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type FactoryNotificationsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FactoryNotifications to aggregate.
+     */
+    where?: FactoryNotificationsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryNotifications to fetch.
+     */
+    orderBy?: FactoryNotificationsOrderByWithRelationInput | FactoryNotificationsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FactoryNotificationsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned FactoryNotifications
+    **/
+    _count?: true | FactoryNotificationsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: FactoryNotificationsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FactoryNotificationsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FactoryNotificationsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FactoryNotificationsMaxAggregateInputType
+  }
+
+  export type GetFactoryNotificationsAggregateType<T extends FactoryNotificationsAggregateArgs> = {
+        [P in keyof T & keyof AggregateFactoryNotifications]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFactoryNotifications[P]>
+      : GetScalarType<T[P], AggregateFactoryNotifications[P]>
+  }
+
+
+
+
+  export type FactoryNotificationsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FactoryNotificationsWhereInput
+    orderBy?: FactoryNotificationsOrderByWithAggregationInput | FactoryNotificationsOrderByWithAggregationInput[]
+    by: FactoryNotificationsScalarFieldEnum[] | FactoryNotificationsScalarFieldEnum
+    having?: FactoryNotificationsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FactoryNotificationsCountAggregateInputType | true
+    _avg?: FactoryNotificationsAvgAggregateInputType
+    _sum?: FactoryNotificationsSumAggregateInputType
+    _min?: FactoryNotificationsMinAggregateInputType
+    _max?: FactoryNotificationsMaxAggregateInputType
+  }
+
+  export type FactoryNotificationsGroupByOutputType = {
+    id: number
+    factory_id: number
+    type: string
+    title: string
+    body: string
+    link: string | null
+    read_at: Date | null
+    createdAt: Date
+    _count: FactoryNotificationsCountAggregateOutputType | null
+    _avg: FactoryNotificationsAvgAggregateOutputType | null
+    _sum: FactoryNotificationsSumAggregateOutputType | null
+    _min: FactoryNotificationsMinAggregateOutputType | null
+    _max: FactoryNotificationsMaxAggregateOutputType | null
+  }
+
+  type GetFactoryNotificationsGroupByPayload<T extends FactoryNotificationsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FactoryNotificationsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FactoryNotificationsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FactoryNotificationsGroupByOutputType[P]>
+            : GetScalarType<T[P], FactoryNotificationsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FactoryNotificationsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    factory_id?: boolean
+    type?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    read_at?: boolean
+    createdAt?: boolean
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["factoryNotifications"]>
+
+  export type FactoryNotificationsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    factory_id?: boolean
+    type?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    read_at?: boolean
+    createdAt?: boolean
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["factoryNotifications"]>
+
+  export type FactoryNotificationsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    factory_id?: boolean
+    type?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    read_at?: boolean
+    createdAt?: boolean
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["factoryNotifications"]>
+
+  export type FactoryNotificationsSelectScalar = {
+    id?: boolean
+    factory_id?: boolean
+    type?: boolean
+    title?: boolean
+    body?: boolean
+    link?: boolean
+    read_at?: boolean
+    createdAt?: boolean
+  }
+
+  export type FactoryNotificationsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "factory_id" | "type" | "title" | "body" | "link" | "read_at" | "createdAt", ExtArgs["result"]["factoryNotifications"]>
+  export type FactoryNotificationsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }
+  export type FactoryNotificationsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }
+  export type FactoryNotificationsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }
+
+  export type $FactoryNotificationsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "FactoryNotifications"
+    objects: {
+      factory: Prisma.$FactoriesPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      factory_id: number
+      type: string
+      title: string
+      body: string
+      link: string | null
+      read_at: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["factoryNotifications"]>
+    composites: {}
+  }
+
+  type FactoryNotificationsGetPayload<S extends boolean | null | undefined | FactoryNotificationsDefaultArgs> = $Result.GetResult<Prisma.$FactoryNotificationsPayload, S>
+
+  type FactoryNotificationsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FactoryNotificationsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FactoryNotificationsCountAggregateInputType | true
+    }
+
+  export interface FactoryNotificationsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FactoryNotifications'], meta: { name: 'FactoryNotifications' } }
+    /**
+     * Find zero or one FactoryNotifications that matches the filter.
+     * @param {FactoryNotificationsFindUniqueArgs} args - Arguments to find a FactoryNotifications
+     * @example
+     * // Get one FactoryNotifications
+     * const factoryNotifications = await prisma.factoryNotifications.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FactoryNotificationsFindUniqueArgs>(args: SelectSubset<T, FactoryNotificationsFindUniqueArgs<ExtArgs>>): Prisma__FactoryNotificationsClient<$Result.GetResult<Prisma.$FactoryNotificationsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one FactoryNotifications that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FactoryNotificationsFindUniqueOrThrowArgs} args - Arguments to find a FactoryNotifications
+     * @example
+     * // Get one FactoryNotifications
+     * const factoryNotifications = await prisma.factoryNotifications.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FactoryNotificationsFindUniqueOrThrowArgs>(args: SelectSubset<T, FactoryNotificationsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FactoryNotificationsClient<$Result.GetResult<Prisma.$FactoryNotificationsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FactoryNotifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryNotificationsFindFirstArgs} args - Arguments to find a FactoryNotifications
+     * @example
+     * // Get one FactoryNotifications
+     * const factoryNotifications = await prisma.factoryNotifications.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FactoryNotificationsFindFirstArgs>(args?: SelectSubset<T, FactoryNotificationsFindFirstArgs<ExtArgs>>): Prisma__FactoryNotificationsClient<$Result.GetResult<Prisma.$FactoryNotificationsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FactoryNotifications that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryNotificationsFindFirstOrThrowArgs} args - Arguments to find a FactoryNotifications
+     * @example
+     * // Get one FactoryNotifications
+     * const factoryNotifications = await prisma.factoryNotifications.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FactoryNotificationsFindFirstOrThrowArgs>(args?: SelectSubset<T, FactoryNotificationsFindFirstOrThrowArgs<ExtArgs>>): Prisma__FactoryNotificationsClient<$Result.GetResult<Prisma.$FactoryNotificationsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more FactoryNotifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryNotificationsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FactoryNotifications
+     * const factoryNotifications = await prisma.factoryNotifications.findMany()
+     * 
+     * // Get first 10 FactoryNotifications
+     * const factoryNotifications = await prisma.factoryNotifications.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const factoryNotificationsWithIdOnly = await prisma.factoryNotifications.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FactoryNotificationsFindManyArgs>(args?: SelectSubset<T, FactoryNotificationsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryNotificationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a FactoryNotifications.
+     * @param {FactoryNotificationsCreateArgs} args - Arguments to create a FactoryNotifications.
+     * @example
+     * // Create one FactoryNotifications
+     * const FactoryNotifications = await prisma.factoryNotifications.create({
+     *   data: {
+     *     // ... data to create a FactoryNotifications
+     *   }
+     * })
+     * 
+     */
+    create<T extends FactoryNotificationsCreateArgs>(args: SelectSubset<T, FactoryNotificationsCreateArgs<ExtArgs>>): Prisma__FactoryNotificationsClient<$Result.GetResult<Prisma.$FactoryNotificationsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many FactoryNotifications.
+     * @param {FactoryNotificationsCreateManyArgs} args - Arguments to create many FactoryNotifications.
+     * @example
+     * // Create many FactoryNotifications
+     * const factoryNotifications = await prisma.factoryNotifications.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FactoryNotificationsCreateManyArgs>(args?: SelectSubset<T, FactoryNotificationsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many FactoryNotifications and returns the data saved in the database.
+     * @param {FactoryNotificationsCreateManyAndReturnArgs} args - Arguments to create many FactoryNotifications.
+     * @example
+     * // Create many FactoryNotifications
+     * const factoryNotifications = await prisma.factoryNotifications.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many FactoryNotifications and only return the `id`
+     * const factoryNotificationsWithIdOnly = await prisma.factoryNotifications.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FactoryNotificationsCreateManyAndReturnArgs>(args?: SelectSubset<T, FactoryNotificationsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryNotificationsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a FactoryNotifications.
+     * @param {FactoryNotificationsDeleteArgs} args - Arguments to delete one FactoryNotifications.
+     * @example
+     * // Delete one FactoryNotifications
+     * const FactoryNotifications = await prisma.factoryNotifications.delete({
+     *   where: {
+     *     // ... filter to delete one FactoryNotifications
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FactoryNotificationsDeleteArgs>(args: SelectSubset<T, FactoryNotificationsDeleteArgs<ExtArgs>>): Prisma__FactoryNotificationsClient<$Result.GetResult<Prisma.$FactoryNotificationsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one FactoryNotifications.
+     * @param {FactoryNotificationsUpdateArgs} args - Arguments to update one FactoryNotifications.
+     * @example
+     * // Update one FactoryNotifications
+     * const factoryNotifications = await prisma.factoryNotifications.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FactoryNotificationsUpdateArgs>(args: SelectSubset<T, FactoryNotificationsUpdateArgs<ExtArgs>>): Prisma__FactoryNotificationsClient<$Result.GetResult<Prisma.$FactoryNotificationsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more FactoryNotifications.
+     * @param {FactoryNotificationsDeleteManyArgs} args - Arguments to filter FactoryNotifications to delete.
+     * @example
+     * // Delete a few FactoryNotifications
+     * const { count } = await prisma.factoryNotifications.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FactoryNotificationsDeleteManyArgs>(args?: SelectSubset<T, FactoryNotificationsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FactoryNotifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryNotificationsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FactoryNotifications
+     * const factoryNotifications = await prisma.factoryNotifications.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FactoryNotificationsUpdateManyArgs>(args: SelectSubset<T, FactoryNotificationsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FactoryNotifications and returns the data updated in the database.
+     * @param {FactoryNotificationsUpdateManyAndReturnArgs} args - Arguments to update many FactoryNotifications.
+     * @example
+     * // Update many FactoryNotifications
+     * const factoryNotifications = await prisma.factoryNotifications.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more FactoryNotifications and only return the `id`
+     * const factoryNotificationsWithIdOnly = await prisma.factoryNotifications.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FactoryNotificationsUpdateManyAndReturnArgs>(args: SelectSubset<T, FactoryNotificationsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryNotificationsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one FactoryNotifications.
+     * @param {FactoryNotificationsUpsertArgs} args - Arguments to update or create a FactoryNotifications.
+     * @example
+     * // Update or create a FactoryNotifications
+     * const factoryNotifications = await prisma.factoryNotifications.upsert({
+     *   create: {
+     *     // ... data to create a FactoryNotifications
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FactoryNotifications we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FactoryNotificationsUpsertArgs>(args: SelectSubset<T, FactoryNotificationsUpsertArgs<ExtArgs>>): Prisma__FactoryNotificationsClient<$Result.GetResult<Prisma.$FactoryNotificationsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of FactoryNotifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryNotificationsCountArgs} args - Arguments to filter FactoryNotifications to count.
+     * @example
+     * // Count the number of FactoryNotifications
+     * const count = await prisma.factoryNotifications.count({
+     *   where: {
+     *     // ... the filter for the FactoryNotifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends FactoryNotificationsCountArgs>(
+      args?: Subset<T, FactoryNotificationsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FactoryNotificationsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FactoryNotifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryNotificationsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FactoryNotificationsAggregateArgs>(args: Subset<T, FactoryNotificationsAggregateArgs>): Prisma.PrismaPromise<GetFactoryNotificationsAggregateType<T>>
+
+    /**
+     * Group by FactoryNotifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryNotificationsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FactoryNotificationsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FactoryNotificationsGroupByArgs['orderBy'] }
+        : { orderBy?: FactoryNotificationsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FactoryNotificationsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFactoryNotificationsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the FactoryNotifications model
+   */
+  readonly fields: FactoryNotificationsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for FactoryNotifications.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FactoryNotificationsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    factory<T extends FactoriesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FactoriesDefaultArgs<ExtArgs>>): Prisma__FactoriesClient<$Result.GetResult<Prisma.$FactoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the FactoryNotifications model
+   */
+  interface FactoryNotificationsFieldRefs {
+    readonly id: FieldRef<"FactoryNotifications", 'Int'>
+    readonly factory_id: FieldRef<"FactoryNotifications", 'Int'>
+    readonly type: FieldRef<"FactoryNotifications", 'String'>
+    readonly title: FieldRef<"FactoryNotifications", 'String'>
+    readonly body: FieldRef<"FactoryNotifications", 'String'>
+    readonly link: FieldRef<"FactoryNotifications", 'String'>
+    readonly read_at: FieldRef<"FactoryNotifications", 'DateTime'>
+    readonly createdAt: FieldRef<"FactoryNotifications", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * FactoryNotifications findUnique
+   */
+  export type FactoryNotificationsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryNotifications
+     */
+    select?: FactoryNotificationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryNotifications
+     */
+    omit?: FactoryNotificationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryNotificationsInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryNotifications to fetch.
+     */
+    where: FactoryNotificationsWhereUniqueInput
+  }
+
+  /**
+   * FactoryNotifications findUniqueOrThrow
+   */
+  export type FactoryNotificationsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryNotifications
+     */
+    select?: FactoryNotificationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryNotifications
+     */
+    omit?: FactoryNotificationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryNotificationsInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryNotifications to fetch.
+     */
+    where: FactoryNotificationsWhereUniqueInput
+  }
+
+  /**
+   * FactoryNotifications findFirst
+   */
+  export type FactoryNotificationsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryNotifications
+     */
+    select?: FactoryNotificationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryNotifications
+     */
+    omit?: FactoryNotificationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryNotificationsInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryNotifications to fetch.
+     */
+    where?: FactoryNotificationsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryNotifications to fetch.
+     */
+    orderBy?: FactoryNotificationsOrderByWithRelationInput | FactoryNotificationsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FactoryNotifications.
+     */
+    cursor?: FactoryNotificationsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FactoryNotifications.
+     */
+    distinct?: FactoryNotificationsScalarFieldEnum | FactoryNotificationsScalarFieldEnum[]
+  }
+
+  /**
+   * FactoryNotifications findFirstOrThrow
+   */
+  export type FactoryNotificationsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryNotifications
+     */
+    select?: FactoryNotificationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryNotifications
+     */
+    omit?: FactoryNotificationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryNotificationsInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryNotifications to fetch.
+     */
+    where?: FactoryNotificationsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryNotifications to fetch.
+     */
+    orderBy?: FactoryNotificationsOrderByWithRelationInput | FactoryNotificationsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FactoryNotifications.
+     */
+    cursor?: FactoryNotificationsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FactoryNotifications.
+     */
+    distinct?: FactoryNotificationsScalarFieldEnum | FactoryNotificationsScalarFieldEnum[]
+  }
+
+  /**
+   * FactoryNotifications findMany
+   */
+  export type FactoryNotificationsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryNotifications
+     */
+    select?: FactoryNotificationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryNotifications
+     */
+    omit?: FactoryNotificationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryNotificationsInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryNotifications to fetch.
+     */
+    where?: FactoryNotificationsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryNotifications to fetch.
+     */
+    orderBy?: FactoryNotificationsOrderByWithRelationInput | FactoryNotificationsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing FactoryNotifications.
+     */
+    cursor?: FactoryNotificationsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FactoryNotifications.
+     */
+    distinct?: FactoryNotificationsScalarFieldEnum | FactoryNotificationsScalarFieldEnum[]
+  }
+
+  /**
+   * FactoryNotifications create
+   */
+  export type FactoryNotificationsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryNotifications
+     */
+    select?: FactoryNotificationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryNotifications
+     */
+    omit?: FactoryNotificationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryNotificationsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a FactoryNotifications.
+     */
+    data: XOR<FactoryNotificationsCreateInput, FactoryNotificationsUncheckedCreateInput>
+  }
+
+  /**
+   * FactoryNotifications createMany
+   */
+  export type FactoryNotificationsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many FactoryNotifications.
+     */
+    data: FactoryNotificationsCreateManyInput | FactoryNotificationsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FactoryNotifications createManyAndReturn
+   */
+  export type FactoryNotificationsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryNotifications
+     */
+    select?: FactoryNotificationsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryNotifications
+     */
+    omit?: FactoryNotificationsOmit<ExtArgs> | null
+    /**
+     * The data used to create many FactoryNotifications.
+     */
+    data: FactoryNotificationsCreateManyInput | FactoryNotificationsCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryNotificationsIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FactoryNotifications update
+   */
+  export type FactoryNotificationsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryNotifications
+     */
+    select?: FactoryNotificationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryNotifications
+     */
+    omit?: FactoryNotificationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryNotificationsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a FactoryNotifications.
+     */
+    data: XOR<FactoryNotificationsUpdateInput, FactoryNotificationsUncheckedUpdateInput>
+    /**
+     * Choose, which FactoryNotifications to update.
+     */
+    where: FactoryNotificationsWhereUniqueInput
+  }
+
+  /**
+   * FactoryNotifications updateMany
+   */
+  export type FactoryNotificationsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update FactoryNotifications.
+     */
+    data: XOR<FactoryNotificationsUpdateManyMutationInput, FactoryNotificationsUncheckedUpdateManyInput>
+    /**
+     * Filter which FactoryNotifications to update
+     */
+    where?: FactoryNotificationsWhereInput
+    /**
+     * Limit how many FactoryNotifications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * FactoryNotifications updateManyAndReturn
+   */
+  export type FactoryNotificationsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryNotifications
+     */
+    select?: FactoryNotificationsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryNotifications
+     */
+    omit?: FactoryNotificationsOmit<ExtArgs> | null
+    /**
+     * The data used to update FactoryNotifications.
+     */
+    data: XOR<FactoryNotificationsUpdateManyMutationInput, FactoryNotificationsUncheckedUpdateManyInput>
+    /**
+     * Filter which FactoryNotifications to update
+     */
+    where?: FactoryNotificationsWhereInput
+    /**
+     * Limit how many FactoryNotifications to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryNotificationsIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FactoryNotifications upsert
+   */
+  export type FactoryNotificationsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryNotifications
+     */
+    select?: FactoryNotificationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryNotifications
+     */
+    omit?: FactoryNotificationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryNotificationsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the FactoryNotifications to update in case it exists.
+     */
+    where: FactoryNotificationsWhereUniqueInput
+    /**
+     * In case the FactoryNotifications found by the `where` argument doesn't exist, create a new FactoryNotifications with this data.
+     */
+    create: XOR<FactoryNotificationsCreateInput, FactoryNotificationsUncheckedCreateInput>
+    /**
+     * In case the FactoryNotifications was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FactoryNotificationsUpdateInput, FactoryNotificationsUncheckedUpdateInput>
+  }
+
+  /**
+   * FactoryNotifications delete
+   */
+  export type FactoryNotificationsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryNotifications
+     */
+    select?: FactoryNotificationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryNotifications
+     */
+    omit?: FactoryNotificationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryNotificationsInclude<ExtArgs> | null
+    /**
+     * Filter which FactoryNotifications to delete.
+     */
+    where: FactoryNotificationsWhereUniqueInput
+  }
+
+  /**
+   * FactoryNotifications deleteMany
+   */
+  export type FactoryNotificationsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FactoryNotifications to delete
+     */
+    where?: FactoryNotificationsWhereInput
+    /**
+     * Limit how many FactoryNotifications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * FactoryNotifications without action
+   */
+  export type FactoryNotificationsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryNotifications
+     */
+    select?: FactoryNotificationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryNotifications
+     */
+    omit?: FactoryNotificationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryNotificationsInclude<ExtArgs> | null
   }
 
 
@@ -37652,6 +41491,1173 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ShipmentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ImportSettings
+   */
+
+  export type AggregateImportSettings = {
+    _count: ImportSettingsCountAggregateOutputType | null
+    _avg: ImportSettingsAvgAggregateOutputType | null
+    _sum: ImportSettingsSumAggregateOutputType | null
+    _min: ImportSettingsMinAggregateOutputType | null
+    _max: ImportSettingsMaxAggregateOutputType | null
+  }
+
+  export type ImportSettingsAvgAggregateOutputType = {
+    id: number | null
+    cny_rate: number | null
+    usd_rate: number | null
+    cargo_per_kg: number | null
+    default_weight: number | null
+    markup_percent: number | null
+    round_to: number | null
+    max_images: number | null
+  }
+
+  export type ImportSettingsSumAggregateOutputType = {
+    id: number | null
+    cny_rate: number | null
+    usd_rate: number | null
+    cargo_per_kg: number | null
+    default_weight: number | null
+    markup_percent: number | null
+    round_to: number | null
+    max_images: number | null
+  }
+
+  export type ImportSettingsMinAggregateOutputType = {
+    id: number | null
+    cny_rate: number | null
+    usd_rate: number | null
+    cargo_per_kg: number | null
+    default_weight: number | null
+    markup_percent: number | null
+    round_to: number | null
+    max_images: number | null
+    ai_enabled: boolean | null
+    style_notes: string | null
+    updatedAt: Date | null
+  }
+
+  export type ImportSettingsMaxAggregateOutputType = {
+    id: number | null
+    cny_rate: number | null
+    usd_rate: number | null
+    cargo_per_kg: number | null
+    default_weight: number | null
+    markup_percent: number | null
+    round_to: number | null
+    max_images: number | null
+    ai_enabled: boolean | null
+    style_notes: string | null
+    updatedAt: Date | null
+  }
+
+  export type ImportSettingsCountAggregateOutputType = {
+    id: number
+    cny_rate: number
+    usd_rate: number
+    cargo_per_kg: number
+    default_weight: number
+    markup_percent: number
+    round_to: number
+    max_images: number
+    ai_enabled: number
+    style_notes: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ImportSettingsAvgAggregateInputType = {
+    id?: true
+    cny_rate?: true
+    usd_rate?: true
+    cargo_per_kg?: true
+    default_weight?: true
+    markup_percent?: true
+    round_to?: true
+    max_images?: true
+  }
+
+  export type ImportSettingsSumAggregateInputType = {
+    id?: true
+    cny_rate?: true
+    usd_rate?: true
+    cargo_per_kg?: true
+    default_weight?: true
+    markup_percent?: true
+    round_to?: true
+    max_images?: true
+  }
+
+  export type ImportSettingsMinAggregateInputType = {
+    id?: true
+    cny_rate?: true
+    usd_rate?: true
+    cargo_per_kg?: true
+    default_weight?: true
+    markup_percent?: true
+    round_to?: true
+    max_images?: true
+    ai_enabled?: true
+    style_notes?: true
+    updatedAt?: true
+  }
+
+  export type ImportSettingsMaxAggregateInputType = {
+    id?: true
+    cny_rate?: true
+    usd_rate?: true
+    cargo_per_kg?: true
+    default_weight?: true
+    markup_percent?: true
+    round_to?: true
+    max_images?: true
+    ai_enabled?: true
+    style_notes?: true
+    updatedAt?: true
+  }
+
+  export type ImportSettingsCountAggregateInputType = {
+    id?: true
+    cny_rate?: true
+    usd_rate?: true
+    cargo_per_kg?: true
+    default_weight?: true
+    markup_percent?: true
+    round_to?: true
+    max_images?: true
+    ai_enabled?: true
+    style_notes?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ImportSettingsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ImportSettings to aggregate.
+     */
+    where?: ImportSettingsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ImportSettings to fetch.
+     */
+    orderBy?: ImportSettingsOrderByWithRelationInput | ImportSettingsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ImportSettingsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ImportSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ImportSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ImportSettings
+    **/
+    _count?: true | ImportSettingsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ImportSettingsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ImportSettingsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ImportSettingsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ImportSettingsMaxAggregateInputType
+  }
+
+  export type GetImportSettingsAggregateType<T extends ImportSettingsAggregateArgs> = {
+        [P in keyof T & keyof AggregateImportSettings]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateImportSettings[P]>
+      : GetScalarType<T[P], AggregateImportSettings[P]>
+  }
+
+
+
+
+  export type ImportSettingsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ImportSettingsWhereInput
+    orderBy?: ImportSettingsOrderByWithAggregationInput | ImportSettingsOrderByWithAggregationInput[]
+    by: ImportSettingsScalarFieldEnum[] | ImportSettingsScalarFieldEnum
+    having?: ImportSettingsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ImportSettingsCountAggregateInputType | true
+    _avg?: ImportSettingsAvgAggregateInputType
+    _sum?: ImportSettingsSumAggregateInputType
+    _min?: ImportSettingsMinAggregateInputType
+    _max?: ImportSettingsMaxAggregateInputType
+  }
+
+  export type ImportSettingsGroupByOutputType = {
+    id: number
+    cny_rate: number
+    usd_rate: number
+    cargo_per_kg: number
+    default_weight: number
+    markup_percent: number
+    round_to: number
+    max_images: number
+    ai_enabled: boolean
+    style_notes: string
+    updatedAt: Date
+    _count: ImportSettingsCountAggregateOutputType | null
+    _avg: ImportSettingsAvgAggregateOutputType | null
+    _sum: ImportSettingsSumAggregateOutputType | null
+    _min: ImportSettingsMinAggregateOutputType | null
+    _max: ImportSettingsMaxAggregateOutputType | null
+  }
+
+  type GetImportSettingsGroupByPayload<T extends ImportSettingsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ImportSettingsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ImportSettingsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ImportSettingsGroupByOutputType[P]>
+            : GetScalarType<T[P], ImportSettingsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ImportSettingsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cny_rate?: boolean
+    usd_rate?: boolean
+    cargo_per_kg?: boolean
+    default_weight?: boolean
+    markup_percent?: boolean
+    round_to?: boolean
+    max_images?: boolean
+    ai_enabled?: boolean
+    style_notes?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["importSettings"]>
+
+  export type ImportSettingsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cny_rate?: boolean
+    usd_rate?: boolean
+    cargo_per_kg?: boolean
+    default_weight?: boolean
+    markup_percent?: boolean
+    round_to?: boolean
+    max_images?: boolean
+    ai_enabled?: boolean
+    style_notes?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["importSettings"]>
+
+  export type ImportSettingsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cny_rate?: boolean
+    usd_rate?: boolean
+    cargo_per_kg?: boolean
+    default_weight?: boolean
+    markup_percent?: boolean
+    round_to?: boolean
+    max_images?: boolean
+    ai_enabled?: boolean
+    style_notes?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["importSettings"]>
+
+  export type ImportSettingsSelectScalar = {
+    id?: boolean
+    cny_rate?: boolean
+    usd_rate?: boolean
+    cargo_per_kg?: boolean
+    default_weight?: boolean
+    markup_percent?: boolean
+    round_to?: boolean
+    max_images?: boolean
+    ai_enabled?: boolean
+    style_notes?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ImportSettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cny_rate" | "usd_rate" | "cargo_per_kg" | "default_weight" | "markup_percent" | "round_to" | "max_images" | "ai_enabled" | "style_notes" | "updatedAt", ExtArgs["result"]["importSettings"]>
+
+  export type $ImportSettingsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ImportSettings"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      /**
+       * 1 yuan necha so'm
+       */
+      cny_rate: number
+      /**
+       * 1 dollar necha so'm
+       */
+      usd_rate: number
+      /**
+       * 1 kg uchun Xitoy → O'zbekiston kargo (so'm)
+       */
+      cargo_per_kg: number
+      /**
+       * Vazn topilmasa — taxminiy vazn (kg)
+       */
+      default_weight: number
+      /**
+       * Ustama, %
+       */
+      markup_percent: number
+      /**
+       * Yakuniy narx shu songa yuqoriga yaxlitlanadi (1000 → 237 400 → 238 000)
+       */
+      round_to: number
+      /**
+       * Rasm soni chegarasi
+       */
+      max_images: number
+      /**
+       * AI matnni AKBW uslubida qayta yozsinmi
+       */
+      ai_enabled: boolean
+      /**
+       * Qo'shimcha uslub ko'rsatmasi (ixtiyoriy)
+       */
+      style_notes: string
+      updatedAt: Date
+    }, ExtArgs["result"]["importSettings"]>
+    composites: {}
+  }
+
+  type ImportSettingsGetPayload<S extends boolean | null | undefined | ImportSettingsDefaultArgs> = $Result.GetResult<Prisma.$ImportSettingsPayload, S>
+
+  type ImportSettingsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ImportSettingsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ImportSettingsCountAggregateInputType | true
+    }
+
+  export interface ImportSettingsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ImportSettings'], meta: { name: 'ImportSettings' } }
+    /**
+     * Find zero or one ImportSettings that matches the filter.
+     * @param {ImportSettingsFindUniqueArgs} args - Arguments to find a ImportSettings
+     * @example
+     * // Get one ImportSettings
+     * const importSettings = await prisma.importSettings.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ImportSettingsFindUniqueArgs>(args: SelectSubset<T, ImportSettingsFindUniqueArgs<ExtArgs>>): Prisma__ImportSettingsClient<$Result.GetResult<Prisma.$ImportSettingsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ImportSettings that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ImportSettingsFindUniqueOrThrowArgs} args - Arguments to find a ImportSettings
+     * @example
+     * // Get one ImportSettings
+     * const importSettings = await prisma.importSettings.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ImportSettingsFindUniqueOrThrowArgs>(args: SelectSubset<T, ImportSettingsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ImportSettingsClient<$Result.GetResult<Prisma.$ImportSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ImportSettings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImportSettingsFindFirstArgs} args - Arguments to find a ImportSettings
+     * @example
+     * // Get one ImportSettings
+     * const importSettings = await prisma.importSettings.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ImportSettingsFindFirstArgs>(args?: SelectSubset<T, ImportSettingsFindFirstArgs<ExtArgs>>): Prisma__ImportSettingsClient<$Result.GetResult<Prisma.$ImportSettingsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ImportSettings that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImportSettingsFindFirstOrThrowArgs} args - Arguments to find a ImportSettings
+     * @example
+     * // Get one ImportSettings
+     * const importSettings = await prisma.importSettings.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ImportSettingsFindFirstOrThrowArgs>(args?: SelectSubset<T, ImportSettingsFindFirstOrThrowArgs<ExtArgs>>): Prisma__ImportSettingsClient<$Result.GetResult<Prisma.$ImportSettingsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ImportSettings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImportSettingsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ImportSettings
+     * const importSettings = await prisma.importSettings.findMany()
+     * 
+     * // Get first 10 ImportSettings
+     * const importSettings = await prisma.importSettings.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const importSettingsWithIdOnly = await prisma.importSettings.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ImportSettingsFindManyArgs>(args?: SelectSubset<T, ImportSettingsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ImportSettingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ImportSettings.
+     * @param {ImportSettingsCreateArgs} args - Arguments to create a ImportSettings.
+     * @example
+     * // Create one ImportSettings
+     * const ImportSettings = await prisma.importSettings.create({
+     *   data: {
+     *     // ... data to create a ImportSettings
+     *   }
+     * })
+     * 
+     */
+    create<T extends ImportSettingsCreateArgs>(args: SelectSubset<T, ImportSettingsCreateArgs<ExtArgs>>): Prisma__ImportSettingsClient<$Result.GetResult<Prisma.$ImportSettingsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ImportSettings.
+     * @param {ImportSettingsCreateManyArgs} args - Arguments to create many ImportSettings.
+     * @example
+     * // Create many ImportSettings
+     * const importSettings = await prisma.importSettings.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ImportSettingsCreateManyArgs>(args?: SelectSubset<T, ImportSettingsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ImportSettings and returns the data saved in the database.
+     * @param {ImportSettingsCreateManyAndReturnArgs} args - Arguments to create many ImportSettings.
+     * @example
+     * // Create many ImportSettings
+     * const importSettings = await prisma.importSettings.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ImportSettings and only return the `id`
+     * const importSettingsWithIdOnly = await prisma.importSettings.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ImportSettingsCreateManyAndReturnArgs>(args?: SelectSubset<T, ImportSettingsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ImportSettingsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ImportSettings.
+     * @param {ImportSettingsDeleteArgs} args - Arguments to delete one ImportSettings.
+     * @example
+     * // Delete one ImportSettings
+     * const ImportSettings = await prisma.importSettings.delete({
+     *   where: {
+     *     // ... filter to delete one ImportSettings
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ImportSettingsDeleteArgs>(args: SelectSubset<T, ImportSettingsDeleteArgs<ExtArgs>>): Prisma__ImportSettingsClient<$Result.GetResult<Prisma.$ImportSettingsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ImportSettings.
+     * @param {ImportSettingsUpdateArgs} args - Arguments to update one ImportSettings.
+     * @example
+     * // Update one ImportSettings
+     * const importSettings = await prisma.importSettings.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ImportSettingsUpdateArgs>(args: SelectSubset<T, ImportSettingsUpdateArgs<ExtArgs>>): Prisma__ImportSettingsClient<$Result.GetResult<Prisma.$ImportSettingsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ImportSettings.
+     * @param {ImportSettingsDeleteManyArgs} args - Arguments to filter ImportSettings to delete.
+     * @example
+     * // Delete a few ImportSettings
+     * const { count } = await prisma.importSettings.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ImportSettingsDeleteManyArgs>(args?: SelectSubset<T, ImportSettingsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ImportSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImportSettingsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ImportSettings
+     * const importSettings = await prisma.importSettings.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ImportSettingsUpdateManyArgs>(args: SelectSubset<T, ImportSettingsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ImportSettings and returns the data updated in the database.
+     * @param {ImportSettingsUpdateManyAndReturnArgs} args - Arguments to update many ImportSettings.
+     * @example
+     * // Update many ImportSettings
+     * const importSettings = await prisma.importSettings.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ImportSettings and only return the `id`
+     * const importSettingsWithIdOnly = await prisma.importSettings.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ImportSettingsUpdateManyAndReturnArgs>(args: SelectSubset<T, ImportSettingsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ImportSettingsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ImportSettings.
+     * @param {ImportSettingsUpsertArgs} args - Arguments to update or create a ImportSettings.
+     * @example
+     * // Update or create a ImportSettings
+     * const importSettings = await prisma.importSettings.upsert({
+     *   create: {
+     *     // ... data to create a ImportSettings
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ImportSettings we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ImportSettingsUpsertArgs>(args: SelectSubset<T, ImportSettingsUpsertArgs<ExtArgs>>): Prisma__ImportSettingsClient<$Result.GetResult<Prisma.$ImportSettingsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ImportSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImportSettingsCountArgs} args - Arguments to filter ImportSettings to count.
+     * @example
+     * // Count the number of ImportSettings
+     * const count = await prisma.importSettings.count({
+     *   where: {
+     *     // ... the filter for the ImportSettings we want to count
+     *   }
+     * })
+    **/
+    count<T extends ImportSettingsCountArgs>(
+      args?: Subset<T, ImportSettingsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ImportSettingsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ImportSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImportSettingsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ImportSettingsAggregateArgs>(args: Subset<T, ImportSettingsAggregateArgs>): Prisma.PrismaPromise<GetImportSettingsAggregateType<T>>
+
+    /**
+     * Group by ImportSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImportSettingsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ImportSettingsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ImportSettingsGroupByArgs['orderBy'] }
+        : { orderBy?: ImportSettingsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ImportSettingsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetImportSettingsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ImportSettings model
+   */
+  readonly fields: ImportSettingsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ImportSettings.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ImportSettingsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ImportSettings model
+   */
+  interface ImportSettingsFieldRefs {
+    readonly id: FieldRef<"ImportSettings", 'Int'>
+    readonly cny_rate: FieldRef<"ImportSettings", 'Float'>
+    readonly usd_rate: FieldRef<"ImportSettings", 'Float'>
+    readonly cargo_per_kg: FieldRef<"ImportSettings", 'Int'>
+    readonly default_weight: FieldRef<"ImportSettings", 'Float'>
+    readonly markup_percent: FieldRef<"ImportSettings", 'Float'>
+    readonly round_to: FieldRef<"ImportSettings", 'Int'>
+    readonly max_images: FieldRef<"ImportSettings", 'Int'>
+    readonly ai_enabled: FieldRef<"ImportSettings", 'Boolean'>
+    readonly style_notes: FieldRef<"ImportSettings", 'String'>
+    readonly updatedAt: FieldRef<"ImportSettings", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ImportSettings findUnique
+   */
+  export type ImportSettingsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImportSettings
+     */
+    select?: ImportSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ImportSettings
+     */
+    omit?: ImportSettingsOmit<ExtArgs> | null
+    /**
+     * Filter, which ImportSettings to fetch.
+     */
+    where: ImportSettingsWhereUniqueInput
+  }
+
+  /**
+   * ImportSettings findUniqueOrThrow
+   */
+  export type ImportSettingsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImportSettings
+     */
+    select?: ImportSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ImportSettings
+     */
+    omit?: ImportSettingsOmit<ExtArgs> | null
+    /**
+     * Filter, which ImportSettings to fetch.
+     */
+    where: ImportSettingsWhereUniqueInput
+  }
+
+  /**
+   * ImportSettings findFirst
+   */
+  export type ImportSettingsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImportSettings
+     */
+    select?: ImportSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ImportSettings
+     */
+    omit?: ImportSettingsOmit<ExtArgs> | null
+    /**
+     * Filter, which ImportSettings to fetch.
+     */
+    where?: ImportSettingsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ImportSettings to fetch.
+     */
+    orderBy?: ImportSettingsOrderByWithRelationInput | ImportSettingsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ImportSettings.
+     */
+    cursor?: ImportSettingsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ImportSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ImportSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ImportSettings.
+     */
+    distinct?: ImportSettingsScalarFieldEnum | ImportSettingsScalarFieldEnum[]
+  }
+
+  /**
+   * ImportSettings findFirstOrThrow
+   */
+  export type ImportSettingsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImportSettings
+     */
+    select?: ImportSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ImportSettings
+     */
+    omit?: ImportSettingsOmit<ExtArgs> | null
+    /**
+     * Filter, which ImportSettings to fetch.
+     */
+    where?: ImportSettingsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ImportSettings to fetch.
+     */
+    orderBy?: ImportSettingsOrderByWithRelationInput | ImportSettingsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ImportSettings.
+     */
+    cursor?: ImportSettingsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ImportSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ImportSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ImportSettings.
+     */
+    distinct?: ImportSettingsScalarFieldEnum | ImportSettingsScalarFieldEnum[]
+  }
+
+  /**
+   * ImportSettings findMany
+   */
+  export type ImportSettingsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImportSettings
+     */
+    select?: ImportSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ImportSettings
+     */
+    omit?: ImportSettingsOmit<ExtArgs> | null
+    /**
+     * Filter, which ImportSettings to fetch.
+     */
+    where?: ImportSettingsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ImportSettings to fetch.
+     */
+    orderBy?: ImportSettingsOrderByWithRelationInput | ImportSettingsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ImportSettings.
+     */
+    cursor?: ImportSettingsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ImportSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ImportSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ImportSettings.
+     */
+    distinct?: ImportSettingsScalarFieldEnum | ImportSettingsScalarFieldEnum[]
+  }
+
+  /**
+   * ImportSettings create
+   */
+  export type ImportSettingsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImportSettings
+     */
+    select?: ImportSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ImportSettings
+     */
+    omit?: ImportSettingsOmit<ExtArgs> | null
+    /**
+     * The data needed to create a ImportSettings.
+     */
+    data?: XOR<ImportSettingsCreateInput, ImportSettingsUncheckedCreateInput>
+  }
+
+  /**
+   * ImportSettings createMany
+   */
+  export type ImportSettingsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ImportSettings.
+     */
+    data: ImportSettingsCreateManyInput | ImportSettingsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ImportSettings createManyAndReturn
+   */
+  export type ImportSettingsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImportSettings
+     */
+    select?: ImportSettingsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ImportSettings
+     */
+    omit?: ImportSettingsOmit<ExtArgs> | null
+    /**
+     * The data used to create many ImportSettings.
+     */
+    data: ImportSettingsCreateManyInput | ImportSettingsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ImportSettings update
+   */
+  export type ImportSettingsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImportSettings
+     */
+    select?: ImportSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ImportSettings
+     */
+    omit?: ImportSettingsOmit<ExtArgs> | null
+    /**
+     * The data needed to update a ImportSettings.
+     */
+    data: XOR<ImportSettingsUpdateInput, ImportSettingsUncheckedUpdateInput>
+    /**
+     * Choose, which ImportSettings to update.
+     */
+    where: ImportSettingsWhereUniqueInput
+  }
+
+  /**
+   * ImportSettings updateMany
+   */
+  export type ImportSettingsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ImportSettings.
+     */
+    data: XOR<ImportSettingsUpdateManyMutationInput, ImportSettingsUncheckedUpdateManyInput>
+    /**
+     * Filter which ImportSettings to update
+     */
+    where?: ImportSettingsWhereInput
+    /**
+     * Limit how many ImportSettings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ImportSettings updateManyAndReturn
+   */
+  export type ImportSettingsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImportSettings
+     */
+    select?: ImportSettingsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ImportSettings
+     */
+    omit?: ImportSettingsOmit<ExtArgs> | null
+    /**
+     * The data used to update ImportSettings.
+     */
+    data: XOR<ImportSettingsUpdateManyMutationInput, ImportSettingsUncheckedUpdateManyInput>
+    /**
+     * Filter which ImportSettings to update
+     */
+    where?: ImportSettingsWhereInput
+    /**
+     * Limit how many ImportSettings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ImportSettings upsert
+   */
+  export type ImportSettingsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImportSettings
+     */
+    select?: ImportSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ImportSettings
+     */
+    omit?: ImportSettingsOmit<ExtArgs> | null
+    /**
+     * The filter to search for the ImportSettings to update in case it exists.
+     */
+    where: ImportSettingsWhereUniqueInput
+    /**
+     * In case the ImportSettings found by the `where` argument doesn't exist, create a new ImportSettings with this data.
+     */
+    create: XOR<ImportSettingsCreateInput, ImportSettingsUncheckedCreateInput>
+    /**
+     * In case the ImportSettings was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ImportSettingsUpdateInput, ImportSettingsUncheckedUpdateInput>
+  }
+
+  /**
+   * ImportSettings delete
+   */
+  export type ImportSettingsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImportSettings
+     */
+    select?: ImportSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ImportSettings
+     */
+    omit?: ImportSettingsOmit<ExtArgs> | null
+    /**
+     * Filter which ImportSettings to delete.
+     */
+    where: ImportSettingsWhereUniqueInput
+  }
+
+  /**
+   * ImportSettings deleteMany
+   */
+  export type ImportSettingsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ImportSettings to delete
+     */
+    where?: ImportSettingsWhereInput
+    /**
+     * Limit how many ImportSettings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ImportSettings without action
+   */
+  export type ImportSettingsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImportSettings
+     */
+    select?: ImportSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ImportSettings
+     */
+    omit?: ImportSettingsOmit<ExtArgs> | null
   }
 
 
@@ -42045,6 +47051,5479 @@ export namespace Prisma {
 
 
   /**
+   * Model FactoryPayouts
+   */
+
+  export type AggregateFactoryPayouts = {
+    _count: FactoryPayoutsCountAggregateOutputType | null
+    _avg: FactoryPayoutsAvgAggregateOutputType | null
+    _sum: FactoryPayoutsSumAggregateOutputType | null
+    _min: FactoryPayoutsMinAggregateOutputType | null
+    _max: FactoryPayoutsMaxAggregateOutputType | null
+  }
+
+  export type FactoryPayoutsAvgAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    amount: number | null
+    admin_id: number | null
+  }
+
+  export type FactoryPayoutsSumAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    amount: number | null
+    admin_id: number | null
+  }
+
+  export type FactoryPayoutsMinAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    amount: number | null
+    note: string | null
+    admin_id: number | null
+    admin_name: string | null
+    paid_at: Date | null
+    createdAt: Date | null
+  }
+
+  export type FactoryPayoutsMaxAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    amount: number | null
+    note: string | null
+    admin_id: number | null
+    admin_name: string | null
+    paid_at: Date | null
+    createdAt: Date | null
+  }
+
+  export type FactoryPayoutsCountAggregateOutputType = {
+    id: number
+    factory_id: number
+    amount: number
+    note: number
+    admin_id: number
+    admin_name: number
+    paid_at: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type FactoryPayoutsAvgAggregateInputType = {
+    id?: true
+    factory_id?: true
+    amount?: true
+    admin_id?: true
+  }
+
+  export type FactoryPayoutsSumAggregateInputType = {
+    id?: true
+    factory_id?: true
+    amount?: true
+    admin_id?: true
+  }
+
+  export type FactoryPayoutsMinAggregateInputType = {
+    id?: true
+    factory_id?: true
+    amount?: true
+    note?: true
+    admin_id?: true
+    admin_name?: true
+    paid_at?: true
+    createdAt?: true
+  }
+
+  export type FactoryPayoutsMaxAggregateInputType = {
+    id?: true
+    factory_id?: true
+    amount?: true
+    note?: true
+    admin_id?: true
+    admin_name?: true
+    paid_at?: true
+    createdAt?: true
+  }
+
+  export type FactoryPayoutsCountAggregateInputType = {
+    id?: true
+    factory_id?: true
+    amount?: true
+    note?: true
+    admin_id?: true
+    admin_name?: true
+    paid_at?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type FactoryPayoutsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FactoryPayouts to aggregate.
+     */
+    where?: FactoryPayoutsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryPayouts to fetch.
+     */
+    orderBy?: FactoryPayoutsOrderByWithRelationInput | FactoryPayoutsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FactoryPayoutsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryPayouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryPayouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned FactoryPayouts
+    **/
+    _count?: true | FactoryPayoutsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: FactoryPayoutsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FactoryPayoutsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FactoryPayoutsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FactoryPayoutsMaxAggregateInputType
+  }
+
+  export type GetFactoryPayoutsAggregateType<T extends FactoryPayoutsAggregateArgs> = {
+        [P in keyof T & keyof AggregateFactoryPayouts]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFactoryPayouts[P]>
+      : GetScalarType<T[P], AggregateFactoryPayouts[P]>
+  }
+
+
+
+
+  export type FactoryPayoutsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FactoryPayoutsWhereInput
+    orderBy?: FactoryPayoutsOrderByWithAggregationInput | FactoryPayoutsOrderByWithAggregationInput[]
+    by: FactoryPayoutsScalarFieldEnum[] | FactoryPayoutsScalarFieldEnum
+    having?: FactoryPayoutsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FactoryPayoutsCountAggregateInputType | true
+    _avg?: FactoryPayoutsAvgAggregateInputType
+    _sum?: FactoryPayoutsSumAggregateInputType
+    _min?: FactoryPayoutsMinAggregateInputType
+    _max?: FactoryPayoutsMaxAggregateInputType
+  }
+
+  export type FactoryPayoutsGroupByOutputType = {
+    id: number
+    factory_id: number
+    amount: number
+    note: string | null
+    admin_id: number | null
+    admin_name: string | null
+    paid_at: Date
+    createdAt: Date
+    _count: FactoryPayoutsCountAggregateOutputType | null
+    _avg: FactoryPayoutsAvgAggregateOutputType | null
+    _sum: FactoryPayoutsSumAggregateOutputType | null
+    _min: FactoryPayoutsMinAggregateOutputType | null
+    _max: FactoryPayoutsMaxAggregateOutputType | null
+  }
+
+  type GetFactoryPayoutsGroupByPayload<T extends FactoryPayoutsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FactoryPayoutsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FactoryPayoutsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FactoryPayoutsGroupByOutputType[P]>
+            : GetScalarType<T[P], FactoryPayoutsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FactoryPayoutsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    factory_id?: boolean
+    amount?: boolean
+    note?: boolean
+    admin_id?: boolean
+    admin_name?: boolean
+    paid_at?: boolean
+    createdAt?: boolean
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["factoryPayouts"]>
+
+  export type FactoryPayoutsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    factory_id?: boolean
+    amount?: boolean
+    note?: boolean
+    admin_id?: boolean
+    admin_name?: boolean
+    paid_at?: boolean
+    createdAt?: boolean
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["factoryPayouts"]>
+
+  export type FactoryPayoutsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    factory_id?: boolean
+    amount?: boolean
+    note?: boolean
+    admin_id?: boolean
+    admin_name?: boolean
+    paid_at?: boolean
+    createdAt?: boolean
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["factoryPayouts"]>
+
+  export type FactoryPayoutsSelectScalar = {
+    id?: boolean
+    factory_id?: boolean
+    amount?: boolean
+    note?: boolean
+    admin_id?: boolean
+    admin_name?: boolean
+    paid_at?: boolean
+    createdAt?: boolean
+  }
+
+  export type FactoryPayoutsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "factory_id" | "amount" | "note" | "admin_id" | "admin_name" | "paid_at" | "createdAt", ExtArgs["result"]["factoryPayouts"]>
+  export type FactoryPayoutsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }
+  export type FactoryPayoutsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }
+  export type FactoryPayoutsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }
+
+  export type $FactoryPayoutsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "FactoryPayouts"
+    objects: {
+      factory: Prisma.$FactoriesPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      factory_id: number
+      /**
+       * so'm
+       */
+      amount: number
+      /**
+       * izoh: to'lov usuli, hujjat raqami va h.k.
+       */
+      note: string | null
+      /**
+       * kim kiritdi (admin)
+       */
+      admin_id: number | null
+      admin_name: string | null
+      /**
+       * pul o'tkazilgan sana
+       */
+      paid_at: Date
+      createdAt: Date
+    }, ExtArgs["result"]["factoryPayouts"]>
+    composites: {}
+  }
+
+  type FactoryPayoutsGetPayload<S extends boolean | null | undefined | FactoryPayoutsDefaultArgs> = $Result.GetResult<Prisma.$FactoryPayoutsPayload, S>
+
+  type FactoryPayoutsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FactoryPayoutsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FactoryPayoutsCountAggregateInputType | true
+    }
+
+  export interface FactoryPayoutsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FactoryPayouts'], meta: { name: 'FactoryPayouts' } }
+    /**
+     * Find zero or one FactoryPayouts that matches the filter.
+     * @param {FactoryPayoutsFindUniqueArgs} args - Arguments to find a FactoryPayouts
+     * @example
+     * // Get one FactoryPayouts
+     * const factoryPayouts = await prisma.factoryPayouts.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FactoryPayoutsFindUniqueArgs>(args: SelectSubset<T, FactoryPayoutsFindUniqueArgs<ExtArgs>>): Prisma__FactoryPayoutsClient<$Result.GetResult<Prisma.$FactoryPayoutsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one FactoryPayouts that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FactoryPayoutsFindUniqueOrThrowArgs} args - Arguments to find a FactoryPayouts
+     * @example
+     * // Get one FactoryPayouts
+     * const factoryPayouts = await prisma.factoryPayouts.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FactoryPayoutsFindUniqueOrThrowArgs>(args: SelectSubset<T, FactoryPayoutsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FactoryPayoutsClient<$Result.GetResult<Prisma.$FactoryPayoutsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FactoryPayouts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryPayoutsFindFirstArgs} args - Arguments to find a FactoryPayouts
+     * @example
+     * // Get one FactoryPayouts
+     * const factoryPayouts = await prisma.factoryPayouts.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FactoryPayoutsFindFirstArgs>(args?: SelectSubset<T, FactoryPayoutsFindFirstArgs<ExtArgs>>): Prisma__FactoryPayoutsClient<$Result.GetResult<Prisma.$FactoryPayoutsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FactoryPayouts that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryPayoutsFindFirstOrThrowArgs} args - Arguments to find a FactoryPayouts
+     * @example
+     * // Get one FactoryPayouts
+     * const factoryPayouts = await prisma.factoryPayouts.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FactoryPayoutsFindFirstOrThrowArgs>(args?: SelectSubset<T, FactoryPayoutsFindFirstOrThrowArgs<ExtArgs>>): Prisma__FactoryPayoutsClient<$Result.GetResult<Prisma.$FactoryPayoutsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more FactoryPayouts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryPayoutsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FactoryPayouts
+     * const factoryPayouts = await prisma.factoryPayouts.findMany()
+     * 
+     * // Get first 10 FactoryPayouts
+     * const factoryPayouts = await prisma.factoryPayouts.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const factoryPayoutsWithIdOnly = await prisma.factoryPayouts.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FactoryPayoutsFindManyArgs>(args?: SelectSubset<T, FactoryPayoutsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryPayoutsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a FactoryPayouts.
+     * @param {FactoryPayoutsCreateArgs} args - Arguments to create a FactoryPayouts.
+     * @example
+     * // Create one FactoryPayouts
+     * const FactoryPayouts = await prisma.factoryPayouts.create({
+     *   data: {
+     *     // ... data to create a FactoryPayouts
+     *   }
+     * })
+     * 
+     */
+    create<T extends FactoryPayoutsCreateArgs>(args: SelectSubset<T, FactoryPayoutsCreateArgs<ExtArgs>>): Prisma__FactoryPayoutsClient<$Result.GetResult<Prisma.$FactoryPayoutsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many FactoryPayouts.
+     * @param {FactoryPayoutsCreateManyArgs} args - Arguments to create many FactoryPayouts.
+     * @example
+     * // Create many FactoryPayouts
+     * const factoryPayouts = await prisma.factoryPayouts.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FactoryPayoutsCreateManyArgs>(args?: SelectSubset<T, FactoryPayoutsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many FactoryPayouts and returns the data saved in the database.
+     * @param {FactoryPayoutsCreateManyAndReturnArgs} args - Arguments to create many FactoryPayouts.
+     * @example
+     * // Create many FactoryPayouts
+     * const factoryPayouts = await prisma.factoryPayouts.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many FactoryPayouts and only return the `id`
+     * const factoryPayoutsWithIdOnly = await prisma.factoryPayouts.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FactoryPayoutsCreateManyAndReturnArgs>(args?: SelectSubset<T, FactoryPayoutsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryPayoutsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a FactoryPayouts.
+     * @param {FactoryPayoutsDeleteArgs} args - Arguments to delete one FactoryPayouts.
+     * @example
+     * // Delete one FactoryPayouts
+     * const FactoryPayouts = await prisma.factoryPayouts.delete({
+     *   where: {
+     *     // ... filter to delete one FactoryPayouts
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FactoryPayoutsDeleteArgs>(args: SelectSubset<T, FactoryPayoutsDeleteArgs<ExtArgs>>): Prisma__FactoryPayoutsClient<$Result.GetResult<Prisma.$FactoryPayoutsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one FactoryPayouts.
+     * @param {FactoryPayoutsUpdateArgs} args - Arguments to update one FactoryPayouts.
+     * @example
+     * // Update one FactoryPayouts
+     * const factoryPayouts = await prisma.factoryPayouts.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FactoryPayoutsUpdateArgs>(args: SelectSubset<T, FactoryPayoutsUpdateArgs<ExtArgs>>): Prisma__FactoryPayoutsClient<$Result.GetResult<Prisma.$FactoryPayoutsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more FactoryPayouts.
+     * @param {FactoryPayoutsDeleteManyArgs} args - Arguments to filter FactoryPayouts to delete.
+     * @example
+     * // Delete a few FactoryPayouts
+     * const { count } = await prisma.factoryPayouts.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FactoryPayoutsDeleteManyArgs>(args?: SelectSubset<T, FactoryPayoutsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FactoryPayouts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryPayoutsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FactoryPayouts
+     * const factoryPayouts = await prisma.factoryPayouts.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FactoryPayoutsUpdateManyArgs>(args: SelectSubset<T, FactoryPayoutsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FactoryPayouts and returns the data updated in the database.
+     * @param {FactoryPayoutsUpdateManyAndReturnArgs} args - Arguments to update many FactoryPayouts.
+     * @example
+     * // Update many FactoryPayouts
+     * const factoryPayouts = await prisma.factoryPayouts.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more FactoryPayouts and only return the `id`
+     * const factoryPayoutsWithIdOnly = await prisma.factoryPayouts.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FactoryPayoutsUpdateManyAndReturnArgs>(args: SelectSubset<T, FactoryPayoutsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryPayoutsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one FactoryPayouts.
+     * @param {FactoryPayoutsUpsertArgs} args - Arguments to update or create a FactoryPayouts.
+     * @example
+     * // Update or create a FactoryPayouts
+     * const factoryPayouts = await prisma.factoryPayouts.upsert({
+     *   create: {
+     *     // ... data to create a FactoryPayouts
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FactoryPayouts we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FactoryPayoutsUpsertArgs>(args: SelectSubset<T, FactoryPayoutsUpsertArgs<ExtArgs>>): Prisma__FactoryPayoutsClient<$Result.GetResult<Prisma.$FactoryPayoutsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of FactoryPayouts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryPayoutsCountArgs} args - Arguments to filter FactoryPayouts to count.
+     * @example
+     * // Count the number of FactoryPayouts
+     * const count = await prisma.factoryPayouts.count({
+     *   where: {
+     *     // ... the filter for the FactoryPayouts we want to count
+     *   }
+     * })
+    **/
+    count<T extends FactoryPayoutsCountArgs>(
+      args?: Subset<T, FactoryPayoutsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FactoryPayoutsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FactoryPayouts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryPayoutsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FactoryPayoutsAggregateArgs>(args: Subset<T, FactoryPayoutsAggregateArgs>): Prisma.PrismaPromise<GetFactoryPayoutsAggregateType<T>>
+
+    /**
+     * Group by FactoryPayouts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryPayoutsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FactoryPayoutsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FactoryPayoutsGroupByArgs['orderBy'] }
+        : { orderBy?: FactoryPayoutsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FactoryPayoutsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFactoryPayoutsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the FactoryPayouts model
+   */
+  readonly fields: FactoryPayoutsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for FactoryPayouts.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FactoryPayoutsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    factory<T extends FactoriesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FactoriesDefaultArgs<ExtArgs>>): Prisma__FactoriesClient<$Result.GetResult<Prisma.$FactoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the FactoryPayouts model
+   */
+  interface FactoryPayoutsFieldRefs {
+    readonly id: FieldRef<"FactoryPayouts", 'Int'>
+    readonly factory_id: FieldRef<"FactoryPayouts", 'Int'>
+    readonly amount: FieldRef<"FactoryPayouts", 'Int'>
+    readonly note: FieldRef<"FactoryPayouts", 'String'>
+    readonly admin_id: FieldRef<"FactoryPayouts", 'Int'>
+    readonly admin_name: FieldRef<"FactoryPayouts", 'String'>
+    readonly paid_at: FieldRef<"FactoryPayouts", 'DateTime'>
+    readonly createdAt: FieldRef<"FactoryPayouts", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * FactoryPayouts findUnique
+   */
+  export type FactoryPayoutsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryPayouts
+     */
+    select?: FactoryPayoutsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryPayouts
+     */
+    omit?: FactoryPayoutsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryPayoutsInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryPayouts to fetch.
+     */
+    where: FactoryPayoutsWhereUniqueInput
+  }
+
+  /**
+   * FactoryPayouts findUniqueOrThrow
+   */
+  export type FactoryPayoutsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryPayouts
+     */
+    select?: FactoryPayoutsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryPayouts
+     */
+    omit?: FactoryPayoutsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryPayoutsInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryPayouts to fetch.
+     */
+    where: FactoryPayoutsWhereUniqueInput
+  }
+
+  /**
+   * FactoryPayouts findFirst
+   */
+  export type FactoryPayoutsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryPayouts
+     */
+    select?: FactoryPayoutsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryPayouts
+     */
+    omit?: FactoryPayoutsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryPayoutsInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryPayouts to fetch.
+     */
+    where?: FactoryPayoutsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryPayouts to fetch.
+     */
+    orderBy?: FactoryPayoutsOrderByWithRelationInput | FactoryPayoutsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FactoryPayouts.
+     */
+    cursor?: FactoryPayoutsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryPayouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryPayouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FactoryPayouts.
+     */
+    distinct?: FactoryPayoutsScalarFieldEnum | FactoryPayoutsScalarFieldEnum[]
+  }
+
+  /**
+   * FactoryPayouts findFirstOrThrow
+   */
+  export type FactoryPayoutsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryPayouts
+     */
+    select?: FactoryPayoutsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryPayouts
+     */
+    omit?: FactoryPayoutsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryPayoutsInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryPayouts to fetch.
+     */
+    where?: FactoryPayoutsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryPayouts to fetch.
+     */
+    orderBy?: FactoryPayoutsOrderByWithRelationInput | FactoryPayoutsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FactoryPayouts.
+     */
+    cursor?: FactoryPayoutsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryPayouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryPayouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FactoryPayouts.
+     */
+    distinct?: FactoryPayoutsScalarFieldEnum | FactoryPayoutsScalarFieldEnum[]
+  }
+
+  /**
+   * FactoryPayouts findMany
+   */
+  export type FactoryPayoutsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryPayouts
+     */
+    select?: FactoryPayoutsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryPayouts
+     */
+    omit?: FactoryPayoutsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryPayoutsInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryPayouts to fetch.
+     */
+    where?: FactoryPayoutsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryPayouts to fetch.
+     */
+    orderBy?: FactoryPayoutsOrderByWithRelationInput | FactoryPayoutsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing FactoryPayouts.
+     */
+    cursor?: FactoryPayoutsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryPayouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryPayouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FactoryPayouts.
+     */
+    distinct?: FactoryPayoutsScalarFieldEnum | FactoryPayoutsScalarFieldEnum[]
+  }
+
+  /**
+   * FactoryPayouts create
+   */
+  export type FactoryPayoutsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryPayouts
+     */
+    select?: FactoryPayoutsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryPayouts
+     */
+    omit?: FactoryPayoutsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryPayoutsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a FactoryPayouts.
+     */
+    data: XOR<FactoryPayoutsCreateInput, FactoryPayoutsUncheckedCreateInput>
+  }
+
+  /**
+   * FactoryPayouts createMany
+   */
+  export type FactoryPayoutsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many FactoryPayouts.
+     */
+    data: FactoryPayoutsCreateManyInput | FactoryPayoutsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FactoryPayouts createManyAndReturn
+   */
+  export type FactoryPayoutsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryPayouts
+     */
+    select?: FactoryPayoutsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryPayouts
+     */
+    omit?: FactoryPayoutsOmit<ExtArgs> | null
+    /**
+     * The data used to create many FactoryPayouts.
+     */
+    data: FactoryPayoutsCreateManyInput | FactoryPayoutsCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryPayoutsIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FactoryPayouts update
+   */
+  export type FactoryPayoutsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryPayouts
+     */
+    select?: FactoryPayoutsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryPayouts
+     */
+    omit?: FactoryPayoutsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryPayoutsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a FactoryPayouts.
+     */
+    data: XOR<FactoryPayoutsUpdateInput, FactoryPayoutsUncheckedUpdateInput>
+    /**
+     * Choose, which FactoryPayouts to update.
+     */
+    where: FactoryPayoutsWhereUniqueInput
+  }
+
+  /**
+   * FactoryPayouts updateMany
+   */
+  export type FactoryPayoutsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update FactoryPayouts.
+     */
+    data: XOR<FactoryPayoutsUpdateManyMutationInput, FactoryPayoutsUncheckedUpdateManyInput>
+    /**
+     * Filter which FactoryPayouts to update
+     */
+    where?: FactoryPayoutsWhereInput
+    /**
+     * Limit how many FactoryPayouts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * FactoryPayouts updateManyAndReturn
+   */
+  export type FactoryPayoutsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryPayouts
+     */
+    select?: FactoryPayoutsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryPayouts
+     */
+    omit?: FactoryPayoutsOmit<ExtArgs> | null
+    /**
+     * The data used to update FactoryPayouts.
+     */
+    data: XOR<FactoryPayoutsUpdateManyMutationInput, FactoryPayoutsUncheckedUpdateManyInput>
+    /**
+     * Filter which FactoryPayouts to update
+     */
+    where?: FactoryPayoutsWhereInput
+    /**
+     * Limit how many FactoryPayouts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryPayoutsIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FactoryPayouts upsert
+   */
+  export type FactoryPayoutsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryPayouts
+     */
+    select?: FactoryPayoutsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryPayouts
+     */
+    omit?: FactoryPayoutsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryPayoutsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the FactoryPayouts to update in case it exists.
+     */
+    where: FactoryPayoutsWhereUniqueInput
+    /**
+     * In case the FactoryPayouts found by the `where` argument doesn't exist, create a new FactoryPayouts with this data.
+     */
+    create: XOR<FactoryPayoutsCreateInput, FactoryPayoutsUncheckedCreateInput>
+    /**
+     * In case the FactoryPayouts was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FactoryPayoutsUpdateInput, FactoryPayoutsUncheckedUpdateInput>
+  }
+
+  /**
+   * FactoryPayouts delete
+   */
+  export type FactoryPayoutsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryPayouts
+     */
+    select?: FactoryPayoutsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryPayouts
+     */
+    omit?: FactoryPayoutsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryPayoutsInclude<ExtArgs> | null
+    /**
+     * Filter which FactoryPayouts to delete.
+     */
+    where: FactoryPayoutsWhereUniqueInput
+  }
+
+  /**
+   * FactoryPayouts deleteMany
+   */
+  export type FactoryPayoutsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FactoryPayouts to delete
+     */
+    where?: FactoryPayoutsWhereInput
+    /**
+     * Limit how many FactoryPayouts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * FactoryPayouts without action
+   */
+  export type FactoryPayoutsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryPayouts
+     */
+    select?: FactoryPayoutsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryPayouts
+     */
+    omit?: FactoryPayoutsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryPayoutsInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model FactoryCommissionRates
+   */
+
+  export type AggregateFactoryCommissionRates = {
+    _count: FactoryCommissionRatesCountAggregateOutputType | null
+    _avg: FactoryCommissionRatesAvgAggregateOutputType | null
+    _sum: FactoryCommissionRatesSumAggregateOutputType | null
+    _min: FactoryCommissionRatesMinAggregateOutputType | null
+    _max: FactoryCommissionRatesMaxAggregateOutputType | null
+  }
+
+  export type FactoryCommissionRatesAvgAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    percent: number | null
+  }
+
+  export type FactoryCommissionRatesSumAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    percent: number | null
+  }
+
+  export type FactoryCommissionRatesMinAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    percent: number | null
+    effective_from: Date | null
+    admin_name: string | null
+    createdAt: Date | null
+  }
+
+  export type FactoryCommissionRatesMaxAggregateOutputType = {
+    id: number | null
+    factory_id: number | null
+    percent: number | null
+    effective_from: Date | null
+    admin_name: string | null
+    createdAt: Date | null
+  }
+
+  export type FactoryCommissionRatesCountAggregateOutputType = {
+    id: number
+    factory_id: number
+    percent: number
+    effective_from: number
+    admin_name: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type FactoryCommissionRatesAvgAggregateInputType = {
+    id?: true
+    factory_id?: true
+    percent?: true
+  }
+
+  export type FactoryCommissionRatesSumAggregateInputType = {
+    id?: true
+    factory_id?: true
+    percent?: true
+  }
+
+  export type FactoryCommissionRatesMinAggregateInputType = {
+    id?: true
+    factory_id?: true
+    percent?: true
+    effective_from?: true
+    admin_name?: true
+    createdAt?: true
+  }
+
+  export type FactoryCommissionRatesMaxAggregateInputType = {
+    id?: true
+    factory_id?: true
+    percent?: true
+    effective_from?: true
+    admin_name?: true
+    createdAt?: true
+  }
+
+  export type FactoryCommissionRatesCountAggregateInputType = {
+    id?: true
+    factory_id?: true
+    percent?: true
+    effective_from?: true
+    admin_name?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type FactoryCommissionRatesAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FactoryCommissionRates to aggregate.
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryCommissionRates to fetch.
+     */
+    orderBy?: FactoryCommissionRatesOrderByWithRelationInput | FactoryCommissionRatesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FactoryCommissionRatesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryCommissionRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryCommissionRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned FactoryCommissionRates
+    **/
+    _count?: true | FactoryCommissionRatesCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: FactoryCommissionRatesAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FactoryCommissionRatesSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FactoryCommissionRatesMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FactoryCommissionRatesMaxAggregateInputType
+  }
+
+  export type GetFactoryCommissionRatesAggregateType<T extends FactoryCommissionRatesAggregateArgs> = {
+        [P in keyof T & keyof AggregateFactoryCommissionRates]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFactoryCommissionRates[P]>
+      : GetScalarType<T[P], AggregateFactoryCommissionRates[P]>
+  }
+
+
+
+
+  export type FactoryCommissionRatesGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FactoryCommissionRatesWhereInput
+    orderBy?: FactoryCommissionRatesOrderByWithAggregationInput | FactoryCommissionRatesOrderByWithAggregationInput[]
+    by: FactoryCommissionRatesScalarFieldEnum[] | FactoryCommissionRatesScalarFieldEnum
+    having?: FactoryCommissionRatesScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FactoryCommissionRatesCountAggregateInputType | true
+    _avg?: FactoryCommissionRatesAvgAggregateInputType
+    _sum?: FactoryCommissionRatesSumAggregateInputType
+    _min?: FactoryCommissionRatesMinAggregateInputType
+    _max?: FactoryCommissionRatesMaxAggregateInputType
+  }
+
+  export type FactoryCommissionRatesGroupByOutputType = {
+    id: number
+    factory_id: number
+    percent: number
+    effective_from: Date
+    admin_name: string | null
+    createdAt: Date
+    _count: FactoryCommissionRatesCountAggregateOutputType | null
+    _avg: FactoryCommissionRatesAvgAggregateOutputType | null
+    _sum: FactoryCommissionRatesSumAggregateOutputType | null
+    _min: FactoryCommissionRatesMinAggregateOutputType | null
+    _max: FactoryCommissionRatesMaxAggregateOutputType | null
+  }
+
+  type GetFactoryCommissionRatesGroupByPayload<T extends FactoryCommissionRatesGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FactoryCommissionRatesGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FactoryCommissionRatesGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FactoryCommissionRatesGroupByOutputType[P]>
+            : GetScalarType<T[P], FactoryCommissionRatesGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FactoryCommissionRatesSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    factory_id?: boolean
+    percent?: boolean
+    effective_from?: boolean
+    admin_name?: boolean
+    createdAt?: boolean
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["factoryCommissionRates"]>
+
+  export type FactoryCommissionRatesSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    factory_id?: boolean
+    percent?: boolean
+    effective_from?: boolean
+    admin_name?: boolean
+    createdAt?: boolean
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["factoryCommissionRates"]>
+
+  export type FactoryCommissionRatesSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    factory_id?: boolean
+    percent?: boolean
+    effective_from?: boolean
+    admin_name?: boolean
+    createdAt?: boolean
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["factoryCommissionRates"]>
+
+  export type FactoryCommissionRatesSelectScalar = {
+    id?: boolean
+    factory_id?: boolean
+    percent?: boolean
+    effective_from?: boolean
+    admin_name?: boolean
+    createdAt?: boolean
+  }
+
+  export type FactoryCommissionRatesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "factory_id" | "percent" | "effective_from" | "admin_name" | "createdAt", ExtArgs["result"]["factoryCommissionRates"]>
+  export type FactoryCommissionRatesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }
+  export type FactoryCommissionRatesIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }
+  export type FactoryCommissionRatesIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    factory?: boolean | FactoriesDefaultArgs<ExtArgs>
+  }
+
+  export type $FactoryCommissionRatesPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "FactoryCommissionRates"
+    objects: {
+      factory: Prisma.$FactoriesPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      factory_id: number
+      percent: number
+      effective_from: Date
+      admin_name: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["factoryCommissionRates"]>
+    composites: {}
+  }
+
+  type FactoryCommissionRatesGetPayload<S extends boolean | null | undefined | FactoryCommissionRatesDefaultArgs> = $Result.GetResult<Prisma.$FactoryCommissionRatesPayload, S>
+
+  type FactoryCommissionRatesCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FactoryCommissionRatesFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FactoryCommissionRatesCountAggregateInputType | true
+    }
+
+  export interface FactoryCommissionRatesDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FactoryCommissionRates'], meta: { name: 'FactoryCommissionRates' } }
+    /**
+     * Find zero or one FactoryCommissionRates that matches the filter.
+     * @param {FactoryCommissionRatesFindUniqueArgs} args - Arguments to find a FactoryCommissionRates
+     * @example
+     * // Get one FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FactoryCommissionRatesFindUniqueArgs>(args: SelectSubset<T, FactoryCommissionRatesFindUniqueArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one FactoryCommissionRates that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FactoryCommissionRatesFindUniqueOrThrowArgs} args - Arguments to find a FactoryCommissionRates
+     * @example
+     * // Get one FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FactoryCommissionRatesFindUniqueOrThrowArgs>(args: SelectSubset<T, FactoryCommissionRatesFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FactoryCommissionRates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesFindFirstArgs} args - Arguments to find a FactoryCommissionRates
+     * @example
+     * // Get one FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FactoryCommissionRatesFindFirstArgs>(args?: SelectSubset<T, FactoryCommissionRatesFindFirstArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FactoryCommissionRates that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesFindFirstOrThrowArgs} args - Arguments to find a FactoryCommissionRates
+     * @example
+     * // Get one FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FactoryCommissionRatesFindFirstOrThrowArgs>(args?: SelectSubset<T, FactoryCommissionRatesFindFirstOrThrowArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more FactoryCommissionRates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.findMany()
+     * 
+     * // Get first 10 FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const factoryCommissionRatesWithIdOnly = await prisma.factoryCommissionRates.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FactoryCommissionRatesFindManyArgs>(args?: SelectSubset<T, FactoryCommissionRatesFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a FactoryCommissionRates.
+     * @param {FactoryCommissionRatesCreateArgs} args - Arguments to create a FactoryCommissionRates.
+     * @example
+     * // Create one FactoryCommissionRates
+     * const FactoryCommissionRates = await prisma.factoryCommissionRates.create({
+     *   data: {
+     *     // ... data to create a FactoryCommissionRates
+     *   }
+     * })
+     * 
+     */
+    create<T extends FactoryCommissionRatesCreateArgs>(args: SelectSubset<T, FactoryCommissionRatesCreateArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many FactoryCommissionRates.
+     * @param {FactoryCommissionRatesCreateManyArgs} args - Arguments to create many FactoryCommissionRates.
+     * @example
+     * // Create many FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FactoryCommissionRatesCreateManyArgs>(args?: SelectSubset<T, FactoryCommissionRatesCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many FactoryCommissionRates and returns the data saved in the database.
+     * @param {FactoryCommissionRatesCreateManyAndReturnArgs} args - Arguments to create many FactoryCommissionRates.
+     * @example
+     * // Create many FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many FactoryCommissionRates and only return the `id`
+     * const factoryCommissionRatesWithIdOnly = await prisma.factoryCommissionRates.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FactoryCommissionRatesCreateManyAndReturnArgs>(args?: SelectSubset<T, FactoryCommissionRatesCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a FactoryCommissionRates.
+     * @param {FactoryCommissionRatesDeleteArgs} args - Arguments to delete one FactoryCommissionRates.
+     * @example
+     * // Delete one FactoryCommissionRates
+     * const FactoryCommissionRates = await prisma.factoryCommissionRates.delete({
+     *   where: {
+     *     // ... filter to delete one FactoryCommissionRates
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FactoryCommissionRatesDeleteArgs>(args: SelectSubset<T, FactoryCommissionRatesDeleteArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one FactoryCommissionRates.
+     * @param {FactoryCommissionRatesUpdateArgs} args - Arguments to update one FactoryCommissionRates.
+     * @example
+     * // Update one FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FactoryCommissionRatesUpdateArgs>(args: SelectSubset<T, FactoryCommissionRatesUpdateArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more FactoryCommissionRates.
+     * @param {FactoryCommissionRatesDeleteManyArgs} args - Arguments to filter FactoryCommissionRates to delete.
+     * @example
+     * // Delete a few FactoryCommissionRates
+     * const { count } = await prisma.factoryCommissionRates.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FactoryCommissionRatesDeleteManyArgs>(args?: SelectSubset<T, FactoryCommissionRatesDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FactoryCommissionRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FactoryCommissionRatesUpdateManyArgs>(args: SelectSubset<T, FactoryCommissionRatesUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FactoryCommissionRates and returns the data updated in the database.
+     * @param {FactoryCommissionRatesUpdateManyAndReturnArgs} args - Arguments to update many FactoryCommissionRates.
+     * @example
+     * // Update many FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more FactoryCommissionRates and only return the `id`
+     * const factoryCommissionRatesWithIdOnly = await prisma.factoryCommissionRates.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FactoryCommissionRatesUpdateManyAndReturnArgs>(args: SelectSubset<T, FactoryCommissionRatesUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one FactoryCommissionRates.
+     * @param {FactoryCommissionRatesUpsertArgs} args - Arguments to update or create a FactoryCommissionRates.
+     * @example
+     * // Update or create a FactoryCommissionRates
+     * const factoryCommissionRates = await prisma.factoryCommissionRates.upsert({
+     *   create: {
+     *     // ... data to create a FactoryCommissionRates
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FactoryCommissionRates we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FactoryCommissionRatesUpsertArgs>(args: SelectSubset<T, FactoryCommissionRatesUpsertArgs<ExtArgs>>): Prisma__FactoryCommissionRatesClient<$Result.GetResult<Prisma.$FactoryCommissionRatesPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of FactoryCommissionRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesCountArgs} args - Arguments to filter FactoryCommissionRates to count.
+     * @example
+     * // Count the number of FactoryCommissionRates
+     * const count = await prisma.factoryCommissionRates.count({
+     *   where: {
+     *     // ... the filter for the FactoryCommissionRates we want to count
+     *   }
+     * })
+    **/
+    count<T extends FactoryCommissionRatesCountArgs>(
+      args?: Subset<T, FactoryCommissionRatesCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FactoryCommissionRatesCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FactoryCommissionRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FactoryCommissionRatesAggregateArgs>(args: Subset<T, FactoryCommissionRatesAggregateArgs>): Prisma.PrismaPromise<GetFactoryCommissionRatesAggregateType<T>>
+
+    /**
+     * Group by FactoryCommissionRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FactoryCommissionRatesGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FactoryCommissionRatesGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FactoryCommissionRatesGroupByArgs['orderBy'] }
+        : { orderBy?: FactoryCommissionRatesGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FactoryCommissionRatesGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFactoryCommissionRatesGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the FactoryCommissionRates model
+   */
+  readonly fields: FactoryCommissionRatesFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for FactoryCommissionRates.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FactoryCommissionRatesClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    factory<T extends FactoriesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FactoriesDefaultArgs<ExtArgs>>): Prisma__FactoriesClient<$Result.GetResult<Prisma.$FactoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the FactoryCommissionRates model
+   */
+  interface FactoryCommissionRatesFieldRefs {
+    readonly id: FieldRef<"FactoryCommissionRates", 'Int'>
+    readonly factory_id: FieldRef<"FactoryCommissionRates", 'Int'>
+    readonly percent: FieldRef<"FactoryCommissionRates", 'Float'>
+    readonly effective_from: FieldRef<"FactoryCommissionRates", 'DateTime'>
+    readonly admin_name: FieldRef<"FactoryCommissionRates", 'String'>
+    readonly createdAt: FieldRef<"FactoryCommissionRates", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * FactoryCommissionRates findUnique
+   */
+  export type FactoryCommissionRatesFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryCommissionRates to fetch.
+     */
+    where: FactoryCommissionRatesWhereUniqueInput
+  }
+
+  /**
+   * FactoryCommissionRates findUniqueOrThrow
+   */
+  export type FactoryCommissionRatesFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryCommissionRates to fetch.
+     */
+    where: FactoryCommissionRatesWhereUniqueInput
+  }
+
+  /**
+   * FactoryCommissionRates findFirst
+   */
+  export type FactoryCommissionRatesFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryCommissionRates to fetch.
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryCommissionRates to fetch.
+     */
+    orderBy?: FactoryCommissionRatesOrderByWithRelationInput | FactoryCommissionRatesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FactoryCommissionRates.
+     */
+    cursor?: FactoryCommissionRatesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryCommissionRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryCommissionRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FactoryCommissionRates.
+     */
+    distinct?: FactoryCommissionRatesScalarFieldEnum | FactoryCommissionRatesScalarFieldEnum[]
+  }
+
+  /**
+   * FactoryCommissionRates findFirstOrThrow
+   */
+  export type FactoryCommissionRatesFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryCommissionRates to fetch.
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryCommissionRates to fetch.
+     */
+    orderBy?: FactoryCommissionRatesOrderByWithRelationInput | FactoryCommissionRatesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FactoryCommissionRates.
+     */
+    cursor?: FactoryCommissionRatesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryCommissionRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryCommissionRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FactoryCommissionRates.
+     */
+    distinct?: FactoryCommissionRatesScalarFieldEnum | FactoryCommissionRatesScalarFieldEnum[]
+  }
+
+  /**
+   * FactoryCommissionRates findMany
+   */
+  export type FactoryCommissionRatesFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * Filter, which FactoryCommissionRates to fetch.
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FactoryCommissionRates to fetch.
+     */
+    orderBy?: FactoryCommissionRatesOrderByWithRelationInput | FactoryCommissionRatesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing FactoryCommissionRates.
+     */
+    cursor?: FactoryCommissionRatesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FactoryCommissionRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FactoryCommissionRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FactoryCommissionRates.
+     */
+    distinct?: FactoryCommissionRatesScalarFieldEnum | FactoryCommissionRatesScalarFieldEnum[]
+  }
+
+  /**
+   * FactoryCommissionRates create
+   */
+  export type FactoryCommissionRatesCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * The data needed to create a FactoryCommissionRates.
+     */
+    data: XOR<FactoryCommissionRatesCreateInput, FactoryCommissionRatesUncheckedCreateInput>
+  }
+
+  /**
+   * FactoryCommissionRates createMany
+   */
+  export type FactoryCommissionRatesCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many FactoryCommissionRates.
+     */
+    data: FactoryCommissionRatesCreateManyInput | FactoryCommissionRatesCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FactoryCommissionRates createManyAndReturn
+   */
+  export type FactoryCommissionRatesCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * The data used to create many FactoryCommissionRates.
+     */
+    data: FactoryCommissionRatesCreateManyInput | FactoryCommissionRatesCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FactoryCommissionRates update
+   */
+  export type FactoryCommissionRatesUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * The data needed to update a FactoryCommissionRates.
+     */
+    data: XOR<FactoryCommissionRatesUpdateInput, FactoryCommissionRatesUncheckedUpdateInput>
+    /**
+     * Choose, which FactoryCommissionRates to update.
+     */
+    where: FactoryCommissionRatesWhereUniqueInput
+  }
+
+  /**
+   * FactoryCommissionRates updateMany
+   */
+  export type FactoryCommissionRatesUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update FactoryCommissionRates.
+     */
+    data: XOR<FactoryCommissionRatesUpdateManyMutationInput, FactoryCommissionRatesUncheckedUpdateManyInput>
+    /**
+     * Filter which FactoryCommissionRates to update
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * Limit how many FactoryCommissionRates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * FactoryCommissionRates updateManyAndReturn
+   */
+  export type FactoryCommissionRatesUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * The data used to update FactoryCommissionRates.
+     */
+    data: XOR<FactoryCommissionRatesUpdateManyMutationInput, FactoryCommissionRatesUncheckedUpdateManyInput>
+    /**
+     * Filter which FactoryCommissionRates to update
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * Limit how many FactoryCommissionRates to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FactoryCommissionRates upsert
+   */
+  export type FactoryCommissionRatesUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * The filter to search for the FactoryCommissionRates to update in case it exists.
+     */
+    where: FactoryCommissionRatesWhereUniqueInput
+    /**
+     * In case the FactoryCommissionRates found by the `where` argument doesn't exist, create a new FactoryCommissionRates with this data.
+     */
+    create: XOR<FactoryCommissionRatesCreateInput, FactoryCommissionRatesUncheckedCreateInput>
+    /**
+     * In case the FactoryCommissionRates was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FactoryCommissionRatesUpdateInput, FactoryCommissionRatesUncheckedUpdateInput>
+  }
+
+  /**
+   * FactoryCommissionRates delete
+   */
+  export type FactoryCommissionRatesDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+    /**
+     * Filter which FactoryCommissionRates to delete.
+     */
+    where: FactoryCommissionRatesWhereUniqueInput
+  }
+
+  /**
+   * FactoryCommissionRates deleteMany
+   */
+  export type FactoryCommissionRatesDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FactoryCommissionRates to delete
+     */
+    where?: FactoryCommissionRatesWhereInput
+    /**
+     * Limit how many FactoryCommissionRates to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * FactoryCommissionRates without action
+   */
+  export type FactoryCommissionRatesDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FactoryCommissionRates
+     */
+    select?: FactoryCommissionRatesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FactoryCommissionRates
+     */
+    omit?: FactoryCommissionRatesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FactoryCommissionRatesInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OwnerPasskey
+   */
+
+  export type AggregateOwnerPasskey = {
+    _count: OwnerPasskeyCountAggregateOutputType | null
+    _avg: OwnerPasskeyAvgAggregateOutputType | null
+    _sum: OwnerPasskeySumAggregateOutputType | null
+    _min: OwnerPasskeyMinAggregateOutputType | null
+    _max: OwnerPasskeyMaxAggregateOutputType | null
+  }
+
+  export type OwnerPasskeyAvgAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+    counter: number | null
+  }
+
+  export type OwnerPasskeySumAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+    counter: bigint | null
+  }
+
+  export type OwnerPasskeyMinAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+    credential_id: string | null
+    public_key: Bytes | null
+    counter: bigint | null
+    transports: string | null
+    device_name: string | null
+    createdAt: Date | null
+    last_used_at: Date | null
+  }
+
+  export type OwnerPasskeyMaxAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+    credential_id: string | null
+    public_key: Bytes | null
+    counter: bigint | null
+    transports: string | null
+    device_name: string | null
+    createdAt: Date | null
+    last_used_at: Date | null
+  }
+
+  export type OwnerPasskeyCountAggregateOutputType = {
+    id: number
+    admin_id: number
+    credential_id: number
+    public_key: number
+    counter: number
+    transports: number
+    device_name: number
+    createdAt: number
+    last_used_at: number
+    _all: number
+  }
+
+
+  export type OwnerPasskeyAvgAggregateInputType = {
+    id?: true
+    admin_id?: true
+    counter?: true
+  }
+
+  export type OwnerPasskeySumAggregateInputType = {
+    id?: true
+    admin_id?: true
+    counter?: true
+  }
+
+  export type OwnerPasskeyMinAggregateInputType = {
+    id?: true
+    admin_id?: true
+    credential_id?: true
+    public_key?: true
+    counter?: true
+    transports?: true
+    device_name?: true
+    createdAt?: true
+    last_used_at?: true
+  }
+
+  export type OwnerPasskeyMaxAggregateInputType = {
+    id?: true
+    admin_id?: true
+    credential_id?: true
+    public_key?: true
+    counter?: true
+    transports?: true
+    device_name?: true
+    createdAt?: true
+    last_used_at?: true
+  }
+
+  export type OwnerPasskeyCountAggregateInputType = {
+    id?: true
+    admin_id?: true
+    credential_id?: true
+    public_key?: true
+    counter?: true
+    transports?: true
+    device_name?: true
+    createdAt?: true
+    last_used_at?: true
+    _all?: true
+  }
+
+  export type OwnerPasskeyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OwnerPasskey to aggregate.
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerPasskeys to fetch.
+     */
+    orderBy?: OwnerPasskeyOrderByWithRelationInput | OwnerPasskeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OwnerPasskeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerPasskeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerPasskeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OwnerPasskeys
+    **/
+    _count?: true | OwnerPasskeyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OwnerPasskeyAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OwnerPasskeySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OwnerPasskeyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OwnerPasskeyMaxAggregateInputType
+  }
+
+  export type GetOwnerPasskeyAggregateType<T extends OwnerPasskeyAggregateArgs> = {
+        [P in keyof T & keyof AggregateOwnerPasskey]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOwnerPasskey[P]>
+      : GetScalarType<T[P], AggregateOwnerPasskey[P]>
+  }
+
+
+
+
+  export type OwnerPasskeyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OwnerPasskeyWhereInput
+    orderBy?: OwnerPasskeyOrderByWithAggregationInput | OwnerPasskeyOrderByWithAggregationInput[]
+    by: OwnerPasskeyScalarFieldEnum[] | OwnerPasskeyScalarFieldEnum
+    having?: OwnerPasskeyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OwnerPasskeyCountAggregateInputType | true
+    _avg?: OwnerPasskeyAvgAggregateInputType
+    _sum?: OwnerPasskeySumAggregateInputType
+    _min?: OwnerPasskeyMinAggregateInputType
+    _max?: OwnerPasskeyMaxAggregateInputType
+  }
+
+  export type OwnerPasskeyGroupByOutputType = {
+    id: number
+    admin_id: number
+    credential_id: string
+    public_key: Bytes
+    counter: bigint
+    transports: string
+    device_name: string
+    createdAt: Date
+    last_used_at: Date | null
+    _count: OwnerPasskeyCountAggregateOutputType | null
+    _avg: OwnerPasskeyAvgAggregateOutputType | null
+    _sum: OwnerPasskeySumAggregateOutputType | null
+    _min: OwnerPasskeyMinAggregateOutputType | null
+    _max: OwnerPasskeyMaxAggregateOutputType | null
+  }
+
+  type GetOwnerPasskeyGroupByPayload<T extends OwnerPasskeyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OwnerPasskeyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OwnerPasskeyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OwnerPasskeyGroupByOutputType[P]>
+            : GetScalarType<T[P], OwnerPasskeyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OwnerPasskeySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    admin_id?: boolean
+    credential_id?: boolean
+    public_key?: boolean
+    counter?: boolean
+    transports?: boolean
+    device_name?: boolean
+    createdAt?: boolean
+    last_used_at?: boolean
+    admin?: boolean | AdminsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ownerPasskey"]>
+
+  export type OwnerPasskeySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    admin_id?: boolean
+    credential_id?: boolean
+    public_key?: boolean
+    counter?: boolean
+    transports?: boolean
+    device_name?: boolean
+    createdAt?: boolean
+    last_used_at?: boolean
+    admin?: boolean | AdminsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ownerPasskey"]>
+
+  export type OwnerPasskeySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    admin_id?: boolean
+    credential_id?: boolean
+    public_key?: boolean
+    counter?: boolean
+    transports?: boolean
+    device_name?: boolean
+    createdAt?: boolean
+    last_used_at?: boolean
+    admin?: boolean | AdminsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ownerPasskey"]>
+
+  export type OwnerPasskeySelectScalar = {
+    id?: boolean
+    admin_id?: boolean
+    credential_id?: boolean
+    public_key?: boolean
+    counter?: boolean
+    transports?: boolean
+    device_name?: boolean
+    createdAt?: boolean
+    last_used_at?: boolean
+  }
+
+  export type OwnerPasskeyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "admin_id" | "credential_id" | "public_key" | "counter" | "transports" | "device_name" | "createdAt" | "last_used_at", ExtArgs["result"]["ownerPasskey"]>
+  export type OwnerPasskeyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | AdminsDefaultArgs<ExtArgs>
+  }
+  export type OwnerPasskeyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | AdminsDefaultArgs<ExtArgs>
+  }
+  export type OwnerPasskeyIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    admin?: boolean | AdminsDefaultArgs<ExtArgs>
+  }
+
+  export type $OwnerPasskeyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OwnerPasskey"
+    objects: {
+      admin: Prisma.$AdminsPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      admin_id: number
+      credential_id: string
+      public_key: Prisma.Bytes
+      counter: bigint
+      transports: string
+      device_name: string
+      createdAt: Date
+      last_used_at: Date | null
+    }, ExtArgs["result"]["ownerPasskey"]>
+    composites: {}
+  }
+
+  type OwnerPasskeyGetPayload<S extends boolean | null | undefined | OwnerPasskeyDefaultArgs> = $Result.GetResult<Prisma.$OwnerPasskeyPayload, S>
+
+  type OwnerPasskeyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OwnerPasskeyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OwnerPasskeyCountAggregateInputType | true
+    }
+
+  export interface OwnerPasskeyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OwnerPasskey'], meta: { name: 'OwnerPasskey' } }
+    /**
+     * Find zero or one OwnerPasskey that matches the filter.
+     * @param {OwnerPasskeyFindUniqueArgs} args - Arguments to find a OwnerPasskey
+     * @example
+     * // Get one OwnerPasskey
+     * const ownerPasskey = await prisma.ownerPasskey.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OwnerPasskeyFindUniqueArgs>(args: SelectSubset<T, OwnerPasskeyFindUniqueArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OwnerPasskey that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OwnerPasskeyFindUniqueOrThrowArgs} args - Arguments to find a OwnerPasskey
+     * @example
+     * // Get one OwnerPasskey
+     * const ownerPasskey = await prisma.ownerPasskey.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OwnerPasskeyFindUniqueOrThrowArgs>(args: SelectSubset<T, OwnerPasskeyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OwnerPasskey that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyFindFirstArgs} args - Arguments to find a OwnerPasskey
+     * @example
+     * // Get one OwnerPasskey
+     * const ownerPasskey = await prisma.ownerPasskey.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OwnerPasskeyFindFirstArgs>(args?: SelectSubset<T, OwnerPasskeyFindFirstArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OwnerPasskey that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyFindFirstOrThrowArgs} args - Arguments to find a OwnerPasskey
+     * @example
+     * // Get one OwnerPasskey
+     * const ownerPasskey = await prisma.ownerPasskey.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OwnerPasskeyFindFirstOrThrowArgs>(args?: SelectSubset<T, OwnerPasskeyFindFirstOrThrowArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OwnerPasskeys that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OwnerPasskeys
+     * const ownerPasskeys = await prisma.ownerPasskey.findMany()
+     * 
+     * // Get first 10 OwnerPasskeys
+     * const ownerPasskeys = await prisma.ownerPasskey.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const ownerPasskeyWithIdOnly = await prisma.ownerPasskey.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OwnerPasskeyFindManyArgs>(args?: SelectSubset<T, OwnerPasskeyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OwnerPasskey.
+     * @param {OwnerPasskeyCreateArgs} args - Arguments to create a OwnerPasskey.
+     * @example
+     * // Create one OwnerPasskey
+     * const OwnerPasskey = await prisma.ownerPasskey.create({
+     *   data: {
+     *     // ... data to create a OwnerPasskey
+     *   }
+     * })
+     * 
+     */
+    create<T extends OwnerPasskeyCreateArgs>(args: SelectSubset<T, OwnerPasskeyCreateArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OwnerPasskeys.
+     * @param {OwnerPasskeyCreateManyArgs} args - Arguments to create many OwnerPasskeys.
+     * @example
+     * // Create many OwnerPasskeys
+     * const ownerPasskey = await prisma.ownerPasskey.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OwnerPasskeyCreateManyArgs>(args?: SelectSubset<T, OwnerPasskeyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OwnerPasskeys and returns the data saved in the database.
+     * @param {OwnerPasskeyCreateManyAndReturnArgs} args - Arguments to create many OwnerPasskeys.
+     * @example
+     * // Create many OwnerPasskeys
+     * const ownerPasskey = await prisma.ownerPasskey.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OwnerPasskeys and only return the `id`
+     * const ownerPasskeyWithIdOnly = await prisma.ownerPasskey.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OwnerPasskeyCreateManyAndReturnArgs>(args?: SelectSubset<T, OwnerPasskeyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a OwnerPasskey.
+     * @param {OwnerPasskeyDeleteArgs} args - Arguments to delete one OwnerPasskey.
+     * @example
+     * // Delete one OwnerPasskey
+     * const OwnerPasskey = await prisma.ownerPasskey.delete({
+     *   where: {
+     *     // ... filter to delete one OwnerPasskey
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OwnerPasskeyDeleteArgs>(args: SelectSubset<T, OwnerPasskeyDeleteArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OwnerPasskey.
+     * @param {OwnerPasskeyUpdateArgs} args - Arguments to update one OwnerPasskey.
+     * @example
+     * // Update one OwnerPasskey
+     * const ownerPasskey = await prisma.ownerPasskey.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OwnerPasskeyUpdateArgs>(args: SelectSubset<T, OwnerPasskeyUpdateArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OwnerPasskeys.
+     * @param {OwnerPasskeyDeleteManyArgs} args - Arguments to filter OwnerPasskeys to delete.
+     * @example
+     * // Delete a few OwnerPasskeys
+     * const { count } = await prisma.ownerPasskey.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OwnerPasskeyDeleteManyArgs>(args?: SelectSubset<T, OwnerPasskeyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OwnerPasskeys.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OwnerPasskeys
+     * const ownerPasskey = await prisma.ownerPasskey.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OwnerPasskeyUpdateManyArgs>(args: SelectSubset<T, OwnerPasskeyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OwnerPasskeys and returns the data updated in the database.
+     * @param {OwnerPasskeyUpdateManyAndReturnArgs} args - Arguments to update many OwnerPasskeys.
+     * @example
+     * // Update many OwnerPasskeys
+     * const ownerPasskey = await prisma.ownerPasskey.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more OwnerPasskeys and only return the `id`
+     * const ownerPasskeyWithIdOnly = await prisma.ownerPasskey.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OwnerPasskeyUpdateManyAndReturnArgs>(args: SelectSubset<T, OwnerPasskeyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one OwnerPasskey.
+     * @param {OwnerPasskeyUpsertArgs} args - Arguments to update or create a OwnerPasskey.
+     * @example
+     * // Update or create a OwnerPasskey
+     * const ownerPasskey = await prisma.ownerPasskey.upsert({
+     *   create: {
+     *     // ... data to create a OwnerPasskey
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OwnerPasskey we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OwnerPasskeyUpsertArgs>(args: SelectSubset<T, OwnerPasskeyUpsertArgs<ExtArgs>>): Prisma__OwnerPasskeyClient<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OwnerPasskeys.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyCountArgs} args - Arguments to filter OwnerPasskeys to count.
+     * @example
+     * // Count the number of OwnerPasskeys
+     * const count = await prisma.ownerPasskey.count({
+     *   where: {
+     *     // ... the filter for the OwnerPasskeys we want to count
+     *   }
+     * })
+    **/
+    count<T extends OwnerPasskeyCountArgs>(
+      args?: Subset<T, OwnerPasskeyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OwnerPasskeyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OwnerPasskey.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OwnerPasskeyAggregateArgs>(args: Subset<T, OwnerPasskeyAggregateArgs>): Prisma.PrismaPromise<GetOwnerPasskeyAggregateType<T>>
+
+    /**
+     * Group by OwnerPasskey.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerPasskeyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OwnerPasskeyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OwnerPasskeyGroupByArgs['orderBy'] }
+        : { orderBy?: OwnerPasskeyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OwnerPasskeyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOwnerPasskeyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OwnerPasskey model
+   */
+  readonly fields: OwnerPasskeyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OwnerPasskey.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OwnerPasskeyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    admin<T extends AdminsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AdminsDefaultArgs<ExtArgs>>): Prisma__AdminsClient<$Result.GetResult<Prisma.$AdminsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OwnerPasskey model
+   */
+  interface OwnerPasskeyFieldRefs {
+    readonly id: FieldRef<"OwnerPasskey", 'Int'>
+    readonly admin_id: FieldRef<"OwnerPasskey", 'Int'>
+    readonly credential_id: FieldRef<"OwnerPasskey", 'String'>
+    readonly public_key: FieldRef<"OwnerPasskey", 'Bytes'>
+    readonly counter: FieldRef<"OwnerPasskey", 'BigInt'>
+    readonly transports: FieldRef<"OwnerPasskey", 'String'>
+    readonly device_name: FieldRef<"OwnerPasskey", 'String'>
+    readonly createdAt: FieldRef<"OwnerPasskey", 'DateTime'>
+    readonly last_used_at: FieldRef<"OwnerPasskey", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OwnerPasskey findUnique
+   */
+  export type OwnerPasskeyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerPasskey to fetch.
+     */
+    where: OwnerPasskeyWhereUniqueInput
+  }
+
+  /**
+   * OwnerPasskey findUniqueOrThrow
+   */
+  export type OwnerPasskeyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerPasskey to fetch.
+     */
+    where: OwnerPasskeyWhereUniqueInput
+  }
+
+  /**
+   * OwnerPasskey findFirst
+   */
+  export type OwnerPasskeyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerPasskey to fetch.
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerPasskeys to fetch.
+     */
+    orderBy?: OwnerPasskeyOrderByWithRelationInput | OwnerPasskeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OwnerPasskeys.
+     */
+    cursor?: OwnerPasskeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerPasskeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerPasskeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerPasskeys.
+     */
+    distinct?: OwnerPasskeyScalarFieldEnum | OwnerPasskeyScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerPasskey findFirstOrThrow
+   */
+  export type OwnerPasskeyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerPasskey to fetch.
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerPasskeys to fetch.
+     */
+    orderBy?: OwnerPasskeyOrderByWithRelationInput | OwnerPasskeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OwnerPasskeys.
+     */
+    cursor?: OwnerPasskeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerPasskeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerPasskeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerPasskeys.
+     */
+    distinct?: OwnerPasskeyScalarFieldEnum | OwnerPasskeyScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerPasskey findMany
+   */
+  export type OwnerPasskeyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * Filter, which OwnerPasskeys to fetch.
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerPasskeys to fetch.
+     */
+    orderBy?: OwnerPasskeyOrderByWithRelationInput | OwnerPasskeyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OwnerPasskeys.
+     */
+    cursor?: OwnerPasskeyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerPasskeys from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerPasskeys.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerPasskeys.
+     */
+    distinct?: OwnerPasskeyScalarFieldEnum | OwnerPasskeyScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerPasskey create
+   */
+  export type OwnerPasskeyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OwnerPasskey.
+     */
+    data: XOR<OwnerPasskeyCreateInput, OwnerPasskeyUncheckedCreateInput>
+  }
+
+  /**
+   * OwnerPasskey createMany
+   */
+  export type OwnerPasskeyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OwnerPasskeys.
+     */
+    data: OwnerPasskeyCreateManyInput | OwnerPasskeyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OwnerPasskey createManyAndReturn
+   */
+  export type OwnerPasskeyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * The data used to create many OwnerPasskeys.
+     */
+    data: OwnerPasskeyCreateManyInput | OwnerPasskeyCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OwnerPasskey update
+   */
+  export type OwnerPasskeyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OwnerPasskey.
+     */
+    data: XOR<OwnerPasskeyUpdateInput, OwnerPasskeyUncheckedUpdateInput>
+    /**
+     * Choose, which OwnerPasskey to update.
+     */
+    where: OwnerPasskeyWhereUniqueInput
+  }
+
+  /**
+   * OwnerPasskey updateMany
+   */
+  export type OwnerPasskeyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OwnerPasskeys.
+     */
+    data: XOR<OwnerPasskeyUpdateManyMutationInput, OwnerPasskeyUncheckedUpdateManyInput>
+    /**
+     * Filter which OwnerPasskeys to update
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * Limit how many OwnerPasskeys to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OwnerPasskey updateManyAndReturn
+   */
+  export type OwnerPasskeyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * The data used to update OwnerPasskeys.
+     */
+    data: XOR<OwnerPasskeyUpdateManyMutationInput, OwnerPasskeyUncheckedUpdateManyInput>
+    /**
+     * Filter which OwnerPasskeys to update
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * Limit how many OwnerPasskeys to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * OwnerPasskey upsert
+   */
+  export type OwnerPasskeyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OwnerPasskey to update in case it exists.
+     */
+    where: OwnerPasskeyWhereUniqueInput
+    /**
+     * In case the OwnerPasskey found by the `where` argument doesn't exist, create a new OwnerPasskey with this data.
+     */
+    create: XOR<OwnerPasskeyCreateInput, OwnerPasskeyUncheckedCreateInput>
+    /**
+     * In case the OwnerPasskey was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OwnerPasskeyUpdateInput, OwnerPasskeyUncheckedUpdateInput>
+  }
+
+  /**
+   * OwnerPasskey delete
+   */
+  export type OwnerPasskeyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+    /**
+     * Filter which OwnerPasskey to delete.
+     */
+    where: OwnerPasskeyWhereUniqueInput
+  }
+
+  /**
+   * OwnerPasskey deleteMany
+   */
+  export type OwnerPasskeyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OwnerPasskeys to delete
+     */
+    where?: OwnerPasskeyWhereInput
+    /**
+     * Limit how many OwnerPasskeys to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OwnerPasskey without action
+   */
+  export type OwnerPasskeyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerPasskey
+     */
+    select?: OwnerPasskeySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerPasskey
+     */
+    omit?: OwnerPasskeyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OwnerPasskeyInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OwnerAudit
+   */
+
+  export type AggregateOwnerAudit = {
+    _count: OwnerAuditCountAggregateOutputType | null
+    _avg: OwnerAuditAvgAggregateOutputType | null
+    _sum: OwnerAuditSumAggregateOutputType | null
+    _min: OwnerAuditMinAggregateOutputType | null
+    _max: OwnerAuditMaxAggregateOutputType | null
+  }
+
+  export type OwnerAuditAvgAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+  }
+
+  export type OwnerAuditSumAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+  }
+
+  export type OwnerAuditMinAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+    action: string | null
+    target: string | null
+    ip: string | null
+    user_agent: string | null
+    createdAt: Date | null
+  }
+
+  export type OwnerAuditMaxAggregateOutputType = {
+    id: number | null
+    admin_id: number | null
+    action: string | null
+    target: string | null
+    ip: string | null
+    user_agent: string | null
+    createdAt: Date | null
+  }
+
+  export type OwnerAuditCountAggregateOutputType = {
+    id: number
+    admin_id: number
+    action: number
+    target: number
+    ip: number
+    user_agent: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type OwnerAuditAvgAggregateInputType = {
+    id?: true
+    admin_id?: true
+  }
+
+  export type OwnerAuditSumAggregateInputType = {
+    id?: true
+    admin_id?: true
+  }
+
+  export type OwnerAuditMinAggregateInputType = {
+    id?: true
+    admin_id?: true
+    action?: true
+    target?: true
+    ip?: true
+    user_agent?: true
+    createdAt?: true
+  }
+
+  export type OwnerAuditMaxAggregateInputType = {
+    id?: true
+    admin_id?: true
+    action?: true
+    target?: true
+    ip?: true
+    user_agent?: true
+    createdAt?: true
+  }
+
+  export type OwnerAuditCountAggregateInputType = {
+    id?: true
+    admin_id?: true
+    action?: true
+    target?: true
+    ip?: true
+    user_agent?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type OwnerAuditAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OwnerAudit to aggregate.
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerAudits to fetch.
+     */
+    orderBy?: OwnerAuditOrderByWithRelationInput | OwnerAuditOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OwnerAuditWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerAudits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerAudits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OwnerAudits
+    **/
+    _count?: true | OwnerAuditCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OwnerAuditAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OwnerAuditSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OwnerAuditMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OwnerAuditMaxAggregateInputType
+  }
+
+  export type GetOwnerAuditAggregateType<T extends OwnerAuditAggregateArgs> = {
+        [P in keyof T & keyof AggregateOwnerAudit]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOwnerAudit[P]>
+      : GetScalarType<T[P], AggregateOwnerAudit[P]>
+  }
+
+
+
+
+  export type OwnerAuditGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OwnerAuditWhereInput
+    orderBy?: OwnerAuditOrderByWithAggregationInput | OwnerAuditOrderByWithAggregationInput[]
+    by: OwnerAuditScalarFieldEnum[] | OwnerAuditScalarFieldEnum
+    having?: OwnerAuditScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OwnerAuditCountAggregateInputType | true
+    _avg?: OwnerAuditAvgAggregateInputType
+    _sum?: OwnerAuditSumAggregateInputType
+    _min?: OwnerAuditMinAggregateInputType
+    _max?: OwnerAuditMaxAggregateInputType
+  }
+
+  export type OwnerAuditGroupByOutputType = {
+    id: number
+    admin_id: number
+    action: string
+    target: string
+    ip: string
+    user_agent: string
+    createdAt: Date
+    _count: OwnerAuditCountAggregateOutputType | null
+    _avg: OwnerAuditAvgAggregateOutputType | null
+    _sum: OwnerAuditSumAggregateOutputType | null
+    _min: OwnerAuditMinAggregateOutputType | null
+    _max: OwnerAuditMaxAggregateOutputType | null
+  }
+
+  type GetOwnerAuditGroupByPayload<T extends OwnerAuditGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OwnerAuditGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OwnerAuditGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OwnerAuditGroupByOutputType[P]>
+            : GetScalarType<T[P], OwnerAuditGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OwnerAuditSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    admin_id?: boolean
+    action?: boolean
+    target?: boolean
+    ip?: boolean
+    user_agent?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["ownerAudit"]>
+
+  export type OwnerAuditSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    admin_id?: boolean
+    action?: boolean
+    target?: boolean
+    ip?: boolean
+    user_agent?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["ownerAudit"]>
+
+  export type OwnerAuditSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    admin_id?: boolean
+    action?: boolean
+    target?: boolean
+    ip?: boolean
+    user_agent?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["ownerAudit"]>
+
+  export type OwnerAuditSelectScalar = {
+    id?: boolean
+    admin_id?: boolean
+    action?: boolean
+    target?: boolean
+    ip?: boolean
+    user_agent?: boolean
+    createdAt?: boolean
+  }
+
+  export type OwnerAuditOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "admin_id" | "action" | "target" | "ip" | "user_agent" | "createdAt", ExtArgs["result"]["ownerAudit"]>
+
+  export type $OwnerAuditPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OwnerAudit"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      admin_id: number
+      action: string
+      target: string
+      ip: string
+      user_agent: string
+      createdAt: Date
+    }, ExtArgs["result"]["ownerAudit"]>
+    composites: {}
+  }
+
+  type OwnerAuditGetPayload<S extends boolean | null | undefined | OwnerAuditDefaultArgs> = $Result.GetResult<Prisma.$OwnerAuditPayload, S>
+
+  type OwnerAuditCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OwnerAuditFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OwnerAuditCountAggregateInputType | true
+    }
+
+  export interface OwnerAuditDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OwnerAudit'], meta: { name: 'OwnerAudit' } }
+    /**
+     * Find zero or one OwnerAudit that matches the filter.
+     * @param {OwnerAuditFindUniqueArgs} args - Arguments to find a OwnerAudit
+     * @example
+     * // Get one OwnerAudit
+     * const ownerAudit = await prisma.ownerAudit.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OwnerAuditFindUniqueArgs>(args: SelectSubset<T, OwnerAuditFindUniqueArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OwnerAudit that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OwnerAuditFindUniqueOrThrowArgs} args - Arguments to find a OwnerAudit
+     * @example
+     * // Get one OwnerAudit
+     * const ownerAudit = await prisma.ownerAudit.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OwnerAuditFindUniqueOrThrowArgs>(args: SelectSubset<T, OwnerAuditFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OwnerAudit that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditFindFirstArgs} args - Arguments to find a OwnerAudit
+     * @example
+     * // Get one OwnerAudit
+     * const ownerAudit = await prisma.ownerAudit.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OwnerAuditFindFirstArgs>(args?: SelectSubset<T, OwnerAuditFindFirstArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OwnerAudit that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditFindFirstOrThrowArgs} args - Arguments to find a OwnerAudit
+     * @example
+     * // Get one OwnerAudit
+     * const ownerAudit = await prisma.ownerAudit.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OwnerAuditFindFirstOrThrowArgs>(args?: SelectSubset<T, OwnerAuditFindFirstOrThrowArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OwnerAudits that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OwnerAudits
+     * const ownerAudits = await prisma.ownerAudit.findMany()
+     * 
+     * // Get first 10 OwnerAudits
+     * const ownerAudits = await prisma.ownerAudit.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const ownerAuditWithIdOnly = await prisma.ownerAudit.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OwnerAuditFindManyArgs>(args?: SelectSubset<T, OwnerAuditFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OwnerAudit.
+     * @param {OwnerAuditCreateArgs} args - Arguments to create a OwnerAudit.
+     * @example
+     * // Create one OwnerAudit
+     * const OwnerAudit = await prisma.ownerAudit.create({
+     *   data: {
+     *     // ... data to create a OwnerAudit
+     *   }
+     * })
+     * 
+     */
+    create<T extends OwnerAuditCreateArgs>(args: SelectSubset<T, OwnerAuditCreateArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OwnerAudits.
+     * @param {OwnerAuditCreateManyArgs} args - Arguments to create many OwnerAudits.
+     * @example
+     * // Create many OwnerAudits
+     * const ownerAudit = await prisma.ownerAudit.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OwnerAuditCreateManyArgs>(args?: SelectSubset<T, OwnerAuditCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OwnerAudits and returns the data saved in the database.
+     * @param {OwnerAuditCreateManyAndReturnArgs} args - Arguments to create many OwnerAudits.
+     * @example
+     * // Create many OwnerAudits
+     * const ownerAudit = await prisma.ownerAudit.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OwnerAudits and only return the `id`
+     * const ownerAuditWithIdOnly = await prisma.ownerAudit.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OwnerAuditCreateManyAndReturnArgs>(args?: SelectSubset<T, OwnerAuditCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a OwnerAudit.
+     * @param {OwnerAuditDeleteArgs} args - Arguments to delete one OwnerAudit.
+     * @example
+     * // Delete one OwnerAudit
+     * const OwnerAudit = await prisma.ownerAudit.delete({
+     *   where: {
+     *     // ... filter to delete one OwnerAudit
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OwnerAuditDeleteArgs>(args: SelectSubset<T, OwnerAuditDeleteArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OwnerAudit.
+     * @param {OwnerAuditUpdateArgs} args - Arguments to update one OwnerAudit.
+     * @example
+     * // Update one OwnerAudit
+     * const ownerAudit = await prisma.ownerAudit.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OwnerAuditUpdateArgs>(args: SelectSubset<T, OwnerAuditUpdateArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OwnerAudits.
+     * @param {OwnerAuditDeleteManyArgs} args - Arguments to filter OwnerAudits to delete.
+     * @example
+     * // Delete a few OwnerAudits
+     * const { count } = await prisma.ownerAudit.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OwnerAuditDeleteManyArgs>(args?: SelectSubset<T, OwnerAuditDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OwnerAudits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OwnerAudits
+     * const ownerAudit = await prisma.ownerAudit.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OwnerAuditUpdateManyArgs>(args: SelectSubset<T, OwnerAuditUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OwnerAudits and returns the data updated in the database.
+     * @param {OwnerAuditUpdateManyAndReturnArgs} args - Arguments to update many OwnerAudits.
+     * @example
+     * // Update many OwnerAudits
+     * const ownerAudit = await prisma.ownerAudit.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more OwnerAudits and only return the `id`
+     * const ownerAuditWithIdOnly = await prisma.ownerAudit.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OwnerAuditUpdateManyAndReturnArgs>(args: SelectSubset<T, OwnerAuditUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one OwnerAudit.
+     * @param {OwnerAuditUpsertArgs} args - Arguments to update or create a OwnerAudit.
+     * @example
+     * // Update or create a OwnerAudit
+     * const ownerAudit = await prisma.ownerAudit.upsert({
+     *   create: {
+     *     // ... data to create a OwnerAudit
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OwnerAudit we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OwnerAuditUpsertArgs>(args: SelectSubset<T, OwnerAuditUpsertArgs<ExtArgs>>): Prisma__OwnerAuditClient<$Result.GetResult<Prisma.$OwnerAuditPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OwnerAudits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditCountArgs} args - Arguments to filter OwnerAudits to count.
+     * @example
+     * // Count the number of OwnerAudits
+     * const count = await prisma.ownerAudit.count({
+     *   where: {
+     *     // ... the filter for the OwnerAudits we want to count
+     *   }
+     * })
+    **/
+    count<T extends OwnerAuditCountArgs>(
+      args?: Subset<T, OwnerAuditCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OwnerAuditCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OwnerAudit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OwnerAuditAggregateArgs>(args: Subset<T, OwnerAuditAggregateArgs>): Prisma.PrismaPromise<GetOwnerAuditAggregateType<T>>
+
+    /**
+     * Group by OwnerAudit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OwnerAuditGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OwnerAuditGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OwnerAuditGroupByArgs['orderBy'] }
+        : { orderBy?: OwnerAuditGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OwnerAuditGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOwnerAuditGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OwnerAudit model
+   */
+  readonly fields: OwnerAuditFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OwnerAudit.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OwnerAuditClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OwnerAudit model
+   */
+  interface OwnerAuditFieldRefs {
+    readonly id: FieldRef<"OwnerAudit", 'Int'>
+    readonly admin_id: FieldRef<"OwnerAudit", 'Int'>
+    readonly action: FieldRef<"OwnerAudit", 'String'>
+    readonly target: FieldRef<"OwnerAudit", 'String'>
+    readonly ip: FieldRef<"OwnerAudit", 'String'>
+    readonly user_agent: FieldRef<"OwnerAudit", 'String'>
+    readonly createdAt: FieldRef<"OwnerAudit", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OwnerAudit findUnique
+   */
+  export type OwnerAuditFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which OwnerAudit to fetch.
+     */
+    where: OwnerAuditWhereUniqueInput
+  }
+
+  /**
+   * OwnerAudit findUniqueOrThrow
+   */
+  export type OwnerAuditFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which OwnerAudit to fetch.
+     */
+    where: OwnerAuditWhereUniqueInput
+  }
+
+  /**
+   * OwnerAudit findFirst
+   */
+  export type OwnerAuditFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which OwnerAudit to fetch.
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerAudits to fetch.
+     */
+    orderBy?: OwnerAuditOrderByWithRelationInput | OwnerAuditOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OwnerAudits.
+     */
+    cursor?: OwnerAuditWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerAudits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerAudits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerAudits.
+     */
+    distinct?: OwnerAuditScalarFieldEnum | OwnerAuditScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerAudit findFirstOrThrow
+   */
+  export type OwnerAuditFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which OwnerAudit to fetch.
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerAudits to fetch.
+     */
+    orderBy?: OwnerAuditOrderByWithRelationInput | OwnerAuditOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OwnerAudits.
+     */
+    cursor?: OwnerAuditWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerAudits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerAudits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerAudits.
+     */
+    distinct?: OwnerAuditScalarFieldEnum | OwnerAuditScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerAudit findMany
+   */
+  export type OwnerAuditFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which OwnerAudits to fetch.
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OwnerAudits to fetch.
+     */
+    orderBy?: OwnerAuditOrderByWithRelationInput | OwnerAuditOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OwnerAudits.
+     */
+    cursor?: OwnerAuditWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OwnerAudits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OwnerAudits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OwnerAudits.
+     */
+    distinct?: OwnerAuditScalarFieldEnum | OwnerAuditScalarFieldEnum[]
+  }
+
+  /**
+   * OwnerAudit create
+   */
+  export type OwnerAuditCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * The data needed to create a OwnerAudit.
+     */
+    data: XOR<OwnerAuditCreateInput, OwnerAuditUncheckedCreateInput>
+  }
+
+  /**
+   * OwnerAudit createMany
+   */
+  export type OwnerAuditCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OwnerAudits.
+     */
+    data: OwnerAuditCreateManyInput | OwnerAuditCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OwnerAudit createManyAndReturn
+   */
+  export type OwnerAuditCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * The data used to create many OwnerAudits.
+     */
+    data: OwnerAuditCreateManyInput | OwnerAuditCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OwnerAudit update
+   */
+  export type OwnerAuditUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * The data needed to update a OwnerAudit.
+     */
+    data: XOR<OwnerAuditUpdateInput, OwnerAuditUncheckedUpdateInput>
+    /**
+     * Choose, which OwnerAudit to update.
+     */
+    where: OwnerAuditWhereUniqueInput
+  }
+
+  /**
+   * OwnerAudit updateMany
+   */
+  export type OwnerAuditUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OwnerAudits.
+     */
+    data: XOR<OwnerAuditUpdateManyMutationInput, OwnerAuditUncheckedUpdateManyInput>
+    /**
+     * Filter which OwnerAudits to update
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * Limit how many OwnerAudits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OwnerAudit updateManyAndReturn
+   */
+  export type OwnerAuditUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * The data used to update OwnerAudits.
+     */
+    data: XOR<OwnerAuditUpdateManyMutationInput, OwnerAuditUncheckedUpdateManyInput>
+    /**
+     * Filter which OwnerAudits to update
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * Limit how many OwnerAudits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OwnerAudit upsert
+   */
+  export type OwnerAuditUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * The filter to search for the OwnerAudit to update in case it exists.
+     */
+    where: OwnerAuditWhereUniqueInput
+    /**
+     * In case the OwnerAudit found by the `where` argument doesn't exist, create a new OwnerAudit with this data.
+     */
+    create: XOR<OwnerAuditCreateInput, OwnerAuditUncheckedCreateInput>
+    /**
+     * In case the OwnerAudit was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OwnerAuditUpdateInput, OwnerAuditUncheckedUpdateInput>
+  }
+
+  /**
+   * OwnerAudit delete
+   */
+  export type OwnerAuditDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+    /**
+     * Filter which OwnerAudit to delete.
+     */
+    where: OwnerAuditWhereUniqueInput
+  }
+
+  /**
+   * OwnerAudit deleteMany
+   */
+  export type OwnerAuditDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OwnerAudits to delete
+     */
+    where?: OwnerAuditWhereInput
+    /**
+     * Limit how many OwnerAudits to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OwnerAudit without action
+   */
+  export type OwnerAuditDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OwnerAudit
+     */
+    select?: OwnerAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OwnerAudit
+     */
+    omit?: OwnerAuditOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AppSetting
+   */
+
+  export type AggregateAppSetting = {
+    _count: AppSettingCountAggregateOutputType | null
+    _min: AppSettingMinAggregateOutputType | null
+    _max: AppSettingMaxAggregateOutputType | null
+  }
+
+  export type AppSettingMinAggregateOutputType = {
+    key: string | null
+    value: string | null
+    updatedAt: Date | null
+  }
+
+  export type AppSettingMaxAggregateOutputType = {
+    key: string | null
+    value: string | null
+    updatedAt: Date | null
+  }
+
+  export type AppSettingCountAggregateOutputType = {
+    key: number
+    value: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AppSettingMinAggregateInputType = {
+    key?: true
+    value?: true
+    updatedAt?: true
+  }
+
+  export type AppSettingMaxAggregateInputType = {
+    key?: true
+    value?: true
+    updatedAt?: true
+  }
+
+  export type AppSettingCountAggregateInputType = {
+    key?: true
+    value?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AppSettingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AppSetting to aggregate.
+     */
+    where?: AppSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppSettings to fetch.
+     */
+    orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AppSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AppSettings
+    **/
+    _count?: true | AppSettingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AppSettingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AppSettingMaxAggregateInputType
+  }
+
+  export type GetAppSettingAggregateType<T extends AppSettingAggregateArgs> = {
+        [P in keyof T & keyof AggregateAppSetting]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAppSetting[P]>
+      : GetScalarType<T[P], AggregateAppSetting[P]>
+  }
+
+
+
+
+  export type AppSettingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AppSettingWhereInput
+    orderBy?: AppSettingOrderByWithAggregationInput | AppSettingOrderByWithAggregationInput[]
+    by: AppSettingScalarFieldEnum[] | AppSettingScalarFieldEnum
+    having?: AppSettingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AppSettingCountAggregateInputType | true
+    _min?: AppSettingMinAggregateInputType
+    _max?: AppSettingMaxAggregateInputType
+  }
+
+  export type AppSettingGroupByOutputType = {
+    key: string
+    value: string
+    updatedAt: Date
+    _count: AppSettingCountAggregateOutputType | null
+    _min: AppSettingMinAggregateOutputType | null
+    _max: AppSettingMaxAggregateOutputType | null
+  }
+
+  type GetAppSettingGroupByPayload<T extends AppSettingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AppSettingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AppSettingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AppSettingGroupByOutputType[P]>
+            : GetScalarType<T[P], AppSettingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AppSettingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["appSetting"]>
+
+  export type AppSettingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["appSetting"]>
+
+  export type AppSettingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["appSetting"]>
+
+  export type AppSettingSelectScalar = {
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AppSettingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"key" | "value" | "updatedAt", ExtArgs["result"]["appSetting"]>
+
+  export type $AppSettingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AppSetting"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      key: string
+      value: string
+      updatedAt: Date
+    }, ExtArgs["result"]["appSetting"]>
+    composites: {}
+  }
+
+  type AppSettingGetPayload<S extends boolean | null | undefined | AppSettingDefaultArgs> = $Result.GetResult<Prisma.$AppSettingPayload, S>
+
+  type AppSettingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AppSettingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AppSettingCountAggregateInputType | true
+    }
+
+  export interface AppSettingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AppSetting'], meta: { name: 'AppSetting' } }
+    /**
+     * Find zero or one AppSetting that matches the filter.
+     * @param {AppSettingFindUniqueArgs} args - Arguments to find a AppSetting
+     * @example
+     * // Get one AppSetting
+     * const appSetting = await prisma.appSetting.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AppSettingFindUniqueArgs>(args: SelectSubset<T, AppSettingFindUniqueArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AppSetting that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AppSettingFindUniqueOrThrowArgs} args - Arguments to find a AppSetting
+     * @example
+     * // Get one AppSetting
+     * const appSetting = await prisma.appSetting.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AppSettingFindUniqueOrThrowArgs>(args: SelectSubset<T, AppSettingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AppSetting that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingFindFirstArgs} args - Arguments to find a AppSetting
+     * @example
+     * // Get one AppSetting
+     * const appSetting = await prisma.appSetting.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AppSettingFindFirstArgs>(args?: SelectSubset<T, AppSettingFindFirstArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AppSetting that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingFindFirstOrThrowArgs} args - Arguments to find a AppSetting
+     * @example
+     * // Get one AppSetting
+     * const appSetting = await prisma.appSetting.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AppSettingFindFirstOrThrowArgs>(args?: SelectSubset<T, AppSettingFindFirstOrThrowArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AppSettings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AppSettings
+     * const appSettings = await prisma.appSetting.findMany()
+     * 
+     * // Get first 10 AppSettings
+     * const appSettings = await prisma.appSetting.findMany({ take: 10 })
+     * 
+     * // Only select the `key`
+     * const appSettingWithKeyOnly = await prisma.appSetting.findMany({ select: { key: true } })
+     * 
+     */
+    findMany<T extends AppSettingFindManyArgs>(args?: SelectSubset<T, AppSettingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AppSetting.
+     * @param {AppSettingCreateArgs} args - Arguments to create a AppSetting.
+     * @example
+     * // Create one AppSetting
+     * const AppSetting = await prisma.appSetting.create({
+     *   data: {
+     *     // ... data to create a AppSetting
+     *   }
+     * })
+     * 
+     */
+    create<T extends AppSettingCreateArgs>(args: SelectSubset<T, AppSettingCreateArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AppSettings.
+     * @param {AppSettingCreateManyArgs} args - Arguments to create many AppSettings.
+     * @example
+     * // Create many AppSettings
+     * const appSetting = await prisma.appSetting.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AppSettingCreateManyArgs>(args?: SelectSubset<T, AppSettingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AppSettings and returns the data saved in the database.
+     * @param {AppSettingCreateManyAndReturnArgs} args - Arguments to create many AppSettings.
+     * @example
+     * // Create many AppSettings
+     * const appSetting = await prisma.appSetting.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AppSettings and only return the `key`
+     * const appSettingWithKeyOnly = await prisma.appSetting.createManyAndReturn({
+     *   select: { key: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AppSettingCreateManyAndReturnArgs>(args?: SelectSubset<T, AppSettingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AppSetting.
+     * @param {AppSettingDeleteArgs} args - Arguments to delete one AppSetting.
+     * @example
+     * // Delete one AppSetting
+     * const AppSetting = await prisma.appSetting.delete({
+     *   where: {
+     *     // ... filter to delete one AppSetting
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AppSettingDeleteArgs>(args: SelectSubset<T, AppSettingDeleteArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AppSetting.
+     * @param {AppSettingUpdateArgs} args - Arguments to update one AppSetting.
+     * @example
+     * // Update one AppSetting
+     * const appSetting = await prisma.appSetting.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AppSettingUpdateArgs>(args: SelectSubset<T, AppSettingUpdateArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AppSettings.
+     * @param {AppSettingDeleteManyArgs} args - Arguments to filter AppSettings to delete.
+     * @example
+     * // Delete a few AppSettings
+     * const { count } = await prisma.appSetting.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AppSettingDeleteManyArgs>(args?: SelectSubset<T, AppSettingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AppSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AppSettings
+     * const appSetting = await prisma.appSetting.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AppSettingUpdateManyArgs>(args: SelectSubset<T, AppSettingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AppSettings and returns the data updated in the database.
+     * @param {AppSettingUpdateManyAndReturnArgs} args - Arguments to update many AppSettings.
+     * @example
+     * // Update many AppSettings
+     * const appSetting = await prisma.appSetting.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AppSettings and only return the `key`
+     * const appSettingWithKeyOnly = await prisma.appSetting.updateManyAndReturn({
+     *   select: { key: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AppSettingUpdateManyAndReturnArgs>(args: SelectSubset<T, AppSettingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AppSetting.
+     * @param {AppSettingUpsertArgs} args - Arguments to update or create a AppSetting.
+     * @example
+     * // Update or create a AppSetting
+     * const appSetting = await prisma.appSetting.upsert({
+     *   create: {
+     *     // ... data to create a AppSetting
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AppSetting we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AppSettingUpsertArgs>(args: SelectSubset<T, AppSettingUpsertArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AppSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingCountArgs} args - Arguments to filter AppSettings to count.
+     * @example
+     * // Count the number of AppSettings
+     * const count = await prisma.appSetting.count({
+     *   where: {
+     *     // ... the filter for the AppSettings we want to count
+     *   }
+     * })
+    **/
+    count<T extends AppSettingCountArgs>(
+      args?: Subset<T, AppSettingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AppSettingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AppSetting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AppSettingAggregateArgs>(args: Subset<T, AppSettingAggregateArgs>): Prisma.PrismaPromise<GetAppSettingAggregateType<T>>
+
+    /**
+     * Group by AppSetting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AppSettingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AppSettingGroupByArgs['orderBy'] }
+        : { orderBy?: AppSettingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AppSettingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAppSettingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AppSetting model
+   */
+  readonly fields: AppSettingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AppSetting.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AppSettingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AppSetting model
+   */
+  interface AppSettingFieldRefs {
+    readonly key: FieldRef<"AppSetting", 'String'>
+    readonly value: FieldRef<"AppSetting", 'String'>
+    readonly updatedAt: FieldRef<"AppSetting", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AppSetting findUnique
+   */
+  export type AppSettingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSetting to fetch.
+     */
+    where: AppSettingWhereUniqueInput
+  }
+
+  /**
+   * AppSetting findUniqueOrThrow
+   */
+  export type AppSettingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSetting to fetch.
+     */
+    where: AppSettingWhereUniqueInput
+  }
+
+  /**
+   * AppSetting findFirst
+   */
+  export type AppSettingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSetting to fetch.
+     */
+    where?: AppSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppSettings to fetch.
+     */
+    orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AppSettings.
+     */
+    cursor?: AppSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AppSettings.
+     */
+    distinct?: AppSettingScalarFieldEnum | AppSettingScalarFieldEnum[]
+  }
+
+  /**
+   * AppSetting findFirstOrThrow
+   */
+  export type AppSettingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSetting to fetch.
+     */
+    where?: AppSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppSettings to fetch.
+     */
+    orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AppSettings.
+     */
+    cursor?: AppSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AppSettings.
+     */
+    distinct?: AppSettingScalarFieldEnum | AppSettingScalarFieldEnum[]
+  }
+
+  /**
+   * AppSetting findMany
+   */
+  export type AppSettingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSettings to fetch.
+     */
+    where?: AppSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppSettings to fetch.
+     */
+    orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AppSettings.
+     */
+    cursor?: AppSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AppSettings.
+     */
+    distinct?: AppSettingScalarFieldEnum | AppSettingScalarFieldEnum[]
+  }
+
+  /**
+   * AppSetting create
+   */
+  export type AppSettingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * The data needed to create a AppSetting.
+     */
+    data: XOR<AppSettingCreateInput, AppSettingUncheckedCreateInput>
+  }
+
+  /**
+   * AppSetting createMany
+   */
+  export type AppSettingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AppSettings.
+     */
+    data: AppSettingCreateManyInput | AppSettingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AppSetting createManyAndReturn
+   */
+  export type AppSettingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * The data used to create many AppSettings.
+     */
+    data: AppSettingCreateManyInput | AppSettingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AppSetting update
+   */
+  export type AppSettingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * The data needed to update a AppSetting.
+     */
+    data: XOR<AppSettingUpdateInput, AppSettingUncheckedUpdateInput>
+    /**
+     * Choose, which AppSetting to update.
+     */
+    where: AppSettingWhereUniqueInput
+  }
+
+  /**
+   * AppSetting updateMany
+   */
+  export type AppSettingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AppSettings.
+     */
+    data: XOR<AppSettingUpdateManyMutationInput, AppSettingUncheckedUpdateManyInput>
+    /**
+     * Filter which AppSettings to update
+     */
+    where?: AppSettingWhereInput
+    /**
+     * Limit how many AppSettings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AppSetting updateManyAndReturn
+   */
+  export type AppSettingUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * The data used to update AppSettings.
+     */
+    data: XOR<AppSettingUpdateManyMutationInput, AppSettingUncheckedUpdateManyInput>
+    /**
+     * Filter which AppSettings to update
+     */
+    where?: AppSettingWhereInput
+    /**
+     * Limit how many AppSettings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AppSetting upsert
+   */
+  export type AppSettingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * The filter to search for the AppSetting to update in case it exists.
+     */
+    where: AppSettingWhereUniqueInput
+    /**
+     * In case the AppSetting found by the `where` argument doesn't exist, create a new AppSetting with this data.
+     */
+    create: XOR<AppSettingCreateInput, AppSettingUncheckedCreateInput>
+    /**
+     * In case the AppSetting was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AppSettingUpdateInput, AppSettingUncheckedUpdateInput>
+  }
+
+  /**
+   * AppSetting delete
+   */
+  export type AppSettingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter which AppSetting to delete.
+     */
+    where: AppSettingWhereUniqueInput
+  }
+
+  /**
+   * AppSetting deleteMany
+   */
+  export type AppSettingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AppSettings to delete
+     */
+    where?: AppSettingWhereInput
+    /**
+     * Limit how many AppSettings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AppSetting without action
+   */
+  export type AppSettingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -42065,6 +52544,10 @@ export namespace Prisma {
     name: 'name',
     lastName: 'lastName',
     gender: 'gender',
+    birthDate: 'birthDate',
+    region: 'region',
+    district: 'district',
+    email: 'email',
     profile_picture: 'profile_picture',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
@@ -42097,6 +52580,7 @@ export namespace Prisma {
     password: 'password',
     role: 'role',
     refreshToken: 'refreshToken',
+    is_owner: 'is_owner',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -42126,11 +52610,30 @@ export namespace Prisma {
     volume_y: 'volume_y',
     volume_z: 'volume_z',
     discount: 'discount',
+    status: 'status',
+    reject_reason: 'reject_reason',
+    source_price: 'source_price',
+    source_currency: 'source_currency',
+    channel_message_id: 'channel_message_id',
+    channel_posted_at: 'channel_posted_at',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type ProductsScalarFieldEnum = (typeof ProductsScalarFieldEnum)[keyof typeof ProductsScalarFieldEnum]
+
+
+  export const ProductStockScalarFieldEnum: {
+    id: 'id',
+    productId: 'productId',
+    sizeId: 'sizeId',
+    colorId: 'colorId',
+    quantity: 'quantity',
+    set_at: 'set_at',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProductStockScalarFieldEnum = (typeof ProductStockScalarFieldEnum)[keyof typeof ProductStockScalarFieldEnum]
 
 
   export const ProductTranslationsScalarFieldEnum: {
@@ -42373,7 +52876,32 @@ export namespace Prisma {
     bank_name: 'bank_name',
     bank_account: 'bank_account',
     bank_mfo: 'bank_mfo',
-    bank_inn: 'bank_inn'
+    bank_inn: 'bank_inn',
+    status: 'status',
+    reject_reason: 'reject_reason',
+    logo: 'logo',
+    description: 'description',
+    tg_link_code: 'tg_link_code',
+    commission_percent: 'commission_percent',
+    name_changed_at: 'name_changed_at',
+    logo_changed_at: 'logo_changed_at',
+    login_changed_at: 'login_changed_at',
+    password_changed_at: 'password_changed_at',
+    credentials_sent_at: 'credentials_sent_at',
+    contract_signed_at: 'contract_signed_at',
+    contract_number: 'contract_number',
+    contract_requested_at: 'contract_requested_at',
+    legal_type: 'legal_type',
+    legal_name: 'legal_name',
+    director_name: 'director_name',
+    passport: 'passport',
+    passport_hash: 'passport_hash',
+    self_employed: 'self_employed',
+    pd_consent_at: 'pd_consent_at',
+    passport_consent_at: 'passport_consent_at',
+    terms_accepted_at: 'terms_accepted_at',
+    terms_version: 'terms_version',
+    terms_accepted_ip: 'terms_accepted_ip'
   };
 
   export type FactoriesScalarFieldEnum = (typeof FactoriesScalarFieldEnum)[keyof typeof FactoriesScalarFieldEnum]
@@ -42386,11 +52914,26 @@ export namespace Prisma {
     phone: 'phone',
     role: 'role',
     tg_id: 'tg_id',
+    tg_username: 'tg_username',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type WorkersScalarFieldEnum = (typeof WorkersScalarFieldEnum)[keyof typeof WorkersScalarFieldEnum]
+
+
+  export const FactoryNotificationsScalarFieldEnum: {
+    id: 'id',
+    factory_id: 'factory_id',
+    type: 'type',
+    title: 'title',
+    body: 'body',
+    link: 'link',
+    read_at: 'read_at',
+    createdAt: 'createdAt'
+  };
+
+  export type FactoryNotificationsScalarFieldEnum = (typeof FactoryNotificationsScalarFieldEnum)[keyof typeof FactoryNotificationsScalarFieldEnum]
 
 
   export const AdressesScalarFieldEnum: {
@@ -42443,6 +52986,23 @@ export namespace Prisma {
   export type ShipmentScalarFieldEnum = (typeof ShipmentScalarFieldEnum)[keyof typeof ShipmentScalarFieldEnum]
 
 
+  export const ImportSettingsScalarFieldEnum: {
+    id: 'id',
+    cny_rate: 'cny_rate',
+    usd_rate: 'usd_rate',
+    cargo_per_kg: 'cargo_per_kg',
+    default_weight: 'default_weight',
+    markup_percent: 'markup_percent',
+    round_to: 'round_to',
+    max_images: 'max_images',
+    ai_enabled: 'ai_enabled',
+    style_notes: 'style_notes',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ImportSettingsScalarFieldEnum = (typeof ImportSettingsScalarFieldEnum)[keyof typeof ImportSettingsScalarFieldEnum]
+
+
   export const TryOnScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
@@ -42486,6 +53046,69 @@ export namespace Prisma {
   };
 
   export type AssistantMemoryScalarFieldEnum = (typeof AssistantMemoryScalarFieldEnum)[keyof typeof AssistantMemoryScalarFieldEnum]
+
+
+  export const FactoryPayoutsScalarFieldEnum: {
+    id: 'id',
+    factory_id: 'factory_id',
+    amount: 'amount',
+    note: 'note',
+    admin_id: 'admin_id',
+    admin_name: 'admin_name',
+    paid_at: 'paid_at',
+    createdAt: 'createdAt'
+  };
+
+  export type FactoryPayoutsScalarFieldEnum = (typeof FactoryPayoutsScalarFieldEnum)[keyof typeof FactoryPayoutsScalarFieldEnum]
+
+
+  export const FactoryCommissionRatesScalarFieldEnum: {
+    id: 'id',
+    factory_id: 'factory_id',
+    percent: 'percent',
+    effective_from: 'effective_from',
+    admin_name: 'admin_name',
+    createdAt: 'createdAt'
+  };
+
+  export type FactoryCommissionRatesScalarFieldEnum = (typeof FactoryCommissionRatesScalarFieldEnum)[keyof typeof FactoryCommissionRatesScalarFieldEnum]
+
+
+  export const OwnerPasskeyScalarFieldEnum: {
+    id: 'id',
+    admin_id: 'admin_id',
+    credential_id: 'credential_id',
+    public_key: 'public_key',
+    counter: 'counter',
+    transports: 'transports',
+    device_name: 'device_name',
+    createdAt: 'createdAt',
+    last_used_at: 'last_used_at'
+  };
+
+  export type OwnerPasskeyScalarFieldEnum = (typeof OwnerPasskeyScalarFieldEnum)[keyof typeof OwnerPasskeyScalarFieldEnum]
+
+
+  export const OwnerAuditScalarFieldEnum: {
+    id: 'id',
+    admin_id: 'admin_id',
+    action: 'action',
+    target: 'target',
+    ip: 'ip',
+    user_agent: 'user_agent',
+    createdAt: 'createdAt'
+  };
+
+  export type OwnerAuditScalarFieldEnum = (typeof OwnerAuditScalarFieldEnum)[keyof typeof OwnerAuditScalarFieldEnum]
+
+
+  export const AppSettingScalarFieldEnum: {
+    key: 'key',
+    value: 'value',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AppSettingScalarFieldEnum = (typeof AppSettingScalarFieldEnum)[keyof typeof AppSettingScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -42584,6 +53207,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'FulfillmentType'
    */
   export type EnumFulfillmentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FulfillmentType'>
@@ -42608,6 +53238,20 @@ export namespace Prisma {
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProductStatus'
+   */
+  export type EnumProductStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProductStatus[]'
+   */
+  export type ListEnumProductStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductStatus[]'>
     
 
 
@@ -42668,6 +53312,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'FactoryStatus'
+   */
+  export type EnumFactoryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FactoryStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'FactoryStatus[]'
+   */
+  export type ListEnumFactoryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FactoryStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'LegalType'
+   */
+  export type EnumLegalTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LegalType'>
+    
+
+
+  /**
+   * Reference to a field of type 'LegalType[]'
+   */
+  export type ListEnumLegalTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LegalType[]'>
+    
+
+
+  /**
    * Reference to a field of type 'ShipmentState'
    */
   export type EnumShipmentStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShipmentState'>
@@ -42693,6 +53365,20 @@ export namespace Prisma {
    */
   export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
+
+
+  /**
+   * Reference to a field of type 'Bytes'
+   */
+  export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+  /**
+   * Reference to a field of type 'Bytes[]'
+   */
+  export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
+    
   /**
    * Deep Input Types
    */
@@ -42708,6 +53394,10 @@ export namespace Prisma {
     name?: StringFilter<"User"> | string
     lastName?: StringFilter<"User"> | string
     gender?: StringFilter<"User"> | string
+    birthDate?: DateTimeNullableFilter<"User"> | Date | string | null
+    region?: StringNullableFilter<"User"> | string | null
+    district?: StringNullableFilter<"User"> | string | null
+    email?: StringNullableFilter<"User"> | string | null
     profile_picture?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -42738,6 +53428,10 @@ export namespace Prisma {
     name?: SortOrder
     lastName?: SortOrder
     gender?: SortOrder
+    birthDate?: SortOrderInput | SortOrder
+    region?: SortOrderInput | SortOrder
+    district?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
     profile_picture?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -42772,6 +53466,10 @@ export namespace Prisma {
     name?: StringFilter<"User"> | string
     lastName?: StringFilter<"User"> | string
     gender?: StringFilter<"User"> | string
+    birthDate?: DateTimeNullableFilter<"User"> | Date | string | null
+    region?: StringNullableFilter<"User"> | string | null
+    district?: StringNullableFilter<"User"> | string | null
+    email?: StringNullableFilter<"User"> | string | null
     profile_picture?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -42801,6 +53499,10 @@ export namespace Prisma {
     name?: SortOrder
     lastName?: SortOrder
     gender?: SortOrder
+    birthDate?: SortOrderInput | SortOrder
+    region?: SortOrderInput | SortOrder
+    district?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
     profile_picture?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -42826,6 +53528,10 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"User"> | string
     lastName?: StringWithAggregatesFilter<"User"> | string
     gender?: StringWithAggregatesFilter<"User"> | string
+    birthDate?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    region?: StringNullableWithAggregatesFilter<"User"> | string | null
+    district?: StringNullableWithAggregatesFilter<"User"> | string | null
+    email?: StringNullableWithAggregatesFilter<"User"> | string | null
     profile_picture?: StringWithAggregatesFilter<"User"> | string
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -42901,8 +53607,10 @@ export namespace Prisma {
     password?: StringFilter<"Admins"> | string
     role?: StringNullableFilter<"Admins"> | string | null
     refreshToken?: StringNullableFilter<"Admins"> | string | null
+    is_owner?: BoolFilter<"Admins"> | boolean
     createdAt?: DateTimeFilter<"Admins"> | Date | string
     updatedAt?: DateTimeFilter<"Admins"> | Date | string
+    passkeys?: OwnerPasskeyListRelationFilter
     access?: AccessListRelationFilter
     helpChatMessages?: HelpChatMessagesListRelationFilter
     askForChatMessages?: AskForChatMessagesListRelationFilter
@@ -42916,8 +53624,10 @@ export namespace Prisma {
     password?: SortOrder
     role?: SortOrderInput | SortOrder
     refreshToken?: SortOrderInput | SortOrder
+    is_owner?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    passkeys?: OwnerPasskeyOrderByRelationAggregateInput
     access?: AccessOrderByRelationAggregateInput
     helpChatMessages?: HelpChatMessagesOrderByRelationAggregateInput
     askForChatMessages?: AskForChatMessagesOrderByRelationAggregateInput
@@ -42934,8 +53644,10 @@ export namespace Prisma {
     lastName?: StringFilter<"Admins"> | string
     password?: StringFilter<"Admins"> | string
     role?: StringNullableFilter<"Admins"> | string | null
+    is_owner?: BoolFilter<"Admins"> | boolean
     createdAt?: DateTimeFilter<"Admins"> | Date | string
     updatedAt?: DateTimeFilter<"Admins"> | Date | string
+    passkeys?: OwnerPasskeyListRelationFilter
     access?: AccessListRelationFilter
     helpChatMessages?: HelpChatMessagesListRelationFilter
     askForChatMessages?: AskForChatMessagesListRelationFilter
@@ -42949,6 +53661,7 @@ export namespace Prisma {
     password?: SortOrder
     role?: SortOrderInput | SortOrder
     refreshToken?: SortOrderInput | SortOrder
+    is_owner?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AdminsCountOrderByAggregateInput
@@ -42969,6 +53682,7 @@ export namespace Prisma {
     password?: StringWithAggregatesFilter<"Admins"> | string
     role?: StringNullableWithAggregatesFilter<"Admins"> | string | null
     refreshToken?: StringNullableWithAggregatesFilter<"Admins"> | string | null
+    is_owner?: BoolWithAggregatesFilter<"Admins"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Admins"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Admins"> | Date | string
   }
@@ -43040,6 +53754,12 @@ export namespace Prisma {
     volume_y?: FloatFilter<"Products"> | number
     volume_z?: FloatFilter<"Products"> | number
     discount?: IntFilter<"Products"> | number
+    status?: EnumProductStatusFilter<"Products"> | $Enums.ProductStatus
+    reject_reason?: StringNullableFilter<"Products"> | string | null
+    source_price?: FloatNullableFilter<"Products"> | number | null
+    source_currency?: StringNullableFilter<"Products"> | string | null
+    channel_message_id?: IntNullableFilter<"Products"> | number | null
+    channel_posted_at?: DateTimeNullableFilter<"Products"> | Date | string | null
     createdAt?: DateTimeFilter<"Products"> | Date | string
     updatedAt?: DateTimeFilter<"Products"> | Date | string
     categories?: CategoriesListRelationFilter
@@ -43049,6 +53769,7 @@ export namespace Prisma {
     factory?: XOR<FactoriesNullableScalarRelationFilter, FactoriesWhereInput> | null
     reviews?: ReviewsListRelationFilter
     orderItems?: OrderItemListRelationFilter
+    stock?: ProductStockListRelationFilter
   }
 
   export type ProductsOrderByWithRelationInput = {
@@ -43063,6 +53784,12 @@ export namespace Prisma {
     volume_y?: SortOrder
     volume_z?: SortOrder
     discount?: SortOrder
+    status?: SortOrder
+    reject_reason?: SortOrderInput | SortOrder
+    source_price?: SortOrderInput | SortOrder
+    source_currency?: SortOrderInput | SortOrder
+    channel_message_id?: SortOrderInput | SortOrder
+    channel_posted_at?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     categories?: CategoriesOrderByRelationAggregateInput
@@ -43072,6 +53799,7 @@ export namespace Prisma {
     factory?: FactoriesOrderByWithRelationInput
     reviews?: ReviewsOrderByRelationAggregateInput
     orderItems?: OrderItemOrderByRelationAggregateInput
+    stock?: ProductStockOrderByRelationAggregateInput
   }
 
   export type ProductsWhereUniqueInput = Prisma.AtLeast<{
@@ -43089,6 +53817,12 @@ export namespace Prisma {
     volume_y?: FloatFilter<"Products"> | number
     volume_z?: FloatFilter<"Products"> | number
     discount?: IntFilter<"Products"> | number
+    status?: EnumProductStatusFilter<"Products"> | $Enums.ProductStatus
+    reject_reason?: StringNullableFilter<"Products"> | string | null
+    source_price?: FloatNullableFilter<"Products"> | number | null
+    source_currency?: StringNullableFilter<"Products"> | string | null
+    channel_message_id?: IntNullableFilter<"Products"> | number | null
+    channel_posted_at?: DateTimeNullableFilter<"Products"> | Date | string | null
     createdAt?: DateTimeFilter<"Products"> | Date | string
     updatedAt?: DateTimeFilter<"Products"> | Date | string
     categories?: CategoriesListRelationFilter
@@ -43098,6 +53832,7 @@ export namespace Prisma {
     factory?: XOR<FactoriesNullableScalarRelationFilter, FactoriesWhereInput> | null
     reviews?: ReviewsListRelationFilter
     orderItems?: OrderItemListRelationFilter
+    stock?: ProductStockListRelationFilter
   }, "id">
 
   export type ProductsOrderByWithAggregationInput = {
@@ -43112,6 +53847,12 @@ export namespace Prisma {
     volume_y?: SortOrder
     volume_z?: SortOrder
     discount?: SortOrder
+    status?: SortOrder
+    reject_reason?: SortOrderInput | SortOrder
+    source_price?: SortOrderInput | SortOrder
+    source_currency?: SortOrderInput | SortOrder
+    channel_message_id?: SortOrderInput | SortOrder
+    channel_posted_at?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ProductsCountOrderByAggregateInput
@@ -43136,8 +53877,82 @@ export namespace Prisma {
     volume_y?: FloatWithAggregatesFilter<"Products"> | number
     volume_z?: FloatWithAggregatesFilter<"Products"> | number
     discount?: IntWithAggregatesFilter<"Products"> | number
+    status?: EnumProductStatusWithAggregatesFilter<"Products"> | $Enums.ProductStatus
+    reject_reason?: StringNullableWithAggregatesFilter<"Products"> | string | null
+    source_price?: FloatNullableWithAggregatesFilter<"Products"> | number | null
+    source_currency?: StringNullableWithAggregatesFilter<"Products"> | string | null
+    channel_message_id?: IntNullableWithAggregatesFilter<"Products"> | number | null
+    channel_posted_at?: DateTimeNullableWithAggregatesFilter<"Products"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Products"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Products"> | Date | string
+  }
+
+  export type ProductStockWhereInput = {
+    AND?: ProductStockWhereInput | ProductStockWhereInput[]
+    OR?: ProductStockWhereInput[]
+    NOT?: ProductStockWhereInput | ProductStockWhereInput[]
+    id?: IntFilter<"ProductStock"> | number
+    productId?: IntFilter<"ProductStock"> | number
+    sizeId?: IntNullableFilter<"ProductStock"> | number | null
+    colorId?: IntNullableFilter<"ProductStock"> | number | null
+    quantity?: IntFilter<"ProductStock"> | number
+    set_at?: DateTimeFilter<"ProductStock"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductStock"> | Date | string
+    product?: XOR<ProductsScalarRelationFilter, ProductsWhereInput>
+  }
+
+  export type ProductStockOrderByWithRelationInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrderInput | SortOrder
+    colorId?: SortOrderInput | SortOrder
+    quantity?: SortOrder
+    set_at?: SortOrder
+    updatedAt?: SortOrder
+    product?: ProductsOrderByWithRelationInput
+  }
+
+  export type ProductStockWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    productId_sizeId_colorId?: ProductStockProductIdSizeIdColorIdCompoundUniqueInput
+    AND?: ProductStockWhereInput | ProductStockWhereInput[]
+    OR?: ProductStockWhereInput[]
+    NOT?: ProductStockWhereInput | ProductStockWhereInput[]
+    productId?: IntFilter<"ProductStock"> | number
+    sizeId?: IntNullableFilter<"ProductStock"> | number | null
+    colorId?: IntNullableFilter<"ProductStock"> | number | null
+    quantity?: IntFilter<"ProductStock"> | number
+    set_at?: DateTimeFilter<"ProductStock"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductStock"> | Date | string
+    product?: XOR<ProductsScalarRelationFilter, ProductsWhereInput>
+  }, "id" | "productId_sizeId_colorId">
+
+  export type ProductStockOrderByWithAggregationInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrderInput | SortOrder
+    colorId?: SortOrderInput | SortOrder
+    quantity?: SortOrder
+    set_at?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProductStockCountOrderByAggregateInput
+    _avg?: ProductStockAvgOrderByAggregateInput
+    _max?: ProductStockMaxOrderByAggregateInput
+    _min?: ProductStockMinOrderByAggregateInput
+    _sum?: ProductStockSumOrderByAggregateInput
+  }
+
+  export type ProductStockScalarWhereWithAggregatesInput = {
+    AND?: ProductStockScalarWhereWithAggregatesInput | ProductStockScalarWhereWithAggregatesInput[]
+    OR?: ProductStockScalarWhereWithAggregatesInput[]
+    NOT?: ProductStockScalarWhereWithAggregatesInput | ProductStockScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ProductStock"> | number
+    productId?: IntWithAggregatesFilter<"ProductStock"> | number
+    sizeId?: IntNullableWithAggregatesFilter<"ProductStock"> | number | null
+    colorId?: IntNullableWithAggregatesFilter<"ProductStock"> | number | null
+    quantity?: IntWithAggregatesFilter<"ProductStock"> | number
+    set_at?: DateTimeWithAggregatesFilter<"ProductStock"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProductStock"> | Date | string
   }
 
   export type ProductTranslationsWhereInput = {
@@ -44388,9 +55203,37 @@ export namespace Prisma {
     bank_account?: StringNullableFilter<"Factories"> | string | null
     bank_mfo?: StringNullableFilter<"Factories"> | string | null
     bank_inn?: StringNullableFilter<"Factories"> | string | null
+    status?: EnumFactoryStatusFilter<"Factories"> | $Enums.FactoryStatus
+    reject_reason?: StringNullableFilter<"Factories"> | string | null
+    logo?: StringNullableFilter<"Factories"> | string | null
+    description?: StringNullableFilter<"Factories"> | string | null
+    tg_link_code?: StringNullableFilter<"Factories"> | string | null
+    commission_percent?: FloatFilter<"Factories"> | number
+    name_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    logo_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    login_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    password_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    credentials_sent_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    contract_signed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    contract_number?: StringNullableFilter<"Factories"> | string | null
+    contract_requested_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    legal_type?: EnumLegalTypeNullableFilter<"Factories"> | $Enums.LegalType | null
+    legal_name?: StringNullableFilter<"Factories"> | string | null
+    director_name?: StringNullableFilter<"Factories"> | string | null
+    passport?: StringNullableFilter<"Factories"> | string | null
+    passport_hash?: StringNullableFilter<"Factories"> | string | null
+    self_employed?: BoolFilter<"Factories"> | boolean
+    pd_consent_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    passport_consent_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    terms_accepted_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    terms_version?: StringNullableFilter<"Factories"> | string | null
+    terms_accepted_ip?: StringNullableFilter<"Factories"> | string | null
     products?: ProductsListRelationFilter
     workers?: WorkersListRelationFilter
     shipments?: ShipmentListRelationFilter
+    notifications?: FactoryNotificationsListRelationFilter
+    payouts?: FactoryPayoutsListRelationFilter
+    commission_rates?: FactoryCommissionRatesListRelationFilter
   }
 
   export type FactoriesOrderByWithRelationInput = {
@@ -44410,14 +55253,43 @@ export namespace Prisma {
     bank_account?: SortOrderInput | SortOrder
     bank_mfo?: SortOrderInput | SortOrder
     bank_inn?: SortOrderInput | SortOrder
+    status?: SortOrder
+    reject_reason?: SortOrderInput | SortOrder
+    logo?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    tg_link_code?: SortOrderInput | SortOrder
+    commission_percent?: SortOrder
+    name_changed_at?: SortOrderInput | SortOrder
+    logo_changed_at?: SortOrderInput | SortOrder
+    login_changed_at?: SortOrderInput | SortOrder
+    password_changed_at?: SortOrderInput | SortOrder
+    credentials_sent_at?: SortOrderInput | SortOrder
+    contract_signed_at?: SortOrderInput | SortOrder
+    contract_number?: SortOrderInput | SortOrder
+    contract_requested_at?: SortOrderInput | SortOrder
+    legal_type?: SortOrderInput | SortOrder
+    legal_name?: SortOrderInput | SortOrder
+    director_name?: SortOrderInput | SortOrder
+    passport?: SortOrderInput | SortOrder
+    passport_hash?: SortOrderInput | SortOrder
+    self_employed?: SortOrder
+    pd_consent_at?: SortOrderInput | SortOrder
+    passport_consent_at?: SortOrderInput | SortOrder
+    terms_accepted_at?: SortOrderInput | SortOrder
+    terms_version?: SortOrderInput | SortOrder
+    terms_accepted_ip?: SortOrderInput | SortOrder
     products?: ProductsOrderByRelationAggregateInput
     workers?: WorkersOrderByRelationAggregateInput
     shipments?: ShipmentOrderByRelationAggregateInput
+    notifications?: FactoryNotificationsOrderByRelationAggregateInput
+    payouts?: FactoryPayoutsOrderByRelationAggregateInput
+    commission_rates?: FactoryCommissionRatesOrderByRelationAggregateInput
   }
 
   export type FactoriesWhereUniqueInput = Prisma.AtLeast<{
     id?: number
     login?: string
+    tg_link_code?: string
     AND?: FactoriesWhereInput | FactoriesWhereInput[]
     OR?: FactoriesWhereInput[]
     NOT?: FactoriesWhereInput | FactoriesWhereInput[]
@@ -44435,10 +55307,37 @@ export namespace Prisma {
     bank_account?: StringNullableFilter<"Factories"> | string | null
     bank_mfo?: StringNullableFilter<"Factories"> | string | null
     bank_inn?: StringNullableFilter<"Factories"> | string | null
+    status?: EnumFactoryStatusFilter<"Factories"> | $Enums.FactoryStatus
+    reject_reason?: StringNullableFilter<"Factories"> | string | null
+    logo?: StringNullableFilter<"Factories"> | string | null
+    description?: StringNullableFilter<"Factories"> | string | null
+    commission_percent?: FloatFilter<"Factories"> | number
+    name_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    logo_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    login_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    password_changed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    credentials_sent_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    contract_signed_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    contract_number?: StringNullableFilter<"Factories"> | string | null
+    contract_requested_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    legal_type?: EnumLegalTypeNullableFilter<"Factories"> | $Enums.LegalType | null
+    legal_name?: StringNullableFilter<"Factories"> | string | null
+    director_name?: StringNullableFilter<"Factories"> | string | null
+    passport?: StringNullableFilter<"Factories"> | string | null
+    passport_hash?: StringNullableFilter<"Factories"> | string | null
+    self_employed?: BoolFilter<"Factories"> | boolean
+    pd_consent_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    passport_consent_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    terms_accepted_at?: DateTimeNullableFilter<"Factories"> | Date | string | null
+    terms_version?: StringNullableFilter<"Factories"> | string | null
+    terms_accepted_ip?: StringNullableFilter<"Factories"> | string | null
     products?: ProductsListRelationFilter
     workers?: WorkersListRelationFilter
     shipments?: ShipmentListRelationFilter
-  }, "id" | "login">
+    notifications?: FactoryNotificationsListRelationFilter
+    payouts?: FactoryPayoutsListRelationFilter
+    commission_rates?: FactoryCommissionRatesListRelationFilter
+  }, "id" | "login" | "tg_link_code">
 
   export type FactoriesOrderByWithAggregationInput = {
     id?: SortOrder
@@ -44457,6 +55356,31 @@ export namespace Prisma {
     bank_account?: SortOrderInput | SortOrder
     bank_mfo?: SortOrderInput | SortOrder
     bank_inn?: SortOrderInput | SortOrder
+    status?: SortOrder
+    reject_reason?: SortOrderInput | SortOrder
+    logo?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    tg_link_code?: SortOrderInput | SortOrder
+    commission_percent?: SortOrder
+    name_changed_at?: SortOrderInput | SortOrder
+    logo_changed_at?: SortOrderInput | SortOrder
+    login_changed_at?: SortOrderInput | SortOrder
+    password_changed_at?: SortOrderInput | SortOrder
+    credentials_sent_at?: SortOrderInput | SortOrder
+    contract_signed_at?: SortOrderInput | SortOrder
+    contract_number?: SortOrderInput | SortOrder
+    contract_requested_at?: SortOrderInput | SortOrder
+    legal_type?: SortOrderInput | SortOrder
+    legal_name?: SortOrderInput | SortOrder
+    director_name?: SortOrderInput | SortOrder
+    passport?: SortOrderInput | SortOrder
+    passport_hash?: SortOrderInput | SortOrder
+    self_employed?: SortOrder
+    pd_consent_at?: SortOrderInput | SortOrder
+    passport_consent_at?: SortOrderInput | SortOrder
+    terms_accepted_at?: SortOrderInput | SortOrder
+    terms_version?: SortOrderInput | SortOrder
+    terms_accepted_ip?: SortOrderInput | SortOrder
     _count?: FactoriesCountOrderByAggregateInput
     _avg?: FactoriesAvgOrderByAggregateInput
     _max?: FactoriesMaxOrderByAggregateInput
@@ -44484,6 +55408,31 @@ export namespace Prisma {
     bank_account?: StringNullableWithAggregatesFilter<"Factories"> | string | null
     bank_mfo?: StringNullableWithAggregatesFilter<"Factories"> | string | null
     bank_inn?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    status?: EnumFactoryStatusWithAggregatesFilter<"Factories"> | $Enums.FactoryStatus
+    reject_reason?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    logo?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    description?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    tg_link_code?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    commission_percent?: FloatWithAggregatesFilter<"Factories"> | number
+    name_changed_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    logo_changed_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    login_changed_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    password_changed_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    credentials_sent_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    contract_signed_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    contract_number?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    contract_requested_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    legal_type?: EnumLegalTypeNullableWithAggregatesFilter<"Factories"> | $Enums.LegalType | null
+    legal_name?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    director_name?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    passport?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    passport_hash?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    self_employed?: BoolWithAggregatesFilter<"Factories"> | boolean
+    pd_consent_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    passport_consent_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    terms_accepted_at?: DateTimeNullableWithAggregatesFilter<"Factories"> | Date | string | null
+    terms_version?: StringNullableWithAggregatesFilter<"Factories"> | string | null
+    terms_accepted_ip?: StringNullableWithAggregatesFilter<"Factories"> | string | null
   }
 
   export type WorkersWhereInput = {
@@ -44496,6 +55445,7 @@ export namespace Prisma {
     phone?: StringFilter<"Workers"> | string
     role?: StringFilter<"Workers"> | string
     tg_id?: StringFilter<"Workers"> | string
+    tg_username?: StringNullableFilter<"Workers"> | string | null
     createdAt?: DateTimeFilter<"Workers"> | Date | string
     updatedAt?: DateTimeFilter<"Workers"> | Date | string
     factory?: XOR<FactoriesScalarRelationFilter, FactoriesWhereInput>
@@ -44508,6 +55458,7 @@ export namespace Prisma {
     phone?: SortOrder
     role?: SortOrder
     tg_id?: SortOrder
+    tg_username?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     factory?: FactoriesOrderByWithRelationInput
@@ -44523,6 +55474,7 @@ export namespace Prisma {
     name?: StringFilter<"Workers"> | string
     phone?: StringFilter<"Workers"> | string
     role?: StringFilter<"Workers"> | string
+    tg_username?: StringNullableFilter<"Workers"> | string | null
     createdAt?: DateTimeFilter<"Workers"> | Date | string
     updatedAt?: DateTimeFilter<"Workers"> | Date | string
     factory?: XOR<FactoriesScalarRelationFilter, FactoriesWhereInput>
@@ -44535,6 +55487,7 @@ export namespace Prisma {
     phone?: SortOrder
     role?: SortOrder
     tg_id?: SortOrder
+    tg_username?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: WorkersCountOrderByAggregateInput
@@ -44554,8 +55507,81 @@ export namespace Prisma {
     phone?: StringWithAggregatesFilter<"Workers"> | string
     role?: StringWithAggregatesFilter<"Workers"> | string
     tg_id?: StringWithAggregatesFilter<"Workers"> | string
+    tg_username?: StringNullableWithAggregatesFilter<"Workers"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Workers"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Workers"> | Date | string
+  }
+
+  export type FactoryNotificationsWhereInput = {
+    AND?: FactoryNotificationsWhereInput | FactoryNotificationsWhereInput[]
+    OR?: FactoryNotificationsWhereInput[]
+    NOT?: FactoryNotificationsWhereInput | FactoryNotificationsWhereInput[]
+    id?: IntFilter<"FactoryNotifications"> | number
+    factory_id?: IntFilter<"FactoryNotifications"> | number
+    type?: StringFilter<"FactoryNotifications"> | string
+    title?: StringFilter<"FactoryNotifications"> | string
+    body?: StringFilter<"FactoryNotifications"> | string
+    link?: StringNullableFilter<"FactoryNotifications"> | string | null
+    read_at?: DateTimeNullableFilter<"FactoryNotifications"> | Date | string | null
+    createdAt?: DateTimeFilter<"FactoryNotifications"> | Date | string
+    factory?: XOR<FactoriesScalarRelationFilter, FactoriesWhereInput>
+  }
+
+  export type FactoryNotificationsOrderByWithRelationInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrderInput | SortOrder
+    read_at?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    factory?: FactoriesOrderByWithRelationInput
+  }
+
+  export type FactoryNotificationsWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: FactoryNotificationsWhereInput | FactoryNotificationsWhereInput[]
+    OR?: FactoryNotificationsWhereInput[]
+    NOT?: FactoryNotificationsWhereInput | FactoryNotificationsWhereInput[]
+    factory_id?: IntFilter<"FactoryNotifications"> | number
+    type?: StringFilter<"FactoryNotifications"> | string
+    title?: StringFilter<"FactoryNotifications"> | string
+    body?: StringFilter<"FactoryNotifications"> | string
+    link?: StringNullableFilter<"FactoryNotifications"> | string | null
+    read_at?: DateTimeNullableFilter<"FactoryNotifications"> | Date | string | null
+    createdAt?: DateTimeFilter<"FactoryNotifications"> | Date | string
+    factory?: XOR<FactoriesScalarRelationFilter, FactoriesWhereInput>
+  }, "id">
+
+  export type FactoryNotificationsOrderByWithAggregationInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrderInput | SortOrder
+    read_at?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: FactoryNotificationsCountOrderByAggregateInput
+    _avg?: FactoryNotificationsAvgOrderByAggregateInput
+    _max?: FactoryNotificationsMaxOrderByAggregateInput
+    _min?: FactoryNotificationsMinOrderByAggregateInput
+    _sum?: FactoryNotificationsSumOrderByAggregateInput
+  }
+
+  export type FactoryNotificationsScalarWhereWithAggregatesInput = {
+    AND?: FactoryNotificationsScalarWhereWithAggregatesInput | FactoryNotificationsScalarWhereWithAggregatesInput[]
+    OR?: FactoryNotificationsScalarWhereWithAggregatesInput[]
+    NOT?: FactoryNotificationsScalarWhereWithAggregatesInput | FactoryNotificationsScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"FactoryNotifications"> | number
+    factory_id?: IntWithAggregatesFilter<"FactoryNotifications"> | number
+    type?: StringWithAggregatesFilter<"FactoryNotifications"> | string
+    title?: StringWithAggregatesFilter<"FactoryNotifications"> | string
+    body?: StringWithAggregatesFilter<"FactoryNotifications"> | string
+    link?: StringNullableWithAggregatesFilter<"FactoryNotifications"> | string | null
+    read_at?: DateTimeNullableWithAggregatesFilter<"FactoryNotifications"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"FactoryNotifications"> | Date | string
   }
 
   export type AdressesWhereInput = {
@@ -44820,6 +55846,90 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Shipment"> | Date | string
   }
 
+  export type ImportSettingsWhereInput = {
+    AND?: ImportSettingsWhereInput | ImportSettingsWhereInput[]
+    OR?: ImportSettingsWhereInput[]
+    NOT?: ImportSettingsWhereInput | ImportSettingsWhereInput[]
+    id?: IntFilter<"ImportSettings"> | number
+    cny_rate?: FloatFilter<"ImportSettings"> | number
+    usd_rate?: FloatFilter<"ImportSettings"> | number
+    cargo_per_kg?: IntFilter<"ImportSettings"> | number
+    default_weight?: FloatFilter<"ImportSettings"> | number
+    markup_percent?: FloatFilter<"ImportSettings"> | number
+    round_to?: IntFilter<"ImportSettings"> | number
+    max_images?: IntFilter<"ImportSettings"> | number
+    ai_enabled?: BoolFilter<"ImportSettings"> | boolean
+    style_notes?: StringFilter<"ImportSettings"> | string
+    updatedAt?: DateTimeFilter<"ImportSettings"> | Date | string
+  }
+
+  export type ImportSettingsOrderByWithRelationInput = {
+    id?: SortOrder
+    cny_rate?: SortOrder
+    usd_rate?: SortOrder
+    cargo_per_kg?: SortOrder
+    default_weight?: SortOrder
+    markup_percent?: SortOrder
+    round_to?: SortOrder
+    max_images?: SortOrder
+    ai_enabled?: SortOrder
+    style_notes?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ImportSettingsWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: ImportSettingsWhereInput | ImportSettingsWhereInput[]
+    OR?: ImportSettingsWhereInput[]
+    NOT?: ImportSettingsWhereInput | ImportSettingsWhereInput[]
+    cny_rate?: FloatFilter<"ImportSettings"> | number
+    usd_rate?: FloatFilter<"ImportSettings"> | number
+    cargo_per_kg?: IntFilter<"ImportSettings"> | number
+    default_weight?: FloatFilter<"ImportSettings"> | number
+    markup_percent?: FloatFilter<"ImportSettings"> | number
+    round_to?: IntFilter<"ImportSettings"> | number
+    max_images?: IntFilter<"ImportSettings"> | number
+    ai_enabled?: BoolFilter<"ImportSettings"> | boolean
+    style_notes?: StringFilter<"ImportSettings"> | string
+    updatedAt?: DateTimeFilter<"ImportSettings"> | Date | string
+  }, "id">
+
+  export type ImportSettingsOrderByWithAggregationInput = {
+    id?: SortOrder
+    cny_rate?: SortOrder
+    usd_rate?: SortOrder
+    cargo_per_kg?: SortOrder
+    default_weight?: SortOrder
+    markup_percent?: SortOrder
+    round_to?: SortOrder
+    max_images?: SortOrder
+    ai_enabled?: SortOrder
+    style_notes?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ImportSettingsCountOrderByAggregateInput
+    _avg?: ImportSettingsAvgOrderByAggregateInput
+    _max?: ImportSettingsMaxOrderByAggregateInput
+    _min?: ImportSettingsMinOrderByAggregateInput
+    _sum?: ImportSettingsSumOrderByAggregateInput
+  }
+
+  export type ImportSettingsScalarWhereWithAggregatesInput = {
+    AND?: ImportSettingsScalarWhereWithAggregatesInput | ImportSettingsScalarWhereWithAggregatesInput[]
+    OR?: ImportSettingsScalarWhereWithAggregatesInput[]
+    NOT?: ImportSettingsScalarWhereWithAggregatesInput | ImportSettingsScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ImportSettings"> | number
+    cny_rate?: FloatWithAggregatesFilter<"ImportSettings"> | number
+    usd_rate?: FloatWithAggregatesFilter<"ImportSettings"> | number
+    cargo_per_kg?: IntWithAggregatesFilter<"ImportSettings"> | number
+    default_weight?: FloatWithAggregatesFilter<"ImportSettings"> | number
+    markup_percent?: FloatWithAggregatesFilter<"ImportSettings"> | number
+    round_to?: IntWithAggregatesFilter<"ImportSettings"> | number
+    max_images?: IntWithAggregatesFilter<"ImportSettings"> | number
+    ai_enabled?: BoolWithAggregatesFilter<"ImportSettings"> | boolean
+    style_notes?: StringWithAggregatesFilter<"ImportSettings"> | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ImportSettings"> | Date | string
+  }
+
   export type TryOnWhereInput = {
     AND?: TryOnWhereInput | TryOnWhereInput[]
     OR?: TryOnWhereInput[]
@@ -45054,6 +56164,323 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"AssistantMemory"> | Date | string
   }
 
+  export type FactoryPayoutsWhereInput = {
+    AND?: FactoryPayoutsWhereInput | FactoryPayoutsWhereInput[]
+    OR?: FactoryPayoutsWhereInput[]
+    NOT?: FactoryPayoutsWhereInput | FactoryPayoutsWhereInput[]
+    id?: IntFilter<"FactoryPayouts"> | number
+    factory_id?: IntFilter<"FactoryPayouts"> | number
+    amount?: IntFilter<"FactoryPayouts"> | number
+    note?: StringNullableFilter<"FactoryPayouts"> | string | null
+    admin_id?: IntNullableFilter<"FactoryPayouts"> | number | null
+    admin_name?: StringNullableFilter<"FactoryPayouts"> | string | null
+    paid_at?: DateTimeFilter<"FactoryPayouts"> | Date | string
+    createdAt?: DateTimeFilter<"FactoryPayouts"> | Date | string
+    factory?: XOR<FactoriesScalarRelationFilter, FactoriesWhereInput>
+  }
+
+  export type FactoryPayoutsOrderByWithRelationInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    amount?: SortOrder
+    note?: SortOrderInput | SortOrder
+    admin_id?: SortOrderInput | SortOrder
+    admin_name?: SortOrderInput | SortOrder
+    paid_at?: SortOrder
+    createdAt?: SortOrder
+    factory?: FactoriesOrderByWithRelationInput
+  }
+
+  export type FactoryPayoutsWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: FactoryPayoutsWhereInput | FactoryPayoutsWhereInput[]
+    OR?: FactoryPayoutsWhereInput[]
+    NOT?: FactoryPayoutsWhereInput | FactoryPayoutsWhereInput[]
+    factory_id?: IntFilter<"FactoryPayouts"> | number
+    amount?: IntFilter<"FactoryPayouts"> | number
+    note?: StringNullableFilter<"FactoryPayouts"> | string | null
+    admin_id?: IntNullableFilter<"FactoryPayouts"> | number | null
+    admin_name?: StringNullableFilter<"FactoryPayouts"> | string | null
+    paid_at?: DateTimeFilter<"FactoryPayouts"> | Date | string
+    createdAt?: DateTimeFilter<"FactoryPayouts"> | Date | string
+    factory?: XOR<FactoriesScalarRelationFilter, FactoriesWhereInput>
+  }, "id">
+
+  export type FactoryPayoutsOrderByWithAggregationInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    amount?: SortOrder
+    note?: SortOrderInput | SortOrder
+    admin_id?: SortOrderInput | SortOrder
+    admin_name?: SortOrderInput | SortOrder
+    paid_at?: SortOrder
+    createdAt?: SortOrder
+    _count?: FactoryPayoutsCountOrderByAggregateInput
+    _avg?: FactoryPayoutsAvgOrderByAggregateInput
+    _max?: FactoryPayoutsMaxOrderByAggregateInput
+    _min?: FactoryPayoutsMinOrderByAggregateInput
+    _sum?: FactoryPayoutsSumOrderByAggregateInput
+  }
+
+  export type FactoryPayoutsScalarWhereWithAggregatesInput = {
+    AND?: FactoryPayoutsScalarWhereWithAggregatesInput | FactoryPayoutsScalarWhereWithAggregatesInput[]
+    OR?: FactoryPayoutsScalarWhereWithAggregatesInput[]
+    NOT?: FactoryPayoutsScalarWhereWithAggregatesInput | FactoryPayoutsScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"FactoryPayouts"> | number
+    factory_id?: IntWithAggregatesFilter<"FactoryPayouts"> | number
+    amount?: IntWithAggregatesFilter<"FactoryPayouts"> | number
+    note?: StringNullableWithAggregatesFilter<"FactoryPayouts"> | string | null
+    admin_id?: IntNullableWithAggregatesFilter<"FactoryPayouts"> | number | null
+    admin_name?: StringNullableWithAggregatesFilter<"FactoryPayouts"> | string | null
+    paid_at?: DateTimeWithAggregatesFilter<"FactoryPayouts"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"FactoryPayouts"> | Date | string
+  }
+
+  export type FactoryCommissionRatesWhereInput = {
+    AND?: FactoryCommissionRatesWhereInput | FactoryCommissionRatesWhereInput[]
+    OR?: FactoryCommissionRatesWhereInput[]
+    NOT?: FactoryCommissionRatesWhereInput | FactoryCommissionRatesWhereInput[]
+    id?: IntFilter<"FactoryCommissionRates"> | number
+    factory_id?: IntFilter<"FactoryCommissionRates"> | number
+    percent?: FloatFilter<"FactoryCommissionRates"> | number
+    effective_from?: DateTimeFilter<"FactoryCommissionRates"> | Date | string
+    admin_name?: StringNullableFilter<"FactoryCommissionRates"> | string | null
+    createdAt?: DateTimeFilter<"FactoryCommissionRates"> | Date | string
+    factory?: XOR<FactoriesScalarRelationFilter, FactoriesWhereInput>
+  }
+
+  export type FactoryCommissionRatesOrderByWithRelationInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
+    effective_from?: SortOrder
+    admin_name?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    factory?: FactoriesOrderByWithRelationInput
+  }
+
+  export type FactoryCommissionRatesWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: FactoryCommissionRatesWhereInput | FactoryCommissionRatesWhereInput[]
+    OR?: FactoryCommissionRatesWhereInput[]
+    NOT?: FactoryCommissionRatesWhereInput | FactoryCommissionRatesWhereInput[]
+    factory_id?: IntFilter<"FactoryCommissionRates"> | number
+    percent?: FloatFilter<"FactoryCommissionRates"> | number
+    effective_from?: DateTimeFilter<"FactoryCommissionRates"> | Date | string
+    admin_name?: StringNullableFilter<"FactoryCommissionRates"> | string | null
+    createdAt?: DateTimeFilter<"FactoryCommissionRates"> | Date | string
+    factory?: XOR<FactoriesScalarRelationFilter, FactoriesWhereInput>
+  }, "id">
+
+  export type FactoryCommissionRatesOrderByWithAggregationInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
+    effective_from?: SortOrder
+    admin_name?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: FactoryCommissionRatesCountOrderByAggregateInput
+    _avg?: FactoryCommissionRatesAvgOrderByAggregateInput
+    _max?: FactoryCommissionRatesMaxOrderByAggregateInput
+    _min?: FactoryCommissionRatesMinOrderByAggregateInput
+    _sum?: FactoryCommissionRatesSumOrderByAggregateInput
+  }
+
+  export type FactoryCommissionRatesScalarWhereWithAggregatesInput = {
+    AND?: FactoryCommissionRatesScalarWhereWithAggregatesInput | FactoryCommissionRatesScalarWhereWithAggregatesInput[]
+    OR?: FactoryCommissionRatesScalarWhereWithAggregatesInput[]
+    NOT?: FactoryCommissionRatesScalarWhereWithAggregatesInput | FactoryCommissionRatesScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"FactoryCommissionRates"> | number
+    factory_id?: IntWithAggregatesFilter<"FactoryCommissionRates"> | number
+    percent?: FloatWithAggregatesFilter<"FactoryCommissionRates"> | number
+    effective_from?: DateTimeWithAggregatesFilter<"FactoryCommissionRates"> | Date | string
+    admin_name?: StringNullableWithAggregatesFilter<"FactoryCommissionRates"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"FactoryCommissionRates"> | Date | string
+  }
+
+  export type OwnerPasskeyWhereInput = {
+    AND?: OwnerPasskeyWhereInput | OwnerPasskeyWhereInput[]
+    OR?: OwnerPasskeyWhereInput[]
+    NOT?: OwnerPasskeyWhereInput | OwnerPasskeyWhereInput[]
+    id?: IntFilter<"OwnerPasskey"> | number
+    admin_id?: IntFilter<"OwnerPasskey"> | number
+    credential_id?: StringFilter<"OwnerPasskey"> | string
+    public_key?: BytesFilter<"OwnerPasskey"> | Bytes
+    counter?: BigIntFilter<"OwnerPasskey"> | bigint | number
+    transports?: StringFilter<"OwnerPasskey"> | string
+    device_name?: StringFilter<"OwnerPasskey"> | string
+    createdAt?: DateTimeFilter<"OwnerPasskey"> | Date | string
+    last_used_at?: DateTimeNullableFilter<"OwnerPasskey"> | Date | string | null
+    admin?: XOR<AdminsScalarRelationFilter, AdminsWhereInput>
+  }
+
+  export type OwnerPasskeyOrderByWithRelationInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    credential_id?: SortOrder
+    public_key?: SortOrder
+    counter?: SortOrder
+    transports?: SortOrder
+    device_name?: SortOrder
+    createdAt?: SortOrder
+    last_used_at?: SortOrderInput | SortOrder
+    admin?: AdminsOrderByWithRelationInput
+  }
+
+  export type OwnerPasskeyWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    credential_id?: string
+    AND?: OwnerPasskeyWhereInput | OwnerPasskeyWhereInput[]
+    OR?: OwnerPasskeyWhereInput[]
+    NOT?: OwnerPasskeyWhereInput | OwnerPasskeyWhereInput[]
+    admin_id?: IntFilter<"OwnerPasskey"> | number
+    public_key?: BytesFilter<"OwnerPasskey"> | Bytes
+    counter?: BigIntFilter<"OwnerPasskey"> | bigint | number
+    transports?: StringFilter<"OwnerPasskey"> | string
+    device_name?: StringFilter<"OwnerPasskey"> | string
+    createdAt?: DateTimeFilter<"OwnerPasskey"> | Date | string
+    last_used_at?: DateTimeNullableFilter<"OwnerPasskey"> | Date | string | null
+    admin?: XOR<AdminsScalarRelationFilter, AdminsWhereInput>
+  }, "id" | "credential_id">
+
+  export type OwnerPasskeyOrderByWithAggregationInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    credential_id?: SortOrder
+    public_key?: SortOrder
+    counter?: SortOrder
+    transports?: SortOrder
+    device_name?: SortOrder
+    createdAt?: SortOrder
+    last_used_at?: SortOrderInput | SortOrder
+    _count?: OwnerPasskeyCountOrderByAggregateInput
+    _avg?: OwnerPasskeyAvgOrderByAggregateInput
+    _max?: OwnerPasskeyMaxOrderByAggregateInput
+    _min?: OwnerPasskeyMinOrderByAggregateInput
+    _sum?: OwnerPasskeySumOrderByAggregateInput
+  }
+
+  export type OwnerPasskeyScalarWhereWithAggregatesInput = {
+    AND?: OwnerPasskeyScalarWhereWithAggregatesInput | OwnerPasskeyScalarWhereWithAggregatesInput[]
+    OR?: OwnerPasskeyScalarWhereWithAggregatesInput[]
+    NOT?: OwnerPasskeyScalarWhereWithAggregatesInput | OwnerPasskeyScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"OwnerPasskey"> | number
+    admin_id?: IntWithAggregatesFilter<"OwnerPasskey"> | number
+    credential_id?: StringWithAggregatesFilter<"OwnerPasskey"> | string
+    public_key?: BytesWithAggregatesFilter<"OwnerPasskey"> | Bytes
+    counter?: BigIntWithAggregatesFilter<"OwnerPasskey"> | bigint | number
+    transports?: StringWithAggregatesFilter<"OwnerPasskey"> | string
+    device_name?: StringWithAggregatesFilter<"OwnerPasskey"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"OwnerPasskey"> | Date | string
+    last_used_at?: DateTimeNullableWithAggregatesFilter<"OwnerPasskey"> | Date | string | null
+  }
+
+  export type OwnerAuditWhereInput = {
+    AND?: OwnerAuditWhereInput | OwnerAuditWhereInput[]
+    OR?: OwnerAuditWhereInput[]
+    NOT?: OwnerAuditWhereInput | OwnerAuditWhereInput[]
+    id?: IntFilter<"OwnerAudit"> | number
+    admin_id?: IntFilter<"OwnerAudit"> | number
+    action?: StringFilter<"OwnerAudit"> | string
+    target?: StringFilter<"OwnerAudit"> | string
+    ip?: StringFilter<"OwnerAudit"> | string
+    user_agent?: StringFilter<"OwnerAudit"> | string
+    createdAt?: DateTimeFilter<"OwnerAudit"> | Date | string
+  }
+
+  export type OwnerAuditOrderByWithRelationInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    action?: SortOrder
+    target?: SortOrder
+    ip?: SortOrder
+    user_agent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OwnerAuditWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: OwnerAuditWhereInput | OwnerAuditWhereInput[]
+    OR?: OwnerAuditWhereInput[]
+    NOT?: OwnerAuditWhereInput | OwnerAuditWhereInput[]
+    admin_id?: IntFilter<"OwnerAudit"> | number
+    action?: StringFilter<"OwnerAudit"> | string
+    target?: StringFilter<"OwnerAudit"> | string
+    ip?: StringFilter<"OwnerAudit"> | string
+    user_agent?: StringFilter<"OwnerAudit"> | string
+    createdAt?: DateTimeFilter<"OwnerAudit"> | Date | string
+  }, "id">
+
+  export type OwnerAuditOrderByWithAggregationInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    action?: SortOrder
+    target?: SortOrder
+    ip?: SortOrder
+    user_agent?: SortOrder
+    createdAt?: SortOrder
+    _count?: OwnerAuditCountOrderByAggregateInput
+    _avg?: OwnerAuditAvgOrderByAggregateInput
+    _max?: OwnerAuditMaxOrderByAggregateInput
+    _min?: OwnerAuditMinOrderByAggregateInput
+    _sum?: OwnerAuditSumOrderByAggregateInput
+  }
+
+  export type OwnerAuditScalarWhereWithAggregatesInput = {
+    AND?: OwnerAuditScalarWhereWithAggregatesInput | OwnerAuditScalarWhereWithAggregatesInput[]
+    OR?: OwnerAuditScalarWhereWithAggregatesInput[]
+    NOT?: OwnerAuditScalarWhereWithAggregatesInput | OwnerAuditScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"OwnerAudit"> | number
+    admin_id?: IntWithAggregatesFilter<"OwnerAudit"> | number
+    action?: StringWithAggregatesFilter<"OwnerAudit"> | string
+    target?: StringWithAggregatesFilter<"OwnerAudit"> | string
+    ip?: StringWithAggregatesFilter<"OwnerAudit"> | string
+    user_agent?: StringWithAggregatesFilter<"OwnerAudit"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"OwnerAudit"> | Date | string
+  }
+
+  export type AppSettingWhereInput = {
+    AND?: AppSettingWhereInput | AppSettingWhereInput[]
+    OR?: AppSettingWhereInput[]
+    NOT?: AppSettingWhereInput | AppSettingWhereInput[]
+    key?: StringFilter<"AppSetting"> | string
+    value?: StringFilter<"AppSetting"> | string
+    updatedAt?: DateTimeFilter<"AppSetting"> | Date | string
+  }
+
+  export type AppSettingOrderByWithRelationInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AppSettingWhereUniqueInput = Prisma.AtLeast<{
+    key?: string
+    AND?: AppSettingWhereInput | AppSettingWhereInput[]
+    OR?: AppSettingWhereInput[]
+    NOT?: AppSettingWhereInput | AppSettingWhereInput[]
+    value?: StringFilter<"AppSetting"> | string
+    updatedAt?: DateTimeFilter<"AppSetting"> | Date | string
+  }, "key">
+
+  export type AppSettingOrderByWithAggregationInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AppSettingCountOrderByAggregateInput
+    _max?: AppSettingMaxOrderByAggregateInput
+    _min?: AppSettingMinOrderByAggregateInput
+  }
+
+  export type AppSettingScalarWhereWithAggregatesInput = {
+    AND?: AppSettingScalarWhereWithAggregatesInput | AppSettingScalarWhereWithAggregatesInput[]
+    OR?: AppSettingScalarWhereWithAggregatesInput[]
+    NOT?: AppSettingScalarWhereWithAggregatesInput | AppSettingScalarWhereWithAggregatesInput[]
+    key?: StringWithAggregatesFilter<"AppSetting"> | string
+    value?: StringWithAggregatesFilter<"AppSetting"> | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AppSetting"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     phone: string
@@ -45061,6 +56488,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -45090,6 +56521,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -45119,6 +56554,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45148,6 +56587,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45177,6 +56620,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -45194,6 +56641,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45210,6 +56661,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45280,8 +56735,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
     access?: AccessCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
@@ -45295,8 +56752,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
     access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
@@ -45309,8 +56768,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
     access?: AccessUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
@@ -45324,8 +56785,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
     access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
@@ -45339,6 +56802,7 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -45350,6 +56814,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -45362,6 +56827,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -45426,6 +56892,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesCreateNestedManyWithoutProductsInput
@@ -45435,6 +56907,7 @@ export namespace Prisma {
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateInput = {
@@ -45449,6 +56922,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
@@ -45457,6 +56936,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUpdateInput = {
@@ -45469,6 +56949,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
@@ -45478,6 +56964,7 @@ export namespace Prisma {
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateInput = {
@@ -45492,6 +56979,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
@@ -45500,6 +56993,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsCreateManyInput = {
@@ -45514,6 +57008,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -45528,6 +57028,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -45544,7 +57050,79 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductStockCreateInput = {
+    sizeId?: number | null
+    colorId?: number | null
+    quantity: number
+    set_at?: Date | string
+    updatedAt?: Date | string
+    product: ProductsCreateNestedOneWithoutStockInput
+  }
+
+  export type ProductStockUncheckedCreateInput = {
+    id?: number
+    productId: number
+    sizeId?: number | null
+    colorId?: number | null
+    quantity: number
+    set_at?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductStockUpdateInput = {
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    product?: ProductsUpdateOneRequiredWithoutStockNestedInput
+  }
+
+  export type ProductStockUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductStockCreateManyInput = {
+    id?: number
+    productId: number
+    sizeId?: number | null
+    colorId?: number | null
+    quantity: number
+    set_at?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductStockUpdateManyMutationInput = {
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductStockUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -46738,9 +58316,37 @@ export namespace Prisma {
     bank_account?: string | null
     bank_mfo?: string | null
     bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     workers?: WorkersCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesUncheckedCreateInput = {
@@ -46760,9 +58366,37 @@ export namespace Prisma {
     bank_account?: string | null
     bank_mfo?: string | null
     bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsUncheckedCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesUpdateInput = {
@@ -46781,9 +58415,37 @@ export namespace Prisma {
     bank_account?: NullableStringFieldUpdateOperationsInput | string | null
     bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
     bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput
   }
 
   export type FactoriesUncheckedUpdateInput = {
@@ -46803,9 +58465,37 @@ export namespace Prisma {
     bank_account?: NullableStringFieldUpdateOperationsInput | string | null
     bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
     bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput
   }
 
   export type FactoriesCreateManyInput = {
@@ -46825,6 +58515,31 @@ export namespace Prisma {
     bank_account?: string | null
     bank_mfo?: string | null
     bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
   }
 
   export type FactoriesUpdateManyMutationInput = {
@@ -46843,6 +58558,31 @@ export namespace Prisma {
     bank_account?: NullableStringFieldUpdateOperationsInput | string | null
     bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
     bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type FactoriesUncheckedUpdateManyInput = {
@@ -46862,6 +58602,31 @@ export namespace Prisma {
     bank_account?: NullableStringFieldUpdateOperationsInput | string | null
     bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
     bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type WorkersCreateInput = {
@@ -46869,6 +58634,7 @@ export namespace Prisma {
     phone: string
     role?: string
     tg_id: string
+    tg_username?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     factory: FactoriesCreateNestedOneWithoutWorkersInput
@@ -46881,6 +58647,7 @@ export namespace Prisma {
     phone: string
     role?: string
     tg_id: string
+    tg_username?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -46890,6 +58657,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     tg_id?: StringFieldUpdateOperationsInput | string
+    tg_username?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     factory?: FactoriesUpdateOneRequiredWithoutWorkersNestedInput
@@ -46902,6 +58670,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     tg_id?: StringFieldUpdateOperationsInput | string
+    tg_username?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -46913,6 +58682,7 @@ export namespace Prisma {
     phone: string
     role?: string
     tg_id: string
+    tg_username?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -46922,6 +58692,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     tg_id?: StringFieldUpdateOperationsInput | string
+    tg_username?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -46933,8 +58704,82 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     tg_id?: StringFieldUpdateOperationsInput | string
+    tg_username?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryNotificationsCreateInput = {
+    type: string
+    title: string
+    body: string
+    link?: string | null
+    read_at?: Date | string | null
+    createdAt?: Date | string
+    factory: FactoriesCreateNestedOneWithoutNotificationsInput
+  }
+
+  export type FactoryNotificationsUncheckedCreateInput = {
+    id?: number
+    factory_id: number
+    type: string
+    title: string
+    body: string
+    link?: string | null
+    read_at?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type FactoryNotificationsUpdateInput = {
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    read_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    factory?: FactoriesUpdateOneRequiredWithoutNotificationsNestedInput
+  }
+
+  export type FactoryNotificationsUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    factory_id?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    read_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryNotificationsCreateManyInput = {
+    id?: number
+    factory_id: number
+    type: string
+    title: string
+    body: string
+    link?: string | null
+    read_at?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type FactoryNotificationsUpdateManyMutationInput = {
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    read_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryNotificationsUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    factory_id?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    read_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AdressesCreateInput = {
@@ -47220,6 +59065,104 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ImportSettingsCreateInput = {
+    id?: number
+    cny_rate?: number
+    usd_rate?: number
+    cargo_per_kg?: number
+    default_weight?: number
+    markup_percent?: number
+    round_to?: number
+    max_images?: number
+    ai_enabled?: boolean
+    style_notes?: string
+    updatedAt?: Date | string
+  }
+
+  export type ImportSettingsUncheckedCreateInput = {
+    id?: number
+    cny_rate?: number
+    usd_rate?: number
+    cargo_per_kg?: number
+    default_weight?: number
+    markup_percent?: number
+    round_to?: number
+    max_images?: number
+    ai_enabled?: boolean
+    style_notes?: string
+    updatedAt?: Date | string
+  }
+
+  export type ImportSettingsUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cny_rate?: FloatFieldUpdateOperationsInput | number
+    usd_rate?: FloatFieldUpdateOperationsInput | number
+    cargo_per_kg?: IntFieldUpdateOperationsInput | number
+    default_weight?: FloatFieldUpdateOperationsInput | number
+    markup_percent?: FloatFieldUpdateOperationsInput | number
+    round_to?: IntFieldUpdateOperationsInput | number
+    max_images?: IntFieldUpdateOperationsInput | number
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    style_notes?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ImportSettingsUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cny_rate?: FloatFieldUpdateOperationsInput | number
+    usd_rate?: FloatFieldUpdateOperationsInput | number
+    cargo_per_kg?: IntFieldUpdateOperationsInput | number
+    default_weight?: FloatFieldUpdateOperationsInput | number
+    markup_percent?: FloatFieldUpdateOperationsInput | number
+    round_to?: IntFieldUpdateOperationsInput | number
+    max_images?: IntFieldUpdateOperationsInput | number
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    style_notes?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ImportSettingsCreateManyInput = {
+    id?: number
+    cny_rate?: number
+    usd_rate?: number
+    cargo_per_kg?: number
+    default_weight?: number
+    markup_percent?: number
+    round_to?: number
+    max_images?: number
+    ai_enabled?: boolean
+    style_notes?: string
+    updatedAt?: Date | string
+  }
+
+  export type ImportSettingsUpdateManyMutationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cny_rate?: FloatFieldUpdateOperationsInput | number
+    usd_rate?: FloatFieldUpdateOperationsInput | number
+    cargo_per_kg?: IntFieldUpdateOperationsInput | number
+    default_weight?: FloatFieldUpdateOperationsInput | number
+    markup_percent?: FloatFieldUpdateOperationsInput | number
+    round_to?: IntFieldUpdateOperationsInput | number
+    max_images?: IntFieldUpdateOperationsInput | number
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    style_notes?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ImportSettingsUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cny_rate?: FloatFieldUpdateOperationsInput | number
+    usd_rate?: FloatFieldUpdateOperationsInput | number
+    cargo_per_kg?: IntFieldUpdateOperationsInput | number
+    default_weight?: FloatFieldUpdateOperationsInput | number
+    markup_percent?: FloatFieldUpdateOperationsInput | number
+    round_to?: IntFieldUpdateOperationsInput | number
+    max_images?: IntFieldUpdateOperationsInput | number
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    style_notes?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type TryOnCreateInput = {
     id?: string
     productId: number
@@ -47445,6 +59388,327 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type FactoryPayoutsCreateInput = {
+    amount: number
+    note?: string | null
+    admin_id?: number | null
+    admin_name?: string | null
+    paid_at?: Date | string
+    createdAt?: Date | string
+    factory: FactoriesCreateNestedOneWithoutPayoutsInput
+  }
+
+  export type FactoryPayoutsUncheckedCreateInput = {
+    id?: number
+    factory_id: number
+    amount: number
+    note?: string | null
+    admin_id?: number | null
+    admin_name?: string | null
+    paid_at?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type FactoryPayoutsUpdateInput = {
+    amount?: IntFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    admin_id?: NullableIntFieldUpdateOperationsInput | number | null
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    paid_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    factory?: FactoriesUpdateOneRequiredWithoutPayoutsNestedInput
+  }
+
+  export type FactoryPayoutsUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    factory_id?: IntFieldUpdateOperationsInput | number
+    amount?: IntFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    admin_id?: NullableIntFieldUpdateOperationsInput | number | null
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    paid_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryPayoutsCreateManyInput = {
+    id?: number
+    factory_id: number
+    amount: number
+    note?: string | null
+    admin_id?: number | null
+    admin_name?: string | null
+    paid_at?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type FactoryPayoutsUpdateManyMutationInput = {
+    amount?: IntFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    admin_id?: NullableIntFieldUpdateOperationsInput | number | null
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    paid_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryPayoutsUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    factory_id?: IntFieldUpdateOperationsInput | number
+    amount?: IntFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    admin_id?: NullableIntFieldUpdateOperationsInput | number | null
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    paid_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryCommissionRatesCreateInput = {
+    percent: number
+    effective_from?: Date | string
+    admin_name?: string | null
+    createdAt?: Date | string
+    factory: FactoriesCreateNestedOneWithoutCommission_ratesInput
+  }
+
+  export type FactoryCommissionRatesUncheckedCreateInput = {
+    id?: number
+    factory_id: number
+    percent: number
+    effective_from?: Date | string
+    admin_name?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FactoryCommissionRatesUpdateInput = {
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    factory?: FactoriesUpdateOneRequiredWithoutCommission_ratesNestedInput
+  }
+
+  export type FactoryCommissionRatesUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    factory_id?: IntFieldUpdateOperationsInput | number
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryCommissionRatesCreateManyInput = {
+    id?: number
+    factory_id: number
+    percent: number
+    effective_from?: Date | string
+    admin_name?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FactoryCommissionRatesUpdateManyMutationInput = {
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryCommissionRatesUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    factory_id?: IntFieldUpdateOperationsInput | number
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OwnerPasskeyCreateInput = {
+    credential_id: string
+    public_key: Bytes
+    counter?: bigint | number
+    transports?: string
+    device_name?: string
+    createdAt?: Date | string
+    last_used_at?: Date | string | null
+    admin: AdminsCreateNestedOneWithoutPasskeysInput
+  }
+
+  export type OwnerPasskeyUncheckedCreateInput = {
+    id?: number
+    admin_id: number
+    credential_id: string
+    public_key: Bytes
+    counter?: bigint | number
+    transports?: string
+    device_name?: string
+    createdAt?: Date | string
+    last_used_at?: Date | string | null
+  }
+
+  export type OwnerPasskeyUpdateInput = {
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin?: AdminsUpdateOneRequiredWithoutPasskeysNestedInput
+  }
+
+  export type OwnerPasskeyUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    admin_id?: IntFieldUpdateOperationsInput | number
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type OwnerPasskeyCreateManyInput = {
+    id?: number
+    admin_id: number
+    credential_id: string
+    public_key: Bytes
+    counter?: bigint | number
+    transports?: string
+    device_name?: string
+    createdAt?: Date | string
+    last_used_at?: Date | string | null
+  }
+
+  export type OwnerPasskeyUpdateManyMutationInput = {
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type OwnerPasskeyUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    admin_id?: IntFieldUpdateOperationsInput | number
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type OwnerAuditCreateInput = {
+    admin_id: number
+    action: string
+    target?: string
+    ip?: string
+    user_agent?: string
+    createdAt?: Date | string
+  }
+
+  export type OwnerAuditUncheckedCreateInput = {
+    id?: number
+    admin_id: number
+    action: string
+    target?: string
+    ip?: string
+    user_agent?: string
+    createdAt?: Date | string
+  }
+
+  export type OwnerAuditUpdateInput = {
+    admin_id?: IntFieldUpdateOperationsInput | number
+    action?: StringFieldUpdateOperationsInput | string
+    target?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    user_agent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OwnerAuditUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    admin_id?: IntFieldUpdateOperationsInput | number
+    action?: StringFieldUpdateOperationsInput | string
+    target?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    user_agent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OwnerAuditCreateManyInput = {
+    id?: number
+    admin_id: number
+    action: string
+    target?: string
+    ip?: string
+    user_agent?: string
+    createdAt?: Date | string
+  }
+
+  export type OwnerAuditUpdateManyMutationInput = {
+    admin_id?: IntFieldUpdateOperationsInput | number
+    action?: StringFieldUpdateOperationsInput | string
+    target?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    user_agent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OwnerAuditUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    admin_id?: IntFieldUpdateOperationsInput | number
+    action?: StringFieldUpdateOperationsInput | string
+    target?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    user_agent?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppSettingCreateInput = {
+    key: string
+    value: string
+    updatedAt?: Date | string
+  }
+
+  export type AppSettingUncheckedCreateInput = {
+    key: string
+    value: string
+    updatedAt?: Date | string
+  }
+
+  export type AppSettingUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppSettingUncheckedUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppSettingCreateManyInput = {
+    key: string
+    value: string
+    updatedAt?: Date | string
+  }
+
+  export type AppSettingUpdateManyMutationInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppSettingUncheckedUpdateManyInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -47473,6 +59737,17 @@ export namespace Prisma {
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     mode?: QueryMode
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
@@ -47634,6 +59909,10 @@ export namespace Prisma {
     name?: SortOrder
     lastName?: SortOrder
     gender?: SortOrder
+    birthDate?: SortOrder
+    region?: SortOrder
+    district?: SortOrder
+    email?: SortOrder
     profile_picture?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -47657,6 +59936,10 @@ export namespace Prisma {
     name?: SortOrder
     lastName?: SortOrder
     gender?: SortOrder
+    birthDate?: SortOrder
+    region?: SortOrder
+    district?: SortOrder
+    email?: SortOrder
     profile_picture?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -47674,6 +59957,10 @@ export namespace Prisma {
     name?: SortOrder
     lastName?: SortOrder
     gender?: SortOrder
+    birthDate?: SortOrder
+    region?: SortOrder
+    district?: SortOrder
+    email?: SortOrder
     profile_picture?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -47724,6 +60011,20 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -47788,10 +60089,25 @@ export namespace Prisma {
     id?: SortOrder
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type OwnerPasskeyListRelationFilter = {
+    every?: OwnerPasskeyWhereInput
+    some?: OwnerPasskeyWhereInput
+    none?: OwnerPasskeyWhereInput
+  }
+
   export type AccessListRelationFilter = {
     every?: AccessWhereInput
     some?: AccessWhereInput
     none?: AccessWhereInput
+  }
+
+  export type OwnerPasskeyOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type AccessOrderByRelationAggregateInput = {
@@ -47806,6 +60122,7 @@ export namespace Prisma {
     password?: SortOrder
     role?: SortOrder
     refreshToken?: SortOrder
+    is_owner?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -47822,6 +60139,7 @@ export namespace Prisma {
     password?: SortOrder
     role?: SortOrder
     refreshToken?: SortOrder
+    is_owner?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -47834,12 +60152,21 @@ export namespace Prisma {
     password?: SortOrder
     role?: SortOrder
     refreshToken?: SortOrder
+    is_owner?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type AdminsSumOrderByAggregateInput = {
     id?: SortOrder
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type AdminsListRelationFilter = {
@@ -47918,6 +60245,24 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
+  export type EnumProductStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductStatus | EnumProductStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductStatusFilter<$PrismaModel> | $Enums.ProductStatus
+  }
+
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
   export type CategoriesListRelationFilter = {
     every?: CategoriesWhereInput
     some?: CategoriesWhereInput
@@ -47953,6 +60298,12 @@ export namespace Prisma {
     none?: OrderItemWhereInput
   }
 
+  export type ProductStockListRelationFilter = {
+    every?: ProductStockWhereInput
+    some?: ProductStockWhereInput
+    none?: ProductStockWhereInput
+  }
+
   export type CategoriesOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -47973,6 +60324,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type ProductStockOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ProductsCountOrderByAggregateInput = {
     id?: SortOrder
     price?: SortOrder
@@ -47985,6 +60340,12 @@ export namespace Prisma {
     volume_y?: SortOrder
     volume_z?: SortOrder
     discount?: SortOrder
+    status?: SortOrder
+    reject_reason?: SortOrder
+    source_price?: SortOrder
+    source_currency?: SortOrder
+    channel_message_id?: SortOrder
+    channel_posted_at?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -47998,6 +60359,8 @@ export namespace Prisma {
     volume_y?: SortOrder
     volume_z?: SortOrder
     discount?: SortOrder
+    source_price?: SortOrder
+    channel_message_id?: SortOrder
   }
 
   export type ProductsMaxOrderByAggregateInput = {
@@ -48011,6 +60374,12 @@ export namespace Prisma {
     volume_y?: SortOrder
     volume_z?: SortOrder
     discount?: SortOrder
+    status?: SortOrder
+    reject_reason?: SortOrder
+    source_price?: SortOrder
+    source_currency?: SortOrder
+    channel_message_id?: SortOrder
+    channel_posted_at?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -48026,6 +60395,12 @@ export namespace Prisma {
     volume_y?: SortOrder
     volume_z?: SortOrder
     discount?: SortOrder
+    status?: SortOrder
+    reject_reason?: SortOrder
+    source_price?: SortOrder
+    source_currency?: SortOrder
+    channel_message_id?: SortOrder
+    channel_posted_at?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -48039,6 +60414,8 @@ export namespace Prisma {
     volume_y?: SortOrder
     volume_z?: SortOrder
     discount?: SortOrder
+    source_price?: SortOrder
+    channel_message_id?: SortOrder
   }
 
   export type EnumFulfillmentTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -48083,9 +60460,87 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
+  export type EnumProductStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductStatus | EnumProductStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProductStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProductStatusFilter<$PrismaModel>
+    _max?: NestedEnumProductStatusFilter<$PrismaModel>
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
   export type ProductsScalarRelationFilter = {
     is?: ProductsWhereInput
     isNot?: ProductsWhereInput
+  }
+
+  export type ProductStockProductIdSizeIdColorIdCompoundUniqueInput = {
+    productId: number
+    sizeId: number
+    colorId: number
+  }
+
+  export type ProductStockCountOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrder
+    colorId?: SortOrder
+    quantity?: SortOrder
+    set_at?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductStockAvgOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrder
+    colorId?: SortOrder
+    quantity?: SortOrder
+  }
+
+  export type ProductStockMaxOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrder
+    colorId?: SortOrder
+    quantity?: SortOrder
+    set_at?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductStockMinOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrder
+    colorId?: SortOrder
+    quantity?: SortOrder
+    set_at?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProductStockSumOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    sizeId?: SortOrder
+    colorId?: SortOrder
+    quantity?: SortOrder
   }
 
   export type ProductTranslationsCountOrderByAggregateInput = {
@@ -49029,13 +61484,57 @@ export namespace Prisma {
     not?: NestedEnumPaymentDateForFactoriesFilter<$PrismaModel> | $Enums.PaymentDateForFactories
   }
 
+  export type EnumFactoryStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.FactoryStatus | EnumFactoryStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.FactoryStatus[] | ListEnumFactoryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FactoryStatus[] | ListEnumFactoryStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumFactoryStatusFilter<$PrismaModel> | $Enums.FactoryStatus
+  }
+
+  export type EnumLegalTypeNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.LegalType | EnumLegalTypeFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLegalTypeNullableFilter<$PrismaModel> | $Enums.LegalType | null
+  }
+
   export type WorkersListRelationFilter = {
     every?: WorkersWhereInput
     some?: WorkersWhereInput
     none?: WorkersWhereInput
   }
 
+  export type FactoryNotificationsListRelationFilter = {
+    every?: FactoryNotificationsWhereInput
+    some?: FactoryNotificationsWhereInput
+    none?: FactoryNotificationsWhereInput
+  }
+
+  export type FactoryPayoutsListRelationFilter = {
+    every?: FactoryPayoutsWhereInput
+    some?: FactoryPayoutsWhereInput
+    none?: FactoryPayoutsWhereInput
+  }
+
+  export type FactoryCommissionRatesListRelationFilter = {
+    every?: FactoryCommissionRatesWhereInput
+    some?: FactoryCommissionRatesWhereInput
+    none?: FactoryCommissionRatesWhereInput
+  }
+
   export type WorkersOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type FactoryNotificationsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type FactoryPayoutsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type FactoryCommissionRatesOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -49056,10 +61555,36 @@ export namespace Prisma {
     bank_account?: SortOrder
     bank_mfo?: SortOrder
     bank_inn?: SortOrder
+    status?: SortOrder
+    reject_reason?: SortOrder
+    logo?: SortOrder
+    description?: SortOrder
+    tg_link_code?: SortOrder
+    commission_percent?: SortOrder
+    name_changed_at?: SortOrder
+    logo_changed_at?: SortOrder
+    login_changed_at?: SortOrder
+    password_changed_at?: SortOrder
+    credentials_sent_at?: SortOrder
+    contract_signed_at?: SortOrder
+    contract_number?: SortOrder
+    contract_requested_at?: SortOrder
+    legal_type?: SortOrder
+    legal_name?: SortOrder
+    director_name?: SortOrder
+    passport?: SortOrder
+    passport_hash?: SortOrder
+    self_employed?: SortOrder
+    pd_consent_at?: SortOrder
+    passport_consent_at?: SortOrder
+    terms_accepted_at?: SortOrder
+    terms_version?: SortOrder
+    terms_accepted_ip?: SortOrder
   }
 
   export type FactoriesAvgOrderByAggregateInput = {
     id?: SortOrder
+    commission_percent?: SortOrder
   }
 
   export type FactoriesMaxOrderByAggregateInput = {
@@ -49079,6 +61604,31 @@ export namespace Prisma {
     bank_account?: SortOrder
     bank_mfo?: SortOrder
     bank_inn?: SortOrder
+    status?: SortOrder
+    reject_reason?: SortOrder
+    logo?: SortOrder
+    description?: SortOrder
+    tg_link_code?: SortOrder
+    commission_percent?: SortOrder
+    name_changed_at?: SortOrder
+    logo_changed_at?: SortOrder
+    login_changed_at?: SortOrder
+    password_changed_at?: SortOrder
+    credentials_sent_at?: SortOrder
+    contract_signed_at?: SortOrder
+    contract_number?: SortOrder
+    contract_requested_at?: SortOrder
+    legal_type?: SortOrder
+    legal_name?: SortOrder
+    director_name?: SortOrder
+    passport?: SortOrder
+    passport_hash?: SortOrder
+    self_employed?: SortOrder
+    pd_consent_at?: SortOrder
+    passport_consent_at?: SortOrder
+    terms_accepted_at?: SortOrder
+    terms_version?: SortOrder
+    terms_accepted_ip?: SortOrder
   }
 
   export type FactoriesMinOrderByAggregateInput = {
@@ -49098,10 +61648,36 @@ export namespace Prisma {
     bank_account?: SortOrder
     bank_mfo?: SortOrder
     bank_inn?: SortOrder
+    status?: SortOrder
+    reject_reason?: SortOrder
+    logo?: SortOrder
+    description?: SortOrder
+    tg_link_code?: SortOrder
+    commission_percent?: SortOrder
+    name_changed_at?: SortOrder
+    logo_changed_at?: SortOrder
+    login_changed_at?: SortOrder
+    password_changed_at?: SortOrder
+    credentials_sent_at?: SortOrder
+    contract_signed_at?: SortOrder
+    contract_number?: SortOrder
+    contract_requested_at?: SortOrder
+    legal_type?: SortOrder
+    legal_name?: SortOrder
+    director_name?: SortOrder
+    passport?: SortOrder
+    passport_hash?: SortOrder
+    self_employed?: SortOrder
+    pd_consent_at?: SortOrder
+    passport_consent_at?: SortOrder
+    terms_accepted_at?: SortOrder
+    terms_version?: SortOrder
+    terms_accepted_ip?: SortOrder
   }
 
   export type FactoriesSumOrderByAggregateInput = {
     id?: SortOrder
+    commission_percent?: SortOrder
   }
 
   export type EnumPaymentDateForFactoriesWithAggregatesFilter<$PrismaModel = never> = {
@@ -49112,6 +61688,26 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentDateForFactoriesFilter<$PrismaModel>
     _max?: NestedEnumPaymentDateForFactoriesFilter<$PrismaModel>
+  }
+
+  export type EnumFactoryStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.FactoryStatus | EnumFactoryStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.FactoryStatus[] | ListEnumFactoryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FactoryStatus[] | ListEnumFactoryStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumFactoryStatusWithAggregatesFilter<$PrismaModel> | $Enums.FactoryStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumFactoryStatusFilter<$PrismaModel>
+    _max?: NestedEnumFactoryStatusFilter<$PrismaModel>
+  }
+
+  export type EnumLegalTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LegalType | EnumLegalTypeFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLegalTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.LegalType | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumLegalTypeNullableFilter<$PrismaModel>
+    _max?: NestedEnumLegalTypeNullableFilter<$PrismaModel>
   }
 
   export type FactoriesScalarRelationFilter = {
@@ -49126,6 +61722,7 @@ export namespace Prisma {
     phone?: SortOrder
     role?: SortOrder
     tg_id?: SortOrder
+    tg_username?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -49142,6 +61739,7 @@ export namespace Prisma {
     phone?: SortOrder
     role?: SortOrder
     tg_id?: SortOrder
+    tg_username?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -49153,11 +61751,55 @@ export namespace Prisma {
     phone?: SortOrder
     role?: SortOrder
     tg_id?: SortOrder
+    tg_username?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type WorkersSumOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+  }
+
+  export type FactoryNotificationsCountOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrder
+    read_at?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FactoryNotificationsAvgOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+  }
+
+  export type FactoryNotificationsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrder
+    read_at?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FactoryNotificationsMinOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    link?: SortOrder
+    read_at?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FactoryNotificationsSumOrderByAggregateInput = {
     id?: SortOrder
     factory_id?: SortOrder
   }
@@ -49328,6 +61970,70 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumShipmentStateFilter<$PrismaModel>
     _max?: NestedEnumShipmentStateFilter<$PrismaModel>
+  }
+
+  export type ImportSettingsCountOrderByAggregateInput = {
+    id?: SortOrder
+    cny_rate?: SortOrder
+    usd_rate?: SortOrder
+    cargo_per_kg?: SortOrder
+    default_weight?: SortOrder
+    markup_percent?: SortOrder
+    round_to?: SortOrder
+    max_images?: SortOrder
+    ai_enabled?: SortOrder
+    style_notes?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ImportSettingsAvgOrderByAggregateInput = {
+    id?: SortOrder
+    cny_rate?: SortOrder
+    usd_rate?: SortOrder
+    cargo_per_kg?: SortOrder
+    default_weight?: SortOrder
+    markup_percent?: SortOrder
+    round_to?: SortOrder
+    max_images?: SortOrder
+  }
+
+  export type ImportSettingsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    cny_rate?: SortOrder
+    usd_rate?: SortOrder
+    cargo_per_kg?: SortOrder
+    default_weight?: SortOrder
+    markup_percent?: SortOrder
+    round_to?: SortOrder
+    max_images?: SortOrder
+    ai_enabled?: SortOrder
+    style_notes?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ImportSettingsMinOrderByAggregateInput = {
+    id?: SortOrder
+    cny_rate?: SortOrder
+    usd_rate?: SortOrder
+    cargo_per_kg?: SortOrder
+    default_weight?: SortOrder
+    markup_percent?: SortOrder
+    round_to?: SortOrder
+    max_images?: SortOrder
+    ai_enabled?: SortOrder
+    style_notes?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ImportSettingsSumOrderByAggregateInput = {
+    id?: SortOrder
+    cny_rate?: SortOrder
+    usd_rate?: SortOrder
+    cargo_per_kg?: SortOrder
+    default_weight?: SortOrder
+    markup_percent?: SortOrder
+    round_to?: SortOrder
+    max_images?: SortOrder
   }
 
   export type TryOnCountOrderByAggregateInput = {
@@ -49562,6 +62268,220 @@ export namespace Prisma {
     id?: SortOrder
   }
 
+  export type FactoryPayoutsCountOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    amount?: SortOrder
+    note?: SortOrder
+    admin_id?: SortOrder
+    admin_name?: SortOrder
+    paid_at?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FactoryPayoutsAvgOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    amount?: SortOrder
+    admin_id?: SortOrder
+  }
+
+  export type FactoryPayoutsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    amount?: SortOrder
+    note?: SortOrder
+    admin_id?: SortOrder
+    admin_name?: SortOrder
+    paid_at?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FactoryPayoutsMinOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    amount?: SortOrder
+    note?: SortOrder
+    admin_id?: SortOrder
+    admin_name?: SortOrder
+    paid_at?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FactoryPayoutsSumOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    amount?: SortOrder
+    admin_id?: SortOrder
+  }
+
+  export type FactoryCommissionRatesCountOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
+    effective_from?: SortOrder
+    admin_name?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FactoryCommissionRatesAvgOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
+  }
+
+  export type FactoryCommissionRatesMaxOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
+    effective_from?: SortOrder
+    admin_name?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FactoryCommissionRatesMinOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
+    effective_from?: SortOrder
+    admin_name?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FactoryCommissionRatesSumOrderByAggregateInput = {
+    id?: SortOrder
+    factory_id?: SortOrder
+    percent?: SortOrder
+  }
+
+  export type BytesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesFilter<$PrismaModel> | Bytes
+  }
+
+  export type AdminsScalarRelationFilter = {
+    is?: AdminsWhereInput
+    isNot?: AdminsWhereInput
+  }
+
+  export type OwnerPasskeyCountOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    credential_id?: SortOrder
+    public_key?: SortOrder
+    counter?: SortOrder
+    transports?: SortOrder
+    device_name?: SortOrder
+    createdAt?: SortOrder
+    last_used_at?: SortOrder
+  }
+
+  export type OwnerPasskeyAvgOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    counter?: SortOrder
+  }
+
+  export type OwnerPasskeyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    credential_id?: SortOrder
+    public_key?: SortOrder
+    counter?: SortOrder
+    transports?: SortOrder
+    device_name?: SortOrder
+    createdAt?: SortOrder
+    last_used_at?: SortOrder
+  }
+
+  export type OwnerPasskeyMinOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    credential_id?: SortOrder
+    public_key?: SortOrder
+    counter?: SortOrder
+    transports?: SortOrder
+    device_name?: SortOrder
+    createdAt?: SortOrder
+    last_used_at?: SortOrder
+  }
+
+  export type OwnerPasskeySumOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    counter?: SortOrder
+  }
+
+  export type BytesWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesWithAggregatesFilter<$PrismaModel> | Bytes
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBytesFilter<$PrismaModel>
+    _max?: NestedBytesFilter<$PrismaModel>
+  }
+
+  export type OwnerAuditCountOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    action?: SortOrder
+    target?: SortOrder
+    ip?: SortOrder
+    user_agent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OwnerAuditAvgOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+  }
+
+  export type OwnerAuditMaxOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    action?: SortOrder
+    target?: SortOrder
+    ip?: SortOrder
+    user_agent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OwnerAuditMinOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+    action?: SortOrder
+    target?: SortOrder
+    ip?: SortOrder
+    user_agent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type OwnerAuditSumOrderByAggregateInput = {
+    id?: SortOrder
+    admin_id?: SortOrder
+  }
+
+  export type AppSettingCountOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AppSettingMaxOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AppSettingMinOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type HelpChatMessagesCreateNestedManyWithoutSenderInput = {
     create?: XOR<HelpChatMessagesCreateWithoutSenderInput, HelpChatMessagesUncheckedCreateWithoutSenderInput> | HelpChatMessagesCreateWithoutSenderInput[] | HelpChatMessagesUncheckedCreateWithoutSenderInput[]
     connectOrCreate?: HelpChatMessagesCreateOrConnectWithoutSenderInput | HelpChatMessagesCreateOrConnectWithoutSenderInput[]
@@ -49742,6 +62662,10 @@ export namespace Prisma {
 
   export type NullableStringFieldUpdateOperationsInput = {
     set?: string | null
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -50102,6 +63026,13 @@ export namespace Prisma {
     deleteMany?: AssistantMemoryScalarWhereInput | AssistantMemoryScalarWhereInput[]
   }
 
+  export type OwnerPasskeyCreateNestedManyWithoutAdminInput = {
+    create?: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput> | OwnerPasskeyCreateWithoutAdminInput[] | OwnerPasskeyUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: OwnerPasskeyCreateOrConnectWithoutAdminInput | OwnerPasskeyCreateOrConnectWithoutAdminInput[]
+    createMany?: OwnerPasskeyCreateManyAdminInputEnvelope
+    connect?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+  }
+
   export type AccessCreateNestedManyWithoutAdminsInput = {
     create?: XOR<AccessCreateWithoutAdminsInput, AccessUncheckedCreateWithoutAdminsInput> | AccessCreateWithoutAdminsInput[] | AccessUncheckedCreateWithoutAdminsInput[]
     connectOrCreate?: AccessCreateOrConnectWithoutAdminsInput | AccessCreateOrConnectWithoutAdminsInput[]
@@ -50122,6 +63053,13 @@ export namespace Prisma {
     connect?: AskForChatMessagesWhereUniqueInput | AskForChatMessagesWhereUniqueInput[]
   }
 
+  export type OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput = {
+    create?: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput> | OwnerPasskeyCreateWithoutAdminInput[] | OwnerPasskeyUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: OwnerPasskeyCreateOrConnectWithoutAdminInput | OwnerPasskeyCreateOrConnectWithoutAdminInput[]
+    createMany?: OwnerPasskeyCreateManyAdminInputEnvelope
+    connect?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+  }
+
   export type AccessUncheckedCreateNestedManyWithoutAdminsInput = {
     create?: XOR<AccessCreateWithoutAdminsInput, AccessUncheckedCreateWithoutAdminsInput> | AccessCreateWithoutAdminsInput[] | AccessUncheckedCreateWithoutAdminsInput[]
     connectOrCreate?: AccessCreateOrConnectWithoutAdminsInput | AccessCreateOrConnectWithoutAdminsInput[]
@@ -50140,6 +63078,24 @@ export namespace Prisma {
     connectOrCreate?: AskForChatMessagesCreateOrConnectWithoutAdminInput | AskForChatMessagesCreateOrConnectWithoutAdminInput[]
     createMany?: AskForChatMessagesCreateManyAdminInputEnvelope
     connect?: AskForChatMessagesWhereUniqueInput | AskForChatMessagesWhereUniqueInput[]
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type OwnerPasskeyUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput> | OwnerPasskeyCreateWithoutAdminInput[] | OwnerPasskeyUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: OwnerPasskeyCreateOrConnectWithoutAdminInput | OwnerPasskeyCreateOrConnectWithoutAdminInput[]
+    upsert?: OwnerPasskeyUpsertWithWhereUniqueWithoutAdminInput | OwnerPasskeyUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: OwnerPasskeyCreateManyAdminInputEnvelope
+    set?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    disconnect?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    delete?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    connect?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    update?: OwnerPasskeyUpdateWithWhereUniqueWithoutAdminInput | OwnerPasskeyUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: OwnerPasskeyUpdateManyWithWhereWithoutAdminInput | OwnerPasskeyUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: OwnerPasskeyScalarWhereInput | OwnerPasskeyScalarWhereInput[]
   }
 
   export type AccessUpdateManyWithoutAdminsNestedInput = {
@@ -50181,6 +63137,20 @@ export namespace Prisma {
     update?: AskForChatMessagesUpdateWithWhereUniqueWithoutAdminInput | AskForChatMessagesUpdateWithWhereUniqueWithoutAdminInput[]
     updateMany?: AskForChatMessagesUpdateManyWithWhereWithoutAdminInput | AskForChatMessagesUpdateManyWithWhereWithoutAdminInput[]
     deleteMany?: AskForChatMessagesScalarWhereInput | AskForChatMessagesScalarWhereInput[]
+  }
+
+  export type OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput> | OwnerPasskeyCreateWithoutAdminInput[] | OwnerPasskeyUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: OwnerPasskeyCreateOrConnectWithoutAdminInput | OwnerPasskeyCreateOrConnectWithoutAdminInput[]
+    upsert?: OwnerPasskeyUpsertWithWhereUniqueWithoutAdminInput | OwnerPasskeyUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: OwnerPasskeyCreateManyAdminInputEnvelope
+    set?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    disconnect?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    delete?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    connect?: OwnerPasskeyWhereUniqueInput | OwnerPasskeyWhereUniqueInput[]
+    update?: OwnerPasskeyUpdateWithWhereUniqueWithoutAdminInput | OwnerPasskeyUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: OwnerPasskeyUpdateManyWithWhereWithoutAdminInput | OwnerPasskeyUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: OwnerPasskeyScalarWhereInput | OwnerPasskeyScalarWhereInput[]
   }
 
   export type AccessUncheckedUpdateManyWithoutAdminsNestedInput = {
@@ -50311,6 +63281,13 @@ export namespace Prisma {
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
   }
 
+  export type ProductStockCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductStockCreateWithoutProductInput, ProductStockUncheckedCreateWithoutProductInput> | ProductStockCreateWithoutProductInput[] | ProductStockUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductStockCreateOrConnectWithoutProductInput | ProductStockCreateOrConnectWithoutProductInput[]
+    createMany?: ProductStockCreateManyProductInputEnvelope
+    connect?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+  }
+
   export type CategoriesUncheckedCreateNestedManyWithoutProductsInput = {
     create?: XOR<CategoriesCreateWithoutProductsInput, CategoriesUncheckedCreateWithoutProductsInput> | CategoriesCreateWithoutProductsInput[] | CategoriesUncheckedCreateWithoutProductsInput[]
     connectOrCreate?: CategoriesCreateOrConnectWithoutProductsInput | CategoriesCreateOrConnectWithoutProductsInput[]
@@ -50350,6 +63327,13 @@ export namespace Prisma {
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
   }
 
+  export type ProductStockUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<ProductStockCreateWithoutProductInput, ProductStockUncheckedCreateWithoutProductInput> | ProductStockCreateWithoutProductInput[] | ProductStockUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductStockCreateOrConnectWithoutProductInput | ProductStockCreateOrConnectWithoutProductInput[]
+    createMany?: ProductStockCreateManyProductInputEnvelope
+    connect?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+  }
+
   export type ProductsUpdateproduct_imagesInput = {
     set?: string[]
     push?: string | string[]
@@ -50361,6 +63345,26 @@ export namespace Prisma {
 
   export type FloatFieldUpdateOperationsInput = {
     set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type EnumProductStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ProductStatus
+  }
+
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
     increment?: number
     decrement?: number
     multiply?: number
@@ -50458,12 +63462,18 @@ export namespace Prisma {
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
   }
 
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
+  export type ProductStockUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductStockCreateWithoutProductInput, ProductStockUncheckedCreateWithoutProductInput> | ProductStockCreateWithoutProductInput[] | ProductStockUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductStockCreateOrConnectWithoutProductInput | ProductStockCreateOrConnectWithoutProductInput[]
+    upsert?: ProductStockUpsertWithWhereUniqueWithoutProductInput | ProductStockUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductStockCreateManyProductInputEnvelope
+    set?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    disconnect?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    delete?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    connect?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    update?: ProductStockUpdateWithWhereUniqueWithoutProductInput | ProductStockUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductStockUpdateManyWithWhereWithoutProductInput | ProductStockUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductStockScalarWhereInput | ProductStockScalarWhereInput[]
   }
 
   export type CategoriesUncheckedUpdateManyWithoutProductsNestedInput = {
@@ -50545,6 +63555,34 @@ export namespace Prisma {
     update?: OrderItemUpdateWithWhereUniqueWithoutProductInput | OrderItemUpdateWithWhereUniqueWithoutProductInput[]
     updateMany?: OrderItemUpdateManyWithWhereWithoutProductInput | OrderItemUpdateManyWithWhereWithoutProductInput[]
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
+  }
+
+  export type ProductStockUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<ProductStockCreateWithoutProductInput, ProductStockUncheckedCreateWithoutProductInput> | ProductStockCreateWithoutProductInput[] | ProductStockUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: ProductStockCreateOrConnectWithoutProductInput | ProductStockCreateOrConnectWithoutProductInput[]
+    upsert?: ProductStockUpsertWithWhereUniqueWithoutProductInput | ProductStockUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: ProductStockCreateManyProductInputEnvelope
+    set?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    disconnect?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    delete?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    connect?: ProductStockWhereUniqueInput | ProductStockWhereUniqueInput[]
+    update?: ProductStockUpdateWithWhereUniqueWithoutProductInput | ProductStockUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: ProductStockUpdateManyWithWhereWithoutProductInput | ProductStockUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: ProductStockScalarWhereInput | ProductStockScalarWhereInput[]
+  }
+
+  export type ProductsCreateNestedOneWithoutStockInput = {
+    create?: XOR<ProductsCreateWithoutStockInput, ProductsUncheckedCreateWithoutStockInput>
+    connectOrCreate?: ProductsCreateOrConnectWithoutStockInput
+    connect?: ProductsWhereUniqueInput
+  }
+
+  export type ProductsUpdateOneRequiredWithoutStockNestedInput = {
+    create?: XOR<ProductsCreateWithoutStockInput, ProductsUncheckedCreateWithoutStockInput>
+    connectOrCreate?: ProductsCreateOrConnectWithoutStockInput
+    upsert?: ProductsUpsertWithoutStockInput
+    connect?: ProductsWhereUniqueInput
+    update?: XOR<XOR<ProductsUpdateToOneWithWhereWithoutStockInput, ProductsUpdateWithoutStockInput>, ProductsUncheckedUpdateWithoutStockInput>
   }
 
   export type ProductsCreateNestedOneWithoutTranslationsInput = {
@@ -51644,6 +64682,27 @@ export namespace Prisma {
     connect?: ShipmentWhereUniqueInput | ShipmentWhereUniqueInput[]
   }
 
+  export type FactoryNotificationsCreateNestedManyWithoutFactoryInput = {
+    create?: XOR<FactoryNotificationsCreateWithoutFactoryInput, FactoryNotificationsUncheckedCreateWithoutFactoryInput> | FactoryNotificationsCreateWithoutFactoryInput[] | FactoryNotificationsUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryNotificationsCreateOrConnectWithoutFactoryInput | FactoryNotificationsCreateOrConnectWithoutFactoryInput[]
+    createMany?: FactoryNotificationsCreateManyFactoryInputEnvelope
+    connect?: FactoryNotificationsWhereUniqueInput | FactoryNotificationsWhereUniqueInput[]
+  }
+
+  export type FactoryPayoutsCreateNestedManyWithoutFactoryInput = {
+    create?: XOR<FactoryPayoutsCreateWithoutFactoryInput, FactoryPayoutsUncheckedCreateWithoutFactoryInput> | FactoryPayoutsCreateWithoutFactoryInput[] | FactoryPayoutsUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryPayoutsCreateOrConnectWithoutFactoryInput | FactoryPayoutsCreateOrConnectWithoutFactoryInput[]
+    createMany?: FactoryPayoutsCreateManyFactoryInputEnvelope
+    connect?: FactoryPayoutsWhereUniqueInput | FactoryPayoutsWhereUniqueInput[]
+  }
+
+  export type FactoryCommissionRatesCreateNestedManyWithoutFactoryInput = {
+    create?: XOR<FactoryCommissionRatesCreateWithoutFactoryInput, FactoryCommissionRatesUncheckedCreateWithoutFactoryInput> | FactoryCommissionRatesCreateWithoutFactoryInput[] | FactoryCommissionRatesUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryCommissionRatesCreateOrConnectWithoutFactoryInput | FactoryCommissionRatesCreateOrConnectWithoutFactoryInput[]
+    createMany?: FactoryCommissionRatesCreateManyFactoryInputEnvelope
+    connect?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+  }
+
   export type ProductsUncheckedCreateNestedManyWithoutFactoryInput = {
     create?: XOR<ProductsCreateWithoutFactoryInput, ProductsUncheckedCreateWithoutFactoryInput> | ProductsCreateWithoutFactoryInput[] | ProductsUncheckedCreateWithoutFactoryInput[]
     connectOrCreate?: ProductsCreateOrConnectWithoutFactoryInput | ProductsCreateOrConnectWithoutFactoryInput[]
@@ -51665,8 +64724,37 @@ export namespace Prisma {
     connect?: ShipmentWhereUniqueInput | ShipmentWhereUniqueInput[]
   }
 
+  export type FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput = {
+    create?: XOR<FactoryNotificationsCreateWithoutFactoryInput, FactoryNotificationsUncheckedCreateWithoutFactoryInput> | FactoryNotificationsCreateWithoutFactoryInput[] | FactoryNotificationsUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryNotificationsCreateOrConnectWithoutFactoryInput | FactoryNotificationsCreateOrConnectWithoutFactoryInput[]
+    createMany?: FactoryNotificationsCreateManyFactoryInputEnvelope
+    connect?: FactoryNotificationsWhereUniqueInput | FactoryNotificationsWhereUniqueInput[]
+  }
+
+  export type FactoryPayoutsUncheckedCreateNestedManyWithoutFactoryInput = {
+    create?: XOR<FactoryPayoutsCreateWithoutFactoryInput, FactoryPayoutsUncheckedCreateWithoutFactoryInput> | FactoryPayoutsCreateWithoutFactoryInput[] | FactoryPayoutsUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryPayoutsCreateOrConnectWithoutFactoryInput | FactoryPayoutsCreateOrConnectWithoutFactoryInput[]
+    createMany?: FactoryPayoutsCreateManyFactoryInputEnvelope
+    connect?: FactoryPayoutsWhereUniqueInput | FactoryPayoutsWhereUniqueInput[]
+  }
+
+  export type FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput = {
+    create?: XOR<FactoryCommissionRatesCreateWithoutFactoryInput, FactoryCommissionRatesUncheckedCreateWithoutFactoryInput> | FactoryCommissionRatesCreateWithoutFactoryInput[] | FactoryCommissionRatesUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryCommissionRatesCreateOrConnectWithoutFactoryInput | FactoryCommissionRatesCreateOrConnectWithoutFactoryInput[]
+    createMany?: FactoryCommissionRatesCreateManyFactoryInputEnvelope
+    connect?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+  }
+
   export type EnumPaymentDateForFactoriesFieldUpdateOperationsInput = {
     set?: $Enums.PaymentDateForFactories
+  }
+
+  export type EnumFactoryStatusFieldUpdateOperationsInput = {
+    set?: $Enums.FactoryStatus
+  }
+
+  export type NullableEnumLegalTypeFieldUpdateOperationsInput = {
+    set?: $Enums.LegalType | null
   }
 
   export type ProductsUpdateManyWithoutFactoryNestedInput = {
@@ -51711,6 +64799,48 @@ export namespace Prisma {
     deleteMany?: ShipmentScalarWhereInput | ShipmentScalarWhereInput[]
   }
 
+  export type FactoryNotificationsUpdateManyWithoutFactoryNestedInput = {
+    create?: XOR<FactoryNotificationsCreateWithoutFactoryInput, FactoryNotificationsUncheckedCreateWithoutFactoryInput> | FactoryNotificationsCreateWithoutFactoryInput[] | FactoryNotificationsUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryNotificationsCreateOrConnectWithoutFactoryInput | FactoryNotificationsCreateOrConnectWithoutFactoryInput[]
+    upsert?: FactoryNotificationsUpsertWithWhereUniqueWithoutFactoryInput | FactoryNotificationsUpsertWithWhereUniqueWithoutFactoryInput[]
+    createMany?: FactoryNotificationsCreateManyFactoryInputEnvelope
+    set?: FactoryNotificationsWhereUniqueInput | FactoryNotificationsWhereUniqueInput[]
+    disconnect?: FactoryNotificationsWhereUniqueInput | FactoryNotificationsWhereUniqueInput[]
+    delete?: FactoryNotificationsWhereUniqueInput | FactoryNotificationsWhereUniqueInput[]
+    connect?: FactoryNotificationsWhereUniqueInput | FactoryNotificationsWhereUniqueInput[]
+    update?: FactoryNotificationsUpdateWithWhereUniqueWithoutFactoryInput | FactoryNotificationsUpdateWithWhereUniqueWithoutFactoryInput[]
+    updateMany?: FactoryNotificationsUpdateManyWithWhereWithoutFactoryInput | FactoryNotificationsUpdateManyWithWhereWithoutFactoryInput[]
+    deleteMany?: FactoryNotificationsScalarWhereInput | FactoryNotificationsScalarWhereInput[]
+  }
+
+  export type FactoryPayoutsUpdateManyWithoutFactoryNestedInput = {
+    create?: XOR<FactoryPayoutsCreateWithoutFactoryInput, FactoryPayoutsUncheckedCreateWithoutFactoryInput> | FactoryPayoutsCreateWithoutFactoryInput[] | FactoryPayoutsUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryPayoutsCreateOrConnectWithoutFactoryInput | FactoryPayoutsCreateOrConnectWithoutFactoryInput[]
+    upsert?: FactoryPayoutsUpsertWithWhereUniqueWithoutFactoryInput | FactoryPayoutsUpsertWithWhereUniqueWithoutFactoryInput[]
+    createMany?: FactoryPayoutsCreateManyFactoryInputEnvelope
+    set?: FactoryPayoutsWhereUniqueInput | FactoryPayoutsWhereUniqueInput[]
+    disconnect?: FactoryPayoutsWhereUniqueInput | FactoryPayoutsWhereUniqueInput[]
+    delete?: FactoryPayoutsWhereUniqueInput | FactoryPayoutsWhereUniqueInput[]
+    connect?: FactoryPayoutsWhereUniqueInput | FactoryPayoutsWhereUniqueInput[]
+    update?: FactoryPayoutsUpdateWithWhereUniqueWithoutFactoryInput | FactoryPayoutsUpdateWithWhereUniqueWithoutFactoryInput[]
+    updateMany?: FactoryPayoutsUpdateManyWithWhereWithoutFactoryInput | FactoryPayoutsUpdateManyWithWhereWithoutFactoryInput[]
+    deleteMany?: FactoryPayoutsScalarWhereInput | FactoryPayoutsScalarWhereInput[]
+  }
+
+  export type FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput = {
+    create?: XOR<FactoryCommissionRatesCreateWithoutFactoryInput, FactoryCommissionRatesUncheckedCreateWithoutFactoryInput> | FactoryCommissionRatesCreateWithoutFactoryInput[] | FactoryCommissionRatesUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryCommissionRatesCreateOrConnectWithoutFactoryInput | FactoryCommissionRatesCreateOrConnectWithoutFactoryInput[]
+    upsert?: FactoryCommissionRatesUpsertWithWhereUniqueWithoutFactoryInput | FactoryCommissionRatesUpsertWithWhereUniqueWithoutFactoryInput[]
+    createMany?: FactoryCommissionRatesCreateManyFactoryInputEnvelope
+    set?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    disconnect?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    delete?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    connect?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    update?: FactoryCommissionRatesUpdateWithWhereUniqueWithoutFactoryInput | FactoryCommissionRatesUpdateWithWhereUniqueWithoutFactoryInput[]
+    updateMany?: FactoryCommissionRatesUpdateManyWithWhereWithoutFactoryInput | FactoryCommissionRatesUpdateManyWithWhereWithoutFactoryInput[]
+    deleteMany?: FactoryCommissionRatesScalarWhereInput | FactoryCommissionRatesScalarWhereInput[]
+  }
+
   export type ProductsUncheckedUpdateManyWithoutFactoryNestedInput = {
     create?: XOR<ProductsCreateWithoutFactoryInput, ProductsUncheckedCreateWithoutFactoryInput> | ProductsCreateWithoutFactoryInput[] | ProductsUncheckedCreateWithoutFactoryInput[]
     connectOrCreate?: ProductsCreateOrConnectWithoutFactoryInput | ProductsCreateOrConnectWithoutFactoryInput[]
@@ -51753,6 +64883,48 @@ export namespace Prisma {
     deleteMany?: ShipmentScalarWhereInput | ShipmentScalarWhereInput[]
   }
 
+  export type FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput = {
+    create?: XOR<FactoryNotificationsCreateWithoutFactoryInput, FactoryNotificationsUncheckedCreateWithoutFactoryInput> | FactoryNotificationsCreateWithoutFactoryInput[] | FactoryNotificationsUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryNotificationsCreateOrConnectWithoutFactoryInput | FactoryNotificationsCreateOrConnectWithoutFactoryInput[]
+    upsert?: FactoryNotificationsUpsertWithWhereUniqueWithoutFactoryInput | FactoryNotificationsUpsertWithWhereUniqueWithoutFactoryInput[]
+    createMany?: FactoryNotificationsCreateManyFactoryInputEnvelope
+    set?: FactoryNotificationsWhereUniqueInput | FactoryNotificationsWhereUniqueInput[]
+    disconnect?: FactoryNotificationsWhereUniqueInput | FactoryNotificationsWhereUniqueInput[]
+    delete?: FactoryNotificationsWhereUniqueInput | FactoryNotificationsWhereUniqueInput[]
+    connect?: FactoryNotificationsWhereUniqueInput | FactoryNotificationsWhereUniqueInput[]
+    update?: FactoryNotificationsUpdateWithWhereUniqueWithoutFactoryInput | FactoryNotificationsUpdateWithWhereUniqueWithoutFactoryInput[]
+    updateMany?: FactoryNotificationsUpdateManyWithWhereWithoutFactoryInput | FactoryNotificationsUpdateManyWithWhereWithoutFactoryInput[]
+    deleteMany?: FactoryNotificationsScalarWhereInput | FactoryNotificationsScalarWhereInput[]
+  }
+
+  export type FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput = {
+    create?: XOR<FactoryPayoutsCreateWithoutFactoryInput, FactoryPayoutsUncheckedCreateWithoutFactoryInput> | FactoryPayoutsCreateWithoutFactoryInput[] | FactoryPayoutsUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryPayoutsCreateOrConnectWithoutFactoryInput | FactoryPayoutsCreateOrConnectWithoutFactoryInput[]
+    upsert?: FactoryPayoutsUpsertWithWhereUniqueWithoutFactoryInput | FactoryPayoutsUpsertWithWhereUniqueWithoutFactoryInput[]
+    createMany?: FactoryPayoutsCreateManyFactoryInputEnvelope
+    set?: FactoryPayoutsWhereUniqueInput | FactoryPayoutsWhereUniqueInput[]
+    disconnect?: FactoryPayoutsWhereUniqueInput | FactoryPayoutsWhereUniqueInput[]
+    delete?: FactoryPayoutsWhereUniqueInput | FactoryPayoutsWhereUniqueInput[]
+    connect?: FactoryPayoutsWhereUniqueInput | FactoryPayoutsWhereUniqueInput[]
+    update?: FactoryPayoutsUpdateWithWhereUniqueWithoutFactoryInput | FactoryPayoutsUpdateWithWhereUniqueWithoutFactoryInput[]
+    updateMany?: FactoryPayoutsUpdateManyWithWhereWithoutFactoryInput | FactoryPayoutsUpdateManyWithWhereWithoutFactoryInput[]
+    deleteMany?: FactoryPayoutsScalarWhereInput | FactoryPayoutsScalarWhereInput[]
+  }
+
+  export type FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput = {
+    create?: XOR<FactoryCommissionRatesCreateWithoutFactoryInput, FactoryCommissionRatesUncheckedCreateWithoutFactoryInput> | FactoryCommissionRatesCreateWithoutFactoryInput[] | FactoryCommissionRatesUncheckedCreateWithoutFactoryInput[]
+    connectOrCreate?: FactoryCommissionRatesCreateOrConnectWithoutFactoryInput | FactoryCommissionRatesCreateOrConnectWithoutFactoryInput[]
+    upsert?: FactoryCommissionRatesUpsertWithWhereUniqueWithoutFactoryInput | FactoryCommissionRatesUpsertWithWhereUniqueWithoutFactoryInput[]
+    createMany?: FactoryCommissionRatesCreateManyFactoryInputEnvelope
+    set?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    disconnect?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    delete?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    connect?: FactoryCommissionRatesWhereUniqueInput | FactoryCommissionRatesWhereUniqueInput[]
+    update?: FactoryCommissionRatesUpdateWithWhereUniqueWithoutFactoryInput | FactoryCommissionRatesUpdateWithWhereUniqueWithoutFactoryInput[]
+    updateMany?: FactoryCommissionRatesUpdateManyWithWhereWithoutFactoryInput | FactoryCommissionRatesUpdateManyWithWhereWithoutFactoryInput[]
+    deleteMany?: FactoryCommissionRatesScalarWhereInput | FactoryCommissionRatesScalarWhereInput[]
+  }
+
   export type FactoriesCreateNestedOneWithoutWorkersInput = {
     create?: XOR<FactoriesCreateWithoutWorkersInput, FactoriesUncheckedCreateWithoutWorkersInput>
     connectOrCreate?: FactoriesCreateOrConnectWithoutWorkersInput
@@ -51765,6 +64937,20 @@ export namespace Prisma {
     upsert?: FactoriesUpsertWithoutWorkersInput
     connect?: FactoriesWhereUniqueInput
     update?: XOR<XOR<FactoriesUpdateToOneWithWhereWithoutWorkersInput, FactoriesUpdateWithoutWorkersInput>, FactoriesUncheckedUpdateWithoutWorkersInput>
+  }
+
+  export type FactoriesCreateNestedOneWithoutNotificationsInput = {
+    create?: XOR<FactoriesCreateWithoutNotificationsInput, FactoriesUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: FactoriesCreateOrConnectWithoutNotificationsInput
+    connect?: FactoriesWhereUniqueInput
+  }
+
+  export type FactoriesUpdateOneRequiredWithoutNotificationsNestedInput = {
+    create?: XOR<FactoriesCreateWithoutNotificationsInput, FactoriesUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: FactoriesCreateOrConnectWithoutNotificationsInput
+    upsert?: FactoriesUpsertWithoutNotificationsInput
+    connect?: FactoriesWhereUniqueInput
+    update?: XOR<XOR<FactoriesUpdateToOneWithWhereWithoutNotificationsInput, FactoriesUpdateWithoutNotificationsInput>, FactoriesUncheckedUpdateWithoutNotificationsInput>
   }
 
   export type UserCreateNestedOneWithoutAdressesInput = {
@@ -51997,6 +65183,52 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAssistantMemoriesInput, UserUpdateWithoutAssistantMemoriesInput>, UserUncheckedUpdateWithoutAssistantMemoriesInput>
   }
 
+  export type FactoriesCreateNestedOneWithoutPayoutsInput = {
+    create?: XOR<FactoriesCreateWithoutPayoutsInput, FactoriesUncheckedCreateWithoutPayoutsInput>
+    connectOrCreate?: FactoriesCreateOrConnectWithoutPayoutsInput
+    connect?: FactoriesWhereUniqueInput
+  }
+
+  export type FactoriesUpdateOneRequiredWithoutPayoutsNestedInput = {
+    create?: XOR<FactoriesCreateWithoutPayoutsInput, FactoriesUncheckedCreateWithoutPayoutsInput>
+    connectOrCreate?: FactoriesCreateOrConnectWithoutPayoutsInput
+    upsert?: FactoriesUpsertWithoutPayoutsInput
+    connect?: FactoriesWhereUniqueInput
+    update?: XOR<XOR<FactoriesUpdateToOneWithWhereWithoutPayoutsInput, FactoriesUpdateWithoutPayoutsInput>, FactoriesUncheckedUpdateWithoutPayoutsInput>
+  }
+
+  export type FactoriesCreateNestedOneWithoutCommission_ratesInput = {
+    create?: XOR<FactoriesCreateWithoutCommission_ratesInput, FactoriesUncheckedCreateWithoutCommission_ratesInput>
+    connectOrCreate?: FactoriesCreateOrConnectWithoutCommission_ratesInput
+    connect?: FactoriesWhereUniqueInput
+  }
+
+  export type FactoriesUpdateOneRequiredWithoutCommission_ratesNestedInput = {
+    create?: XOR<FactoriesCreateWithoutCommission_ratesInput, FactoriesUncheckedCreateWithoutCommission_ratesInput>
+    connectOrCreate?: FactoriesCreateOrConnectWithoutCommission_ratesInput
+    upsert?: FactoriesUpsertWithoutCommission_ratesInput
+    connect?: FactoriesWhereUniqueInput
+    update?: XOR<XOR<FactoriesUpdateToOneWithWhereWithoutCommission_ratesInput, FactoriesUpdateWithoutCommission_ratesInput>, FactoriesUncheckedUpdateWithoutCommission_ratesInput>
+  }
+
+  export type AdminsCreateNestedOneWithoutPasskeysInput = {
+    create?: XOR<AdminsCreateWithoutPasskeysInput, AdminsUncheckedCreateWithoutPasskeysInput>
+    connectOrCreate?: AdminsCreateOrConnectWithoutPasskeysInput
+    connect?: AdminsWhereUniqueInput
+  }
+
+  export type BytesFieldUpdateOperationsInput = {
+    set?: Bytes
+  }
+
+  export type AdminsUpdateOneRequiredWithoutPasskeysNestedInput = {
+    create?: XOR<AdminsCreateWithoutPasskeysInput, AdminsUncheckedCreateWithoutPasskeysInput>
+    connectOrCreate?: AdminsCreateOrConnectWithoutPasskeysInput
+    upsert?: AdminsUpsertWithoutPasskeysInput
+    connect?: AdminsWhereUniqueInput
+    update?: XOR<XOR<AdminsUpdateToOneWithWhereWithoutPasskeysInput, AdminsUpdateWithoutPasskeysInput>, AdminsUncheckedUpdateWithoutPasskeysInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -52023,6 +65255,17 @@ export namespace Prisma {
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
@@ -52092,6 +65335,20 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -52133,11 +65390,42 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
   export type NestedEnumFulfillmentTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.FulfillmentType | EnumFulfillmentTypeFieldRefInput<$PrismaModel>
     in?: $Enums.FulfillmentType[] | ListEnumFulfillmentTypeFieldRefInput<$PrismaModel>
     notIn?: $Enums.FulfillmentType[] | ListEnumFulfillmentTypeFieldRefInput<$PrismaModel>
     not?: NestedEnumFulfillmentTypeFilter<$PrismaModel> | $Enums.FulfillmentType
+  }
+
+  export type NestedEnumProductStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductStatus | EnumProductStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductStatusFilter<$PrismaModel> | $Enums.ProductStatus
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedEnumFulfillmentTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -52166,17 +65454,6 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
-  export type NestedFloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[] | ListFloatFieldRefInput<$PrismaModel>
@@ -52191,6 +65468,32 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type NestedEnumProductStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductStatus | EnumProductStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProductStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProductStatusFilter<$PrismaModel>
+    _max?: NestedEnumProductStatusFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumOrderStateFilter<$PrismaModel = never> = {
@@ -52288,6 +65591,20 @@ export namespace Prisma {
     not?: NestedEnumPaymentDateForFactoriesFilter<$PrismaModel> | $Enums.PaymentDateForFactories
   }
 
+  export type NestedEnumFactoryStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.FactoryStatus | EnumFactoryStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.FactoryStatus[] | ListEnumFactoryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FactoryStatus[] | ListEnumFactoryStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumFactoryStatusFilter<$PrismaModel> | $Enums.FactoryStatus
+  }
+
+  export type NestedEnumLegalTypeNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.LegalType | EnumLegalTypeFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLegalTypeNullableFilter<$PrismaModel> | $Enums.LegalType | null
+  }
+
   export type NestedEnumPaymentDateForFactoriesWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentDateForFactories | EnumPaymentDateForFactoriesFieldRefInput<$PrismaModel>
     in?: $Enums.PaymentDateForFactories[] | ListEnumPaymentDateForFactoriesFieldRefInput<$PrismaModel>
@@ -52296,6 +65613,26 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentDateForFactoriesFilter<$PrismaModel>
     _max?: NestedEnumPaymentDateForFactoriesFilter<$PrismaModel>
+  }
+
+  export type NestedEnumFactoryStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.FactoryStatus | EnumFactoryStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.FactoryStatus[] | ListEnumFactoryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FactoryStatus[] | ListEnumFactoryStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumFactoryStatusWithAggregatesFilter<$PrismaModel> | $Enums.FactoryStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumFactoryStatusFilter<$PrismaModel>
+    _max?: NestedEnumFactoryStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumLegalTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LegalType | EnumLegalTypeFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LegalType[] | ListEnumLegalTypeFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLegalTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.LegalType | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumLegalTypeNullableFilter<$PrismaModel>
+    _max?: NestedEnumLegalTypeNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumShipmentStateFilter<$PrismaModel = never> = {
@@ -52359,6 +65696,23 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedBytesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesFilter<$PrismaModel> | Bytes
+  }
+
+  export type NestedBytesWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesWithAggregatesFilter<$PrismaModel> | Bytes
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBytesFilter<$PrismaModel>
+    _max?: NestedBytesFilter<$PrismaModel>
   }
 
   export type HelpChatMessagesCreateWithoutSenderInput = {
@@ -52575,6 +65929,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -52603,6 +65961,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -52636,6 +65998,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -52664,6 +66030,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -53022,6 +66392,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53050,6 +66424,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53097,6 +66475,10 @@ export namespace Prisma {
     name?: StringFilter<"User"> | string
     lastName?: StringFilter<"User"> | string
     gender?: StringFilter<"User"> | string
+    birthDate?: DateTimeNullableFilter<"User"> | Date | string | null
+    region?: StringNullableFilter<"User"> | string | null
+    district?: StringNullableFilter<"User"> | string | null
+    email?: StringNullableFilter<"User"> | string | null
     profile_picture?: StringFilter<"User"> | string
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -53217,6 +66599,37 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"AssistantMemory"> | Date | string
   }
 
+  export type OwnerPasskeyCreateWithoutAdminInput = {
+    credential_id: string
+    public_key: Bytes
+    counter?: bigint | number
+    transports?: string
+    device_name?: string
+    createdAt?: Date | string
+    last_used_at?: Date | string | null
+  }
+
+  export type OwnerPasskeyUncheckedCreateWithoutAdminInput = {
+    id?: number
+    credential_id: string
+    public_key: Bytes
+    counter?: bigint | number
+    transports?: string
+    device_name?: string
+    createdAt?: Date | string
+    last_used_at?: Date | string | null
+  }
+
+  export type OwnerPasskeyCreateOrConnectWithoutAdminInput = {
+    where: OwnerPasskeyWhereUniqueInput
+    create: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput>
+  }
+
+  export type OwnerPasskeyCreateManyAdminInputEnvelope = {
+    data: OwnerPasskeyCreateManyAdminInput | OwnerPasskeyCreateManyAdminInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AccessCreateWithoutAdminsInput = {
     name: string
     createdAt?: Date | string
@@ -53291,6 +66704,37 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type OwnerPasskeyUpsertWithWhereUniqueWithoutAdminInput = {
+    where: OwnerPasskeyWhereUniqueInput
+    update: XOR<OwnerPasskeyUpdateWithoutAdminInput, OwnerPasskeyUncheckedUpdateWithoutAdminInput>
+    create: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput>
+  }
+
+  export type OwnerPasskeyUpdateWithWhereUniqueWithoutAdminInput = {
+    where: OwnerPasskeyWhereUniqueInput
+    data: XOR<OwnerPasskeyUpdateWithoutAdminInput, OwnerPasskeyUncheckedUpdateWithoutAdminInput>
+  }
+
+  export type OwnerPasskeyUpdateManyWithWhereWithoutAdminInput = {
+    where: OwnerPasskeyScalarWhereInput
+    data: XOR<OwnerPasskeyUpdateManyMutationInput, OwnerPasskeyUncheckedUpdateManyWithoutAdminInput>
+  }
+
+  export type OwnerPasskeyScalarWhereInput = {
+    AND?: OwnerPasskeyScalarWhereInput | OwnerPasskeyScalarWhereInput[]
+    OR?: OwnerPasskeyScalarWhereInput[]
+    NOT?: OwnerPasskeyScalarWhereInput | OwnerPasskeyScalarWhereInput[]
+    id?: IntFilter<"OwnerPasskey"> | number
+    admin_id?: IntFilter<"OwnerPasskey"> | number
+    credential_id?: StringFilter<"OwnerPasskey"> | string
+    public_key?: BytesFilter<"OwnerPasskey"> | Bytes
+    counter?: BigIntFilter<"OwnerPasskey"> | bigint | number
+    transports?: StringFilter<"OwnerPasskey"> | string
+    device_name?: StringFilter<"OwnerPasskey"> | string
+    createdAt?: DateTimeFilter<"OwnerPasskey"> | Date | string
+    last_used_at?: DateTimeNullableFilter<"OwnerPasskey"> | Date | string | null
+  }
+
   export type AccessUpsertWithWhereUniqueWithoutAdminsInput = {
     where: AccessWhereUniqueInput
     update: XOR<AccessUpdateWithoutAdminsInput, AccessUncheckedUpdateWithoutAdminsInput>
@@ -53356,8 +66800,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
   }
@@ -53370,8 +66816,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -53408,6 +66856,7 @@ export namespace Prisma {
     password?: StringFilter<"Admins"> | string
     role?: StringNullableFilter<"Admins"> | string | null
     refreshToken?: StringNullableFilter<"Admins"> | string | null
+    is_owner?: BoolFilter<"Admins"> | boolean
     createdAt?: DateTimeFilter<"Admins"> | Date | string
     updatedAt?: DateTimeFilter<"Admins"> | Date | string
   }
@@ -53519,8 +66968,36 @@ export namespace Prisma {
     bank_account?: string | null
     bank_mfo?: string | null
     bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     workers?: WorkersCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesUncheckedCreateWithoutProductsInput = {
@@ -53540,8 +67017,36 @@ export namespace Prisma {
     bank_account?: string | null
     bank_mfo?: string | null
     bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsUncheckedCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesCreateOrConnectWithoutProductsInput = {
@@ -53610,6 +67115,33 @@ export namespace Prisma {
 
   export type OrderItemCreateManyProductInputEnvelope = {
     data: OrderItemCreateManyProductInput | OrderItemCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProductStockCreateWithoutProductInput = {
+    sizeId?: number | null
+    colorId?: number | null
+    quantity: number
+    set_at?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductStockUncheckedCreateWithoutProductInput = {
+    id?: number
+    sizeId?: number | null
+    colorId?: number | null
+    quantity: number
+    set_at?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductStockCreateOrConnectWithoutProductInput = {
+    where: ProductStockWhereUniqueInput
+    create: XOR<ProductStockCreateWithoutProductInput, ProductStockUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductStockCreateManyProductInputEnvelope = {
+    data: ProductStockCreateManyProductInput | ProductStockCreateManyProductInput[]
     skipDuplicates?: boolean
   }
 
@@ -53745,8 +67277,36 @@ export namespace Prisma {
     bank_account?: NullableStringFieldUpdateOperationsInput | string | null
     bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
     bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput
   }
 
   export type FactoriesUncheckedUpdateWithoutProductsInput = {
@@ -53766,8 +67326,36 @@ export namespace Prisma {
     bank_account?: NullableStringFieldUpdateOperationsInput | string | null
     bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
     bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput
   }
 
   export type ReviewsUpsertWithWhereUniqueWithoutProductInput = {
@@ -53820,6 +67408,161 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"OrderItem"> | Date | string
   }
 
+  export type ProductStockUpsertWithWhereUniqueWithoutProductInput = {
+    where: ProductStockWhereUniqueInput
+    update: XOR<ProductStockUpdateWithoutProductInput, ProductStockUncheckedUpdateWithoutProductInput>
+    create: XOR<ProductStockCreateWithoutProductInput, ProductStockUncheckedCreateWithoutProductInput>
+  }
+
+  export type ProductStockUpdateWithWhereUniqueWithoutProductInput = {
+    where: ProductStockWhereUniqueInput
+    data: XOR<ProductStockUpdateWithoutProductInput, ProductStockUncheckedUpdateWithoutProductInput>
+  }
+
+  export type ProductStockUpdateManyWithWhereWithoutProductInput = {
+    where: ProductStockScalarWhereInput
+    data: XOR<ProductStockUpdateManyMutationInput, ProductStockUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type ProductStockScalarWhereInput = {
+    AND?: ProductStockScalarWhereInput | ProductStockScalarWhereInput[]
+    OR?: ProductStockScalarWhereInput[]
+    NOT?: ProductStockScalarWhereInput | ProductStockScalarWhereInput[]
+    id?: IntFilter<"ProductStock"> | number
+    productId?: IntFilter<"ProductStock"> | number
+    sizeId?: IntNullableFilter<"ProductStock"> | number | null
+    colorId?: IntNullableFilter<"ProductStock"> | number | null
+    quantity?: IntFilter<"ProductStock"> | number
+    set_at?: DateTimeFilter<"ProductStock"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductStock"> | Date | string
+  }
+
+  export type ProductsCreateWithoutStockInput = {
+    price: number
+    product_images?: ProductsCreateproduct_imagesInput | string[]
+    type: $Enums.FulfillmentType
+    actual_product_link: string
+    weight: number
+    volume_x: number
+    volume_y: number
+    volume_z: number
+    discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    categories?: CategoriesCreateNestedManyWithoutProductsInput
+    sizes?: SizesCreateNestedManyWithoutProductsInput
+    colors?: ColorsCreateNestedManyWithoutProductsInput
+    translations?: ProductTranslationsCreateNestedManyWithoutProductInput
+    factory?: FactoriesCreateNestedOneWithoutProductsInput
+    reviews?: ReviewsCreateNestedManyWithoutProductInput
+    orderItems?: OrderItemCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductsUncheckedCreateWithoutStockInput = {
+    id?: number
+    price: number
+    product_images?: ProductsCreateproduct_imagesInput | string[]
+    type: $Enums.FulfillmentType
+    actual_product_link: string
+    factory_id?: number | null
+    weight: number
+    volume_x: number
+    volume_y: number
+    volume_z: number
+    discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
+    sizes?: SizesUncheckedCreateNestedManyWithoutProductsInput
+    colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
+    translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
+    reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
+    orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductsCreateOrConnectWithoutStockInput = {
+    where: ProductsWhereUniqueInput
+    create: XOR<ProductsCreateWithoutStockInput, ProductsUncheckedCreateWithoutStockInput>
+  }
+
+  export type ProductsUpsertWithoutStockInput = {
+    update: XOR<ProductsUpdateWithoutStockInput, ProductsUncheckedUpdateWithoutStockInput>
+    create: XOR<ProductsCreateWithoutStockInput, ProductsUncheckedCreateWithoutStockInput>
+    where?: ProductsWhereInput
+  }
+
+  export type ProductsUpdateToOneWithWhereWithoutStockInput = {
+    where?: ProductsWhereInput
+    data: XOR<ProductsUpdateWithoutStockInput, ProductsUncheckedUpdateWithoutStockInput>
+  }
+
+  export type ProductsUpdateWithoutStockInput = {
+    price?: IntFieldUpdateOperationsInput | number
+    product_images?: ProductsUpdateproduct_imagesInput | string[]
+    type?: EnumFulfillmentTypeFieldUpdateOperationsInput | $Enums.FulfillmentType
+    actual_product_link?: StringFieldUpdateOperationsInput | string
+    weight?: FloatFieldUpdateOperationsInput | number
+    volume_x?: FloatFieldUpdateOperationsInput | number
+    volume_y?: FloatFieldUpdateOperationsInput | number
+    volume_z?: FloatFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    categories?: CategoriesUpdateManyWithoutProductsNestedInput
+    sizes?: SizesUpdateManyWithoutProductsNestedInput
+    colors?: ColorsUpdateManyWithoutProductsNestedInput
+    translations?: ProductTranslationsUpdateManyWithoutProductNestedInput
+    factory?: FactoriesUpdateOneWithoutProductsNestedInput
+    reviews?: ReviewsUpdateManyWithoutProductNestedInput
+    orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductsUncheckedUpdateWithoutStockInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    price?: IntFieldUpdateOperationsInput | number
+    product_images?: ProductsUpdateproduct_imagesInput | string[]
+    type?: EnumFulfillmentTypeFieldUpdateOperationsInput | $Enums.FulfillmentType
+    actual_product_link?: StringFieldUpdateOperationsInput | string
+    factory_id?: NullableIntFieldUpdateOperationsInput | number | null
+    weight?: FloatFieldUpdateOperationsInput | number
+    volume_x?: FloatFieldUpdateOperationsInput | number
+    volume_y?: FloatFieldUpdateOperationsInput | number
+    volume_z?: FloatFieldUpdateOperationsInput | number
+    discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
+    sizes?: SizesUncheckedUpdateManyWithoutProductsNestedInput
+    colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
+    translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
+    reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
+    orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  }
+
   export type ProductsCreateWithoutTranslationsInput = {
     price: number
     product_images?: ProductsCreateproduct_imagesInput | string[]
@@ -53830,6 +67573,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesCreateNestedManyWithoutProductsInput
@@ -53838,6 +67587,7 @@ export namespace Prisma {
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutTranslationsInput = {
@@ -53852,6 +67602,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
@@ -53859,6 +67615,7 @@ export namespace Prisma {
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutTranslationsInput = {
@@ -53887,6 +67644,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
@@ -53895,6 +67658,7 @@ export namespace Prisma {
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutTranslationsInput = {
@@ -53909,6 +67673,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
@@ -53916,6 +67686,7 @@ export namespace Prisma {
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsCreateWithoutCategoriesInput = {
@@ -53928,6 +67699,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sizes?: SizesCreateNestedManyWithoutProductsInput
@@ -53936,6 +67713,7 @@ export namespace Prisma {
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutCategoriesInput = {
@@ -53950,6 +67728,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sizes?: SizesUncheckedCreateNestedManyWithoutProductsInput
@@ -53957,6 +67741,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutCategoriesInput = {
@@ -54096,6 +67881,12 @@ export namespace Prisma {
     volume_y?: FloatFilter<"Products"> | number
     volume_z?: FloatFilter<"Products"> | number
     discount?: IntFilter<"Products"> | number
+    status?: EnumProductStatusFilter<"Products"> | $Enums.ProductStatus
+    reject_reason?: StringNullableFilter<"Products"> | string | null
+    source_price?: FloatNullableFilter<"Products"> | number | null
+    source_currency?: StringNullableFilter<"Products"> | string | null
+    channel_message_id?: IntNullableFilter<"Products"> | number | null
+    channel_posted_at?: DateTimeNullableFilter<"Products"> | Date | string | null
     createdAt?: DateTimeFilter<"Products"> | Date | string
     updatedAt?: DateTimeFilter<"Products"> | Date | string
   }
@@ -54319,6 +68110,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesCreateNestedManyWithoutProductsInput
@@ -54327,6 +68124,7 @@ export namespace Prisma {
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutSizesInput = {
@@ -54341,6 +68139,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
@@ -54348,6 +68152,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutSizesInput = {
@@ -54533,6 +68338,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesCreateNestedManyWithoutProductsInput
@@ -54541,6 +68352,7 @@ export namespace Prisma {
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutColorsInput = {
@@ -54555,6 +68367,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
@@ -54562,6 +68380,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutColorsInput = {
@@ -54744,6 +68563,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -54772,6 +68595,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -54808,6 +68635,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesCreateNestedManyWithoutProductsInput
@@ -54816,6 +68649,7 @@ export namespace Prisma {
     translations?: ProductTranslationsCreateNestedManyWithoutProductInput
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutReviewsInput = {
@@ -54830,6 +68664,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
@@ -54837,6 +68677,7 @@ export namespace Prisma {
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutReviewsInput = {
@@ -54862,6 +68703,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54890,6 +68735,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54932,6 +68781,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
@@ -54940,6 +68795,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUpdateManyWithoutProductNestedInput
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutReviewsInput = {
@@ -54954,6 +68810,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
@@ -54961,6 +68823,7 @@ export namespace Prisma {
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type OrdersCreateWithoutCouponInput = {
@@ -55021,6 +68884,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -55049,6 +68916,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -55255,6 +69126,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -55283,6 +69158,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -55495,6 +69374,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesCreateNestedManyWithoutProductsInput
@@ -55503,6 +69388,7 @@ export namespace Prisma {
     translations?: ProductTranslationsCreateNestedManyWithoutProductInput
     factory?: FactoriesCreateNestedOneWithoutProductsInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutOrderItemsInput = {
@@ -55517,6 +69403,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
@@ -55524,6 +69416,7 @@ export namespace Prisma {
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutOrderItemsInput = {
@@ -55668,6 +69561,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
@@ -55676,6 +69575,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUpdateManyWithoutProductNestedInput
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutOrderItemsInput = {
@@ -55690,6 +69590,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
@@ -55697,6 +69603,7 @@ export namespace Prisma {
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ColorsUpsertWithoutOrderItemsInput = {
@@ -55804,6 +69711,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -55832,6 +69743,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -55903,6 +69818,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -55931,6 +69850,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -55995,6 +69918,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -56023,6 +69950,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -56056,8 +69987,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
     access?: AccessCreateNestedManyWithoutAdminsInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
   }
@@ -56070,8 +70003,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
     access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -56125,6 +70060,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56153,6 +70092,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56192,8 +70135,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
     access?: AccessUpdateManyWithoutAdminsNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
   }
@@ -56206,8 +70151,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
     access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -56248,6 +70195,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -56276,6 +70227,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -56336,6 +70291,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56364,6 +70323,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56412,6 +70375,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -56440,6 +70407,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -56473,8 +70444,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
     access?: AccessCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
   }
@@ -56487,8 +70460,10 @@ export namespace Prisma {
     password: string
     role?: string | null
     refreshToken?: string | null
+    is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
     access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
   }
@@ -56542,6 +70517,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56570,6 +70549,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56609,8 +70592,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
     access?: AccessUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
   }
@@ -56623,8 +70608,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
     access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -56636,6 +70623,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -56664,6 +70655,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -56738,6 +70733,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56766,6 +70765,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56833,6 +70836,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesCreateNestedManyWithoutProductsInput
@@ -56841,6 +70850,7 @@ export namespace Prisma {
     translations?: ProductTranslationsCreateNestedManyWithoutProductInput
     reviews?: ReviewsCreateNestedManyWithoutProductInput
     orderItems?: OrderItemCreateNestedManyWithoutProductInput
+    stock?: ProductStockCreateNestedManyWithoutProductInput
   }
 
   export type ProductsUncheckedCreateWithoutFactoryInput = {
@@ -56854,6 +70864,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
@@ -56862,6 +70878,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutProductInput
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProductInput
+    stock?: ProductStockUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductsCreateOrConnectWithoutFactoryInput = {
@@ -56879,6 +70896,7 @@ export namespace Prisma {
     phone: string
     role?: string
     tg_id: string
+    tg_username?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -56889,6 +70907,7 @@ export namespace Prisma {
     phone: string
     role?: string
     tg_id: string
+    tg_username?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -56948,6 +70967,89 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type FactoryNotificationsCreateWithoutFactoryInput = {
+    type: string
+    title: string
+    body: string
+    link?: string | null
+    read_at?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type FactoryNotificationsUncheckedCreateWithoutFactoryInput = {
+    id?: number
+    type: string
+    title: string
+    body: string
+    link?: string | null
+    read_at?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type FactoryNotificationsCreateOrConnectWithoutFactoryInput = {
+    where: FactoryNotificationsWhereUniqueInput
+    create: XOR<FactoryNotificationsCreateWithoutFactoryInput, FactoryNotificationsUncheckedCreateWithoutFactoryInput>
+  }
+
+  export type FactoryNotificationsCreateManyFactoryInputEnvelope = {
+    data: FactoryNotificationsCreateManyFactoryInput | FactoryNotificationsCreateManyFactoryInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type FactoryPayoutsCreateWithoutFactoryInput = {
+    amount: number
+    note?: string | null
+    admin_id?: number | null
+    admin_name?: string | null
+    paid_at?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type FactoryPayoutsUncheckedCreateWithoutFactoryInput = {
+    id?: number
+    amount: number
+    note?: string | null
+    admin_id?: number | null
+    admin_name?: string | null
+    paid_at?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type FactoryPayoutsCreateOrConnectWithoutFactoryInput = {
+    where: FactoryPayoutsWhereUniqueInput
+    create: XOR<FactoryPayoutsCreateWithoutFactoryInput, FactoryPayoutsUncheckedCreateWithoutFactoryInput>
+  }
+
+  export type FactoryPayoutsCreateManyFactoryInputEnvelope = {
+    data: FactoryPayoutsCreateManyFactoryInput | FactoryPayoutsCreateManyFactoryInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type FactoryCommissionRatesCreateWithoutFactoryInput = {
+    percent: number
+    effective_from?: Date | string
+    admin_name?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FactoryCommissionRatesUncheckedCreateWithoutFactoryInput = {
+    id?: number
+    percent: number
+    effective_from?: Date | string
+    admin_name?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FactoryCommissionRatesCreateOrConnectWithoutFactoryInput = {
+    where: FactoryCommissionRatesWhereUniqueInput
+    create: XOR<FactoryCommissionRatesCreateWithoutFactoryInput, FactoryCommissionRatesUncheckedCreateWithoutFactoryInput>
+  }
+
+  export type FactoryCommissionRatesCreateManyFactoryInputEnvelope = {
+    data: FactoryCommissionRatesCreateManyFactoryInput | FactoryCommissionRatesCreateManyFactoryInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ProductsUpsertWithWhereUniqueWithoutFactoryInput = {
     where: ProductsWhereUniqueInput
     update: XOR<ProductsUpdateWithoutFactoryInput, ProductsUncheckedUpdateWithoutFactoryInput>
@@ -56990,6 +71092,7 @@ export namespace Prisma {
     phone?: StringFilter<"Workers"> | string
     role?: StringFilter<"Workers"> | string
     tg_id?: StringFilter<"Workers"> | string
+    tg_username?: StringNullableFilter<"Workers"> | string | null
     createdAt?: DateTimeFilter<"Workers"> | Date | string
     updatedAt?: DateTimeFilter<"Workers"> | Date | string
   }
@@ -57010,6 +71113,94 @@ export namespace Prisma {
     data: XOR<ShipmentUpdateManyMutationInput, ShipmentUncheckedUpdateManyWithoutFactoryInput>
   }
 
+  export type FactoryNotificationsUpsertWithWhereUniqueWithoutFactoryInput = {
+    where: FactoryNotificationsWhereUniqueInput
+    update: XOR<FactoryNotificationsUpdateWithoutFactoryInput, FactoryNotificationsUncheckedUpdateWithoutFactoryInput>
+    create: XOR<FactoryNotificationsCreateWithoutFactoryInput, FactoryNotificationsUncheckedCreateWithoutFactoryInput>
+  }
+
+  export type FactoryNotificationsUpdateWithWhereUniqueWithoutFactoryInput = {
+    where: FactoryNotificationsWhereUniqueInput
+    data: XOR<FactoryNotificationsUpdateWithoutFactoryInput, FactoryNotificationsUncheckedUpdateWithoutFactoryInput>
+  }
+
+  export type FactoryNotificationsUpdateManyWithWhereWithoutFactoryInput = {
+    where: FactoryNotificationsScalarWhereInput
+    data: XOR<FactoryNotificationsUpdateManyMutationInput, FactoryNotificationsUncheckedUpdateManyWithoutFactoryInput>
+  }
+
+  export type FactoryNotificationsScalarWhereInput = {
+    AND?: FactoryNotificationsScalarWhereInput | FactoryNotificationsScalarWhereInput[]
+    OR?: FactoryNotificationsScalarWhereInput[]
+    NOT?: FactoryNotificationsScalarWhereInput | FactoryNotificationsScalarWhereInput[]
+    id?: IntFilter<"FactoryNotifications"> | number
+    factory_id?: IntFilter<"FactoryNotifications"> | number
+    type?: StringFilter<"FactoryNotifications"> | string
+    title?: StringFilter<"FactoryNotifications"> | string
+    body?: StringFilter<"FactoryNotifications"> | string
+    link?: StringNullableFilter<"FactoryNotifications"> | string | null
+    read_at?: DateTimeNullableFilter<"FactoryNotifications"> | Date | string | null
+    createdAt?: DateTimeFilter<"FactoryNotifications"> | Date | string
+  }
+
+  export type FactoryPayoutsUpsertWithWhereUniqueWithoutFactoryInput = {
+    where: FactoryPayoutsWhereUniqueInput
+    update: XOR<FactoryPayoutsUpdateWithoutFactoryInput, FactoryPayoutsUncheckedUpdateWithoutFactoryInput>
+    create: XOR<FactoryPayoutsCreateWithoutFactoryInput, FactoryPayoutsUncheckedCreateWithoutFactoryInput>
+  }
+
+  export type FactoryPayoutsUpdateWithWhereUniqueWithoutFactoryInput = {
+    where: FactoryPayoutsWhereUniqueInput
+    data: XOR<FactoryPayoutsUpdateWithoutFactoryInput, FactoryPayoutsUncheckedUpdateWithoutFactoryInput>
+  }
+
+  export type FactoryPayoutsUpdateManyWithWhereWithoutFactoryInput = {
+    where: FactoryPayoutsScalarWhereInput
+    data: XOR<FactoryPayoutsUpdateManyMutationInput, FactoryPayoutsUncheckedUpdateManyWithoutFactoryInput>
+  }
+
+  export type FactoryPayoutsScalarWhereInput = {
+    AND?: FactoryPayoutsScalarWhereInput | FactoryPayoutsScalarWhereInput[]
+    OR?: FactoryPayoutsScalarWhereInput[]
+    NOT?: FactoryPayoutsScalarWhereInput | FactoryPayoutsScalarWhereInput[]
+    id?: IntFilter<"FactoryPayouts"> | number
+    factory_id?: IntFilter<"FactoryPayouts"> | number
+    amount?: IntFilter<"FactoryPayouts"> | number
+    note?: StringNullableFilter<"FactoryPayouts"> | string | null
+    admin_id?: IntNullableFilter<"FactoryPayouts"> | number | null
+    admin_name?: StringNullableFilter<"FactoryPayouts"> | string | null
+    paid_at?: DateTimeFilter<"FactoryPayouts"> | Date | string
+    createdAt?: DateTimeFilter<"FactoryPayouts"> | Date | string
+  }
+
+  export type FactoryCommissionRatesUpsertWithWhereUniqueWithoutFactoryInput = {
+    where: FactoryCommissionRatesWhereUniqueInput
+    update: XOR<FactoryCommissionRatesUpdateWithoutFactoryInput, FactoryCommissionRatesUncheckedUpdateWithoutFactoryInput>
+    create: XOR<FactoryCommissionRatesCreateWithoutFactoryInput, FactoryCommissionRatesUncheckedCreateWithoutFactoryInput>
+  }
+
+  export type FactoryCommissionRatesUpdateWithWhereUniqueWithoutFactoryInput = {
+    where: FactoryCommissionRatesWhereUniqueInput
+    data: XOR<FactoryCommissionRatesUpdateWithoutFactoryInput, FactoryCommissionRatesUncheckedUpdateWithoutFactoryInput>
+  }
+
+  export type FactoryCommissionRatesUpdateManyWithWhereWithoutFactoryInput = {
+    where: FactoryCommissionRatesScalarWhereInput
+    data: XOR<FactoryCommissionRatesUpdateManyMutationInput, FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryInput>
+  }
+
+  export type FactoryCommissionRatesScalarWhereInput = {
+    AND?: FactoryCommissionRatesScalarWhereInput | FactoryCommissionRatesScalarWhereInput[]
+    OR?: FactoryCommissionRatesScalarWhereInput[]
+    NOT?: FactoryCommissionRatesScalarWhereInput | FactoryCommissionRatesScalarWhereInput[]
+    id?: IntFilter<"FactoryCommissionRates"> | number
+    factory_id?: IntFilter<"FactoryCommissionRates"> | number
+    percent?: FloatFilter<"FactoryCommissionRates"> | number
+    effective_from?: DateTimeFilter<"FactoryCommissionRates"> | Date | string
+    admin_name?: StringNullableFilter<"FactoryCommissionRates"> | string | null
+    createdAt?: DateTimeFilter<"FactoryCommissionRates"> | Date | string
+  }
+
   export type FactoriesCreateWithoutWorkersInput = {
     name: string
     createdAt?: Date | string
@@ -57026,8 +71217,36 @@ export namespace Prisma {
     bank_account?: string | null
     bank_mfo?: string | null
     bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesUncheckedCreateWithoutWorkersInput = {
@@ -57047,8 +71266,36 @@ export namespace Prisma {
     bank_account?: string | null
     bank_mfo?: string | null
     bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsUncheckedCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesCreateOrConnectWithoutWorkersInput = {
@@ -57083,8 +71330,36 @@ export namespace Prisma {
     bank_account?: NullableStringFieldUpdateOperationsInput | string | null
     bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
     bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput
   }
 
   export type FactoriesUncheckedUpdateWithoutWorkersInput = {
@@ -57104,8 +71379,246 @@ export namespace Prisma {
     bank_account?: NullableStringFieldUpdateOperationsInput | string | null
     bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
     bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput
+  }
+
+  export type FactoriesCreateWithoutNotificationsInput = {
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    payment_type?: $Enums.PaymentDateForFactories
+    phone: string
+    address: string
+    bts_region_code: string
+    bts_city_code: string
+    bts_branch_code: string
+    login: string
+    password: string
+    bank_name?: string | null
+    bank_account?: string | null
+    bank_mfo?: string | null
+    bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
+    products?: ProductsCreateNestedManyWithoutFactoryInput
+    workers?: WorkersCreateNestedManyWithoutFactoryInput
+    shipments?: ShipmentCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesCreateNestedManyWithoutFactoryInput
+  }
+
+  export type FactoriesUncheckedCreateWithoutNotificationsInput = {
+    id?: number
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    payment_type?: $Enums.PaymentDateForFactories
+    phone: string
+    address: string
+    bts_region_code: string
+    bts_city_code: string
+    bts_branch_code: string
+    login: string
+    password: string
+    bank_name?: string | null
+    bank_account?: string | null
+    bank_mfo?: string | null
+    bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
+    products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
+    workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
+    shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsUncheckedCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput
+  }
+
+  export type FactoriesCreateOrConnectWithoutNotificationsInput = {
+    where: FactoriesWhereUniqueInput
+    create: XOR<FactoriesCreateWithoutNotificationsInput, FactoriesUncheckedCreateWithoutNotificationsInput>
+  }
+
+  export type FactoriesUpsertWithoutNotificationsInput = {
+    update: XOR<FactoriesUpdateWithoutNotificationsInput, FactoriesUncheckedUpdateWithoutNotificationsInput>
+    create: XOR<FactoriesCreateWithoutNotificationsInput, FactoriesUncheckedCreateWithoutNotificationsInput>
+    where?: FactoriesWhereInput
+  }
+
+  export type FactoriesUpdateToOneWithWhereWithoutNotificationsInput = {
+    where?: FactoriesWhereInput
+    data: XOR<FactoriesUpdateWithoutNotificationsInput, FactoriesUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type FactoriesUpdateWithoutNotificationsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment_type?: EnumPaymentDateForFactoriesFieldUpdateOperationsInput | $Enums.PaymentDateForFactories
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    bts_region_code?: StringFieldUpdateOperationsInput | string
+    bts_city_code?: StringFieldUpdateOperationsInput | string
+    bts_branch_code?: StringFieldUpdateOperationsInput | string
+    login?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    bank_name?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_account?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
+    products?: ProductsUpdateManyWithoutFactoryNestedInput
+    workers?: WorkersUpdateManyWithoutFactoryNestedInput
+    shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput
+  }
+
+  export type FactoriesUncheckedUpdateWithoutNotificationsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment_type?: EnumPaymentDateForFactoriesFieldUpdateOperationsInput | $Enums.PaymentDateForFactories
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    bts_region_code?: StringFieldUpdateOperationsInput | string
+    bts_city_code?: StringFieldUpdateOperationsInput | string
+    bts_branch_code?: StringFieldUpdateOperationsInput | string
+    login?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    bank_name?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_account?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
+    products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
+    workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
+    shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput
   }
 
   export type UserCreateWithoutAdressesInput = {
@@ -57115,6 +71628,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -57143,6 +71660,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -57222,6 +71743,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57250,6 +71775,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57333,8 +71862,36 @@ export namespace Prisma {
     bank_account?: string | null
     bank_mfo?: string | null
     bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsCreateNestedManyWithoutFactoryInput
     workers?: WorkersCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesUncheckedCreateWithoutShipmentsInput = {
@@ -57354,8 +71911,36 @@ export namespace Prisma {
     bank_account?: string | null
     bank_mfo?: string | null
     bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
     products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
     workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsUncheckedCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput
   }
 
   export type FactoriesCreateOrConnectWithoutShipmentsInput = {
@@ -57463,8 +72048,36 @@ export namespace Prisma {
     bank_account?: NullableStringFieldUpdateOperationsInput | string | null
     bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
     bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput
   }
 
   export type FactoriesUncheckedUpdateWithoutShipmentsInput = {
@@ -57484,8 +72097,36 @@ export namespace Prisma {
     bank_account?: NullableStringFieldUpdateOperationsInput | string | null
     bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
     bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
     products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
     workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput
   }
 
   export type OrderItemUpsertWithWhereUniqueWithoutShipmentInput = {
@@ -57511,6 +72152,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -57539,6 +72184,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -57583,6 +72232,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57611,6 +72264,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57639,6 +72296,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -57667,6 +72328,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -57736,6 +72401,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57764,6 +72433,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57868,6 +72541,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -57896,6 +72573,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -57940,6 +72621,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57968,6 +72653,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57987,6 +72676,504 @@ export namespace Prisma {
     adresses?: AdressesUncheckedUpdateManyWithoutUserNestedInput
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type FactoriesCreateWithoutPayoutsInput = {
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    payment_type?: $Enums.PaymentDateForFactories
+    phone: string
+    address: string
+    bts_region_code: string
+    bts_city_code: string
+    bts_branch_code: string
+    login: string
+    password: string
+    bank_name?: string | null
+    bank_account?: string | null
+    bank_mfo?: string | null
+    bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
+    products?: ProductsCreateNestedManyWithoutFactoryInput
+    workers?: WorkersCreateNestedManyWithoutFactoryInput
+    shipments?: ShipmentCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesCreateNestedManyWithoutFactoryInput
+  }
+
+  export type FactoriesUncheckedCreateWithoutPayoutsInput = {
+    id?: number
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    payment_type?: $Enums.PaymentDateForFactories
+    phone: string
+    address: string
+    bts_region_code: string
+    bts_city_code: string
+    bts_branch_code: string
+    login: string
+    password: string
+    bank_name?: string | null
+    bank_account?: string | null
+    bank_mfo?: string | null
+    bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
+    products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
+    workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
+    shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
+    commission_rates?: FactoryCommissionRatesUncheckedCreateNestedManyWithoutFactoryInput
+  }
+
+  export type FactoriesCreateOrConnectWithoutPayoutsInput = {
+    where: FactoriesWhereUniqueInput
+    create: XOR<FactoriesCreateWithoutPayoutsInput, FactoriesUncheckedCreateWithoutPayoutsInput>
+  }
+
+  export type FactoriesUpsertWithoutPayoutsInput = {
+    update: XOR<FactoriesUpdateWithoutPayoutsInput, FactoriesUncheckedUpdateWithoutPayoutsInput>
+    create: XOR<FactoriesCreateWithoutPayoutsInput, FactoriesUncheckedCreateWithoutPayoutsInput>
+    where?: FactoriesWhereInput
+  }
+
+  export type FactoriesUpdateToOneWithWhereWithoutPayoutsInput = {
+    where?: FactoriesWhereInput
+    data: XOR<FactoriesUpdateWithoutPayoutsInput, FactoriesUncheckedUpdateWithoutPayoutsInput>
+  }
+
+  export type FactoriesUpdateWithoutPayoutsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment_type?: EnumPaymentDateForFactoriesFieldUpdateOperationsInput | $Enums.PaymentDateForFactories
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    bts_region_code?: StringFieldUpdateOperationsInput | string
+    bts_city_code?: StringFieldUpdateOperationsInput | string
+    bts_branch_code?: StringFieldUpdateOperationsInput | string
+    login?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    bank_name?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_account?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
+    products?: ProductsUpdateManyWithoutFactoryNestedInput
+    workers?: WorkersUpdateManyWithoutFactoryNestedInput
+    shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUpdateManyWithoutFactoryNestedInput
+  }
+
+  export type FactoriesUncheckedUpdateWithoutPayoutsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment_type?: EnumPaymentDateForFactoriesFieldUpdateOperationsInput | $Enums.PaymentDateForFactories
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    bts_region_code?: StringFieldUpdateOperationsInput | string
+    bts_city_code?: StringFieldUpdateOperationsInput | string
+    bts_branch_code?: StringFieldUpdateOperationsInput | string
+    login?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    bank_name?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_account?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
+    products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
+    workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
+    shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
+    commission_rates?: FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryNestedInput
+  }
+
+  export type FactoriesCreateWithoutCommission_ratesInput = {
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    payment_type?: $Enums.PaymentDateForFactories
+    phone: string
+    address: string
+    bts_region_code: string
+    bts_city_code: string
+    bts_branch_code: string
+    login: string
+    password: string
+    bank_name?: string | null
+    bank_account?: string | null
+    bank_mfo?: string | null
+    bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
+    products?: ProductsCreateNestedManyWithoutFactoryInput
+    workers?: WorkersCreateNestedManyWithoutFactoryInput
+    shipments?: ShipmentCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsCreateNestedManyWithoutFactoryInput
+  }
+
+  export type FactoriesUncheckedCreateWithoutCommission_ratesInput = {
+    id?: number
+    name: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    payment_type?: $Enums.PaymentDateForFactories
+    phone: string
+    address: string
+    bts_region_code: string
+    bts_city_code: string
+    bts_branch_code: string
+    login: string
+    password: string
+    bank_name?: string | null
+    bank_account?: string | null
+    bank_mfo?: string | null
+    bank_inn?: string | null
+    status?: $Enums.FactoryStatus
+    reject_reason?: string | null
+    logo?: string | null
+    description?: string | null
+    tg_link_code?: string | null
+    commission_percent?: number
+    name_changed_at?: Date | string | null
+    logo_changed_at?: Date | string | null
+    login_changed_at?: Date | string | null
+    password_changed_at?: Date | string | null
+    credentials_sent_at?: Date | string | null
+    contract_signed_at?: Date | string | null
+    contract_number?: string | null
+    contract_requested_at?: Date | string | null
+    legal_type?: $Enums.LegalType | null
+    legal_name?: string | null
+    director_name?: string | null
+    passport?: string | null
+    passport_hash?: string | null
+    self_employed?: boolean
+    pd_consent_at?: Date | string | null
+    passport_consent_at?: Date | string | null
+    terms_accepted_at?: Date | string | null
+    terms_version?: string | null
+    terms_accepted_ip?: string | null
+    products?: ProductsUncheckedCreateNestedManyWithoutFactoryInput
+    workers?: WorkersUncheckedCreateNestedManyWithoutFactoryInput
+    shipments?: ShipmentUncheckedCreateNestedManyWithoutFactoryInput
+    notifications?: FactoryNotificationsUncheckedCreateNestedManyWithoutFactoryInput
+    payouts?: FactoryPayoutsUncheckedCreateNestedManyWithoutFactoryInput
+  }
+
+  export type FactoriesCreateOrConnectWithoutCommission_ratesInput = {
+    where: FactoriesWhereUniqueInput
+    create: XOR<FactoriesCreateWithoutCommission_ratesInput, FactoriesUncheckedCreateWithoutCommission_ratesInput>
+  }
+
+  export type FactoriesUpsertWithoutCommission_ratesInput = {
+    update: XOR<FactoriesUpdateWithoutCommission_ratesInput, FactoriesUncheckedUpdateWithoutCommission_ratesInput>
+    create: XOR<FactoriesCreateWithoutCommission_ratesInput, FactoriesUncheckedCreateWithoutCommission_ratesInput>
+    where?: FactoriesWhereInput
+  }
+
+  export type FactoriesUpdateToOneWithWhereWithoutCommission_ratesInput = {
+    where?: FactoriesWhereInput
+    data: XOR<FactoriesUpdateWithoutCommission_ratesInput, FactoriesUncheckedUpdateWithoutCommission_ratesInput>
+  }
+
+  export type FactoriesUpdateWithoutCommission_ratesInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment_type?: EnumPaymentDateForFactoriesFieldUpdateOperationsInput | $Enums.PaymentDateForFactories
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    bts_region_code?: StringFieldUpdateOperationsInput | string
+    bts_city_code?: StringFieldUpdateOperationsInput | string
+    bts_branch_code?: StringFieldUpdateOperationsInput | string
+    login?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    bank_name?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_account?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
+    products?: ProductsUpdateManyWithoutFactoryNestedInput
+    workers?: WorkersUpdateManyWithoutFactoryNestedInput
+    shipments?: ShipmentUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUpdateManyWithoutFactoryNestedInput
+  }
+
+  export type FactoriesUncheckedUpdateWithoutCommission_ratesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payment_type?: EnumPaymentDateForFactoriesFieldUpdateOperationsInput | $Enums.PaymentDateForFactories
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    bts_region_code?: StringFieldUpdateOperationsInput | string
+    bts_city_code?: StringFieldUpdateOperationsInput | string
+    bts_branch_code?: StringFieldUpdateOperationsInput | string
+    login?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    bank_name?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_account?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_mfo?: NullableStringFieldUpdateOperationsInput | string | null
+    bank_inn?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumFactoryStatusFieldUpdateOperationsInput | $Enums.FactoryStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    tg_link_code?: NullableStringFieldUpdateOperationsInput | string | null
+    commission_percent?: FloatFieldUpdateOperationsInput | number
+    name_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    logo_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    password_changed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    credentials_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_signed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contract_number?: NullableStringFieldUpdateOperationsInput | string | null
+    contract_requested_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legal_type?: NullableEnumLegalTypeFieldUpdateOperationsInput | $Enums.LegalType | null
+    legal_name?: NullableStringFieldUpdateOperationsInput | string | null
+    director_name?: NullableStringFieldUpdateOperationsInput | string | null
+    passport?: NullableStringFieldUpdateOperationsInput | string | null
+    passport_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    self_employed?: BoolFieldUpdateOperationsInput | boolean
+    pd_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passport_consent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_accepted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms_version?: NullableStringFieldUpdateOperationsInput | string | null
+    terms_accepted_ip?: NullableStringFieldUpdateOperationsInput | string | null
+    products?: ProductsUncheckedUpdateManyWithoutFactoryNestedInput
+    workers?: WorkersUncheckedUpdateManyWithoutFactoryNestedInput
+    shipments?: ShipmentUncheckedUpdateManyWithoutFactoryNestedInput
+    notifications?: FactoryNotificationsUncheckedUpdateManyWithoutFactoryNestedInput
+    payouts?: FactoryPayoutsUncheckedUpdateManyWithoutFactoryNestedInput
+  }
+
+  export type AdminsCreateWithoutPasskeysInput = {
+    name: string
+    lastName: string
+    phone: string
+    password: string
+    role?: string | null
+    refreshToken?: string | null
+    is_owner?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    access?: AccessCreateNestedManyWithoutAdminsInput
+    helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
+    askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminsUncheckedCreateWithoutPasskeysInput = {
+    id?: number
+    name: string
+    lastName: string
+    phone: string
+    password: string
+    role?: string | null
+    refreshToken?: string | null
+    is_owner?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
+    helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminsCreateOrConnectWithoutPasskeysInput = {
+    where: AdminsWhereUniqueInput
+    create: XOR<AdminsCreateWithoutPasskeysInput, AdminsUncheckedCreateWithoutPasskeysInput>
+  }
+
+  export type AdminsUpsertWithoutPasskeysInput = {
+    update: XOR<AdminsUpdateWithoutPasskeysInput, AdminsUncheckedUpdateWithoutPasskeysInput>
+    create: XOR<AdminsCreateWithoutPasskeysInput, AdminsUncheckedCreateWithoutPasskeysInput>
+    where?: AdminsWhereInput
+  }
+
+  export type AdminsUpdateToOneWithWhereWithoutPasskeysInput = {
+    where?: AdminsWhereInput
+    data: XOR<AdminsUpdateWithoutPasskeysInput, AdminsUncheckedUpdateWithoutPasskeysInput>
+  }
+
+  export type AdminsUpdateWithoutPasskeysInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    access?: AccessUpdateManyWithoutAdminsNestedInput
+    helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
+    askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
+  }
+
+  export type AdminsUncheckedUpdateWithoutPasskeysInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
+    helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type HelpChatMessagesCreateManySenderInput = {
@@ -58063,6 +73250,10 @@ export namespace Prisma {
     name: string
     lastName: string
     gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
     profile_picture?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -58313,6 +73504,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58341,6 +73536,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58369,6 +73568,10 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
     profile_picture?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58470,6 +73673,17 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type OwnerPasskeyCreateManyAdminInput = {
+    id?: number
+    credential_id: string
+    public_key: Bytes
+    counter?: bigint | number
+    transports?: string
+    device_name?: string
+    createdAt?: Date | string
+    last_used_at?: Date | string | null
+  }
+
   export type HelpChatMessagesCreateManyAdminInput = {
     id?: number
     chat_id: number
@@ -58487,6 +73701,38 @@ export namespace Prisma {
     photo?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type OwnerPasskeyUpdateWithoutAdminInput = {
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type OwnerPasskeyUncheckedUpdateWithoutAdminInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type OwnerPasskeyUncheckedUpdateManyWithoutAdminInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    credential_id?: StringFieldUpdateOperationsInput | string
+    public_key?: BytesFieldUpdateOperationsInput | Bytes
+    counter?: BigIntFieldUpdateOperationsInput | bigint | number
+    transports?: StringFieldUpdateOperationsInput | string
+    device_name?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    last_used_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type AccessUpdateWithoutAdminsInput = {
@@ -58571,8 +73817,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
   }
@@ -58585,8 +73833,10 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
   }
@@ -58599,6 +73849,7 @@ export namespace Prisma {
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58632,6 +73883,15 @@ export namespace Prisma {
     state?: $Enums.OrderItemState
     shipmentId?: number | null
     createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProductStockCreateManyProductInput = {
+    id?: number
+    sizeId?: number | null
+    colorId?: number | null
+    quantity: number
+    set_at?: Date | string
     updatedAt?: Date | string
   }
 
@@ -58796,6 +74056,32 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProductStockUpdateWithoutProductInput = {
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductStockUncheckedUpdateWithoutProductInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductStockUncheckedUpdateManyWithoutProductInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    sizeId?: NullableIntFieldUpdateOperationsInput | number | null
+    colorId?: NullableIntFieldUpdateOperationsInput | number | null
+    quantity?: IntFieldUpdateOperationsInput | number
+    set_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type CategoryTranslationsCreateManyCategoryInput = {
     id?: number
     name: string
@@ -58827,6 +74113,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sizes?: SizesUpdateManyWithoutProductsNestedInput
@@ -58835,6 +74127,7 @@ export namespace Prisma {
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutCategoriesInput = {
@@ -58849,6 +74142,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sizes?: SizesUncheckedUpdateManyWithoutProductsNestedInput
@@ -58856,6 +74155,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateManyWithoutCategoriesInput = {
@@ -58870,6 +74170,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58974,6 +74280,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
@@ -58982,6 +74294,7 @@ export namespace Prisma {
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutSizesInput = {
@@ -58996,6 +74309,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
@@ -59003,6 +74322,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateManyWithoutSizesInput = {
@@ -59017,6 +74337,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -59117,6 +74443,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
@@ -59125,6 +74457,7 @@ export namespace Prisma {
     factory?: FactoriesUpdateOneWithoutProductsNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutColorsInput = {
@@ -59139,6 +74472,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
@@ -59146,6 +74485,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateManyWithoutColorsInput = {
@@ -59160,6 +74500,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -59482,6 +74828,12 @@ export namespace Prisma {
     volume_y: number
     volume_z: number
     discount?: number
+    status?: $Enums.ProductStatus
+    reject_reason?: string | null
+    source_price?: number | null
+    source_currency?: string | null
+    channel_message_id?: number | null
+    channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -59492,6 +74844,7 @@ export namespace Prisma {
     phone: string
     role?: string
     tg_id: string
+    tg_username?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -59513,6 +74866,34 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type FactoryNotificationsCreateManyFactoryInput = {
+    id?: number
+    type: string
+    title: string
+    body: string
+    link?: string | null
+    read_at?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type FactoryPayoutsCreateManyFactoryInput = {
+    id?: number
+    amount: number
+    note?: string | null
+    admin_id?: number | null
+    admin_name?: string | null
+    paid_at?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type FactoryCommissionRatesCreateManyFactoryInput = {
+    id?: number
+    percent: number
+    effective_from?: Date | string
+    admin_name?: string | null
+    createdAt?: Date | string
+  }
+
   export type ProductsUpdateWithoutFactoryInput = {
     price?: IntFieldUpdateOperationsInput | number
     product_images?: ProductsUpdateproduct_imagesInput | string[]
@@ -59523,6 +74904,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
@@ -59531,6 +74918,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateWithoutFactoryInput = {
@@ -59544,6 +74932,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
@@ -59552,6 +74946,7 @@ export namespace Prisma {
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutProductNestedInput
     orderItems?: OrderItemUncheckedUpdateManyWithoutProductNestedInput
+    stock?: ProductStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductsUncheckedUpdateManyWithoutFactoryInput = {
@@ -59565,6 +74960,12 @@ export namespace Prisma {
     volume_y?: FloatFieldUpdateOperationsInput | number
     volume_z?: FloatFieldUpdateOperationsInput | number
     discount?: IntFieldUpdateOperationsInput | number
+    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+    reject_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    source_price?: NullableFloatFieldUpdateOperationsInput | number | null
+    source_currency?: NullableStringFieldUpdateOperationsInput | string | null
+    channel_message_id?: NullableIntFieldUpdateOperationsInput | number | null
+    channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -59574,6 +74975,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     tg_id?: StringFieldUpdateOperationsInput | string
+    tg_username?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -59584,6 +74986,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     tg_id?: StringFieldUpdateOperationsInput | string
+    tg_username?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -59594,6 +74997,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     tg_id?: StringFieldUpdateOperationsInput | string
+    tg_username?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -59648,6 +75052,87 @@ export namespace Prisma {
     state?: EnumShipmentStateFieldUpdateOperationsInput | $Enums.ShipmentState
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryNotificationsUpdateWithoutFactoryInput = {
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    read_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryNotificationsUncheckedUpdateWithoutFactoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    read_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryNotificationsUncheckedUpdateManyWithoutFactoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    link?: NullableStringFieldUpdateOperationsInput | string | null
+    read_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryPayoutsUpdateWithoutFactoryInput = {
+    amount?: IntFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    admin_id?: NullableIntFieldUpdateOperationsInput | number | null
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    paid_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryPayoutsUncheckedUpdateWithoutFactoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    amount?: IntFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    admin_id?: NullableIntFieldUpdateOperationsInput | number | null
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    paid_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryPayoutsUncheckedUpdateManyWithoutFactoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    amount?: IntFieldUpdateOperationsInput | number
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    admin_id?: NullableIntFieldUpdateOperationsInput | number | null
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    paid_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryCommissionRatesUpdateWithoutFactoryInput = {
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryCommissionRatesUncheckedUpdateWithoutFactoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FactoryCommissionRatesUncheckedUpdateManyWithoutFactoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    percent?: FloatFieldUpdateOperationsInput | number
+    effective_from?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin_name?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type OrdersCreateManyAddressInput = {

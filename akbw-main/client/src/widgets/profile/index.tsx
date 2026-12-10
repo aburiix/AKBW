@@ -1,5 +1,6 @@
 'use client';
 
+import { notifyError } from '@/shared/lib/notify-error';
 import { Button } from '@/shared/ui/button';
 import {
   Modal,
@@ -26,7 +27,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import React from 'react';
-import * as z from 'zod';
 import { useUIStore } from '@/shared/model/use-ui-store';
 import ProfileHeader from './ProfileHeader';
 import MenuItems from './MenuItems';
@@ -37,9 +37,10 @@ import FavoriteTab from './FavoriteTab';
 import Notifications from './Notifications';
 import ReviewTab from './ReviewTab';
 import { useUserStore } from '@/shared/store/user.store';
-import { useUser, useUpdateUser } from '@/features/user/lib/hooks';
+import { useUser } from '@/features/user/lib/hooks';
 import { useSupportChat, useProductInquiry } from './lib/hooks';
 import { toast } from '@/shared/ui/toast';
+import { userRequest } from '@/shared/config/api/user/user.request';
 import { uploadRequest } from '@/shared/config/api/upload/upload.request';
 import Login from '../login';
 import { AuthHeader } from '@/shared/ui/auth';
@@ -54,17 +55,16 @@ type SubSectionType = 'editProfile' | 'supportChat' | 'productInquiry' | null;
 
 interface ProfileProps {
   children?: React.ReactNode;
+  /** Sahifa rejimi (ilovadagidek alohida ekran): modal o'rniga shu bo'lim to'g'ridan-to'g'ri chiqadi */
+  page?: { tab: TabType; sub?: SubSectionType };
 }
 
-function Profile({ children }: ProfileProps) {
+function Profile({ children, page }: ProfileProps) {
   const { data: userData } = useUser();
-  const updateUserMutation = useUpdateUser();
 
   const [name, setName] = React.useState('');
   const [lastName, setLastName] = React.useState('');
   const [gender, setGender] = React.useState('');
-  const [phone, setPhone] = React.useState('');
-  const [errors, setErrors] = React.useState<Record<string, string>>({});
   const [profileImage, setProfileImage] = React.useState<string>('');
   const [chatMessage, setChatMessage] = React.useState('');
   const [selectedImage, setSelectedImage] = React.useState<File | null>(null);
@@ -82,7 +82,6 @@ function Profile({ children }: ProfileProps) {
       setName(user.name || '');
       setLastName(user.lastName || '');
       setGender(user.gender || 'male');
-      setPhone(user.phone || '');
       setProfileImage(user.profile_picture || '');
     }
   }, [userData]);
@@ -94,73 +93,21 @@ function Profile({ children }: ProfileProps) {
   const setProfileSubSection = useUIStore((s) => s.setProfileSubSection);
   const setProfileTab = useUIStore((s) => s.setProfileTab);
 
-  const activeTab = activeProfileTab as TabType;
-  const activeSubSection = activeProfileSubSection as SubSectionType;
+  React.useEffect(() => {
+    if (page)
+      useUIStore.setState({
+        activeProfileTab: page.tab,
+        activeProfileSubSection: page.sub ?? null,
+      });
+  }, [page?.tab, page?.sub]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const activeTab = (page ? page.tab : activeProfileTab) as TabType;
+  const activeSubSection = (
+    page ? (page.sub ?? null) : activeProfileSubSection
+  ) as SubSectionType;
 
   const token = useUserStore((s) => s.token);
   const setToken = useUserStore((s) => s.setToken);
-
-  const formatPhone = (value: string) => {
-    let cleaned = value.replace(/[^\d+]/g, '');
-    if (!cleaned.startsWith('+998')) {
-      cleaned = '+998' + cleaned.replace('+', '').replace('998', '');
-    }
-
-    let formatted = '+998';
-    const digits = cleaned.slice(4).replace(/\D/g, '');
-
-    if (digits.length > 0) formatted += ' ' + digits.slice(0, 2);
-    if (digits.length > 2) formatted += ' ' + digits.slice(2, 5);
-    if (digits.length > 5) formatted += ' ' + digits.slice(5, 7);
-    if (digits.length > 7) formatted += ' ' + digits.slice(7, 9);
-
-    return formatted;
-  };
-
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const formatted = formatPhone(e.target.value);
-    if (formatted.length <= 19) {
-      setPhone(formatted);
-    }
-  };
-
-  const profileSchema = React.useMemo(
-    () =>
-      z.object({
-        name: z.string().min(2, t('validation.name_min')),
-        lastName: z.string().min(2, t('validation.lastname_min')),
-        gender: z.string().min(2, t('validation.gender_min')),
-      }),
-    [t],
-  );
-
-  const handleSaveProfile = async () => {
-    const result = profileSchema.safeParse({ name, lastName, gender });
-
-    if (!result.success) {
-      const newErrors: Record<string, string> = {};
-      result.error.issues.forEach((issue: z.ZodIssue) => {
-        newErrors[issue.path[0] as string] = issue.message;
-      });
-      setErrors(newErrors);
-      return;
-    }
-
-    setErrors({});
-
-    try {
-      await updateUserMutation.mutateAsync({
-        name,
-        lastName,
-        gender,
-        profile_picture: profileImage,
-      });
-      toast.success(t('messages.save_success'));
-      setProfileSubSection(null);
-    } catch {
-      toast.error(t('messages.save_error'));
-    }
-  };
 
   const {
     data: supportChat,
@@ -215,8 +162,8 @@ function Profile({ children }: ProfileProps) {
         setSelectedImage(null);
       }
       setChatMessage('');
-    } catch {
-      toast.error(t('messages.send_error'));
+    } catch (e) {
+      notifyError(e, t('messages.send_error'));
     }
   };
 
@@ -230,8 +177,8 @@ function Profile({ children }: ProfileProps) {
         const response = await uploadRequest.uploadImage(file);
         setProfileImage(response.url);
         toast.success(t('messages.image_upload_success'));
-      } catch {
-        toast.error(t('messages.image_upload_error'));
+      } catch (e) {
+        notifyError(e, t('messages.image_upload_error'));
       } finally {
         setIsUploading(false);
       }
@@ -239,6 +186,10 @@ function Profile({ children }: ProfileProps) {
   };
 
   const handleBackToMenu = () => {
+    if (page) {
+      router.push('/profile');
+      return;
+    }
     setProfileSubSection(null);
   };
 
@@ -337,16 +288,7 @@ function Profile({ children }: ProfileProps) {
   const renderEditProfile = () => (
     <EditProfile
       handleBackMenu={handleBackToMenu}
-      handleSaveProfile={handleSaveProfile}
-      handlePhoneChange={handlePhoneChange}
-      name={name}
-      lastName={lastName}
-      gender={gender}
-      phone={phone}
-      errors={errors}
-      setName={setName}
-      setLastName={setLastName}
-      setGender={setGender}
+      profileImage={profileImage}
     />
   );
 
@@ -406,6 +348,51 @@ function Profile({ children }: ProfileProps) {
     setToken(null);
     onOpenChange(false);
   };
+
+  // Akkauntni o'chirish (ilovadagi bilan bir xil; Telegram Mini App'da ham ishlashi uchun confirm() emas, ichki tasdiq)
+  const [confirmDelete, setConfirmDelete] = React.useState(false);
+  const [deleting, setDeleting] = React.useState(false);
+  const handleDeleteAccount = async () => {
+    setDeleting(true);
+    try {
+      await userRequest.deleteMe();
+      toast.success(t('delete_account_done'));
+      setConfirmDelete(false);
+      setToken(null);
+      onOpenChange(false);
+    } catch (e) {
+      notifyError(e, t('delete_account_error'));
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  if (page) {
+    if (!token)
+      return (
+        <div className="wrap max-w-[640px] min-h-[60vh] pt-10 flex flex-col items-center gap-4 text-center">
+          <p className="text-ivory/60">{t('guest_description')}</p>
+          <Link href="/profile" className="pill pill-ivory">
+            {t('login')}
+          </Link>
+        </div>
+      );
+    const showHeader = page.tab !== 'menu' || page.sub === 'editProfile';
+    return (
+      <div className="wrap max-w-[640px] pt-5 md:pt-10 pb-16 flex flex-col">
+        {page.tab !== 'menu' && (
+          <Link
+            href="/profile"
+            className="lbl text-ivory/50 mb-3 inline-flex items-center gap-1"
+          >
+            ‹ {t('tabs.menu')}
+          </Link>
+        )}
+        {showHeader && renderProfileHeader()}
+        <div className="mt-4">{renderTabContent()}</div>
+      </div>
+    );
+  }
 
   if (!token) {
     return (
@@ -468,7 +455,7 @@ function Profile({ children }: ProfileProps) {
                   className="w-full h-12 appearance-none rounded-2xl border border-line-2 bg-ivory/[0.04] px-4 text-[14px] text-ivory outline-none cursor-pointer"
                   onChange={handleChangeLanguage}
                 >
-                  <option value="uz">O&apos;zbek 🇺🇿</option>
+                  <option value="uz">Özbek 🇺🇿</option>
                   <option value="ru">Русский 🇷🇺</option>
                   <option value="en">English 🇺🇸</option>
                 </select>
@@ -546,7 +533,7 @@ function Profile({ children }: ProfileProps) {
                 onChange={handleChangeLanguage}
                 className="md:hidden w-full mt-4 h-12 appearance-none rounded-2xl border border-line-2 bg-ivory/[0.04] px-4 text-[14px] text-ivory outline-none cursor-pointer"
               >
-                <option value="uz">O&apos;zbek 🇺🇿</option>
+                <option value="uz">Özbek 🇺🇿</option>
                 <option value="ru">Русский 🇷🇺</option>
                 <option value="en">English 🇺🇸</option>
               </select>
@@ -558,6 +545,42 @@ function Profile({ children }: ProfileProps) {
                 <LogOut size={16} />
                 {t('logout')}
               </Button>
+              {confirmDelete ? (
+                <div className="mt-3 rounded-2xl border border-sale/40 bg-sale/[0.06] p-4 flex flex-col gap-3">
+                  <p className="text-[15px] text-ivory">
+                    {t('delete_account_title')}
+                  </p>
+                  <p className="text-[12.5px] leading-relaxed text-ivory/60 normal-case tracking-normal">
+                    {t('delete_account_desc')}
+                  </p>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      className="flex-1"
+                      onClick={() => setConfirmDelete(false)}
+                      disabled={deleting}
+                    >
+                      {t('delete_account_cancel')}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="flex-1 !border-sale !text-sale hover:!bg-sale/10"
+                      onClick={handleDeleteAccount}
+                      disabled={deleting}
+                    >
+                      {t('delete_account_confirm')}
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <Button
+                  onClick={() => setConfirmDelete(true)}
+                  variant="outline"
+                  className="w-full mt-3 !border-sale/25 !text-sale/80 hover:!bg-sale/10"
+                >
+                  {t('delete_account')}
+                </Button>
+              )}
             </>
           )}
         </div>

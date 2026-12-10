@@ -19,6 +19,13 @@ process.emit = (name: any, data: any, ...args: any[]) => {
 const nextConfig: NextConfig = {
   /* config options here */
   devIndicators: false,
+  // Docker uchun ixcham server (node_modules'siz) — image kichik, ishga tushish tez
+  output: 'standalone',
+  // Katta kutubxonalardan faqat ishlatilgan ikonka/komponentlar bundle'ga kiradi
+  experimental: {
+    optimizePackageImports: ['lucide-react', '@tabler/icons-react', 'recharts', 'dayjs'],
+  },
+  poweredByHeader: false,
   eslint: {
     ignoreDuringBuilds: true,
   },

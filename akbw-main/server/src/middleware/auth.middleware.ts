@@ -1,5 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
+import { prisma } from "../db/client.js";
+import { isFactoryActive } from "../utils/factoryStatus.util.js";
 
 export const auth = (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -59,20 +61,37 @@ const verifyToken = (req: Request): any | null => {
 };
 
 /** Faqat mijoz tokeni: id — UUID qator, role yo'q */
-export const userAuth = (req: Request, res: Response, next: NextFunction) => {
+export const userAuth = async (req: Request, res: Response, next: NextFunction) => {
   const d = verifyToken(req);
   if (!d || d.role || typeof d.id !== "string" || !d.id) {
     return res.status(401).json({ message: "Unauthorized", ok: false });
+  }
+  // Token 7 kun amal qiladi: akkaunt o'chirilgan (yoki yo'q) bo'lsa, eski token ham ishlamasin
+  try {
+    const u = await prisma.user.findUnique({ where: { id: d.id }, select: { phone: true } });
+    if (!u || u.phone.startsWith("deleted:")) {
+      return res.status(401).json({ message: "Unauthorized", ok: false });
+    }
+  } catch (error) {
+    return next(error);
   }
   req.user = d.id;
   next();
 };
 
 /** Faqat fabrika tokeni: role === "factory" */
-export const factoryAuth = (req: Request, res: Response, next: NextFunction) => {
+export const factoryAuth = async (req: Request, res: Response, next: NextFunction) => {
   const d = verifyToken(req);
   if (!d || d.role !== "factory" || !d.id) {
     return res.status(401).json({ message: "Unauthorized", ok: false });
+  }
+  try {
+    // tasdiqlanmagan / bloklangan brendning tokeni ishlamaydi
+    if (!(await isFactoryActive(Number(d.id), typeof d.iat === "number" ? d.iat : undefined))) {
+      return res.status(403).json({ message: "Hisobingiz faol emas", ok: false, code: "FACTORY_INACTIVE" });
+    }
+  } catch (error) {
+    return next(error);
   }
   req.user = String(d.id);
   (req as any).factoryId = Number(d.id);

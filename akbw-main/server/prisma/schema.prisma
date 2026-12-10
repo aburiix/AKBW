@@ -14,6 +14,10 @@ model User {
   name               String
   lastName           String
   gender             String
+  birthDate          DateTime?
+  region             String?
+  district           String?
+  email              String?
   helpChatMessages   HelpChatMessages[]
   askForChatMessages AskForChatMessages[]
   reviews            Reviews[]
@@ -53,6 +57,9 @@ model Admins {
   password           String
   role               String?
   refreshToken       String?              @unique
+  /// Loyiha egasi: hamma huquq (requireAccess chetlab o'tiladi), Touch ID (passkey) bilan admin / HST / akbw.uz ga kiradi
+  is_owner           Boolean              @default(false)
+  passkeys           OwnerPasskey[]
   access             Access[]
   helpChatMessages   HelpChatMessages[]
   askForChatMessages AskForChatMessages[]
@@ -85,12 +92,43 @@ model Products {
   volume_z       Float
   factory        Factories?            @relation(fields: [factory_id], references: [id])
   discount       Int                   @default(0)
+  /// DRAFT — importdan kelgan, admin tekshirmagan (saytda/ilovada/botda ko'rinmaydi)
+  status         ProductStatus         @default(PUBLISHED)
+  /// Admin brend mahsulotini rad etgan sabab (status DRAFT qoladi; brend tuzatib qayta yuborsa — null)
+  reject_reason  String?
+  /// Import manbasi: asl narx va valyuta (masalan 89 CNY)
+  source_price    Float?
+  source_currency String?
+  /// Telegram kanaldagi post (mahsulot kanalga yuborilgan bo'lsa)
+  channel_message_id Int?
+  channel_posted_at  DateTime?
   reviews        Reviews[]
   createdAt      DateTime              @default(now())
   updatedAt      DateTime              @default(now()) @updatedAt
   orderItems     OrderItem[]
+  /// Qoldiq (sotuvchi kiritadi, o'lcham × rang bo'yicha). Bo'sh bo'lsa — qoldiq kuzatilmaydi (import / eski mahsulot)
+  stock          ProductStock[]
 
   @@index([factory_id])
+  @@index([status])
+}
+
+/// Mahsulot qoldig'i: sotuvchi set_at paytida `quantity` dona borligini kiritgan.
+/// Mavjud = quantity − set_at dan keyingi sotuvlar (to'langan buyurtma, jo'natmasi bekor qilinmagan).
+/// Sotilgani hisoblab chiqariladi (saqlanmaydi) — bekor qilinsa avtomatik qaytadi.
+model ProductStock {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  product   Products @relation(fields: [productId], references: [id], onDelete: Cascade)
+  /// null — mahsulotda o'lcham/rang yo'q
+  sizeId    Int?
+  colorId   Int?
+  quantity  Int
+  set_at    DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@unique([productId, sizeId, colorId])
+  @@index([productId])
 }
 
 model ProductTranslations {
@@ -346,6 +384,72 @@ model Factories {
   bank_mfo        String?
   bank_inn        String?
   shipments       Shipment[]
+  // Brend holati: o'zi ro'yxatdan o'tgan brend admin tasdiqlaguncha PENDING (kabinetga kira olmaydi)
+  status          FactoryStatus           @default(ACTIVE)
+  reject_reason   String?
+  /// Brend logotipi (kabinet profilida yuklanadi) va qisqa tavsifi
+  logo            String?
+  description     String?
+  /// «Xabarchi»: HST botga ulanish kodi (link ichida). Yangilansa eski link ishlamaydi
+  tg_link_code    String?                 @unique
+  notifications   FactoryNotifications[]
+  /// AKBW brendga o'tkazgan pullar (balans = yetkazilgan sotuv − komissiya − to'langan)
+  payouts         FactoryPayouts[]
+  /// AKBW komissiyasi, % — joriy stavka (komissiya shartnomasi 1-ilovasi; standart 5). Faqat admin o'zgartiradi
+  commission_percent Float                @default(5)
+  /// Stavka tarixi: mahsulot qo'shilgan kundagi stavka qo'llanadi (shartnoma 5.8–5.9)
+  commission_rates FactoryCommissionRates[]
+  /// Brend o'zi o'zgartirgan vaqt — 30 kunda 1 marta (admin uchun cheklov yo'q)
+  name_changed_at  DateTime?
+  logo_changed_at  DateTime?
+  login_changed_at DateTime?
+  /// Parol almashtirilgan vaqt: undan oldin berilgan tokenlar ishlamaydi (brend o'zi — 30 kunda 1 marta)
+  password_changed_at DateTime?
+  /// Login-parol SMS bilan yuborilgan vaqt (admin arizani tasdiqlaganda / qayta yuborganda)
+  credentials_sent_at DateTime?
+  /// Verifikatsiya = komissiya shartnomasi (Didox, ERI). Imzolanmaguncha brend mahsuloti sotuvga chiqmaydi
+  contract_signed_at    DateTime?
+  /// Shartnoma raqami / Didox hujjat raqami (admin kiritadi)
+  contract_number       String?
+  /// Brend kabinetdan «shartnoma yuboring» degan vaqt
+  contract_requested_at DateTime?
+  /// Huquqiy shakl (ro'yxatda tanlanadi): MChJ / YATT / jismoniy shaxs. STIR yoki JShShIR — bank_inn da
+  legal_type    LegalType?
+  /// MChJ: korxonaning rasmiy nomi; YATT va jismoniy shaxs — F.I.Sh.
+  legal_name    String?
+  /// MChJ: direktor F.I.Sh. (shartnomani imzolaydi)
+  director_name String?
+  /// Jismoniy shaxs: pasport seriya va raqami — AES-256-GCM bilan SHIFRLANGAN (utils/pii.util.ts). Global omit: API ga chiqmaydi
+  passport      String?
+  /// Pasport xeshi — bir pasport bilan ikki marta ro'yxatdan o'tishni tekshirish uchun (shifrni ochmasdan)
+  passport_hash String?
+  /// Jismoniy shaxs «o'zini o'zi band qilgan» sifatida ro'yxatdan o'tganini tasdiqlagan (Soliq ilovasi)
+  self_employed Boolean @default(false)
+  /// Shaxsga doir ma'lumotlarni qayta ishlashga alohida rozilik vaqti («Shaxsga doir ma'lumotlar to'g'risida»gi qonun)
+  pd_consent_at DateTime?
+  /// Jismoniy shaxs: pasport ma'lumotlarini yig'ish va qayta ishlashga ALOHIDA rozilik vaqti (pasport maydoni yonidagi belgi)
+  passport_consent_at DateTime?
+
+  @@index([passport_hash])
+  /// Ro'yxatda «Hamkorlik shartlari (oferta) bilan tanishdim va roziman» belgisi: vaqt, oferta tahriri, IP (aksept, FK 370)
+  terms_accepted_at      DateTime?
+  terms_version          String?
+  terms_accepted_ip      String?
+
+  @@index([status])
+}
+
+enum LegalType {
+  MCHJ
+  YATT
+  JISMONIY
+}
+
+enum FactoryStatus {
+  PENDING
+  ACTIVE
+  REJECTED
+  BLOCKED
 }
 
 model Workers {
@@ -356,8 +460,27 @@ model Workers {
   phone      String
   role       String    @default("")
   tg_id      String    @unique
+  /// Telegram @username (HST botga ulanganda)
+  tg_username String?
   createdAt  DateTime  @default(now())
   updatedAt  DateTime  @default(now()) @updatedAt
+
+  @@index([factory_id])
+}
+
+/// HST kabinetidagi xabarlar (yangi buyurtma, Telegram ulandi va h.k.)
+model FactoryNotifications {
+  id         Int       @id @default(autoincrement())
+  factory_id Int
+  factory    Factories @relation(fields: [factory_id], references: [id], onDelete: Cascade)
+  type       String
+  title      String
+  body       String
+  link       String?
+  read_at    DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([factory_id, read_at])
 }
 
 model Adresses {
@@ -432,6 +555,35 @@ enum OrderItemState {
   SENT
 }
 
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+}
+
+/// Import sozlamalari (bitta qator, id = 1): narx formulasi va AI uslubi
+model ImportSettings {
+  id             Int      @id @default(1)
+  /// 1 yuan necha so'm
+  cny_rate       Float    @default(1750)
+  /// 1 dollar necha so'm
+  usd_rate       Float    @default(12800)
+  /// 1 kg uchun Xitoy → O'zbekiston kargo (so'm)
+  cargo_per_kg   Int      @default(50000)
+  /// Vazn topilmasa — taxminiy vazn (kg)
+  default_weight Float    @default(0.5)
+  /// Ustama, %
+  markup_percent Float    @default(40)
+  /// Yakuniy narx shu songa yuqoriga yaxlitlanadi (1000 → 237 400 → 238 000)
+  round_to       Int      @default(1000)
+  /// Rasm soni chegarasi
+  max_images     Int      @default(6)
+  /// AI matnni AKBW uslubida qayta yozsinmi
+  ai_enabled     Boolean  @default(true)
+  /// Qo'shimcha uslub ko'rsatmasi (ixtiyoriy)
+  style_notes    String   @default("")
+  updatedAt      DateTime @default(now()) @updatedAt
+}
+
 enum OrderState {
   PENDING
   PAID
@@ -497,4 +649,74 @@ model AssistantMemory {
   createdAt DateTime @default(now())
 
   @@index([userId])
+}
+
+/// AKBW → brend to'lovi. Balans (AKBW qarzi) = yetkazilgan sotuv (narx × soni) − shu to'lovlar yig'indisi
+model FactoryPayouts {
+  id         Int       @id @default(autoincrement())
+  factory    Factories @relation(fields: [factory_id], references: [id])
+  factory_id Int
+  /// so'm
+  amount     Int
+  /// izoh: to'lov usuli, hujjat raqami va h.k.
+  note       String?
+  /// kim kiritdi (admin)
+  admin_id   Int?
+  admin_name String?
+  /// pul o'tkazilgan sana
+  paid_at    DateTime  @default(now())
+  createdAt  DateTime  @default(now())
+
+  @@index([factory_id, paid_at])
+}
+
+/// Brend komissiya stavkasi tarixi (shartnoma 5.8–5.9): yangi stavka effective_from dan keyin
+/// qo'shilgan mahsulotlarga, eskilariga — ular qo'shilgan kundagi stavka
+model FactoryCommissionRates {
+  id             Int       @id @default(autoincrement())
+  factory_id     Int
+  factory        Factories @relation(fields: [factory_id], references: [id], onDelete: Cascade)
+  percent        Float
+  effective_from DateTime  @default(now())
+  admin_name     String?
+  createdAt      DateTime  @default(now())
+
+  @@index([factory_id, effective_from])
+}
+
+
+/// Loyiha egasining passkey'lari (Touch ID / Face ID). Serverda faqat ochiq kalit; barmoq izi qurilmadan chiqmaydi
+model OwnerPasskey {
+  id            Int       @id @default(autoincrement())
+  admin_id      Int
+  admin         Admins    @relation(fields: [admin_id], references: [id], onDelete: Cascade)
+  credential_id String    @unique
+  public_key    Bytes
+  counter       BigInt    @default(0)
+  transports    String    @default("")
+  device_name   String    @default("")
+  createdAt     DateTime  @default(now())
+  last_used_at  DateTime?
+
+  @@index([admin_id])
+}
+
+/// Ega harakatlari jurnali: qachon, qayerga (admin / HST qaysi brend / sayt) kirdi
+model OwnerAudit {
+  id         Int      @id @default(autoincrement())
+  admin_id   Int
+  action     String
+  target     String   @default("")
+  ip         String   @default("")
+  user_agent String   @default("")
+  createdAt  DateTime @default(now())
+
+  @@index([admin_id, createdAt])
+}
+
+/// Oddiy kalit-qiymat sozlamalar (masalan, Google Sheets web app havolasi)
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @default(now()) @updatedAt
 }

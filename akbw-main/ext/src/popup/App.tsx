@@ -5,8 +5,9 @@ import { useSettings } from "@/hooks/useSettings";
 import { MainView } from "./screens/MainView";
 import { SettingsView } from "./screens/SettingsView";
 import { HistoryView } from "./screens/HistoryView";
+import { BulkView } from "./screens/BulkView";
 
-export type View = "main" | "settings" | "history";
+export type View = "main" | "settings" | "history" | "bulk";
 
 export default function App() {
   const [view, setView] = useState<View>("main");
@@ -23,6 +24,7 @@ export default function App() {
             loaded={loaded}
             onOpenSettings={() => setView("settings")}
             onOpenHistory={() => setView("history")}
+            onOpenBulk={() => setView("bulk")}
           />
         )}
         {view === "settings" && (
@@ -33,6 +35,9 @@ export default function App() {
           />
         )}
         {view === "history" && <HistoryView onBack={() => setView("main")} />}
+        {view === "bulk" && (
+          <BulkView settings={settings} loaded={loaded} onBack={() => setView("main")} />
+        )}
       </div>
     </ToastProvider>
   );

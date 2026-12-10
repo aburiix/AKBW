@@ -1,3 +1,6 @@
+import { stockRows, totalAvailable, viewOf } from "../services/stock.service.js";
+import type { StockRow } from "../utils/stock.util.js";
+import { BRAND_SELECT, publicBrand } from "../services/brand.service.js";
 import type {
     NextFunction,
     Request,
@@ -8,6 +11,9 @@ import {
 } from "../db/client.js";
 import BaseError from "../errors/base.errors.js";
 import type { Prisma } from "../generated/prisma/client/index.js";
+import { ChannelError, isChannelEnabled, publishProduct, removeProductPost, updateProductPost } from "../services/channel.service.js";
+import { isAdminRequest } from "../utils/optionalAdmin.util.js";
+import { toPublicProduct } from "../utils/productText.util.js";
 
 const localizeCategory = (c: any, lang: string) => ({
     ...c,
@@ -30,10 +36,16 @@ const localizeColor = (c: any, lang: string) => ({
 });
 
 
+/** Tanlangan tildagi tarjima; bo'lmasa o'zbekcha, u ham bo'lmasa birinchisi (ru/en'da nom bo'sh qolmasin) */
+const pickTranslation = (translations: any[] | undefined, lang: string) =>
+    translations?.find((t: any) => t.lang === lang && t.name?.trim()) ||
+    translations?.find((t: any) => t.lang === "uz" && t.name?.trim()) ||
+    translations?.find((t: any) => t.name?.trim());
+
 const localizeProduct = (p: any, lang: string) => ({
     ...p,
-    name: p.translations?.find((t: any) => t.lang === lang)?.name || "",
-    description: p.translations?.find((t: any) => t.lang === lang)?.description || "",
+    name: pickTranslation(p.translations, lang)?.name || "",
+    description: pickTranslation(p.translations, lang)?.description || "",
     translations: undefined,
     categories: p.categories?.map((c: any) => localizeCategory(c, lang)),
     sizes: p.sizes?.map((s: any) => localizeSize(s, lang)),
@@ -41,12 +53,37 @@ const localizeProduct = (p: any, lang: string) => ({
     rating: p.reviews?.reduce((acc: any, review: any) => acc + review.rating, 0) / p.reviews?.length,
 });
 
+/**
+ * Qoldiq maydonlari: stock — [{sizeId, colorId, available}] (mijoz shu bilan tugagan o'lcham/rangni o'chiradi),
+ * in_stock — biror variant bormi (null — qoldiq kuzatilmaydi). Admin sotilganini ham ko'radi.
+ */
+function stockFields(rows: StockRow[] | undefined, isAdmin: boolean) {
+    const total = totalAvailable(rows);
+    const view = viewOf(rows);
+    return {
+        stock: isAdmin ? view : view.map(({ sizeId, colorId, available }) => ({ sizeId, colorId, available })),
+        in_stock: total === null ? null : total > 0,
+    };
+}
+
 export const getProducts = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { q, category_id, color_id, size_id, min_price, max_price, sortBy, sortOrder, page = 1, limit = 10 } = req.query;
         const languageCode = (req as any).languageCode || 'uz';
 
         const where: any = { AND: [] };
+
+        // Qoralamalar faqat adminga (admin panel ?status=DRAFT yoki ?status=ALL bilan so'raydi)
+        const wantStatus = String((req.query as any).status ?? "").toUpperCase();
+        // admin bo'lmasa javobdan yetkazib beruvchi havolasi va manba narxi olib tashlanadi
+        const isAdmin = await isAdminRequest(req);
+        if (wantStatus && wantStatus !== "PUBLISHED" && isAdmin) {
+            // «Kutishda» — tekshirilmagan; «Rad etilgan» — brend mahsuloti sabab bilan qaytarilgan
+            if (wantStatus === "DRAFT") where.AND.push({ status: "DRAFT", reject_reason: null });
+            if (wantStatus === "REJECTED") where.AND.push({ status: "DRAFT", reject_reason: { not: null } });
+        } else {
+            where.AND.push({ status: "PUBLISHED" });
+        }
 
         if (q) {
             where.AND.push({
@@ -106,6 +143,12 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
             });
         }
 
+        // Brend sahifasi: faqat shu brend (faol bo'lsa) mahsulotlari
+        const brandId = Number((req.query as any).brand_id);
+        if (Number.isInteger(brandId) && brandId > 0) {
+            where.AND.push({ factory_id: brandId, factory: { status: "ACTIVE" } });
+        }
+
         if (min_price || max_price) {
             const priceFilter: any = {};
             if (min_price) priceFilter.gte = Number(min_price);
@@ -113,8 +156,10 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
             where.AND.push({ price: priceFilter });
         }
 
-        const skip = (Number(page) - 1) * Number(limit);
-        const take = Number(limit);
+        // limit 1..100: ?limit=1000000 bilan butun bazani bir so'rovda tortib bo'lmasin
+        const take = Math.min(Math.max(Math.trunc(Number(limit)) || 10, 1), 100);
+        const pageNum = Math.max(Math.trunc(Number(page)) || 1, 1);
+        const skip = (pageNum - 1) * take;
 
         const orderBy: any = {};
         if (sortBy) {
@@ -142,8 +187,9 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
                             translations: { where: { lang: languageCode } }
                         }
                     },
-                    translations: { where: { lang: languageCode } },
+                    translations: true,
                     reviews: true,
+                    factory: { select: BRAND_SELECT },
                 },
                 orderBy,
                 skip,
@@ -152,13 +198,20 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
             prisma.products.count({ where })
         ]);
 
+        // qoldiq: in_stock — false bo'lsa hamma variant tugagan; null — qoldiq kuzatilmaydi
+        const stock = await stockRows(products.map((p) => p.id));
         return res.status(200).json({
-            data: products.map(p => localizeProduct(p, languageCode)),
+            data: products.map(p => {
+                const lp = { ...localizeProduct(p, languageCode), ...stockFields(stock.get(p.id), isAdmin) };
+                if (isAdmin) return lp;
+                // mijozga faqat brend (id, nom, slug, logotip) — rekvizit/login emas
+                return toPublicProduct({ ...lp, brand: publicBrand(p.factory), factory: undefined });
+            }),
             meta: {
                 total,
-                page: Number(page),
-                limit: Number(limit),
-                totalPages: Math.ceil(total / Number(limit))
+                page: pageNum,
+                limit: take,
+                totalPages: Math.ceil(total / take)
             }
         });
     } catch (error) {
@@ -189,15 +242,22 @@ export const getProductById = async (req: Request, res: Response, next: NextFunc
                         translations: { where: { lang: languageCode } }
                     }
                 },
-                translations: { where: { lang: languageCode } },
-                reviews: true
+                translations: true,
+                reviews: true,
+                factory: { select: BRAND_SELECT },
             }
         });
 
-        if (!product) {
+        // qoralama mahsulot sahifasi faqat adminga ochiladi
+        const isAdmin = product ? await isAdminRequest(req) : false;
+        if (!product || (product.status === "DRAFT" && !isAdmin)) {
             return res.status(404).json({ message: "Product not found" });
         }
-        return res.status(200).json(localizeProduct(product, languageCode));
+        const stock = await stockRows([product.id]);
+        const lp = { ...localizeProduct(product, languageCode), ...stockFields(stock.get(product.id), isAdmin) };
+        return res.status(200).json(
+            isAdmin ? lp : toPublicProduct({ ...lp, brand: publicBrand(product.factory), factory: undefined }),
+        );
     } catch (error) {
         next(error);
     }
@@ -207,6 +267,13 @@ export const createProduct = async (req: Request, res: Response, next: NextFunct
     try {
         const { price, product_images, categories, sizes, colors, translations, discount, type, factory_id, weight, volume_x, volume_y, volume_z, actual_product_link } = req.body;
         const languageCode = (req as any).languageCode || 'uz';
+
+        // Shartnoma imzolamagan brend mahsuloti sotuvga chiqmaydi — qoralama (DRAFT) bo'lib qoladi
+        let unsignedBrand = false;
+        if (factory_id) {
+            const f = await prisma.factories.findUnique({ where: { id: Number(factory_id) }, select: { contract_signed_at: true } });
+            unsignedBrand = !!f && !f.contract_signed_at;
+        }
 
         const product = await prisma.$transaction(async (tx) => {
             const validCategories = await tx.categories.findMany({
@@ -239,6 +306,7 @@ export const createProduct = async (req: Request, res: Response, next: NextFunct
                     volume_z,
                     actual_product_link: actual_product_link ?? "",
                     factory_id: factory_id || null,
+                    ...(unsignedBrand ? { status: "DRAFT" as const } : {}),
                     categories: {
                         connect: validCategories.map((c: any) => ({ id: c.id }))
                     },
@@ -268,15 +336,27 @@ export const createProduct = async (req: Request, res: Response, next: NextFunct
                             translations: { where: { lang: languageCode } }
                         }
                     },
-                    translations: { where: { lang: languageCode } }
+                    translations: true
                 }
             });
         });
+
+        // "Telegram kanalga yuborish" belgilangan bo'lsa — post. Xato bo'lsa ham mahsulot saqlanadi, sabab qaytariladi.
+        let channel: { ok: boolean; error?: string } | undefined;
+        if (req.body.post_to_channel) {
+            try {
+                await publishProduct(product.id);
+                channel = { ok: true };
+            } catch (e) {
+                channel = { ok: false, error: e instanceof ChannelError ? e.message : "Kanalga yuborib bo'lmadi" };
+            }
+        }
 
         return res.status(201).json({
             ok: true,
             message: "Product created successfully",
             product: localizeProduct(product, languageCode),
+            channel,
         });
     } catch (error: any) {
         next(error);
@@ -353,14 +433,25 @@ export const updateProduct = async (req: Request, res: Response, next: NextFunct
                         translations: { where: { lang: languageCode } }
                     }
                 },
-                translations: { where: { lang: languageCode } }
+                translations: true
             }
         });
+
+        // Kanalda posti bor mahsulot tahrirlansa — post ham yangilanadi (narx, rasm, matn)
+        let channel: { ok: boolean; error?: string } | undefined;
+        if (product.channel_message_id) {
+            try {
+                channel = { ok: await updateProductPost(product.id) };
+            } catch (e) {
+                channel = { ok: false, error: e instanceof ChannelError ? e.message : "Kanal postini yangilab bo'lmadi" };
+            }
+        }
 
         return res.status(200).json({
             ok: true,
             message: "Product updated successfully",
             product: localizeProduct(product, languageCode),
+            channel,
         });
     } catch (error) {
         next(error);
@@ -371,6 +462,9 @@ export const deleteProduct = async (req: Request, res: Response, next: NextFunct
     try {
         const { id } = req.params;
         const productId = Number(id);
+
+        // kanaldagi postni olib tashlash (bo'lmasa "Sotuvda yo'q") — xato mahsulot o'chirishni to'xtatmaydi
+        await removeProductPost(productId).catch((e) => console.error("Kanal postini o'chirib bo'lmadi:", e?.message));
 
         await prisma.$transaction([
             prisma.orderItem.deleteMany({ where: { productId } }),
@@ -618,6 +712,7 @@ export const recommendedAll = async (req: Request, res: Response, next: NextFunc
 
         const newestProducts = await prisma.products.findMany({
             where: {
+                status: "PUBLISHED",
                 createdAt: {
                     gte: thirtyDaysAgo,
                     lte: now,
@@ -630,7 +725,8 @@ export const recommendedAll = async (req: Request, res: Response, next: NextFunc
                         translations: true
                     }
                 },
-                reviews: true
+                reviews: true,
+                factory: { select: BRAND_SELECT },
             }
         });
 
@@ -656,6 +752,7 @@ export const recommendedAll = async (req: Request, res: Response, next: NextFunc
 
         const mostSoldProducts = await prisma.products.findMany({
             where: {
+                status: "PUBLISHED",
                 id: { in: topSoldIds }
             },
             include: {
@@ -665,7 +762,8 @@ export const recommendedAll = async (req: Request, res: Response, next: NextFunc
                         translations: true
                     }
                 },
-                reviews: true
+                reviews: true,
+                factory: { select: BRAND_SELECT },
             }
         });
 
@@ -673,11 +771,86 @@ export const recommendedAll = async (req: Request, res: Response, next: NextFunc
 
         return res.status(200).json({
             ok: true,
-            newest: newestProducts.map(product => localizeProduct(product, languageCode)),
-            mostSold: mostSoldProducts.map(product => localizeProduct(product, languageCode)),
+            newest: newestProducts.map(product => toPublicProduct({ ...localizeProduct(product, languageCode), brand: publicBrand(product.factory), factory: undefined })),
+            mostSold: mostSoldProducts.map(product => toPublicProduct({ ...localizeProduct(product, languageCode), brand: publicBrand(product.factory), factory: undefined })),
             message: "Recommended products fetched successfully"
         });
     } catch (error) {
         next(error);
     };
+};
+/** Admin: mahsulotni Telegram kanalga yuborish (bor bo'lsa — postni yangilash) */
+export const postProductToChannel = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const r = await publishProduct(Number(req.params.id));
+        return res.status(200).json({
+            ok: true,
+            ...r,
+            message: r.updated ? "Kanaldagi post yangilandi" : "Mahsulot kanalga yuborildi",
+        });
+    } catch (e) {
+        if (e instanceof ChannelError) return res.status(e.code >= 400 && e.code < 600 ? e.code : 400).json({ ok: false, message: e.message });
+        next(e);
+    }
+};
+
+/** Admin: kanal sozlanganmi */
+export const channelStatus = async (_req: Request, res: Response) => {
+    return res.status(200).json({ ok: true, enabled: isChannelEnabled() });
+};
+
+/**
+ * Admin: belgilangan mahsulotlarni bittada o'chirish.
+ * Buyurtmasi bor mahsulot O'CHIRILMAYDI (mijoz buyurtmalari buzilmasin) — javobda sababi bilan qaytariladi.
+ */
+export const bulkDeleteProducts = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const ids = [...new Set((req.body.ids as number[]).map(Number))].filter((n) => Number.isInteger(n) && n > 0);
+        const rows = await prisma.products.findMany({
+            where: { id: { in: ids } },
+            select: { id: true, _count: { select: { orderItems: true } } },
+        });
+        const withOrders = rows.filter((r) => r._count.orderItems > 0).map((r) => r.id);
+        const deletable = rows.filter((r) => r._count.orderItems === 0).map((r) => r.id);
+        const notFound = ids.filter((id) => !rows.some((r) => r.id === id));
+
+        // kanaldagi postlarni olib tashlash — xato o'chirishni to'xtatmaydi
+        for (const id of deletable) {
+            await removeProductPost(id).catch((e) => console.error("Kanal postini o'chirib bo'lmadi:", e?.message));
+        }
+        if (deletable.length) {
+            await prisma.$transaction([
+                prisma.productTranslations.deleteMany({ where: { productId: { in: deletable } } }),
+                prisma.reviews.deleteMany({ where: { product_id: { in: deletable } } }),
+                prisma.products.deleteMany({ where: { id: { in: deletable } } }),
+            ]);
+        }
+
+        return res.status(200).json({
+            ok: true,
+            deleted: deletable,
+            skipped: withOrders.map((id) => ({ id, reason: "buyurtmasi bor" })),
+            notFound,
+            message: `${deletable.length} ta mahsulot o'chirildi${withOrders.length ? `, ${withOrders.length} tasi buyurtmasi borligi uchun qoldirildi` : ""}`,
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+/** Admin: brend mahsulotini sabab bilan rad etish (DRAFT qoladi, brend kabinetida sabab ko'rinadi) */
+export const rejectProduct = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const id = Number(req.params.id);
+        const p = await prisma.products.findUnique({ where: { id }, select: { id: true, status: true } });
+        if (!p) return res.status(404).json({ ok: false, message: "Mahsulot topilmadi" });
+        if (p.status === "PUBLISHED") {
+            // sotuvdagi mahsulot rad etilsa — saytdan olinadi va kanal posti o'chiriladi
+            await removeProductPost(id).catch(() => {});
+        }
+        await prisma.products.update({ where: { id }, data: { status: "DRAFT", reject_reason: String(req.body.reason).trim() } });
+        return res.json({ ok: true, message: "Mahsulot rad etildi" });
+    } catch (error) {
+        next(error);
+    }
 };

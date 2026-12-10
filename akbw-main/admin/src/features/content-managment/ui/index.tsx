@@ -104,7 +104,7 @@ export default function ContentManagment() {
             {section.items.map((item) => (
               <div key={item.id} className="relative group">
                 <div className="aspect-video rounded-[32px] overflow-hidden bg-gray-100 border border-gray-50 relative">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={item.image}
                     alt={item.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"

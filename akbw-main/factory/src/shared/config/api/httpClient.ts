@@ -20,8 +20,6 @@ const httpClient = axios.create({
 
 httpClient.interceptors.request.use(
   async (config) => {
-    console.log(`API REQUEST to ${config.url}`, config);
-
     // Language configs
     let language = LanguageRoutes.UZ;
     try {
@@ -49,7 +47,18 @@ httpClient.interceptors.request.use(
 httpClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    console.error('API error:', error);
+    // Token eskirgan yoki admin brendni bloklagan — kabinetdan chiqarib, kirish sahifasiga
+    const status = error?.response?.status;
+    const code = error?.response?.data?.code;
+    const url: string = error?.config?.url ?? '';
+    const isAuthCall = url.includes('/login') || url.includes('/register');
+    if (typeof window !== 'undefined' && !isAuthCall && (status === 401 || code === 'FACTORY_INACTIVE')) {
+      const { token, logout } = useFactoryAuthStore.getState();
+      if (token) {
+        logout();
+        window.location.href = '/uz/login';
+      }
+    }
     return Promise.reject(error);
   },
 );

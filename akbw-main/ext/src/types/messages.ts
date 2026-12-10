@@ -1,7 +1,10 @@
 import type { PageCandidates } from "./product";
 
 /** Messages sent from the popup to the background service worker. */
-export type PopupRequest = { type: "EXTRACT_CANDIDATES" };
+export type PopupRequest =
+  | { type: "EXTRACT_CANDIDATES" }
+  | { type: "BULK_START"; urls: string[]; categoryIds: number[] }
+  | { type: "BULK_STOP" };
 
 /** Messages sent from the background to a tab's content script. */
 export type ContentCommand =

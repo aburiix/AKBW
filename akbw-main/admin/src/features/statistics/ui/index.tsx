@@ -323,7 +323,7 @@ export default function Statistics() {
                     {i + 1}
                   </span>
                   <div className="w-12 h-12 rounded-xl bg-gray-100 overflow-hidden shadow-sm">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={
                         item.details?.images?.[0] ||
                         'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=200&q=80'

@@ -7,7 +7,6 @@ import type {
 export const langaugeMiddleware = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const acceptLanguage = req.headers["accept-language"];
-        console.log("accept-language: ", acceptLanguage);
 
         let languageCode: 'uz' | 'ru' | 'en' = 'uz';
 

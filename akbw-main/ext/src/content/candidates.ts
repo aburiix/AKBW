@@ -3,6 +3,7 @@ import { cleanText } from "@/utils/text";
 import { toAbsoluteUrl } from "@/utils/url";
 import { isEligibleImageUrl } from "@/utils/image";
 import { IMAGE_FILTER, MAX_IMAGE_CANDIDATES, MAX_TEXT_CANDIDATES } from "@/constants";
+import { extract1688 } from "./site1688";
 
 function isVisible(el: Element): boolean {
   if (el.tagName === "META" || el.tagName === "SCRIPT" || el.tagName === "STYLE") {
@@ -259,10 +260,27 @@ function extractImageCandidates(): string[] {
 }
 
 export function extractCandidates(): PageCandidates {
-  return {
+  const generic: PageCandidates = {
     title: extractTitleCandidates(),
     price: extractPriceCandidates(),
     description: extractDescriptionCandidates(),
     images: extractImageCandidates(),
+  };
+  // 1688: sahifa ichidagi to'liq ma'lumot birinchi navbatda (umumiy nomzodlar zaxira sifatida qoladi)
+  let site: ReturnType<typeof extract1688> = null;
+  try {
+    site = extract1688();
+  } catch {
+    site = null;
+  }
+  if (!site) return generic;
+  const mergeText = (a: TextCandidate[], b: TextCandidate[]) =>
+    [...a, ...b.filter((x) => !a.some((y) => y.value === x.value))];
+  return {
+    title: mergeText(site.title, generic.title),
+    price: mergeText(site.price, generic.price),
+    description: mergeText(site.description, generic.description),
+    images: [...site.images, ...generic.images.filter((u) => !site!.images.includes(u))].slice(0, MAX_IMAGE_CANDIDATES),
+    extra: site.extra,
   };
 }

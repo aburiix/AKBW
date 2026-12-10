@@ -11,10 +11,11 @@ const QueryProvider = ({ children }: { children: ReactNode }) => {
           queries: {
             refetchOnWindowFocus: false,
             retry: 1,
-            staleTime: 1000 * 60 * 5,
-            refetchOnReconnect: false,
-            refetchOnMount: false,
-            refetchInterval: 1000 * 60 * 5,
+            // 1 daqiqa ichida qayta kirilsa — keshdan, so'rovsiz.
+            // Hamma so'rovni 5 daqiqada qayta yuklash (polling) olib tashlandi:
+            // faqat hisoblagichlar (use-badges) davriy yangilanadi.
+            staleTime: 1000 * 60,
+            refetchOnReconnect: true,
           },
         },
       }),

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HST — telefon versiyasi (maket)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Golos Text",Inter,sans-serif;background:#e9e7e3;color:#0a0a0a;padding:40px 24px 60px}
+  h1{font-size:28px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+  .lead{color:#6b6b6b;max-width:760px;margin:8px 0 32px;line-height:1.5;font-size:15px}
+  .row{display:flex;gap:36px;flex-wrap:wrap;align-items:flex-start}
+  .cap{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6b6b6b;margin:0 0 10px 6px}
+  .phone{width:375px;height:780px;border-radius:44px;background:#fafafa;border:10px solid #111;overflow:hidden;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);display:flex;flex-direction:column}
+  .sb{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:13px;font-weight:700;background:#fff}
+  /* Telegram sarlavhasi */
+  .tg{height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#fff;border-bottom:1px solid #eee;font-size:15px;font-weight:600}
+  .tg .x{color:#2a8bf2;font-weight:600}
+  .tg .t{flex:1;text-align:center;margin-right:40px}
+  /* sayt sarlavhasi */
+  .hd{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(255,255,255,.9);border-bottom:1px solid #f0f0f0}
+  .hd b{font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+  .hd .r{display:flex;gap:10px;align-items:center}
+  .bell{width:38px;height:38px;border-radius:12px;background:#f4f4f4;display:grid;place-items:center;position:relative}
+  .bell i{position:absolute;top:4px;right:4px;background:#ef4444;color:#fff;font-size:9px;font-style:normal;font-weight:800;border-radius:9px;padding:1px 5px}
+  .av{width:38px;height:38px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+  .sc{flex:1;overflow:hidden;padding:14px 16px 0}
+  .chips{display:flex;gap:8px;overflow:hidden;margin-bottom:14px;white-space:nowrap}
+  .chip{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #eee;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#777}
+  .chip.on{background:#000;color:#fff;border-color:#000}
+  .today{background:#f3efe7;border-radius:18px;padding:12px 14px;font-size:13px;margin-bottom:12px;display:flex;justify-content:space-between}
+  .today small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;color:#8b8478;text-transform:uppercase;margin-bottom:4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{background:#fff;border:1px solid #f0f0f0;border-radius:18px;padding:12px}
+  .kpi.dark{background:#000;color:#fff;border-color:#000}
+  .kpi small{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#999}
+  .kpi b{display:block;font-size:19px;font-weight:900;margin:6px 0 2px;letter-spacing:-.02em;white-space:nowrap}
+  .kpi b span{font-size:11px;font-weight:700;opacity:.6}
+  .up{font-size:11px;font-weight:800;color:#16a34a}
+  .bal{margin-top:10px;background:#fff;border:1px solid #f0f0f0;border-radius:18px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+  .bal small{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#999}
+  .bal b{display:block;font-size:20px;font-weight:900}
+  .btn{background:#000;color:#fff;border-radius:12px;padding:9px 12px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  /* pastki menyu */
+  .tb{height:70px;background:#fff;border-top:1px solid #eee;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px 14px}
+  .tb div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#a3a3a3}
+  .tb div.on{color:#000}
+  .tb svg{width:22px;height:22px}
+  .tb div.on .ic{background:#000;color:#fff;border-radius:10px;padding:3px 12px}
+  .ic{display:flex}
+  /* mahsulotlar */
+  .srch{display:flex;gap:8px;margin-bottom:12px}
+  .srch .in{flex:1;background:#fff;border:1px solid #eee;border-radius:14px;padding:11px 14px;font-size:13px;color:#aaa}
+  .srch .add{width:44px;border-radius:14px;background:#000;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:300}
+  .pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pc{background:#fff;border:1px solid #f0f0f0;border-radius:16px;overflow:hidden}
+  .pc .im{height:150px;background-size:cover;background-position:center;position:relative}
+  .pc .st{position:absolute;top:8px;left:8px;font-size:8.5px;font-weight:900;letter-spacing:.1em;padding:4px 7px;border-radius:999px;background:#fff;text-transform:uppercase}
+  .st.g{color:#16a34a}.st.y{color:#b45309}.st.r{color:#dc2626}
+  .pc .tx{padding:9px 10px 11px}
+  .pc .tx p{font-size:12px;font-weight:700;line-height:1.25;height:30px;overflow:hidden}
+  .pc .tx b{font-size:13px;font-weight:900;display:block;margin-top:4px}
+  .pc .tx small{font-size:10px;color:#999;font-weight:700}
+  /* buyurtmalar */
+  .oc{background:#fff;border:1px solid #f0f0f0;border-radius:18px;padding:12px;margin-bottom:10px}
+  .oc .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .pill{font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 9px}
+  .pill.n{background:#fef3c7;color:#92400e}.pill.s{background:#dbeafe;color:#1e40af}
+  .oc .it{display:flex;gap:10px;align-items:center}
+  .oc .th{width:52px;height:52px;border-radius:12px;background-size:cover;background-position:center}
+  .oc .it p{font-size:13px;font-weight:700}
+  .oc .it small{font-size:11px;color:#999;font-weight:600}
+  .oc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed #eee}
+  .oc .ft b{font-size:15px;font-weight:900}
+  .note{max-width:375px;font-size:13px;color:#555;line-height:1.5;margin-top:12px;padding-left:6px}
+  .note b{color:#000}
+</style>
+</head>
+<body>
+<h1>HST — telefon versiyasi</h1>
+<p class="lead">Telefonda chap menyu o'rniga <b>pastki menyu</b> chiqadi (ilovalardagidek). Chetlardagi bo'sh joy kamayadi, sarlavha bir marta yoziladi, summalar kartochkaga sig'adi. Kompyuterda hamma narsa hozirgidek qoladi. Telegram ichida ham xuddi shunday ko'rinadi, faqat tepada Telegram'ning o'z paneli bo'ladi.</p>
+
+<div class="row">
+  <!-- 1. Statistika -->
+  <div>
+    <div class="cap">1 · Statistika (brauzerda)</div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="hd"><b>Statistika</b><div class="r"><div class="bell">🔔<i>2</i></div><div class="av">UT</div></div></div>
+      <div class="sc">
+        <div class="chips"><span class="chip">7 kun</span><span class="chip on">30 kun</span><span class="chip">90 kun</span></div>
+        <div class="today"><div><small>Bugun</small><b>2</b> buyurtma · <b>3</b> dona</div><div style="text-align:right"><small>Tuşum</small><b>538 000</b></div></div>
+        <div class="grid">
+          <div class="kpi dark"><small>Tuşum</small><b>8 450 000 <span>söm</span></b><span class="up">↗ +22%</span></div>
+          <div class="kpi"><small>Buyurtmalar</small><b>31</b><span class="up">↗ +19%</span></div>
+          <div class="kpi"><small>Sotilgan dona</small><b>44</b><span class="up">↗ +26%</span></div>
+          <div class="kpi"><small>Örtaça çek</small><b>272 580 <span>söm</span></b><span class="up">↗ +3%</span></div>
+        </div>
+        <div class="bal"><div><small>Balans (sizga tölanadi)</small><b>3 120 000 söm</b></div><span class="btn">Tölovlar</span></div>
+      </div>
+      <div class="tb">
+        <div class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>Statistika</div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.4 6.6 16 3a4 4 0 0 1-8 0L3.6 6.6 6 10l2-1v12h8V9l2 1z"/></svg></span>Mahsulot</div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span>Buyurtma</div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>Tölovlar</div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profil</div>
+      </div>
+    </div>
+    <p class="note">Kompyuterdagi chap menyu telefonda <b>yo'q</b>. «Xabarchi» va «Chiqiş» endi <b>Profil</b> ichida.</p>
+  </div>
+
+  <!-- 2. Mahsulotlar -->
+  <div>
+    <div class="cap">2 · Mahsulotlar</div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="hd"><b>Mahsulotlar</b><div class="r"><div class="bell">🔔<i>2</i></div><div class="av">UT</div></div></div>
+      <div class="sc">
+        <div class="srch"><div class="in">🔍 Qidiriş…</div><div class="add">+</div></div>
+        <div class="chips"><span class="chip on">Hammasi 5</span><span class="chip">Sotuvda 3</span><span class="chip">Tekşiruvda 1</span><span class="chip">Rad 1</span></div>
+        <div class="pg">
+          <div class="pc"><div class="im" style="background-image:url(https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=60)"><span class="st g">Sotuvda</span></div><div class="tx"><p>Oversize futbolka</p><b>189 000 söm</b><small>12 ta buyurtma</small></div></div>
+          <div class="pc"><div class="im" style="background-image:url(https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=60)"><span class="st g">Sotuvda</span></div><div class="tx"><p>Klassik jinsi şim</p><b>296 650 söm</b><small>7 ta buyurtma</small></div></div>
+          <div class="pc"><div class="im" style="background-image:url(https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=60)"><span class="st y">Tekşiruvda</span></div><div class="tx"><p>Çarm kurtka</p><b>459 000 söm</b><small>—</small></div></div>
+          <div class="pc"><div class="im" style="background-image:url(https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=400&q=60)"><span class="st r">Rad etilgan</span></div><div class="tx"><p>Basic futbolka</p><b>129 000 söm</b><small>—</small></div></div>
+        </div>
+      </div>
+      <div class="tb">
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>Statistika</div>
+        <div class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.4 6.6 16 3a4 4 0 0 1-8 0L3.6 6.6 6 10l2-1v12h8V9l2 1z"/></svg></span>Mahsulot</div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span>Buyurtma</div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>Tölovlar</div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profil</div>
+      </div>
+    </div>
+    <p class="note">Mahsulotlar <b>2 tadan</b> yonma-yon. «+» — yangi mahsulot. Filtrlar yonga suriladi.</p>
+  </div>
+
+  <!-- 3. Telegram ichida -->
+  <div>
+    <div class="cap">3 · Buyurtmalar — HST bot ichida</div>
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+      <div class="tg"><span class="x">‹ Orqaga</span><span class="t">AKBW Hamkor</span></div>
+      <div class="hd"><b>Buyurtmalar</b><div class="r"><div class="bell">🔔<i>2</i></div><div class="av">UT</div></div></div>
+      <div class="sc">
+        <div class="chips"><span class="chip on">Hammasi</span><span class="chip">Yangi</span><span class="chip">Tayyor</span><span class="chip">Yölda</span><span class="chip">Yetkazildi</span></div>
+        <div class="oc"><div class="top"><b>#9000</b><span class="pill n">Yangi</span></div>
+          <div class="it"><div class="th" style="background-image:url(https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200&q=60)"></div><div><p>Oversize futbolka</p><small>M · Qora · 1 dona</small></div></div>
+          <div class="ft"><b>189 000 söm</b><span class="btn">Tayyorlandi</span></div></div>
+        <div class="oc"><div class="top"><b>#9002</b><span class="pill s">Yölda</span></div>
+          <div class="it"><div class="th" style="background-image:url(https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200&q=60)"></div><div><p>Çarm kurtka</p><small>M · Qora · 1 dona · BTS 77123402</small></div></div>
+          <div class="ft"><b>459 000 söm</b><span style="font-size:11px;color:#999;font-weight:700">Kuzatiş →</span></div></div>
+      </div>
+      <div class="tb">
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>Statistika</div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.4 6.6 16 3a4 4 0 0 1-8 0L3.6 6.6 6 10l2-1v12h8V9l2 1z"/></svg></span>Mahsulot</div>
+        <div class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span>Buyurtma</div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>Tölovlar</div>
+        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profil</div>
+      </div>
+    </div>
+    <p class="note">Botda pastda <b>«Kabinet»</b> tugmasi bo'ladi. Bosilsa, sayt Telegram ichida ochiladi. Tepadagi <b>«Orqaga»</b> Telegram'ning o'z tugmasi.</p>
+  </div>
+</div>
+</body>
+</html>

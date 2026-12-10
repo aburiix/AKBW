@@ -197,7 +197,7 @@ export default function Customers() {
             <div className="flex justify-between items-start mb-6">
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-2xl bg-gray-100 flex items-center justify-center font-black text-xl overflow-hidden">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={`https://api.dicebear.com/7.x/initials/svg?seed=${customer.name}`}
                     alt="avatar"
                   />

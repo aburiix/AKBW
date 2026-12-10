@@ -149,7 +149,7 @@ export default function AiChats() {
                         {m.ui.cards.map((c) => (
                           <div key={c.id} className="w-[120px] rounded-xl border border-gray-100 bg-white overflow-hidden">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={c.image} alt={c.name} className="w-full aspect-[4/5] object-cover" />
+                            <img loading="lazy" decoding="async" src={c.image} alt={c.name} className="w-full aspect-[4/5] object-cover" />
                             <div className="p-2">
                               <p className="text-[11px] font-bold truncate">{c.name}</p>
                               <p className="text-[10px] text-gray-500">{c.price.toLocaleString()} so‘m · #{c.id}</p>

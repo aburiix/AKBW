@@ -150,7 +150,7 @@ export default function OrderDetailModal({
                       className="flex gap-4 pb-6 border-b border-gray-50 last:border-0 last:pb-0"
                     >
                       <div className="w-20 h-20 rounded-2xl bg-gray-50 overflow-hidden shrink-0">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={
                             item.product?.product_images?.[0] ||
                             `https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=200&q=80`
