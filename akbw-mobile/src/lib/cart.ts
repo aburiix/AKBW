@@ -15,11 +15,13 @@ export type CartItem = {
   sizeId?: number | null;
   colorId?: number | null;
   quantity: number;
+  /** «Oilam»: kim uchun (ism) */
+  forName?: string;
 };
 
 type CartState = {
   items: CartItem[];
-  add: (p: Product, size?: string, color?: string) => void;
+  add: (p: Product, size?: string, color?: string, forName?: string) => void;
   setQty: (key: string, qty: number) => void;
   remove: (key: string) => void;
   clear: () => void;
@@ -29,7 +31,7 @@ export const useCart = create<CartState>()(
   persist(
     (set, get) => ({
       items: [],
-      add: (p, size, color) => {
+      add: (p, size, color, forName) => {
         const key = `${p.id}|${size ?? ''}|${color ?? ''}`;
         const items = get().items;
         const found = items.find((i) => i.key === key);
@@ -51,6 +53,7 @@ export const useCart = create<CartState>()(
                 sizeId: p.sizes?.find((x) => x.name === size)?.id ?? null,
                 colorId: p.colors?.find((x) => x.name === color)?.id ?? null,
                 quantity: 1,
+                forName,
               },
             ],
           });

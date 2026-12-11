@@ -2,10 +2,8 @@
 
 import { ArrowRight, BadgeCheck, Star } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { IProduct } from '@/shared/config/api/product/product.model';
 import { IStyle } from '@/shared/config/api/product/style.model';
 import { Link } from '@/shared/config/i18n/navigation';
-import Product from '../product';
 import Image from 'next/image';
 import {
   useRecommendedProducts,
@@ -15,6 +13,9 @@ import { FadeUp } from '@/shared/ui/animations';
 import { useTopReviews } from '@/features/reviews/lib/hooks';
 import { useTranslations } from 'next-intl';
 import BrandStrip from '@/widgets/brand/BrandStrip';
+import AudienceBlocks from './AudienceBlocks';
+import PersonalBlocks from './PersonalBlocks';
+import { ProductRow } from './ProductRow';
 
 const GlassLogo3D = dynamic(() => import('@/shared/ui/glass-logo-3d'), {
   ssr: false,
@@ -85,33 +86,6 @@ function SectionHead({
         )}
       </div>
     </FadeUp>
-  );
-}
-
-/** Telefonda — gorizontal qator (ilovadagidek), kompyuterda — 4 ustunli setka */
-function ProductRow({
-  items,
-  loading,
-}: {
-  items: IProduct[];
-  loading: boolean;
-}) {
-  const cell =
-    'shrink-0 w-[44%] max-w-[190px] md:w-auto md:max-w-none snap-start';
-  return (
-    <div className="flex md:grid md:grid-cols-4 gap-2.5 md:gap-x-3.5 md:gap-y-7 overflow-x-auto md:overflow-visible no-scrollbar snap-x -mx-4 px-4 md:mx-0 md:px-0">
-      {loading
-        ? [1, 2, 3, 4].map((i) => (
-            <div key={i} className={cell}>
-              <div className="w-full aspect-[3/4] rounded-2xl bg-surface-2 animate-pulse" />
-            </div>
-          ))
-        : items.map((product) => (
-            <div key={product.id} className={cell}>
-              <Product product={product} />
-            </div>
-          ))}
-    </div>
   );
 }
 
@@ -212,6 +186,10 @@ export default function Welcome() {
           </Link>
         ))}
       </section>
+
+      {/* ---------- Kim uçun? + Byudjet böyiça ---------- */}
+      <PersonalBlocks />
+      <AudienceBlocks />
 
       {/* ---------- Brendlar ---------- */}
       <BrandStrip />

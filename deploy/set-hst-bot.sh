@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# HST bot (brendlar uchun «Xabarchi») tokenini o'rnatadi: bot.env + server.env (TELEGRAM_BOT_TOKEN),
+# Hamkor boti (brendlar uchun «Xabarchi») tokenini o'rnatadi: bot.env + server.env (TELEGRAM_BOT_TOKEN),
 # so'ng bot va serverni qayta ishga tushiradi. Bir xil token ikkalasida bo'lishi shart:
 # bot — linkni qabul qiladi, server — yangi buyurtma xabarini shu bot nomidan yuboradi.
 # Root sifatida:  bash /opt/akbw/deploy/set-hst-bot.sh
@@ -7,14 +7,14 @@
 set -euo pipefail
 ENVDIR=/opt/akbw-env
 
-read -rsp "HST bot tokeni (@BotFather dan, ko'rinmaydi): " TOKEN; echo
+read -rsp "Yangi hamkor boti tokeni (@BotFather dan, ko'rinmaydi): " TOKEN; echo
 TOKEN=$(printf '%s' "$TOKEN" | tr -d "[:space:]\"'")
 TOKEN=${TOKEN#bot}
 [ -n "$TOKEN" ] || { echo "Bo'sh qiymat — bekor qilindi."; exit 1; }
 # Format: 1234567890:AAH... (raqamlar, ikki nuqta, ~35 belgi). Tokenning o'zi ko'rsatilmaydi.
 if ! printf '%s' "$TOKEN" | grep -Eq '^[0-9]{6,}:[A-Za-z0-9_-]{30,}$'; then
   echo "XATO: token formati noto'g'ri (uzunligi ${#TOKEN} belgi; to'g'risi ~46 belgi, «raqamlar:harflar» ko'rinishida)."
-  echo "@BotFather → /mybots → HST bot → API Token — «Copy» bilan nusxalab, qayta joylang. Hech narsa o'zgarmadi."
+  echo "@BotFather → /mybots → yangi bot → API Token — «Copy» bilan nusxalab, qayta joylang. Hech narsa o'zgarmadi."
   exit 1
 fi
 
@@ -29,7 +29,7 @@ if [ -z "$USERNAME" ]; then
   exit 1
 fi
 echo "Bot: @$USERNAME"
-read -rp "Shu bot HST botimi? (ha/yo'q): " OK
+read -rp "Shu bot yangi hamkor botimi? (ha/yo'q): " OK
 [ "$OK" = "ha" ] || { echo "Bekor qilindi. Hech narsa o'zgarmadi."; exit 1; }
 
 for f in bot.env server.env; do
@@ -56,4 +56,4 @@ cd /opt/akbw/deploy && docker compose up -d --force-recreate bot server >/dev/nu
 sleep 12
 docker compose ps bot server --format '{{.Service}}: {{.Status}}'
 echo "TAYYOR. Kabinetdagi «Xabarchi» endi @$USERNAME ga link beradi."
-echo "Eslatma: ilgari eski botga ulanganlar HST botda ham Start bosib, linkni yuborishi kerak."
+echo "Eslatma: ilgari eski botga ulanganlar yangi botda ham Start bosib, linkni yuborishi kerak."

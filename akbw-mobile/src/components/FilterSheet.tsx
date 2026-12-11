@@ -5,9 +5,29 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Chip, Label } from '@/components/ui';
 import { api } from '@/lib/api';
+import {
+  KID_AGES,
+  KID_AGE_LABEL,
+  SEXES,
+  SEX_LABEL,
+  TIERS,
+  TIER_LABEL,
+  TIER_SUB,
+  WHO,
+  WHO_LABEL,
+  audienceCount,
+  audienceParams,
+  heightAge,
+  sizeGroup,
+  sortSizes,
+  type KidAge,
+  type Sex,
+  type Tier,
+  type Who,
+} from '@/lib/audience';
 import { formatPrice } from '@/lib/format';
 import { F, label, useColors, useStyles, type Palette } from '@/lib/theme';
-import type { Named } from '@/lib/types';
+import type { Category, Named } from '@/lib/types';
 
 export type Filters = {
   sort: 'new' | 'cheap' | 'expensive' | null;
@@ -15,9 +35,28 @@ export type Filters = {
   colors: number[];
   min: string;
   max: string;
+  /** kim uchun: ayollar / erkaklar / bolalar / chaqaloqlar */
+  who: Who | null;
+  /** faqat «Bolalar»da: yosh va qiz/o'g'il */
+  age: KidAge | null;
+  sex: Sex | null;
+  /** narx toifasi */
+  tier: Tier | null;
+  category: number | null;
 };
 
-export const EMPTY_FILTERS: Filters = { sort: null, sizes: [], colors: [], min: '', max: '' };
+export const EMPTY_FILTERS: Filters = {
+  sort: null,
+  sizes: [],
+  colors: [],
+  min: '',
+  max: '',
+  who: null,
+  age: null,
+  sex: null,
+  tier: null,
+  category: null,
+};
 
 export const SORTS: { id: NonNullable<Filters['sort']>; title: string; sortBy: string; sortOrder: 'asc' | 'desc' }[] = [
   { id: 'new', title: 'Yangilari', sortBy: 'createdAt', sortOrder: 'desc' },
@@ -31,9 +70,18 @@ const PRICE_PRESETS = [
   { title: '500 mingdan', min: '500000', max: '' },
 ];
 
-export const countFilters = (f: Filters) => (f.sort ? 1 : 0) + f.sizes.length + f.colors.length + (f.min || f.max ? 1 : 0);
+export const countFilters = (f: Filters) =>
+  (f.sort ? 1 : 0) + f.sizes.length + f.colors.length + (f.min || f.max ? 1 : 0) + audienceCount(f) + (f.category ? 1 : 0);
 
-/** Filtrlarni server parametrlariga aylantiradi (/product?size_id=1,2&min_price=…). */
+/** «Kim uchun»ni almashtiradi: «Bolalar»dan boshqasida yosh/jins o'chadi */
+export const withWho = (f: Filters, who: Who | null): Filters => ({
+  ...f,
+  who,
+  age: who === 'kids' ? f.age : null,
+  sex: who === 'kids' ? f.sex : null,
+});
+
+/** Filtrlarni server parametrlariga aylantiradi (/product?size_id=1,2&gender=FEMALE…). */
 export function filterParams(f: Filters): Record<string, string | undefined> {
   const sort = SORTS.find((x) => x.id === f.sort);
   return {
@@ -43,6 +91,8 @@ export function filterParams(f: Filters): Record<string, string | undefined> {
     max_price: f.max || undefined,
     sortBy: sort?.sortBy,
     sortOrder: sort?.sortOrder,
+    category_id: f.category ? String(f.category) : undefined,
+    ...audienceParams(f),
   };
 }
 
@@ -50,12 +100,17 @@ export function FilterSheet({
   visible,
   value,
   total,
+  query,
+  cats,
   onClose,
   onApply,
 }: {
   visible: boolean;
   value: Filters;
   total: number;
+  /** katalogdagi qidiruv so'zi — natija sonini hisoblash uchun */
+  query?: string;
+  cats: Category[];
   onClose: () => void;
   onApply: (f: Filters) => void;
 }) {
@@ -66,23 +121,65 @@ export function FilterSheet({
   const [draft, setDraft] = useState<Filters>(value);
   const [sizes, setSizes] = useState<Named[]>([]);
   const [colors, setColors] = useState<Named[]>([]);
+  const [draftTotal, setDraftTotal] = useState<number | null>(null);
 
   useEffect(() => {
     api.sizes().then(setSizes).catch(notifyError);
     api.colors().then(setColors).catch(notifyError);
   }, []);
 
+  // Tugmadagi natija soni: tanlov o'zgarganda 300 ms kutib so'raladi
+  useEffect(() => {
+    if (!visible) return;
+    let alive = true;
+    const id = setTimeout(() => {
+      api
+        .products({ page: 1, limit: 1, q: query || undefined, ...filterParams(draft) })
+        .then((r) => {
+          if (alive) setDraftTotal(r.meta?.total ?? r.data.length);
+        })
+        .catch(() => {
+          if (alive) setDraftTotal(null);
+        });
+    }, 300);
+    return () => {
+      alive = false;
+      clearTimeout(id);
+    };
+  }, [draft, visible, query]);
+
   const toggle = (key: 'sizes' | 'colors', id: number) =>
     setDraft((d) => ({ ...d, [key]: d[key].includes(id) ? d[key].filter((x) => x !== id) : [...d[key], id] }));
 
   const digits = (t: string) => t.replace(/\D/g, '').slice(0, 9);
+
+  // O'lchamlar: bolalarga bo'y (sm), kattalarga harfli/raqamli
+  const kidsMode = draft.who === 'kids' || draft.who === 'baby';
+  const adultMode = draft.who === 'women' || draft.who === 'men';
+  const sorted = sortSizes(sizes);
+  const groups = [
+    { key: 'letter', title: "O'lcham", items: sorted.filter((x) => ['letter', 'other'].includes(sizeGroup(x.name))) },
+    { key: 'number', title: null, items: sorted.filter((x) => sizeGroup(x.name) === 'number') },
+    { key: 'height', title: "O'lcham — bo'y, sm", items: sorted.filter((x) => sizeGroup(x.name) === 'height') },
+  ].filter((g) => g.items.length > 0 && !(kidsMode && g.key === 'letter') && !(adultMode && g.key === 'height'));
+  const ageOf = (name: string) => {
+    const a = heightAge(name);
+    return a ? t(a.unit === 'm' ? '{range} oy' : '{range} yosh', { range: a.range }) : null;
+  };
+
+  const parents = cats.filter((x) => !x.parentId);
+  const activeParent = parents.find((p) => p.id === draft.category || p.children?.some((ch) => ch.id === draft.category));
+  const shown = draftTotal ?? total;
 
   return (
     <Modal
       visible={visible}
       animationType="slide"
       presentationStyle="pageSheet"
-      onShow={() => setDraft(value)}
+      onShow={() => {
+        setDraft(value);
+        setDraftTotal(null);
+      }}
       onRequestClose={onClose}>
       <View style={{ flex: 1, backgroundColor: c.bg }}>
         <View style={s.head}>
@@ -97,6 +194,53 @@ export function FilterSheet({
 
         <ScrollView contentContainerStyle={{ padding: 16, gap: 26, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
           <View style={s.block}>
+            <Label>{t("Kim uchun")}</Label>
+            <View style={s.wrap}>
+              {WHO.map((w) => (
+                <Chip
+                  key={w}
+                  label={t(WHO_LABEL[w])}
+                  active={draft.who === w}
+                  onPress={() => setDraft((d) => withWho(d, d.who === w ? null : w))}
+                />
+              ))}
+            </View>
+            {draft.who === 'kids' && (
+              <>
+                <View style={s.wrap}>
+                  {KID_AGES.map((a) => (
+                    <Chip
+                      key={a}
+                      label={t(KID_AGE_LABEL[a])}
+                      active={draft.age === a}
+                      onPress={() => setDraft((d) => ({ ...d, age: d.age === a ? null : a }))}
+                    />
+                  ))}
+                </View>
+                <View style={s.wrap}>
+                  {SEXES.map((x) => (
+                    <Chip
+                      key={x}
+                      label={t(SEX_LABEL[x])}
+                      active={draft.sex === x}
+                      onPress={() => setDraft((d) => ({ ...d, sex: d.sex === x ? null : x }))}
+                    />
+                  ))}
+                  <Chip label={t("Farqi yo'q")} active={!draft.sex} onPress={() => setDraft((d) => ({ ...d, sex: null }))} />
+                </View>
+              </>
+            )}
+          </View>
+
+          <View style={s.block}>
+            <Label>{t("Narx toifasi")}</Label>
+            <TierSwitch value={draft.tier} onChange={(tier) => setDraft((d) => ({ ...d, tier }))} big />
+            <Text style={{ color: c.mute2, fontSize: 12, lineHeight: 17 }}>
+              {t("Har kategoriyada o'zgacha: masalan, futbolkada «Hamyonbop» — 120 ming so'mgacha.")}
+            </Text>
+          </View>
+
+          <View style={s.block}>
             <Label>{t("Saralash")}</Label>
             <View style={s.wrap}>
               {SORTS.map((x) => (
@@ -110,14 +254,51 @@ export function FilterSheet({
             </View>
           </View>
 
-          {sizes.length > 0 && (
-            <View style={s.block}>
-              <Label>{t("O'lcham")}</Label>
+          {groups.map((g, gi) => (
+            <View key={g.key} style={[s.block, gi > 0 && !g.title && { marginTop: -12 }]}>
+              {!!(g.title || gi === 0) && <Label>{t(g.title ?? "O'lcham")}</Label>}
               <View style={s.wrap}>
-                {sizes.map((x) => (
-                  <Chip key={x.id} label={x.name} active={draft.sizes.includes(x.id)} onPress={() => toggle('sizes', x.id)} />
+                {g.items.map((x) => {
+                  const age = g.key === 'height' ? ageOf(x.name) : null;
+                  return (
+                    <Chip
+                      key={x.id}
+                      label={age ? String(parseInt(x.name, 10)) : x.name}
+                      sub={age}
+                      active={draft.sizes.includes(x.id)}
+                      onPress={() => toggle('sizes', x.id)}
+                    />
+                  );
+                })}
+              </View>
+            </View>
+          ))}
+
+          {parents.length > 0 && (
+            <View style={s.block}>
+              <Label>{t("Kategoriya")}</Label>
+              <View style={s.wrap}>
+                {parents.map((p) => (
+                  <Chip
+                    key={p.id}
+                    label={p.name}
+                    active={activeParent?.id === p.id}
+                    onPress={() => setDraft((d) => ({ ...d, category: activeParent?.id === p.id ? null : p.id }))}
+                  />
                 ))}
               </View>
+              {!!activeParent?.children?.length && (
+                <View style={s.wrap}>
+                  {activeParent.children.map((ch) => (
+                    <Chip
+                      key={ch.id}
+                      label={ch.name}
+                      active={draft.category === ch.id}
+                      onPress={() => setDraft((d) => ({ ...d, category: d.category === ch.id ? activeParent.id : ch.id }))}
+                    />
+                  ))}
+                </View>
+              )}
             </View>
           )}
 
@@ -173,14 +354,53 @@ export function FilterSheet({
         </ScrollView>
 
         <View style={[s.bar, { paddingBottom: Math.max(insets.bottom, 14) }]}>
-          <Button
-            title={countFilters(draft) ? t("Qo'llash ({n})", { n: countFilters(draft) }) : t("Qo'llash")}
-            onPress={() => onApply(draft)}
-          />
-          <Text style={{ textAlign: 'center', color: c.mute2, fontSize: 12 }}>{t('Hozir katalogda: {n} ta mahsulot', { n: total })}</Text>
+          <Button title={t("{n} ta mahsulotni ko'rsatish", { n: shown })} onPress={() => onApply(draft)} />
         </View>
       </View>
     </Modal>
+  );
+}
+
+/** Narx toifasi — 3 tugmali almashtirgich; qayta bosilsa bekor (hammasi) */
+export function TierSwitch({ value, onChange, big }: { value: Tier | null; onChange: (t: Tier | null) => void; big?: boolean }) {
+  const t = useT();
+  const c = useColors();
+  return (
+    <View style={{ flexDirection: 'row', gap: big ? 8 : 6 }}>
+      {TIERS.map((tier) => {
+        const on = value === tier;
+        const premium = tier === 'premium';
+        return (
+          <Pressable
+            key={tier}
+            onPress={() => onChange(on ? null : tier)}
+            style={({ pressed }) => [
+              {
+                flex: 1,
+                height: big ? 64 : 38,
+                borderRadius: 16,
+                borderWidth: 1,
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 3,
+                borderColor: on ? c.ivory : premium ? 'rgba(230,197,138,0.45)' : c.line2,
+                backgroundColor: on ? c.ivory : 'transparent',
+              },
+              pressed && { opacity: 0.7 },
+            ]}>
+            <Text
+              style={
+                big
+                  ? { fontFamily: F.serif, fontSize: 16, color: on ? c.onIvory : premium ? c.star : c.text }
+                  : { fontSize: 12.5, color: on ? c.onIvory : premium ? c.star : c.text }
+              }>
+              {t(TIER_LABEL[tier])}
+            </Text>
+            {big && <Text style={{ fontSize: 10.5, color: on ? c.onIvory : c.mute2, opacity: on ? 0.6 : 1 }}>{t(TIER_SUB[tier])}</Text>}
+          </Pressable>
+        );
+      })}
+    </View>
   );
 }
 

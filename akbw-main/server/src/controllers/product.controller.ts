@@ -14,6 +14,10 @@ import type { Prisma } from "../generated/prisma/client/index.js";
 import { ChannelError, isChannelEnabled, publishProduct, removeProductPost, updateProductPost } from "../services/channel.service.js";
 import { isAdminRequest } from "../utils/optionalAdmin.util.js";
 import { toPublicProduct } from "../utils/productText.util.js";
+import { resolveAudience } from "../services/audience.service.js";
+import { ageFilter, genderFilter, sortAges } from "../utils/audience.util.js";
+import { computeTier, recomputePriceTiers, refreshTier } from "../services/priceTier.service.js";
+import { tierFilter } from "../utils/priceTier.util.js";
 
 const localizeCategory = (c: any, lang: string) => ({
     ...c,
@@ -143,6 +147,15 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
             });
         }
 
+        // Kim uchun: ?gender=FEMALE (uniseks ham chiqadi), ?age_group=KID,TEEN
+        const genders = genderFilter((req.query as any).gender);
+        if (genders) where.AND.push({ gender: { in: genders } });
+        const ages = ageFilter((req.query as any).age_group);
+        if (ages) where.AND.push({ age_groups: { hasSome: ages } });
+        // Narx toifasi: ?price_tier=BUDGET,MID
+        const tiers = tierFilter((req.query as any).price_tier);
+        if (tiers) where.AND.push({ price_tier: { in: tiers } });
+
         // Brend sahifasi: faqat shu brend (faol bo'lsa) mahsulotlari
         const brandId = Number((req.query as any).brand_id);
         if (Number.isInteger(brandId) && brandId > 0) {
@@ -265,7 +278,7 @@ export const getProductById = async (req: Request, res: Response, next: NextFunc
 
 export const createProduct = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const { price, product_images, categories, sizes, colors, translations, discount, type, factory_id, weight, volume_x, volume_y, volume_z, actual_product_link } = req.body;
+        const { price, product_images, categories, sizes, colors, translations, discount, type, factory_id, weight, volume_x, volume_y, volume_z, actual_product_link, gender, age_groups } = req.body;
         const languageCode = (req as any).languageCode || 'uz';
 
         // Shartnoma imzolamagan brend mahsuloti sotuvga chiqmaydi — qoralama (DRAFT) bo'lib qoladi
@@ -293,7 +306,9 @@ export const createProduct = async (req: Request, res: Response, next: NextFunct
             if (!validCategories.length || !validSizes.length || !validColors.length) {
                 throw BaseError.BadRequest("Berilgan kategoriya, o'lcham yoki ranglar topilmadi");
             };
-       
+            const audience = await resolveAudience(validCategories.map((c) => c.id), { gender, age_groups });
+            const price_tier = await computeTier(price, validCategories.map((c) => c.id));
+
             return tx.products.create({
                 data: {
                     price,
@@ -307,6 +322,9 @@ export const createProduct = async (req: Request, res: Response, next: NextFunct
                     actual_product_link: actual_product_link ?? "",
                     factory_id: factory_id || null,
                     ...(unsignedBrand ? { status: "DRAFT" as const } : {}),
+                    gender: audience.gender,
+                    age_groups: audience.age_groups,
+                    price_tier,
                     categories: {
                         connect: validCategories.map((c: any) => ({ id: c.id }))
                     },
@@ -376,6 +394,8 @@ export const updateProduct = async (req: Request, res: Response, next: NextFunct
         if (volume_x !== undefined) data.volume_x = volume_x;
         if (volume_y !== undefined) data.volume_y = volume_y;
         if (volume_z !== undefined) data.volume_z = volume_z;
+        if (req.body.gender !== undefined) data.gender = req.body.gender;
+        if (Array.isArray(req.body.age_groups)) data.age_groups = sortAges(req.body.age_groups);
 
         if (categories && Array.isArray(categories) && categories.length > 0) {
             const validCategories = await prisma.categories.findMany({
@@ -383,6 +403,13 @@ export const updateProduct = async (req: Request, res: Response, next: NextFunct
                 select: { id: true }
             });
             data.categories = { set: validCategories.map((c: any) => ({ id: c.id })) };
+            // «kim uchun» belgilanmagan eski mahsulot — yangi kategoriyadan to'ldiriladi
+            if (req.body.gender === undefined || !Array.isArray(req.body.age_groups)) {
+                const cur = await prisma.products.findUnique({ where: { id: Number(id) }, select: { gender: true, age_groups: true } });
+                const guess = await resolveAudience(validCategories.map((c: any) => c.id), {});
+                if (req.body.gender === undefined && !cur?.gender && guess.gender) data.gender = guess.gender;
+                if (!Array.isArray(req.body.age_groups) && !cur?.age_groups?.length && guess.age_groups.length) data.age_groups = guess.age_groups;
+            }
         }
         if (sizes && Array.isArray(sizes) && sizes.length > 0) {
             const validSizes = await prisma.sizes.findMany({
@@ -436,6 +463,11 @@ export const updateProduct = async (req: Request, res: Response, next: NextFunct
                 translations: true
             }
         });
+
+        if (price !== undefined || data.categories) {
+            await refreshTier(product.id);
+            (product as any).price_tier = (await prisma.products.findUnique({ where: { id: product.id }, select: { price_tier: true } }))?.price_tier ?? null;
+        }
 
         // Kanalda posti bor mahsulot tahrirlansa — post ham yangilanadi (narx, rasm, matn)
         let channel: { ok: boolean; error?: string } | undefined;
@@ -530,6 +562,9 @@ export const updateCategory = async (req: Request, res: Response, next: NextFunc
             }
         });
 
+        // ota bo'lim o'zgarsa meros chegaralar ham o'zgaradi
+        void recomputePriceTiers().catch(() => {});
+
         return res.status(200).json({
             ok: true,
             message: "Category updated successfully",
@@ -545,6 +580,7 @@ export const deleteCategory = async (req: Request, res: Response, next: NextFunc
         const { id } = req.params;
         await prisma.categoryTranslations.deleteMany({ where: { categoryId: Number(id) } });
         await prisma.categories.delete({ where: { id: Number(id) } });
+        void recomputePriceTiers().catch(() => {});
         return res.status(200).json({ message: "Category deleted successfully" });
     } catch (error) {
         next(error);

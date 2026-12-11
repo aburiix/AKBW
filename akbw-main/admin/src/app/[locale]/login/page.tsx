@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { extractError } from '@/shared/lib/extractError';
 import { adminLoginRequest } from '@/shared/config/api/admin/admin.request';
 import { ownerLoginAdmin } from '@/shared/config/api/owner/owner.request';
+import BrandMark from '@/shared/ui/brand-mark';
 
 export default function LoginPage() {
   const [phone, setPhone] = useState('');
@@ -63,12 +64,7 @@ export default function LoginPage() {
     <div className="min-h-screen bg-bg flex items-center justify-center p-6">
       <div className="max-w-md w-full">
         <div className="text-center mb-10">
-          <div className="font-logo text-6xl leading-none tracking-wide mb-4">
-            AKBW
-          </div>
-          <span className="lbl inline-block border border-line2 rounded-md px-2 py-1.5 mb-5">
-            Admin panel
-          </span>
+          <BrandMark part="Admin" size="lg" className="mb-6" />
           <p className="text-sm text-mute">
             Boshqaruv paneliga telefon raqam va parol orqali kiring
           </p>

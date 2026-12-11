@@ -25,6 +25,12 @@ export interface Product {
   stock?: { sizeId: number | null; colorId: number | null; available: number }[];
   /** false — hammasi tugagan; null — kuzatilmaydi */
   in_stock?: boolean | null;
+  /** kim uchun: jins (uniseks — hamma) */
+  gender?: 'FEMALE' | 'MALE' | 'UNISEX' | null;
+  /** yosh guruhlari */
+  age_groups?: ('BABY' | 'TODDLER' | 'KID' | 'TEEN' | 'ADULT')[];
+  /** narx toifasi — narxdan avtomatik */
+  price_tier?: 'BUDGET' | 'MID' | 'PREMIUM' | null;
 }
 
 export interface ProductBrand {
@@ -74,7 +80,33 @@ export interface User {
   referralCode?: string;
   availableBonus?: number;
   reviews?: { id: number; rating: number; comment: string; product_id: number; createdAt: string }[];
+  /** byudjet: qulay narx toifalari (bo'sh — hammasi) */
+  budget_tiers?: ('BUDGET' | 'MID' | 'PREMIUM')[];
 }
+
+export type FamilyRelation = 'SPOUSE' | 'CHILD' | 'PARENT' | 'OTHER';
+
+/** «Oilam» a'zosi (is_self — mijozning o'zi) */
+export interface FamilyMember {
+  id: number;
+  is_self: boolean;
+  name: string;
+  relation: FamilyRelation | null;
+  gender: 'FEMALE' | 'MALE';
+  birth_year: number | null;
+  birth_month: number | null;
+  height_cm: number | null;
+  chest_cm: number | null;
+  waist_cm: number | null;
+  hips_cm: number | null;
+  clothing_size: string | null;
+  shoe_size: string | null;
+  /** "AKBW" — VIP menejer o'lchagan */
+  measured_by: string | null;
+  measured_at: string | null;
+}
+
+export type FamilyMemberInput = Partial<Omit<FamilyMember, 'id' | 'measured_by' | 'measured_at'>>;
 
 export interface BtsPlace {
   code: string;

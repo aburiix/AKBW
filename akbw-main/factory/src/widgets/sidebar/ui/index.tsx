@@ -8,6 +8,7 @@ import { cn } from '@/shared/lib/utils';
 import { useFactoryAuthStore } from '@/features/auth/model/auth.store';
 import { useGetMeFactory } from '@/features/auth/lib/hooks';
 import { NAV_GROUPS, isActive, stripLocale } from '@/widgets/layout/model/nav';
+import BrandMark from '@/shared/ui/brand-mark';
 
 type Props = {
   collapsed: boolean;
@@ -49,9 +50,11 @@ export default function Sidebar({ collapsed }: Props) {
           collapsed && 'md:justify-center md:px-0',
         )}
       >
-        <span className={cn('font-logo leading-none tracking-wide', collapsed ? 'text-[26px] md:text-[20px]' : 'text-[26px]')}>
-          HST
-        </span>
+        {collapsed ? (
+          <span className="font-logo text-[20px] leading-none tracking-wide">AKBW</span>
+        ) : (
+          <BrandMark part="Hamkor" />
+        )}
       </Link>
 
       {/* Navigatsiya */}

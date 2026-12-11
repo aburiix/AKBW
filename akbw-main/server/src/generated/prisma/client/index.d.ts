@@ -19,6 +19,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model FamilyMember
+ * Oila a'zosi: kim (jins, tug'ilgan oy/yil) va o'lchamlari. VIP menejer o'lchasa — measured_by/measured_at.
+ */
+export type FamilyMember = $Result.DefaultSelection<Prisma.$FamilyMemberPayload>
+/**
  * Model Verify
  * 
  */
@@ -221,7 +226,46 @@ export type AppSetting = $Result.DefaultSelection<Prisma.$AppSettingPayload>
  * Enums
  */
 export namespace $Enums {
-  export const BonusType: {
+  export const FamilyRelation: {
+  SPOUSE: 'SPOUSE',
+  CHILD: 'CHILD',
+  PARENT: 'PARENT',
+  OTHER: 'OTHER'
+};
+
+export type FamilyRelation = (typeof FamilyRelation)[keyof typeof FamilyRelation]
+
+
+export const PriceTier: {
+  BUDGET: 'BUDGET',
+  MID: 'MID',
+  PREMIUM: 'PREMIUM'
+};
+
+export type PriceTier = (typeof PriceTier)[keyof typeof PriceTier]
+
+
+export const ProductGender: {
+  FEMALE: 'FEMALE',
+  MALE: 'MALE',
+  UNISEX: 'UNISEX'
+};
+
+export type ProductGender = (typeof ProductGender)[keyof typeof ProductGender]
+
+
+export const AgeGroup: {
+  BABY: 'BABY',
+  TODDLER: 'TODDLER',
+  KID: 'KID',
+  TEEN: 'TEEN',
+  ADULT: 'ADULT'
+};
+
+export type AgeGroup = (typeof AgeGroup)[keyof typeof AgeGroup]
+
+
+export const BonusType: {
   WELCOME: 'WELCOME',
   REFERRAL_BONUS: 'REFERRAL_BONUS',
   REFERRER_BONUS: 'REFERRER_BONUS',
@@ -321,6 +365,22 @@ export const ShipmentState: {
 export type ShipmentState = (typeof ShipmentState)[keyof typeof ShipmentState]
 
 }
+
+export type FamilyRelation = $Enums.FamilyRelation
+
+export const FamilyRelation: typeof $Enums.FamilyRelation
+
+export type PriceTier = $Enums.PriceTier
+
+export const PriceTier: typeof $Enums.PriceTier
+
+export type ProductGender = $Enums.ProductGender
+
+export const ProductGender: typeof $Enums.ProductGender
+
+export type AgeGroup = $Enums.AgeGroup
+
+export const AgeGroup: typeof $Enums.AgeGroup
 
 export type BonusType = $Enums.BonusType
 
@@ -492,6 +552,16 @@ export class PrismaClient<
     * ```
     */
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.familyMember`: Exposes CRUD operations for the **FamilyMember** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FamilyMembers
+    * const familyMembers = await prisma.familyMember.findMany()
+    * ```
+    */
+  get familyMember(): Prisma.FamilyMemberDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.verify`: Exposes CRUD operations for the **Verify** model.
@@ -1330,6 +1400,7 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
+    FamilyMember: 'FamilyMember',
     Verify: 'Verify',
     Admins: 'Admins',
     Access: 'Access',
@@ -1384,7 +1455,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "verify" | "admins" | "access" | "products" | "productStock" | "productTranslations" | "categories" | "styles" | "categoryTranslations" | "sizes" | "sizeTranslations" | "colors" | "colorTranslations" | "reviews" | "coupons" | "orders" | "orderItem" | "notifications" | "helpChat" | "helpChatMessages" | "askForChat" | "askForChatMessages" | "transactions" | "factories" | "workers" | "factoryNotifications" | "adresses" | "senderConfig" | "shipment" | "importSettings" | "tryOn" | "assistantThread" | "assistantMessage" | "assistantMemory" | "factoryPayouts" | "factoryCommissionRates" | "ownerPasskey" | "ownerAudit" | "appSetting"
+      modelProps: "user" | "familyMember" | "verify" | "admins" | "access" | "products" | "productStock" | "productTranslations" | "categories" | "styles" | "categoryTranslations" | "sizes" | "sizeTranslations" | "colors" | "colorTranslations" | "reviews" | "coupons" | "orders" | "orderItem" | "notifications" | "helpChat" | "helpChatMessages" | "askForChat" | "askForChatMessages" | "transactions" | "factories" | "workers" | "factoryNotifications" | "adresses" | "senderConfig" | "shipment" | "importSettings" | "tryOn" | "assistantThread" | "assistantMessage" | "assistantMemory" | "factoryPayouts" | "factoryCommissionRates" | "ownerPasskey" | "ownerAudit" | "appSetting"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1459,6 +1530,80 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      FamilyMember: {
+        payload: Prisma.$FamilyMemberPayload<ExtArgs>
+        fields: Prisma.FamilyMemberFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FamilyMemberFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FamilyMemberPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FamilyMemberFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FamilyMemberPayload>
+          }
+          findFirst: {
+            args: Prisma.FamilyMemberFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FamilyMemberPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FamilyMemberFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FamilyMemberPayload>
+          }
+          findMany: {
+            args: Prisma.FamilyMemberFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FamilyMemberPayload>[]
+          }
+          create: {
+            args: Prisma.FamilyMemberCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FamilyMemberPayload>
+          }
+          createMany: {
+            args: Prisma.FamilyMemberCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FamilyMemberCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FamilyMemberPayload>[]
+          }
+          delete: {
+            args: Prisma.FamilyMemberDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FamilyMemberPayload>
+          }
+          update: {
+            args: Prisma.FamilyMemberUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FamilyMemberPayload>
+          }
+          deleteMany: {
+            args: Prisma.FamilyMemberDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FamilyMemberUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FamilyMemberUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FamilyMemberPayload>[]
+          }
+          upsert: {
+            args: Prisma.FamilyMemberUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FamilyMemberPayload>
+          }
+          aggregate: {
+            args: Prisma.FamilyMemberAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFamilyMember>
+          }
+          groupBy: {
+            args: Prisma.FamilyMemberGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FamilyMemberGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FamilyMemberCountArgs<ExtArgs>
+            result: $Utils.Optional<FamilyMemberCountAggregateOutputType> | number
           }
         }
       }
@@ -4472,6 +4617,7 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     user?: UserOmit
+    familyMember?: FamilyMemberOmit
     verify?: VerifyOmit
     admins?: AdminsOmit
     access?: AccessOmit
@@ -4603,6 +4749,7 @@ export namespace Prisma {
     tryOns: number
     assistantThreads: number
     assistantMemories: number
+    familyMembers: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4618,6 +4765,7 @@ export namespace Prisma {
     tryOns?: boolean | UserCountOutputTypeCountTryOnsArgs
     assistantThreads?: boolean | UserCountOutputTypeCountAssistantThreadsArgs
     assistantMemories?: boolean | UserCountOutputTypeCountAssistantMemoriesArgs
+    familyMembers?: boolean | UserCountOutputTypeCountFamilyMembersArgs
   }
 
   // Custom InputTypes
@@ -4713,6 +4861,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountAssistantMemoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AssistantMemoryWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountFamilyMembersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FamilyMemberWhereInput
   }
 
 
@@ -5437,6 +5592,7 @@ export namespace Prisma {
     availableBonus: number
     totalEarnedBonus: number
     totalUsedBonus: number
+    budget_tiers: number
     _all: number
   }
 
@@ -5514,6 +5670,7 @@ export namespace Prisma {
     availableBonus?: true
     totalEarnedBonus?: true
     totalUsedBonus?: true
+    budget_tiers?: true
     _all?: true
   }
 
@@ -5622,6 +5779,7 @@ export namespace Prisma {
     availableBonus: number
     totalEarnedBonus: number
     totalUsedBonus: number
+    budget_tiers: $Enums.PriceTier[]
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -5662,6 +5820,7 @@ export namespace Prisma {
     availableBonus?: boolean
     totalEarnedBonus?: boolean
     totalUsedBonus?: boolean
+    budget_tiers?: boolean
     helpChatMessages?: boolean | User$helpChatMessagesArgs<ExtArgs>
     askForChatMessages?: boolean | User$askForChatMessagesArgs<ExtArgs>
     reviews?: boolean | User$reviewsArgs<ExtArgs>
@@ -5675,6 +5834,7 @@ export namespace Prisma {
     tryOns?: boolean | User$tryOnsArgs<ExtArgs>
     assistantThreads?: boolean | User$assistantThreadsArgs<ExtArgs>
     assistantMemories?: boolean | User$assistantMemoriesArgs<ExtArgs>
+    familyMembers?: boolean | User$familyMembersArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5697,6 +5857,7 @@ export namespace Prisma {
     availableBonus?: boolean
     totalEarnedBonus?: boolean
     totalUsedBonus?: boolean
+    budget_tiers?: boolean
     referrer?: boolean | User$referrerArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5719,6 +5880,7 @@ export namespace Prisma {
     availableBonus?: boolean
     totalEarnedBonus?: boolean
     totalUsedBonus?: boolean
+    budget_tiers?: boolean
     referrer?: boolean | User$referrerArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5741,9 +5903,10 @@ export namespace Prisma {
     availableBonus?: boolean
     totalEarnedBonus?: boolean
     totalUsedBonus?: boolean
+    budget_tiers?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "phone" | "refreshToken" | "name" | "lastName" | "gender" | "birthDate" | "region" | "district" | "email" | "profile_picture" | "createdAt" | "updatedAt" | "referralCode" | "referredBy" | "availableBonus" | "totalEarnedBonus" | "totalUsedBonus", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "phone" | "refreshToken" | "name" | "lastName" | "gender" | "birthDate" | "region" | "district" | "email" | "profile_picture" | "createdAt" | "updatedAt" | "referralCode" | "referredBy" | "availableBonus" | "totalEarnedBonus" | "totalUsedBonus" | "budget_tiers", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     helpChatMessages?: boolean | User$helpChatMessagesArgs<ExtArgs>
     askForChatMessages?: boolean | User$askForChatMessagesArgs<ExtArgs>
@@ -5758,6 +5921,7 @@ export namespace Prisma {
     tryOns?: boolean | User$tryOnsArgs<ExtArgs>
     assistantThreads?: boolean | User$assistantThreadsArgs<ExtArgs>
     assistantMemories?: boolean | User$assistantMemoriesArgs<ExtArgs>
+    familyMembers?: boolean | User$familyMembersArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5783,6 +5947,10 @@ export namespace Prisma {
       tryOns: Prisma.$TryOnPayload<ExtArgs>[]
       assistantThreads: Prisma.$AssistantThreadPayload<ExtArgs>[]
       assistantMemories: Prisma.$AssistantMemoryPayload<ExtArgs>[]
+      /**
+       * «Oilam»: mijozning o'zi (is_self) va oila a'zolari — o'lcham va tavsiya uchun
+       */
+      familyMembers: Prisma.$FamilyMemberPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5803,6 +5971,10 @@ export namespace Prisma {
       availableBonus: number
       totalEarnedBonus: number
       totalUsedBonus: number
+      /**
+       * Byudjet: qaysi narx toifalari qulay (bo'sh — hammasi)
+       */
+      budget_tiers: $Enums.PriceTier[]
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -6210,6 +6382,7 @@ export namespace Prisma {
     tryOns<T extends User$tryOnsArgs<ExtArgs> = {}>(args?: Subset<T, User$tryOnsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TryOnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     assistantThreads<T extends User$assistantThreadsArgs<ExtArgs> = {}>(args?: Subset<T, User$assistantThreadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     assistantMemories<T extends User$assistantMemoriesArgs<ExtArgs> = {}>(args?: Subset<T, User$assistantMemoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantMemoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    familyMembers<T extends User$familyMembersArgs<ExtArgs> = {}>(args?: Subset<T, User$familyMembersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6257,6 +6430,7 @@ export namespace Prisma {
     readonly availableBonus: FieldRef<"User", 'Int'>
     readonly totalEarnedBonus: FieldRef<"User", 'Int'>
     readonly totalUsedBonus: FieldRef<"User", 'Int'>
+    readonly budget_tiers: FieldRef<"User", 'PriceTier[]'>
   }
     
 
@@ -6965,6 +7139,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.familyMembers
+   */
+  export type User$familyMembersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FamilyMember
+     */
+    select?: FamilyMemberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FamilyMember
+     */
+    omit?: FamilyMemberOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FamilyMemberInclude<ExtArgs> | null
+    where?: FamilyMemberWhereInput
+    orderBy?: FamilyMemberOrderByWithRelationInput | FamilyMemberOrderByWithRelationInput[]
+    cursor?: FamilyMemberWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FamilyMemberScalarFieldEnum | FamilyMemberScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6980,6 +7178,1311 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model FamilyMember
+   */
+
+  export type AggregateFamilyMember = {
+    _count: FamilyMemberCountAggregateOutputType | null
+    _avg: FamilyMemberAvgAggregateOutputType | null
+    _sum: FamilyMemberSumAggregateOutputType | null
+    _min: FamilyMemberMinAggregateOutputType | null
+    _max: FamilyMemberMaxAggregateOutputType | null
+  }
+
+  export type FamilyMemberAvgAggregateOutputType = {
+    id: number | null
+    birth_year: number | null
+    birth_month: number | null
+    height_cm: number | null
+    chest_cm: number | null
+    waist_cm: number | null
+    hips_cm: number | null
+  }
+
+  export type FamilyMemberSumAggregateOutputType = {
+    id: number | null
+    birth_year: number | null
+    birth_month: number | null
+    height_cm: number | null
+    chest_cm: number | null
+    waist_cm: number | null
+    hips_cm: number | null
+  }
+
+  export type FamilyMemberMinAggregateOutputType = {
+    id: number | null
+    userId: string | null
+    is_self: boolean | null
+    name: string | null
+    relation: $Enums.FamilyRelation | null
+    gender: $Enums.ProductGender | null
+    birth_year: number | null
+    birth_month: number | null
+    height_cm: number | null
+    chest_cm: number | null
+    waist_cm: number | null
+    hips_cm: number | null
+    clothing_size: string | null
+    shoe_size: string | null
+    measured_by: string | null
+    measured_at: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type FamilyMemberMaxAggregateOutputType = {
+    id: number | null
+    userId: string | null
+    is_self: boolean | null
+    name: string | null
+    relation: $Enums.FamilyRelation | null
+    gender: $Enums.ProductGender | null
+    birth_year: number | null
+    birth_month: number | null
+    height_cm: number | null
+    chest_cm: number | null
+    waist_cm: number | null
+    hips_cm: number | null
+    clothing_size: string | null
+    shoe_size: string | null
+    measured_by: string | null
+    measured_at: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type FamilyMemberCountAggregateOutputType = {
+    id: number
+    userId: number
+    is_self: number
+    name: number
+    relation: number
+    gender: number
+    birth_year: number
+    birth_month: number
+    height_cm: number
+    chest_cm: number
+    waist_cm: number
+    hips_cm: number
+    clothing_size: number
+    shoe_size: number
+    measured_by: number
+    measured_at: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type FamilyMemberAvgAggregateInputType = {
+    id?: true
+    birth_year?: true
+    birth_month?: true
+    height_cm?: true
+    chest_cm?: true
+    waist_cm?: true
+    hips_cm?: true
+  }
+
+  export type FamilyMemberSumAggregateInputType = {
+    id?: true
+    birth_year?: true
+    birth_month?: true
+    height_cm?: true
+    chest_cm?: true
+    waist_cm?: true
+    hips_cm?: true
+  }
+
+  export type FamilyMemberMinAggregateInputType = {
+    id?: true
+    userId?: true
+    is_self?: true
+    name?: true
+    relation?: true
+    gender?: true
+    birth_year?: true
+    birth_month?: true
+    height_cm?: true
+    chest_cm?: true
+    waist_cm?: true
+    hips_cm?: true
+    clothing_size?: true
+    shoe_size?: true
+    measured_by?: true
+    measured_at?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type FamilyMemberMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    is_self?: true
+    name?: true
+    relation?: true
+    gender?: true
+    birth_year?: true
+    birth_month?: true
+    height_cm?: true
+    chest_cm?: true
+    waist_cm?: true
+    hips_cm?: true
+    clothing_size?: true
+    shoe_size?: true
+    measured_by?: true
+    measured_at?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type FamilyMemberCountAggregateInputType = {
+    id?: true
+    userId?: true
+    is_self?: true
+    name?: true
+    relation?: true
+    gender?: true
+    birth_year?: true
+    birth_month?: true
+    height_cm?: true
+    chest_cm?: true
+    waist_cm?: true
+    hips_cm?: true
+    clothing_size?: true
+    shoe_size?: true
+    measured_by?: true
+    measured_at?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type FamilyMemberAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FamilyMember to aggregate.
+     */
+    where?: FamilyMemberWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FamilyMembers to fetch.
+     */
+    orderBy?: FamilyMemberOrderByWithRelationInput | FamilyMemberOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FamilyMemberWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FamilyMembers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FamilyMembers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned FamilyMembers
+    **/
+    _count?: true | FamilyMemberCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: FamilyMemberAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FamilyMemberSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FamilyMemberMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FamilyMemberMaxAggregateInputType
+  }
+
+  export type GetFamilyMemberAggregateType<T extends FamilyMemberAggregateArgs> = {
+        [P in keyof T & keyof AggregateFamilyMember]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFamilyMember[P]>
+      : GetScalarType<T[P], AggregateFamilyMember[P]>
+  }
+
+
+
+
+  export type FamilyMemberGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FamilyMemberWhereInput
+    orderBy?: FamilyMemberOrderByWithAggregationInput | FamilyMemberOrderByWithAggregationInput[]
+    by: FamilyMemberScalarFieldEnum[] | FamilyMemberScalarFieldEnum
+    having?: FamilyMemberScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FamilyMemberCountAggregateInputType | true
+    _avg?: FamilyMemberAvgAggregateInputType
+    _sum?: FamilyMemberSumAggregateInputType
+    _min?: FamilyMemberMinAggregateInputType
+    _max?: FamilyMemberMaxAggregateInputType
+  }
+
+  export type FamilyMemberGroupByOutputType = {
+    id: number
+    userId: string
+    is_self: boolean
+    name: string
+    relation: $Enums.FamilyRelation | null
+    gender: $Enums.ProductGender
+    birth_year: number | null
+    birth_month: number | null
+    height_cm: number | null
+    chest_cm: number | null
+    waist_cm: number | null
+    hips_cm: number | null
+    clothing_size: string | null
+    shoe_size: string | null
+    measured_by: string | null
+    measured_at: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: FamilyMemberCountAggregateOutputType | null
+    _avg: FamilyMemberAvgAggregateOutputType | null
+    _sum: FamilyMemberSumAggregateOutputType | null
+    _min: FamilyMemberMinAggregateOutputType | null
+    _max: FamilyMemberMaxAggregateOutputType | null
+  }
+
+  type GetFamilyMemberGroupByPayload<T extends FamilyMemberGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FamilyMemberGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FamilyMemberGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FamilyMemberGroupByOutputType[P]>
+            : GetScalarType<T[P], FamilyMemberGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FamilyMemberSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    is_self?: boolean
+    name?: boolean
+    relation?: boolean
+    gender?: boolean
+    birth_year?: boolean
+    birth_month?: boolean
+    height_cm?: boolean
+    chest_cm?: boolean
+    waist_cm?: boolean
+    hips_cm?: boolean
+    clothing_size?: boolean
+    shoe_size?: boolean
+    measured_by?: boolean
+    measured_at?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["familyMember"]>
+
+  export type FamilyMemberSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    is_self?: boolean
+    name?: boolean
+    relation?: boolean
+    gender?: boolean
+    birth_year?: boolean
+    birth_month?: boolean
+    height_cm?: boolean
+    chest_cm?: boolean
+    waist_cm?: boolean
+    hips_cm?: boolean
+    clothing_size?: boolean
+    shoe_size?: boolean
+    measured_by?: boolean
+    measured_at?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["familyMember"]>
+
+  export type FamilyMemberSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    is_self?: boolean
+    name?: boolean
+    relation?: boolean
+    gender?: boolean
+    birth_year?: boolean
+    birth_month?: boolean
+    height_cm?: boolean
+    chest_cm?: boolean
+    waist_cm?: boolean
+    hips_cm?: boolean
+    clothing_size?: boolean
+    shoe_size?: boolean
+    measured_by?: boolean
+    measured_at?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["familyMember"]>
+
+  export type FamilyMemberSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    is_self?: boolean
+    name?: boolean
+    relation?: boolean
+    gender?: boolean
+    birth_year?: boolean
+    birth_month?: boolean
+    height_cm?: boolean
+    chest_cm?: boolean
+    waist_cm?: boolean
+    hips_cm?: boolean
+    clothing_size?: boolean
+    shoe_size?: boolean
+    measured_by?: boolean
+    measured_at?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type FamilyMemberOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "is_self" | "name" | "relation" | "gender" | "birth_year" | "birth_month" | "height_cm" | "chest_cm" | "waist_cm" | "hips_cm" | "clothing_size" | "shoe_size" | "measured_by" | "measured_at" | "createdAt" | "updatedAt", ExtArgs["result"]["familyMember"]>
+  export type FamilyMemberInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type FamilyMemberIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type FamilyMemberIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $FamilyMemberPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "FamilyMember"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      userId: string
+      /**
+       * mijozning o'zi («Men») — bittadan ko'p emas
+       */
+      is_self: boolean
+      name: string
+      relation: $Enums.FamilyRelation | null
+      /**
+       * FEMALE | MALE (UNISEX ishlatilmaydi)
+       */
+      gender: $Enums.ProductGender
+      birth_year: number | null
+      birth_month: number | null
+      height_cm: number | null
+      chest_cm: number | null
+      waist_cm: number | null
+      hips_cm: number | null
+      /**
+       * harfli o'lcham: S, M, XL…
+       */
+      clothing_size: string | null
+      /**
+       * poyabzal: 31, 42…
+       */
+      shoe_size: string | null
+      /**
+       * kim o'lchagan: null — mijozning o'zi, "AKBW" — menejer (VIP)
+       */
+      measured_by: string | null
+      measured_at: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["familyMember"]>
+    composites: {}
+  }
+
+  type FamilyMemberGetPayload<S extends boolean | null | undefined | FamilyMemberDefaultArgs> = $Result.GetResult<Prisma.$FamilyMemberPayload, S>
+
+  type FamilyMemberCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FamilyMemberFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FamilyMemberCountAggregateInputType | true
+    }
+
+  export interface FamilyMemberDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FamilyMember'], meta: { name: 'FamilyMember' } }
+    /**
+     * Find zero or one FamilyMember that matches the filter.
+     * @param {FamilyMemberFindUniqueArgs} args - Arguments to find a FamilyMember
+     * @example
+     * // Get one FamilyMember
+     * const familyMember = await prisma.familyMember.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FamilyMemberFindUniqueArgs>(args: SelectSubset<T, FamilyMemberFindUniqueArgs<ExtArgs>>): Prisma__FamilyMemberClient<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one FamilyMember that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FamilyMemberFindUniqueOrThrowArgs} args - Arguments to find a FamilyMember
+     * @example
+     * // Get one FamilyMember
+     * const familyMember = await prisma.familyMember.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FamilyMemberFindUniqueOrThrowArgs>(args: SelectSubset<T, FamilyMemberFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FamilyMemberClient<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FamilyMember that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FamilyMemberFindFirstArgs} args - Arguments to find a FamilyMember
+     * @example
+     * // Get one FamilyMember
+     * const familyMember = await prisma.familyMember.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FamilyMemberFindFirstArgs>(args?: SelectSubset<T, FamilyMemberFindFirstArgs<ExtArgs>>): Prisma__FamilyMemberClient<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FamilyMember that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FamilyMemberFindFirstOrThrowArgs} args - Arguments to find a FamilyMember
+     * @example
+     * // Get one FamilyMember
+     * const familyMember = await prisma.familyMember.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FamilyMemberFindFirstOrThrowArgs>(args?: SelectSubset<T, FamilyMemberFindFirstOrThrowArgs<ExtArgs>>): Prisma__FamilyMemberClient<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more FamilyMembers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FamilyMemberFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FamilyMembers
+     * const familyMembers = await prisma.familyMember.findMany()
+     * 
+     * // Get first 10 FamilyMembers
+     * const familyMembers = await prisma.familyMember.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const familyMemberWithIdOnly = await prisma.familyMember.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FamilyMemberFindManyArgs>(args?: SelectSubset<T, FamilyMemberFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a FamilyMember.
+     * @param {FamilyMemberCreateArgs} args - Arguments to create a FamilyMember.
+     * @example
+     * // Create one FamilyMember
+     * const FamilyMember = await prisma.familyMember.create({
+     *   data: {
+     *     // ... data to create a FamilyMember
+     *   }
+     * })
+     * 
+     */
+    create<T extends FamilyMemberCreateArgs>(args: SelectSubset<T, FamilyMemberCreateArgs<ExtArgs>>): Prisma__FamilyMemberClient<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many FamilyMembers.
+     * @param {FamilyMemberCreateManyArgs} args - Arguments to create many FamilyMembers.
+     * @example
+     * // Create many FamilyMembers
+     * const familyMember = await prisma.familyMember.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FamilyMemberCreateManyArgs>(args?: SelectSubset<T, FamilyMemberCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many FamilyMembers and returns the data saved in the database.
+     * @param {FamilyMemberCreateManyAndReturnArgs} args - Arguments to create many FamilyMembers.
+     * @example
+     * // Create many FamilyMembers
+     * const familyMember = await prisma.familyMember.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many FamilyMembers and only return the `id`
+     * const familyMemberWithIdOnly = await prisma.familyMember.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FamilyMemberCreateManyAndReturnArgs>(args?: SelectSubset<T, FamilyMemberCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a FamilyMember.
+     * @param {FamilyMemberDeleteArgs} args - Arguments to delete one FamilyMember.
+     * @example
+     * // Delete one FamilyMember
+     * const FamilyMember = await prisma.familyMember.delete({
+     *   where: {
+     *     // ... filter to delete one FamilyMember
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FamilyMemberDeleteArgs>(args: SelectSubset<T, FamilyMemberDeleteArgs<ExtArgs>>): Prisma__FamilyMemberClient<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one FamilyMember.
+     * @param {FamilyMemberUpdateArgs} args - Arguments to update one FamilyMember.
+     * @example
+     * // Update one FamilyMember
+     * const familyMember = await prisma.familyMember.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FamilyMemberUpdateArgs>(args: SelectSubset<T, FamilyMemberUpdateArgs<ExtArgs>>): Prisma__FamilyMemberClient<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more FamilyMembers.
+     * @param {FamilyMemberDeleteManyArgs} args - Arguments to filter FamilyMembers to delete.
+     * @example
+     * // Delete a few FamilyMembers
+     * const { count } = await prisma.familyMember.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FamilyMemberDeleteManyArgs>(args?: SelectSubset<T, FamilyMemberDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FamilyMembers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FamilyMemberUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FamilyMembers
+     * const familyMember = await prisma.familyMember.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FamilyMemberUpdateManyArgs>(args: SelectSubset<T, FamilyMemberUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FamilyMembers and returns the data updated in the database.
+     * @param {FamilyMemberUpdateManyAndReturnArgs} args - Arguments to update many FamilyMembers.
+     * @example
+     * // Update many FamilyMembers
+     * const familyMember = await prisma.familyMember.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more FamilyMembers and only return the `id`
+     * const familyMemberWithIdOnly = await prisma.familyMember.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FamilyMemberUpdateManyAndReturnArgs>(args: SelectSubset<T, FamilyMemberUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one FamilyMember.
+     * @param {FamilyMemberUpsertArgs} args - Arguments to update or create a FamilyMember.
+     * @example
+     * // Update or create a FamilyMember
+     * const familyMember = await prisma.familyMember.upsert({
+     *   create: {
+     *     // ... data to create a FamilyMember
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FamilyMember we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FamilyMemberUpsertArgs>(args: SelectSubset<T, FamilyMemberUpsertArgs<ExtArgs>>): Prisma__FamilyMemberClient<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of FamilyMembers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FamilyMemberCountArgs} args - Arguments to filter FamilyMembers to count.
+     * @example
+     * // Count the number of FamilyMembers
+     * const count = await prisma.familyMember.count({
+     *   where: {
+     *     // ... the filter for the FamilyMembers we want to count
+     *   }
+     * })
+    **/
+    count<T extends FamilyMemberCountArgs>(
+      args?: Subset<T, FamilyMemberCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FamilyMemberCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FamilyMember.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FamilyMemberAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FamilyMemberAggregateArgs>(args: Subset<T, FamilyMemberAggregateArgs>): Prisma.PrismaPromise<GetFamilyMemberAggregateType<T>>
+
+    /**
+     * Group by FamilyMember.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FamilyMemberGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FamilyMemberGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FamilyMemberGroupByArgs['orderBy'] }
+        : { orderBy?: FamilyMemberGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FamilyMemberGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFamilyMemberGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the FamilyMember model
+   */
+  readonly fields: FamilyMemberFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for FamilyMember.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FamilyMemberClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the FamilyMember model
+   */
+  interface FamilyMemberFieldRefs {
+    readonly id: FieldRef<"FamilyMember", 'Int'>
+    readonly userId: FieldRef<"FamilyMember", 'String'>
+    readonly is_self: FieldRef<"FamilyMember", 'Boolean'>
+    readonly name: FieldRef<"FamilyMember", 'String'>
+    readonly relation: FieldRef<"FamilyMember", 'FamilyRelation'>
+    readonly gender: FieldRef<"FamilyMember", 'ProductGender'>
+    readonly birth_year: FieldRef<"FamilyMember", 'Int'>
+    readonly birth_month: FieldRef<"FamilyMember", 'Int'>
+    readonly height_cm: FieldRef<"FamilyMember", 'Int'>
+    readonly chest_cm: FieldRef<"FamilyMember", 'Int'>
+    readonly waist_cm: FieldRef<"FamilyMember", 'Int'>
+    readonly hips_cm: FieldRef<"FamilyMember", 'Int'>
+    readonly clothing_size: FieldRef<"FamilyMember", 'String'>
+    readonly shoe_size: FieldRef<"FamilyMember", 'String'>
+    readonly measured_by: FieldRef<"FamilyMember", 'String'>
+    readonly measured_at: FieldRef<"FamilyMember", 'DateTime'>
+    readonly createdAt: FieldRef<"FamilyMember", 'DateTime'>
+    readonly updatedAt: FieldRef<"FamilyMember", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * FamilyMember findUnique
+   */
+  export type FamilyMemberFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FamilyMember
+     */
+    select?: FamilyMemberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FamilyMember
+     */
+    omit?: FamilyMemberOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FamilyMemberInclude<ExtArgs> | null
+    /**
+     * Filter, which FamilyMember to fetch.
+     */
+    where: FamilyMemberWhereUniqueInput
+  }
+
+  /**
+   * FamilyMember findUniqueOrThrow
+   */
+  export type FamilyMemberFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FamilyMember
+     */
+    select?: FamilyMemberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FamilyMember
+     */
+    omit?: FamilyMemberOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FamilyMemberInclude<ExtArgs> | null
+    /**
+     * Filter, which FamilyMember to fetch.
+     */
+    where: FamilyMemberWhereUniqueInput
+  }
+
+  /**
+   * FamilyMember findFirst
+   */
+  export type FamilyMemberFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FamilyMember
+     */
+    select?: FamilyMemberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FamilyMember
+     */
+    omit?: FamilyMemberOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FamilyMemberInclude<ExtArgs> | null
+    /**
+     * Filter, which FamilyMember to fetch.
+     */
+    where?: FamilyMemberWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FamilyMembers to fetch.
+     */
+    orderBy?: FamilyMemberOrderByWithRelationInput | FamilyMemberOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FamilyMembers.
+     */
+    cursor?: FamilyMemberWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FamilyMembers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FamilyMembers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FamilyMembers.
+     */
+    distinct?: FamilyMemberScalarFieldEnum | FamilyMemberScalarFieldEnum[]
+  }
+
+  /**
+   * FamilyMember findFirstOrThrow
+   */
+  export type FamilyMemberFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FamilyMember
+     */
+    select?: FamilyMemberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FamilyMember
+     */
+    omit?: FamilyMemberOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FamilyMemberInclude<ExtArgs> | null
+    /**
+     * Filter, which FamilyMember to fetch.
+     */
+    where?: FamilyMemberWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FamilyMembers to fetch.
+     */
+    orderBy?: FamilyMemberOrderByWithRelationInput | FamilyMemberOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FamilyMembers.
+     */
+    cursor?: FamilyMemberWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FamilyMembers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FamilyMembers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FamilyMembers.
+     */
+    distinct?: FamilyMemberScalarFieldEnum | FamilyMemberScalarFieldEnum[]
+  }
+
+  /**
+   * FamilyMember findMany
+   */
+  export type FamilyMemberFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FamilyMember
+     */
+    select?: FamilyMemberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FamilyMember
+     */
+    omit?: FamilyMemberOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FamilyMemberInclude<ExtArgs> | null
+    /**
+     * Filter, which FamilyMembers to fetch.
+     */
+    where?: FamilyMemberWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FamilyMembers to fetch.
+     */
+    orderBy?: FamilyMemberOrderByWithRelationInput | FamilyMemberOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing FamilyMembers.
+     */
+    cursor?: FamilyMemberWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FamilyMembers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FamilyMembers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FamilyMembers.
+     */
+    distinct?: FamilyMemberScalarFieldEnum | FamilyMemberScalarFieldEnum[]
+  }
+
+  /**
+   * FamilyMember create
+   */
+  export type FamilyMemberCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FamilyMember
+     */
+    select?: FamilyMemberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FamilyMember
+     */
+    omit?: FamilyMemberOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FamilyMemberInclude<ExtArgs> | null
+    /**
+     * The data needed to create a FamilyMember.
+     */
+    data: XOR<FamilyMemberCreateInput, FamilyMemberUncheckedCreateInput>
+  }
+
+  /**
+   * FamilyMember createMany
+   */
+  export type FamilyMemberCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many FamilyMembers.
+     */
+    data: FamilyMemberCreateManyInput | FamilyMemberCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FamilyMember createManyAndReturn
+   */
+  export type FamilyMemberCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FamilyMember
+     */
+    select?: FamilyMemberSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FamilyMember
+     */
+    omit?: FamilyMemberOmit<ExtArgs> | null
+    /**
+     * The data used to create many FamilyMembers.
+     */
+    data: FamilyMemberCreateManyInput | FamilyMemberCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FamilyMemberIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FamilyMember update
+   */
+  export type FamilyMemberUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FamilyMember
+     */
+    select?: FamilyMemberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FamilyMember
+     */
+    omit?: FamilyMemberOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FamilyMemberInclude<ExtArgs> | null
+    /**
+     * The data needed to update a FamilyMember.
+     */
+    data: XOR<FamilyMemberUpdateInput, FamilyMemberUncheckedUpdateInput>
+    /**
+     * Choose, which FamilyMember to update.
+     */
+    where: FamilyMemberWhereUniqueInput
+  }
+
+  /**
+   * FamilyMember updateMany
+   */
+  export type FamilyMemberUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update FamilyMembers.
+     */
+    data: XOR<FamilyMemberUpdateManyMutationInput, FamilyMemberUncheckedUpdateManyInput>
+    /**
+     * Filter which FamilyMembers to update
+     */
+    where?: FamilyMemberWhereInput
+    /**
+     * Limit how many FamilyMembers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * FamilyMember updateManyAndReturn
+   */
+  export type FamilyMemberUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FamilyMember
+     */
+    select?: FamilyMemberSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FamilyMember
+     */
+    omit?: FamilyMemberOmit<ExtArgs> | null
+    /**
+     * The data used to update FamilyMembers.
+     */
+    data: XOR<FamilyMemberUpdateManyMutationInput, FamilyMemberUncheckedUpdateManyInput>
+    /**
+     * Filter which FamilyMembers to update
+     */
+    where?: FamilyMemberWhereInput
+    /**
+     * Limit how many FamilyMembers to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FamilyMemberIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FamilyMember upsert
+   */
+  export type FamilyMemberUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FamilyMember
+     */
+    select?: FamilyMemberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FamilyMember
+     */
+    omit?: FamilyMemberOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FamilyMemberInclude<ExtArgs> | null
+    /**
+     * The filter to search for the FamilyMember to update in case it exists.
+     */
+    where: FamilyMemberWhereUniqueInput
+    /**
+     * In case the FamilyMember found by the `where` argument doesn't exist, create a new FamilyMember with this data.
+     */
+    create: XOR<FamilyMemberCreateInput, FamilyMemberUncheckedCreateInput>
+    /**
+     * In case the FamilyMember was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FamilyMemberUpdateInput, FamilyMemberUncheckedUpdateInput>
+  }
+
+  /**
+   * FamilyMember delete
+   */
+  export type FamilyMemberDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FamilyMember
+     */
+    select?: FamilyMemberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FamilyMember
+     */
+    omit?: FamilyMemberOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FamilyMemberInclude<ExtArgs> | null
+    /**
+     * Filter which FamilyMember to delete.
+     */
+    where: FamilyMemberWhereUniqueInput
+  }
+
+  /**
+   * FamilyMember deleteMany
+   */
+  export type FamilyMemberDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FamilyMembers to delete
+     */
+    where?: FamilyMemberWhereInput
+    /**
+     * Limit how many FamilyMembers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * FamilyMember without action
+   */
+  export type FamilyMemberDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FamilyMember
+     */
+    select?: FamilyMemberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FamilyMember
+     */
+    omit?: FamilyMemberOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FamilyMemberInclude<ExtArgs> | null
   }
 
 
@@ -10431,6 +11934,8 @@ export namespace Prisma {
     channel_posted_at: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    gender: $Enums.ProductGender | null
+    price_tier: $Enums.PriceTier | null
   }
 
   export type ProductsMaxAggregateOutputType = {
@@ -10452,6 +11957,8 @@ export namespace Prisma {
     channel_posted_at: Date | null
     createdAt: Date | null
     updatedAt: Date | null
+    gender: $Enums.ProductGender | null
+    price_tier: $Enums.PriceTier | null
   }
 
   export type ProductsCountAggregateOutputType = {
@@ -10474,6 +11981,9 @@ export namespace Prisma {
     channel_posted_at: number
     createdAt: number
     updatedAt: number
+    gender: number
+    age_groups: number
+    price_tier: number
     _all: number
   }
 
@@ -10523,6 +12033,8 @@ export namespace Prisma {
     channel_posted_at?: true
     createdAt?: true
     updatedAt?: true
+    gender?: true
+    price_tier?: true
   }
 
   export type ProductsMaxAggregateInputType = {
@@ -10544,6 +12056,8 @@ export namespace Prisma {
     channel_posted_at?: true
     createdAt?: true
     updatedAt?: true
+    gender?: true
+    price_tier?: true
   }
 
   export type ProductsCountAggregateInputType = {
@@ -10566,6 +12080,9 @@ export namespace Prisma {
     channel_posted_at?: true
     createdAt?: true
     updatedAt?: true
+    gender?: true
+    age_groups?: true
+    price_tier?: true
     _all?: true
   }
 
@@ -10675,6 +12192,9 @@ export namespace Prisma {
     channel_posted_at: Date | null
     createdAt: Date
     updatedAt: Date
+    gender: $Enums.ProductGender | null
+    age_groups: $Enums.AgeGroup[]
+    price_tier: $Enums.PriceTier | null
     _count: ProductsCountAggregateOutputType | null
     _avg: ProductsAvgAggregateOutputType | null
     _sum: ProductsSumAggregateOutputType | null
@@ -10716,6 +12236,9 @@ export namespace Prisma {
     channel_posted_at?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    gender?: boolean
+    age_groups?: boolean
+    price_tier?: boolean
     categories?: boolean | Products$categoriesArgs<ExtArgs>
     sizes?: boolean | Products$sizesArgs<ExtArgs>
     colors?: boolean | Products$colorsArgs<ExtArgs>
@@ -10747,6 +12270,9 @@ export namespace Prisma {
     channel_posted_at?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    gender?: boolean
+    age_groups?: boolean
+    price_tier?: boolean
     factory?: boolean | Products$factoryArgs<ExtArgs>
   }, ExtArgs["result"]["products"]>
 
@@ -10770,6 +12296,9 @@ export namespace Prisma {
     channel_posted_at?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    gender?: boolean
+    age_groups?: boolean
+    price_tier?: boolean
     factory?: boolean | Products$factoryArgs<ExtArgs>
   }, ExtArgs["result"]["products"]>
 
@@ -10793,9 +12322,12 @@ export namespace Prisma {
     channel_posted_at?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    gender?: boolean
+    age_groups?: boolean
+    price_tier?: boolean
   }
 
-  export type ProductsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "price" | "product_images" | "type" | "actual_product_link" | "factory_id" | "weight" | "volume_x" | "volume_y" | "volume_z" | "discount" | "status" | "reject_reason" | "source_price" | "source_currency" | "channel_message_id" | "channel_posted_at" | "createdAt" | "updatedAt", ExtArgs["result"]["products"]>
+  export type ProductsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "price" | "product_images" | "type" | "actual_product_link" | "factory_id" | "weight" | "volume_x" | "volume_y" | "volume_z" | "discount" | "status" | "reject_reason" | "source_price" | "source_currency" | "channel_message_id" | "channel_posted_at" | "createdAt" | "updatedAt" | "gender" | "age_groups" | "price_tier", ExtArgs["result"]["products"]>
   export type ProductsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     categories?: boolean | Products$categoriesArgs<ExtArgs>
     sizes?: boolean | Products$sizesArgs<ExtArgs>
@@ -10861,6 +12393,18 @@ export namespace Prisma {
       channel_posted_at: Date | null
       createdAt: Date
       updatedAt: Date
+      /**
+       * Kim uchun: jins (null — belgilanmagan, masalan aksessuar yoki eski mahsulot)
+       */
+      gender: $Enums.ProductGender | null
+      /**
+       * Kim uchun: yosh guruhlari (bir mahsulot bir nechta guruhga mos kelishi mumkin; bo'sh — belgilanmagan)
+       */
+      age_groups: $Enums.AgeGroup[]
+      /**
+       * Narx toifasi — narx (chegirmasiz) va kategoriya chegaralaridan avtomatik (services/priceTier.service.ts)
+       */
+      price_tier: $Enums.PriceTier | null
     }, ExtArgs["result"]["products"]>
     composites: {}
   }
@@ -11311,6 +12855,9 @@ export namespace Prisma {
     readonly channel_posted_at: FieldRef<"Products", 'DateTime'>
     readonly createdAt: FieldRef<"Products", 'DateTime'>
     readonly updatedAt: FieldRef<"Products", 'DateTime'>
+    readonly gender: FieldRef<"Products", 'ProductGender'>
+    readonly age_groups: FieldRef<"Products", 'AgeGroup[]'>
+    readonly price_tier: FieldRef<"Products", 'PriceTier'>
   }
     
 
@@ -14201,16 +15748,22 @@ export namespace Prisma {
   export type CategoriesAvgAggregateOutputType = {
     id: number | null
     parentId: number | null
+    tier_mid_from: number | null
+    tier_premium_from: number | null
   }
 
   export type CategoriesSumAggregateOutputType = {
     id: number | null
     parentId: number | null
+    tier_mid_from: number | null
+    tier_premium_from: number | null
   }
 
   export type CategoriesMinAggregateOutputType = {
     id: number | null
     parentId: number | null
+    tier_mid_from: number | null
+    tier_premium_from: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -14218,6 +15771,8 @@ export namespace Prisma {
   export type CategoriesMaxAggregateOutputType = {
     id: number | null
     parentId: number | null
+    tier_mid_from: number | null
+    tier_premium_from: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -14225,6 +15780,8 @@ export namespace Prisma {
   export type CategoriesCountAggregateOutputType = {
     id: number
     parentId: number
+    tier_mid_from: number
+    tier_premium_from: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -14234,16 +15791,22 @@ export namespace Prisma {
   export type CategoriesAvgAggregateInputType = {
     id?: true
     parentId?: true
+    tier_mid_from?: true
+    tier_premium_from?: true
   }
 
   export type CategoriesSumAggregateInputType = {
     id?: true
     parentId?: true
+    tier_mid_from?: true
+    tier_premium_from?: true
   }
 
   export type CategoriesMinAggregateInputType = {
     id?: true
     parentId?: true
+    tier_mid_from?: true
+    tier_premium_from?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -14251,6 +15814,8 @@ export namespace Prisma {
   export type CategoriesMaxAggregateInputType = {
     id?: true
     parentId?: true
+    tier_mid_from?: true
+    tier_premium_from?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -14258,6 +15823,8 @@ export namespace Prisma {
   export type CategoriesCountAggregateInputType = {
     id?: true
     parentId?: true
+    tier_mid_from?: true
+    tier_premium_from?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -14352,6 +15919,8 @@ export namespace Prisma {
   export type CategoriesGroupByOutputType = {
     id: number
     parentId: number | null
+    tier_mid_from: number | null
+    tier_premium_from: number | null
     createdAt: Date
     updatedAt: Date
     _count: CategoriesCountAggregateOutputType | null
@@ -14378,6 +15947,8 @@ export namespace Prisma {
   export type CategoriesSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     parentId?: boolean
+    tier_mid_from?: boolean
+    tier_premium_from?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     products?: boolean | Categories$productsArgs<ExtArgs>
@@ -14391,6 +15962,8 @@ export namespace Prisma {
   export type CategoriesSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     parentId?: boolean
+    tier_mid_from?: boolean
+    tier_premium_from?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     parent?: boolean | Categories$parentArgs<ExtArgs>
@@ -14399,6 +15972,8 @@ export namespace Prisma {
   export type CategoriesSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     parentId?: boolean
+    tier_mid_from?: boolean
+    tier_premium_from?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     parent?: boolean | Categories$parentArgs<ExtArgs>
@@ -14407,11 +15982,13 @@ export namespace Prisma {
   export type CategoriesSelectScalar = {
     id?: boolean
     parentId?: boolean
+    tier_mid_from?: boolean
+    tier_premium_from?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type CategoriesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "parentId" | "createdAt" | "updatedAt", ExtArgs["result"]["categories"]>
+  export type CategoriesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "parentId" | "tier_mid_from" | "tier_premium_from" | "createdAt" | "updatedAt", ExtArgs["result"]["categories"]>
   export type CategoriesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     products?: boolean | Categories$productsArgs<ExtArgs>
     translations?: boolean | Categories$translationsArgs<ExtArgs>
@@ -14439,6 +16016,12 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       parentId: number | null
+      /**
+       * Narx toifasi chegaralari (so'm): narx < tier_mid_from — Arzon; < tier_premium_from — O'rta; qolgani — Premium.
+       * null — ota bo'limdan, u ham bo'lmasa umumiy standartdan (utils/priceTier.util.ts)
+       */
+      tier_mid_from: number | null
+      tier_premium_from: number | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["categories"]>
@@ -14871,6 +16454,8 @@ export namespace Prisma {
   interface CategoriesFieldRefs {
     readonly id: FieldRef<"Categories", 'Int'>
     readonly parentId: FieldRef<"Categories", 'Int'>
+    readonly tier_mid_from: FieldRef<"Categories", 'Int'>
+    readonly tier_premium_from: FieldRef<"Categories", 'Int'>
     readonly createdAt: FieldRef<"Categories", 'DateTime'>
     readonly updatedAt: FieldRef<"Categories", 'DateTime'>
   }
@@ -52555,10 +54140,35 @@ export namespace Prisma {
     referredBy: 'referredBy',
     availableBonus: 'availableBonus',
     totalEarnedBonus: 'totalEarnedBonus',
-    totalUsedBonus: 'totalUsedBonus'
+    totalUsedBonus: 'totalUsedBonus',
+    budget_tiers: 'budget_tiers'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+  export const FamilyMemberScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    is_self: 'is_self',
+    name: 'name',
+    relation: 'relation',
+    gender: 'gender',
+    birth_year: 'birth_year',
+    birth_month: 'birth_month',
+    height_cm: 'height_cm',
+    chest_cm: 'chest_cm',
+    waist_cm: 'waist_cm',
+    hips_cm: 'hips_cm',
+    clothing_size: 'clothing_size',
+    shoe_size: 'shoe_size',
+    measured_by: 'measured_by',
+    measured_at: 'measured_at',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type FamilyMemberScalarFieldEnum = (typeof FamilyMemberScalarFieldEnum)[keyof typeof FamilyMemberScalarFieldEnum]
 
 
   export const VerifyScalarFieldEnum: {
@@ -52617,7 +54227,10 @@ export namespace Prisma {
     channel_message_id: 'channel_message_id',
     channel_posted_at: 'channel_posted_at',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    gender: 'gender',
+    age_groups: 'age_groups',
+    price_tier: 'price_tier'
   };
 
   export type ProductsScalarFieldEnum = (typeof ProductsScalarFieldEnum)[keyof typeof ProductsScalarFieldEnum]
@@ -52652,6 +54265,8 @@ export namespace Prisma {
   export const CategoriesScalarFieldEnum: {
     id: 'id',
     parentId: 'parentId',
+    tier_mid_from: 'tier_mid_from',
+    tier_premium_from: 'tier_premium_from',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -53207,9 +54822,51 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'PriceTier[]'
+   */
+  export type ListEnumPriceTierFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PriceTier[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'PriceTier'
+   */
+  export type EnumPriceTierFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PriceTier'>
+    
+
+
+  /**
    * Reference to a field of type 'Boolean'
    */
   export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
+   * Reference to a field of type 'FamilyRelation'
+   */
+  export type EnumFamilyRelationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FamilyRelation'>
+    
+
+
+  /**
+   * Reference to a field of type 'FamilyRelation[]'
+   */
+  export type ListEnumFamilyRelationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FamilyRelation[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProductGender'
+   */
+  export type EnumProductGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductGender'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProductGender[]'
+   */
+  export type ListEnumProductGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductGender[]'>
     
 
 
@@ -53252,6 +54909,20 @@ export namespace Prisma {
    * Reference to a field of type 'ProductStatus[]'
    */
   export type ListEnumProductStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'AgeGroup[]'
+   */
+  export type ListEnumAgeGroupFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AgeGroup[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'AgeGroup'
+   */
+  export type EnumAgeGroupFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AgeGroup'>
     
 
 
@@ -53406,6 +55077,7 @@ export namespace Prisma {
     availableBonus?: IntFilter<"User"> | number
     totalEarnedBonus?: IntFilter<"User"> | number
     totalUsedBonus?: IntFilter<"User"> | number
+    budget_tiers?: EnumPriceTierNullableListFilter<"User">
     helpChatMessages?: HelpChatMessagesListRelationFilter
     askForChatMessages?: AskForChatMessagesListRelationFilter
     reviews?: ReviewsListRelationFilter
@@ -53419,6 +55091,7 @@ export namespace Prisma {
     tryOns?: TryOnListRelationFilter
     assistantThreads?: AssistantThreadListRelationFilter
     assistantMemories?: AssistantMemoryListRelationFilter
+    familyMembers?: FamilyMemberListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -53440,6 +55113,7 @@ export namespace Prisma {
     availableBonus?: SortOrder
     totalEarnedBonus?: SortOrder
     totalUsedBonus?: SortOrder
+    budget_tiers?: SortOrder
     helpChatMessages?: HelpChatMessagesOrderByRelationAggregateInput
     askForChatMessages?: AskForChatMessagesOrderByRelationAggregateInput
     reviews?: ReviewsOrderByRelationAggregateInput
@@ -53453,6 +55127,7 @@ export namespace Prisma {
     tryOns?: TryOnOrderByRelationAggregateInput
     assistantThreads?: AssistantThreadOrderByRelationAggregateInput
     assistantMemories?: AssistantMemoryOrderByRelationAggregateInput
+    familyMembers?: FamilyMemberOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -53477,6 +55152,7 @@ export namespace Prisma {
     availableBonus?: IntFilter<"User"> | number
     totalEarnedBonus?: IntFilter<"User"> | number
     totalUsedBonus?: IntFilter<"User"> | number
+    budget_tiers?: EnumPriceTierNullableListFilter<"User">
     helpChatMessages?: HelpChatMessagesListRelationFilter
     askForChatMessages?: AskForChatMessagesListRelationFilter
     reviews?: ReviewsListRelationFilter
@@ -53490,6 +55166,7 @@ export namespace Prisma {
     tryOns?: TryOnListRelationFilter
     assistantThreads?: AssistantThreadListRelationFilter
     assistantMemories?: AssistantMemoryListRelationFilter
+    familyMembers?: FamilyMemberListRelationFilter
   }, "id" | "phone" | "refreshToken" | "referralCode">
 
   export type UserOrderByWithAggregationInput = {
@@ -53511,6 +55188,7 @@ export namespace Prisma {
     availableBonus?: SortOrder
     totalEarnedBonus?: SortOrder
     totalUsedBonus?: SortOrder
+    budget_tiers?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -53540,6 +55218,129 @@ export namespace Prisma {
     availableBonus?: IntWithAggregatesFilter<"User"> | number
     totalEarnedBonus?: IntWithAggregatesFilter<"User"> | number
     totalUsedBonus?: IntWithAggregatesFilter<"User"> | number
+    budget_tiers?: EnumPriceTierNullableListFilter<"User">
+  }
+
+  export type FamilyMemberWhereInput = {
+    AND?: FamilyMemberWhereInput | FamilyMemberWhereInput[]
+    OR?: FamilyMemberWhereInput[]
+    NOT?: FamilyMemberWhereInput | FamilyMemberWhereInput[]
+    id?: IntFilter<"FamilyMember"> | number
+    userId?: StringFilter<"FamilyMember"> | string
+    is_self?: BoolFilter<"FamilyMember"> | boolean
+    name?: StringFilter<"FamilyMember"> | string
+    relation?: EnumFamilyRelationNullableFilter<"FamilyMember"> | $Enums.FamilyRelation | null
+    gender?: EnumProductGenderFilter<"FamilyMember"> | $Enums.ProductGender
+    birth_year?: IntNullableFilter<"FamilyMember"> | number | null
+    birth_month?: IntNullableFilter<"FamilyMember"> | number | null
+    height_cm?: IntNullableFilter<"FamilyMember"> | number | null
+    chest_cm?: IntNullableFilter<"FamilyMember"> | number | null
+    waist_cm?: IntNullableFilter<"FamilyMember"> | number | null
+    hips_cm?: IntNullableFilter<"FamilyMember"> | number | null
+    clothing_size?: StringNullableFilter<"FamilyMember"> | string | null
+    shoe_size?: StringNullableFilter<"FamilyMember"> | string | null
+    measured_by?: StringNullableFilter<"FamilyMember"> | string | null
+    measured_at?: DateTimeNullableFilter<"FamilyMember"> | Date | string | null
+    createdAt?: DateTimeFilter<"FamilyMember"> | Date | string
+    updatedAt?: DateTimeFilter<"FamilyMember"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type FamilyMemberOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    is_self?: SortOrder
+    name?: SortOrder
+    relation?: SortOrderInput | SortOrder
+    gender?: SortOrder
+    birth_year?: SortOrderInput | SortOrder
+    birth_month?: SortOrderInput | SortOrder
+    height_cm?: SortOrderInput | SortOrder
+    chest_cm?: SortOrderInput | SortOrder
+    waist_cm?: SortOrderInput | SortOrder
+    hips_cm?: SortOrderInput | SortOrder
+    clothing_size?: SortOrderInput | SortOrder
+    shoe_size?: SortOrderInput | SortOrder
+    measured_by?: SortOrderInput | SortOrder
+    measured_at?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type FamilyMemberWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: FamilyMemberWhereInput | FamilyMemberWhereInput[]
+    OR?: FamilyMemberWhereInput[]
+    NOT?: FamilyMemberWhereInput | FamilyMemberWhereInput[]
+    userId?: StringFilter<"FamilyMember"> | string
+    is_self?: BoolFilter<"FamilyMember"> | boolean
+    name?: StringFilter<"FamilyMember"> | string
+    relation?: EnumFamilyRelationNullableFilter<"FamilyMember"> | $Enums.FamilyRelation | null
+    gender?: EnumProductGenderFilter<"FamilyMember"> | $Enums.ProductGender
+    birth_year?: IntNullableFilter<"FamilyMember"> | number | null
+    birth_month?: IntNullableFilter<"FamilyMember"> | number | null
+    height_cm?: IntNullableFilter<"FamilyMember"> | number | null
+    chest_cm?: IntNullableFilter<"FamilyMember"> | number | null
+    waist_cm?: IntNullableFilter<"FamilyMember"> | number | null
+    hips_cm?: IntNullableFilter<"FamilyMember"> | number | null
+    clothing_size?: StringNullableFilter<"FamilyMember"> | string | null
+    shoe_size?: StringNullableFilter<"FamilyMember"> | string | null
+    measured_by?: StringNullableFilter<"FamilyMember"> | string | null
+    measured_at?: DateTimeNullableFilter<"FamilyMember"> | Date | string | null
+    createdAt?: DateTimeFilter<"FamilyMember"> | Date | string
+    updatedAt?: DateTimeFilter<"FamilyMember"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type FamilyMemberOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    is_self?: SortOrder
+    name?: SortOrder
+    relation?: SortOrderInput | SortOrder
+    gender?: SortOrder
+    birth_year?: SortOrderInput | SortOrder
+    birth_month?: SortOrderInput | SortOrder
+    height_cm?: SortOrderInput | SortOrder
+    chest_cm?: SortOrderInput | SortOrder
+    waist_cm?: SortOrderInput | SortOrder
+    hips_cm?: SortOrderInput | SortOrder
+    clothing_size?: SortOrderInput | SortOrder
+    shoe_size?: SortOrderInput | SortOrder
+    measured_by?: SortOrderInput | SortOrder
+    measured_at?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: FamilyMemberCountOrderByAggregateInput
+    _avg?: FamilyMemberAvgOrderByAggregateInput
+    _max?: FamilyMemberMaxOrderByAggregateInput
+    _min?: FamilyMemberMinOrderByAggregateInput
+    _sum?: FamilyMemberSumOrderByAggregateInput
+  }
+
+  export type FamilyMemberScalarWhereWithAggregatesInput = {
+    AND?: FamilyMemberScalarWhereWithAggregatesInput | FamilyMemberScalarWhereWithAggregatesInput[]
+    OR?: FamilyMemberScalarWhereWithAggregatesInput[]
+    NOT?: FamilyMemberScalarWhereWithAggregatesInput | FamilyMemberScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"FamilyMember"> | number
+    userId?: StringWithAggregatesFilter<"FamilyMember"> | string
+    is_self?: BoolWithAggregatesFilter<"FamilyMember"> | boolean
+    name?: StringWithAggregatesFilter<"FamilyMember"> | string
+    relation?: EnumFamilyRelationNullableWithAggregatesFilter<"FamilyMember"> | $Enums.FamilyRelation | null
+    gender?: EnumProductGenderWithAggregatesFilter<"FamilyMember"> | $Enums.ProductGender
+    birth_year?: IntNullableWithAggregatesFilter<"FamilyMember"> | number | null
+    birth_month?: IntNullableWithAggregatesFilter<"FamilyMember"> | number | null
+    height_cm?: IntNullableWithAggregatesFilter<"FamilyMember"> | number | null
+    chest_cm?: IntNullableWithAggregatesFilter<"FamilyMember"> | number | null
+    waist_cm?: IntNullableWithAggregatesFilter<"FamilyMember"> | number | null
+    hips_cm?: IntNullableWithAggregatesFilter<"FamilyMember"> | number | null
+    clothing_size?: StringNullableWithAggregatesFilter<"FamilyMember"> | string | null
+    shoe_size?: StringNullableWithAggregatesFilter<"FamilyMember"> | string | null
+    measured_by?: StringNullableWithAggregatesFilter<"FamilyMember"> | string | null
+    measured_at?: DateTimeNullableWithAggregatesFilter<"FamilyMember"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"FamilyMember"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"FamilyMember"> | Date | string
   }
 
   export type VerifyWhereInput = {
@@ -53762,6 +55563,9 @@ export namespace Prisma {
     channel_posted_at?: DateTimeNullableFilter<"Products"> | Date | string | null
     createdAt?: DateTimeFilter<"Products"> | Date | string
     updatedAt?: DateTimeFilter<"Products"> | Date | string
+    gender?: EnumProductGenderNullableFilter<"Products"> | $Enums.ProductGender | null
+    age_groups?: EnumAgeGroupNullableListFilter<"Products">
+    price_tier?: EnumPriceTierNullableFilter<"Products"> | $Enums.PriceTier | null
     categories?: CategoriesListRelationFilter
     sizes?: SizesListRelationFilter
     colors?: ColorsListRelationFilter
@@ -53792,6 +55596,9 @@ export namespace Prisma {
     channel_posted_at?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    gender?: SortOrderInput | SortOrder
+    age_groups?: SortOrder
+    price_tier?: SortOrderInput | SortOrder
     categories?: CategoriesOrderByRelationAggregateInput
     sizes?: SizesOrderByRelationAggregateInput
     colors?: ColorsOrderByRelationAggregateInput
@@ -53825,6 +55632,9 @@ export namespace Prisma {
     channel_posted_at?: DateTimeNullableFilter<"Products"> | Date | string | null
     createdAt?: DateTimeFilter<"Products"> | Date | string
     updatedAt?: DateTimeFilter<"Products"> | Date | string
+    gender?: EnumProductGenderNullableFilter<"Products"> | $Enums.ProductGender | null
+    age_groups?: EnumAgeGroupNullableListFilter<"Products">
+    price_tier?: EnumPriceTierNullableFilter<"Products"> | $Enums.PriceTier | null
     categories?: CategoriesListRelationFilter
     sizes?: SizesListRelationFilter
     colors?: ColorsListRelationFilter
@@ -53855,6 +55665,9 @@ export namespace Prisma {
     channel_posted_at?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    gender?: SortOrderInput | SortOrder
+    age_groups?: SortOrder
+    price_tier?: SortOrderInput | SortOrder
     _count?: ProductsCountOrderByAggregateInput
     _avg?: ProductsAvgOrderByAggregateInput
     _max?: ProductsMaxOrderByAggregateInput
@@ -53885,6 +55698,9 @@ export namespace Prisma {
     channel_posted_at?: DateTimeNullableWithAggregatesFilter<"Products"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Products"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Products"> | Date | string
+    gender?: EnumProductGenderNullableWithAggregatesFilter<"Products"> | $Enums.ProductGender | null
+    age_groups?: EnumAgeGroupNullableListFilter<"Products">
+    price_tier?: EnumPriceTierNullableWithAggregatesFilter<"Products"> | $Enums.PriceTier | null
   }
 
   export type ProductStockWhereInput = {
@@ -54028,6 +55844,8 @@ export namespace Prisma {
     NOT?: CategoriesWhereInput | CategoriesWhereInput[]
     id?: IntFilter<"Categories"> | number
     parentId?: IntNullableFilter<"Categories"> | number | null
+    tier_mid_from?: IntNullableFilter<"Categories"> | number | null
+    tier_premium_from?: IntNullableFilter<"Categories"> | number | null
     createdAt?: DateTimeFilter<"Categories"> | Date | string
     updatedAt?: DateTimeFilter<"Categories"> | Date | string
     products?: ProductsListRelationFilter
@@ -54040,6 +55858,8 @@ export namespace Prisma {
   export type CategoriesOrderByWithRelationInput = {
     id?: SortOrder
     parentId?: SortOrderInput | SortOrder
+    tier_mid_from?: SortOrderInput | SortOrder
+    tier_premium_from?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     products?: ProductsOrderByRelationAggregateInput
@@ -54055,6 +55875,8 @@ export namespace Prisma {
     OR?: CategoriesWhereInput[]
     NOT?: CategoriesWhereInput | CategoriesWhereInput[]
     parentId?: IntNullableFilter<"Categories"> | number | null
+    tier_mid_from?: IntNullableFilter<"Categories"> | number | null
+    tier_premium_from?: IntNullableFilter<"Categories"> | number | null
     createdAt?: DateTimeFilter<"Categories"> | Date | string
     updatedAt?: DateTimeFilter<"Categories"> | Date | string
     products?: ProductsListRelationFilter
@@ -54067,6 +55889,8 @@ export namespace Prisma {
   export type CategoriesOrderByWithAggregationInput = {
     id?: SortOrder
     parentId?: SortOrderInput | SortOrder
+    tier_mid_from?: SortOrderInput | SortOrder
+    tier_premium_from?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: CategoriesCountOrderByAggregateInput
@@ -54082,6 +55906,8 @@ export namespace Prisma {
     NOT?: CategoriesScalarWhereWithAggregatesInput | CategoriesScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Categories"> | number
     parentId?: IntNullableWithAggregatesFilter<"Categories"> | number | null
+    tier_mid_from?: IntNullableWithAggregatesFilter<"Categories"> | number | null
+    tier_premium_from?: IntNullableWithAggregatesFilter<"Categories"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"Categories"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Categories"> | Date | string
   }
@@ -56499,6 +58325,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -56512,6 +58339,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -56533,6 +58361,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -56545,6 +58374,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -56565,6 +58395,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -56578,6 +58409,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -56599,6 +58431,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -56611,6 +58444,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -56632,6 +58466,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
   }
 
   export type UserUpdateManyMutationInput = {
@@ -56652,6 +58487,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -56673,6 +58509,150 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+  }
+
+  export type FamilyMemberCreateInput = {
+    is_self?: boolean
+    name: string
+    relation?: $Enums.FamilyRelation | null
+    gender: $Enums.ProductGender
+    birth_year?: number | null
+    birth_month?: number | null
+    height_cm?: number | null
+    chest_cm?: number | null
+    waist_cm?: number | null
+    hips_cm?: number | null
+    clothing_size?: string | null
+    shoe_size?: string | null
+    measured_by?: string | null
+    measured_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutFamilyMembersInput
+  }
+
+  export type FamilyMemberUncheckedCreateInput = {
+    id?: number
+    userId: string
+    is_self?: boolean
+    name: string
+    relation?: $Enums.FamilyRelation | null
+    gender: $Enums.ProductGender
+    birth_year?: number | null
+    birth_month?: number | null
+    height_cm?: number | null
+    chest_cm?: number | null
+    waist_cm?: number | null
+    hips_cm?: number | null
+    clothing_size?: string | null
+    shoe_size?: string | null
+    measured_by?: string | null
+    measured_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FamilyMemberUpdateInput = {
+    is_self?: BoolFieldUpdateOperationsInput | boolean
+    name?: StringFieldUpdateOperationsInput | string
+    relation?: NullableEnumFamilyRelationFieldUpdateOperationsInput | $Enums.FamilyRelation | null
+    gender?: EnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender
+    birth_year?: NullableIntFieldUpdateOperationsInput | number | null
+    birth_month?: NullableIntFieldUpdateOperationsInput | number | null
+    height_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    chest_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    waist_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    hips_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    clothing_size?: NullableStringFieldUpdateOperationsInput | string | null
+    shoe_size?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_by?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutFamilyMembersNestedInput
+  }
+
+  export type FamilyMemberUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: StringFieldUpdateOperationsInput | string
+    is_self?: BoolFieldUpdateOperationsInput | boolean
+    name?: StringFieldUpdateOperationsInput | string
+    relation?: NullableEnumFamilyRelationFieldUpdateOperationsInput | $Enums.FamilyRelation | null
+    gender?: EnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender
+    birth_year?: NullableIntFieldUpdateOperationsInput | number | null
+    birth_month?: NullableIntFieldUpdateOperationsInput | number | null
+    height_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    chest_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    waist_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    hips_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    clothing_size?: NullableStringFieldUpdateOperationsInput | string | null
+    shoe_size?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_by?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FamilyMemberCreateManyInput = {
+    id?: number
+    userId: string
+    is_self?: boolean
+    name: string
+    relation?: $Enums.FamilyRelation | null
+    gender: $Enums.ProductGender
+    birth_year?: number | null
+    birth_month?: number | null
+    height_cm?: number | null
+    chest_cm?: number | null
+    waist_cm?: number | null
+    hips_cm?: number | null
+    clothing_size?: string | null
+    shoe_size?: string | null
+    measured_by?: string | null
+    measured_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FamilyMemberUpdateManyMutationInput = {
+    is_self?: BoolFieldUpdateOperationsInput | boolean
+    name?: StringFieldUpdateOperationsInput | string
+    relation?: NullableEnumFamilyRelationFieldUpdateOperationsInput | $Enums.FamilyRelation | null
+    gender?: EnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender
+    birth_year?: NullableIntFieldUpdateOperationsInput | number | null
+    birth_month?: NullableIntFieldUpdateOperationsInput | number | null
+    height_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    chest_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    waist_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    hips_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    clothing_size?: NullableStringFieldUpdateOperationsInput | string | null
+    shoe_size?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_by?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FamilyMemberUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: StringFieldUpdateOperationsInput | string
+    is_self?: BoolFieldUpdateOperationsInput | boolean
+    name?: StringFieldUpdateOperationsInput | string
+    relation?: NullableEnumFamilyRelationFieldUpdateOperationsInput | $Enums.FamilyRelation | null
+    gender?: EnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender
+    birth_year?: NullableIntFieldUpdateOperationsInput | number | null
+    birth_month?: NullableIntFieldUpdateOperationsInput | number | null
+    height_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    chest_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    waist_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    hips_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    clothing_size?: NullableStringFieldUpdateOperationsInput | string | null
+    shoe_size?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_by?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type VerifyCreateInput = {
@@ -56900,6 +58880,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesCreateNestedManyWithoutProductsInput
     sizes?: SizesCreateNestedManyWithoutProductsInput
     colors?: ColorsCreateNestedManyWithoutProductsInput
@@ -56930,6 +58913,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
     sizes?: SizesUncheckedCreateNestedManyWithoutProductsInput
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
@@ -56957,6 +58943,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
     sizes?: SizesUpdateManyWithoutProductsNestedInput
     colors?: ColorsUpdateManyWithoutProductsNestedInput
@@ -56987,6 +58976,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
     sizes?: SizesUncheckedUpdateManyWithoutProductsNestedInput
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
@@ -57016,6 +59008,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
   }
 
   export type ProductsUpdateManyMutationInput = {
@@ -57036,6 +59031,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
   }
 
   export type ProductsUncheckedUpdateManyInput = {
@@ -57058,6 +59056,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
   }
 
   export type ProductStockCreateInput = {
@@ -57193,6 +59194,8 @@ export namespace Prisma {
   }
 
   export type CategoriesCreateInput = {
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     products?: ProductsCreateNestedManyWithoutCategoriesInput
@@ -57205,6 +59208,8 @@ export namespace Prisma {
   export type CategoriesUncheckedCreateInput = {
     id?: number
     parentId?: number | null
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     products?: ProductsUncheckedCreateNestedManyWithoutCategoriesInput
@@ -57214,6 +59219,8 @@ export namespace Prisma {
   }
 
   export type CategoriesUpdateInput = {
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     products?: ProductsUpdateManyWithoutCategoriesNestedInput
@@ -57226,6 +59233,8 @@ export namespace Prisma {
   export type CategoriesUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     parentId?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     products?: ProductsUncheckedUpdateManyWithoutCategoriesNestedInput
@@ -57237,11 +59246,15 @@ export namespace Prisma {
   export type CategoriesCreateManyInput = {
     id?: number
     parentId?: number | null
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type CategoriesUpdateManyMutationInput = {
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -57249,6 +59262,8 @@ export namespace Prisma {
   export type CategoriesUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     parentId?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -59772,6 +61787,14 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
+  export type EnumPriceTierNullableListFilter<$PrismaModel = never> = {
+    equals?: $Enums.PriceTier[] | ListEnumPriceTierFieldRefInput<$PrismaModel> | null
+    has?: $Enums.PriceTier | EnumPriceTierFieldRefInput<$PrismaModel> | null
+    hasEvery?: $Enums.PriceTier[] | ListEnumPriceTierFieldRefInput<$PrismaModel>
+    hasSome?: $Enums.PriceTier[] | ListEnumPriceTierFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
   export type HelpChatMessagesListRelationFilter = {
     every?: HelpChatMessagesWhereInput
     some?: HelpChatMessagesWhereInput
@@ -59849,6 +61872,12 @@ export namespace Prisma {
     none?: AssistantMemoryWhereInput
   }
 
+  export type FamilyMemberListRelationFilter = {
+    every?: FamilyMemberWhereInput
+    some?: FamilyMemberWhereInput
+    none?: FamilyMemberWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -59902,6 +61931,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type FamilyMemberOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     phone?: SortOrder
@@ -59921,6 +61954,7 @@ export namespace Prisma {
     availableBonus?: SortOrder
     totalEarnedBonus?: SortOrder
     totalUsedBonus?: SortOrder
+    budget_tiers?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
@@ -60057,6 +62091,168 @@ export namespace Prisma {
     _max?: NestedIntFilter<$PrismaModel>
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type EnumFamilyRelationNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.FamilyRelation | EnumFamilyRelationFieldRefInput<$PrismaModel> | null
+    in?: $Enums.FamilyRelation[] | ListEnumFamilyRelationFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.FamilyRelation[] | ListEnumFamilyRelationFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumFamilyRelationNullableFilter<$PrismaModel> | $Enums.FamilyRelation | null
+  }
+
+  export type EnumProductGenderFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductGender | EnumProductGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductGenderFilter<$PrismaModel> | $Enums.ProductGender
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type FamilyMemberCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    is_self?: SortOrder
+    name?: SortOrder
+    relation?: SortOrder
+    gender?: SortOrder
+    birth_year?: SortOrder
+    birth_month?: SortOrder
+    height_cm?: SortOrder
+    chest_cm?: SortOrder
+    waist_cm?: SortOrder
+    hips_cm?: SortOrder
+    clothing_size?: SortOrder
+    shoe_size?: SortOrder
+    measured_by?: SortOrder
+    measured_at?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FamilyMemberAvgOrderByAggregateInput = {
+    id?: SortOrder
+    birth_year?: SortOrder
+    birth_month?: SortOrder
+    height_cm?: SortOrder
+    chest_cm?: SortOrder
+    waist_cm?: SortOrder
+    hips_cm?: SortOrder
+  }
+
+  export type FamilyMemberMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    is_self?: SortOrder
+    name?: SortOrder
+    relation?: SortOrder
+    gender?: SortOrder
+    birth_year?: SortOrder
+    birth_month?: SortOrder
+    height_cm?: SortOrder
+    chest_cm?: SortOrder
+    waist_cm?: SortOrder
+    hips_cm?: SortOrder
+    clothing_size?: SortOrder
+    shoe_size?: SortOrder
+    measured_by?: SortOrder
+    measured_at?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FamilyMemberMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    is_self?: SortOrder
+    name?: SortOrder
+    relation?: SortOrder
+    gender?: SortOrder
+    birth_year?: SortOrder
+    birth_month?: SortOrder
+    height_cm?: SortOrder
+    chest_cm?: SortOrder
+    waist_cm?: SortOrder
+    hips_cm?: SortOrder
+    clothing_size?: SortOrder
+    shoe_size?: SortOrder
+    measured_by?: SortOrder
+    measured_at?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FamilyMemberSumOrderByAggregateInput = {
+    id?: SortOrder
+    birth_year?: SortOrder
+    birth_month?: SortOrder
+    height_cm?: SortOrder
+    chest_cm?: SortOrder
+    waist_cm?: SortOrder
+    hips_cm?: SortOrder
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type EnumFamilyRelationNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.FamilyRelation | EnumFamilyRelationFieldRefInput<$PrismaModel> | null
+    in?: $Enums.FamilyRelation[] | ListEnumFamilyRelationFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.FamilyRelation[] | ListEnumFamilyRelationFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumFamilyRelationNullableWithAggregatesFilter<$PrismaModel> | $Enums.FamilyRelation | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumFamilyRelationNullableFilter<$PrismaModel>
+    _max?: NestedEnumFamilyRelationNullableFilter<$PrismaModel>
+  }
+
+  export type EnumProductGenderWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductGender | EnumProductGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductGenderWithAggregatesFilter<$PrismaModel> | $Enums.ProductGender
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProductGenderFilter<$PrismaModel>
+    _max?: NestedEnumProductGenderFilter<$PrismaModel>
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
   export type VerifyCountOrderByAggregateInput = {
     id?: SortOrder
     code?: SortOrder
@@ -60087,11 +62283,6 @@ export namespace Prisma {
 
   export type VerifySumOrderByAggregateInput = {
     id?: SortOrder
-  }
-
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
   export type OwnerPasskeyListRelationFilter = {
@@ -60161,14 +62352,6 @@ export namespace Prisma {
     id?: SortOrder
   }
 
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
-
   export type AdminsListRelationFilter = {
     every?: AdminsWhereInput
     some?: AdminsWhereInput
@@ -60223,17 +62406,6 @@ export namespace Prisma {
     not?: NestedEnumFulfillmentTypeFilter<$PrismaModel> | $Enums.FulfillmentType
   }
 
-  export type IntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
   export type FloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[] | ListFloatFieldRefInput<$PrismaModel>
@@ -60261,6 +62433,28 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type EnumProductGenderNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductGender | EnumProductGenderFieldRefInput<$PrismaModel> | null
+    in?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumProductGenderNullableFilter<$PrismaModel> | $Enums.ProductGender | null
+  }
+
+  export type EnumAgeGroupNullableListFilter<$PrismaModel = never> = {
+    equals?: $Enums.AgeGroup[] | ListEnumAgeGroupFieldRefInput<$PrismaModel> | null
+    has?: $Enums.AgeGroup | EnumAgeGroupFieldRefInput<$PrismaModel> | null
+    hasEvery?: $Enums.AgeGroup[] | ListEnumAgeGroupFieldRefInput<$PrismaModel>
+    hasSome?: $Enums.AgeGroup[] | ListEnumAgeGroupFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type EnumPriceTierNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.PriceTier | EnumPriceTierFieldRefInput<$PrismaModel> | null
+    in?: $Enums.PriceTier[] | ListEnumPriceTierFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.PriceTier[] | ListEnumPriceTierFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumPriceTierNullableFilter<$PrismaModel> | $Enums.PriceTier | null
   }
 
   export type CategoriesListRelationFilter = {
@@ -60348,6 +62542,9 @@ export namespace Prisma {
     channel_posted_at?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    gender?: SortOrder
+    age_groups?: SortOrder
+    price_tier?: SortOrder
   }
 
   export type ProductsAvgOrderByAggregateInput = {
@@ -60382,6 +62579,8 @@ export namespace Prisma {
     channel_posted_at?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    gender?: SortOrder
+    price_tier?: SortOrder
   }
 
   export type ProductsMinOrderByAggregateInput = {
@@ -60403,6 +62602,8 @@ export namespace Prisma {
     channel_posted_at?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    gender?: SortOrder
+    price_tier?: SortOrder
   }
 
   export type ProductsSumOrderByAggregateInput = {
@@ -60426,22 +62627,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumFulfillmentTypeFilter<$PrismaModel>
     _max?: NestedEnumFulfillmentTypeFilter<$PrismaModel>
-  }
-
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type FloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -60484,6 +62669,26 @@ export namespace Prisma {
     _sum?: NestedFloatNullableFilter<$PrismaModel>
     _min?: NestedFloatNullableFilter<$PrismaModel>
     _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type EnumProductGenderNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductGender | EnumProductGenderFieldRefInput<$PrismaModel> | null
+    in?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumProductGenderNullableWithAggregatesFilter<$PrismaModel> | $Enums.ProductGender | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumProductGenderNullableFilter<$PrismaModel>
+    _max?: NestedEnumProductGenderNullableFilter<$PrismaModel>
+  }
+
+  export type EnumPriceTierNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PriceTier | EnumPriceTierFieldRefInput<$PrismaModel> | null
+    in?: $Enums.PriceTier[] | ListEnumPriceTierFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.PriceTier[] | ListEnumPriceTierFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumPriceTierNullableWithAggregatesFilter<$PrismaModel> | $Enums.PriceTier | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumPriceTierNullableFilter<$PrismaModel>
+    _max?: NestedEnumPriceTierNullableFilter<$PrismaModel>
   }
 
   export type ProductsScalarRelationFilter = {
@@ -60621,6 +62826,8 @@ export namespace Prisma {
   export type CategoriesCountOrderByAggregateInput = {
     id?: SortOrder
     parentId?: SortOrder
+    tier_mid_from?: SortOrder
+    tier_premium_from?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -60628,11 +62835,15 @@ export namespace Prisma {
   export type CategoriesAvgOrderByAggregateInput = {
     id?: SortOrder
     parentId?: SortOrder
+    tier_mid_from?: SortOrder
+    tier_premium_from?: SortOrder
   }
 
   export type CategoriesMaxOrderByAggregateInput = {
     id?: SortOrder
     parentId?: SortOrder
+    tier_mid_from?: SortOrder
+    tier_premium_from?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -60640,6 +62851,8 @@ export namespace Prisma {
   export type CategoriesMinOrderByAggregateInput = {
     id?: SortOrder
     parentId?: SortOrder
+    tier_mid_from?: SortOrder
+    tier_premium_from?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -60647,6 +62860,8 @@ export namespace Prisma {
   export type CategoriesSumOrderByAggregateInput = {
     id?: SortOrder
     parentId?: SortOrder
+    tier_mid_from?: SortOrder
+    tier_premium_from?: SortOrder
   }
 
   export type CategoriesScalarRelationFilter = {
@@ -60879,11 +63094,6 @@ export namespace Prisma {
   export type ColorTranslationsSumOrderByAggregateInput = {
     id?: SortOrder
     colorId?: SortOrder
-  }
-
-  export type UserScalarRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
   }
 
   export type ReviewsCountOrderByAggregateInput = {
@@ -62482,6 +64692,10 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type UserCreatebudget_tiersInput = {
+    set: $Enums.PriceTier[]
+  }
+
   export type HelpChatMessagesCreateNestedManyWithoutSenderInput = {
     create?: XOR<HelpChatMessagesCreateWithoutSenderInput, HelpChatMessagesUncheckedCreateWithoutSenderInput> | HelpChatMessagesCreateWithoutSenderInput[] | HelpChatMessagesUncheckedCreateWithoutSenderInput[]
     connectOrCreate?: HelpChatMessagesCreateOrConnectWithoutSenderInput | HelpChatMessagesCreateOrConnectWithoutSenderInput[]
@@ -62572,6 +64786,13 @@ export namespace Prisma {
     connect?: AssistantMemoryWhereUniqueInput | AssistantMemoryWhereUniqueInput[]
   }
 
+  export type FamilyMemberCreateNestedManyWithoutUserInput = {
+    create?: XOR<FamilyMemberCreateWithoutUserInput, FamilyMemberUncheckedCreateWithoutUserInput> | FamilyMemberCreateWithoutUserInput[] | FamilyMemberUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: FamilyMemberCreateOrConnectWithoutUserInput | FamilyMemberCreateOrConnectWithoutUserInput[]
+    createMany?: FamilyMemberCreateManyUserInputEnvelope
+    connect?: FamilyMemberWhereUniqueInput | FamilyMemberWhereUniqueInput[]
+  }
+
   export type HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput = {
     create?: XOR<HelpChatMessagesCreateWithoutSenderInput, HelpChatMessagesUncheckedCreateWithoutSenderInput> | HelpChatMessagesCreateWithoutSenderInput[] | HelpChatMessagesUncheckedCreateWithoutSenderInput[]
     connectOrCreate?: HelpChatMessagesCreateOrConnectWithoutSenderInput | HelpChatMessagesCreateOrConnectWithoutSenderInput[]
@@ -62656,6 +64877,13 @@ export namespace Prisma {
     connect?: AssistantMemoryWhereUniqueInput | AssistantMemoryWhereUniqueInput[]
   }
 
+  export type FamilyMemberUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<FamilyMemberCreateWithoutUserInput, FamilyMemberUncheckedCreateWithoutUserInput> | FamilyMemberCreateWithoutUserInput[] | FamilyMemberUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: FamilyMemberCreateOrConnectWithoutUserInput | FamilyMemberCreateOrConnectWithoutUserInput[]
+    createMany?: FamilyMemberCreateManyUserInputEnvelope
+    connect?: FamilyMemberWhereUniqueInput | FamilyMemberWhereUniqueInput[]
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -62678,6 +64906,11 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type UserUpdatebudget_tiersInput = {
+    set?: $Enums.PriceTier[]
+    push?: $Enums.PriceTier | $Enums.PriceTier[]
   }
 
   export type HelpChatMessagesUpdateManyWithoutSenderNestedInput = {
@@ -62858,6 +65091,20 @@ export namespace Prisma {
     deleteMany?: AssistantMemoryScalarWhereInput | AssistantMemoryScalarWhereInput[]
   }
 
+  export type FamilyMemberUpdateManyWithoutUserNestedInput = {
+    create?: XOR<FamilyMemberCreateWithoutUserInput, FamilyMemberUncheckedCreateWithoutUserInput> | FamilyMemberCreateWithoutUserInput[] | FamilyMemberUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: FamilyMemberCreateOrConnectWithoutUserInput | FamilyMemberCreateOrConnectWithoutUserInput[]
+    upsert?: FamilyMemberUpsertWithWhereUniqueWithoutUserInput | FamilyMemberUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: FamilyMemberCreateManyUserInputEnvelope
+    set?: FamilyMemberWhereUniqueInput | FamilyMemberWhereUniqueInput[]
+    disconnect?: FamilyMemberWhereUniqueInput | FamilyMemberWhereUniqueInput[]
+    delete?: FamilyMemberWhereUniqueInput | FamilyMemberWhereUniqueInput[]
+    connect?: FamilyMemberWhereUniqueInput | FamilyMemberWhereUniqueInput[]
+    update?: FamilyMemberUpdateWithWhereUniqueWithoutUserInput | FamilyMemberUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: FamilyMemberUpdateManyWithWhereWithoutUserInput | FamilyMemberUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: FamilyMemberScalarWhereInput | FamilyMemberScalarWhereInput[]
+  }
+
   export type HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput = {
     create?: XOR<HelpChatMessagesCreateWithoutSenderInput, HelpChatMessagesUncheckedCreateWithoutSenderInput> | HelpChatMessagesCreateWithoutSenderInput[] | HelpChatMessagesUncheckedCreateWithoutSenderInput[]
     connectOrCreate?: HelpChatMessagesCreateOrConnectWithoutSenderInput | HelpChatMessagesCreateOrConnectWithoutSenderInput[]
@@ -63026,6 +65273,54 @@ export namespace Prisma {
     deleteMany?: AssistantMemoryScalarWhereInput | AssistantMemoryScalarWhereInput[]
   }
 
+  export type FamilyMemberUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<FamilyMemberCreateWithoutUserInput, FamilyMemberUncheckedCreateWithoutUserInput> | FamilyMemberCreateWithoutUserInput[] | FamilyMemberUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: FamilyMemberCreateOrConnectWithoutUserInput | FamilyMemberCreateOrConnectWithoutUserInput[]
+    upsert?: FamilyMemberUpsertWithWhereUniqueWithoutUserInput | FamilyMemberUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: FamilyMemberCreateManyUserInputEnvelope
+    set?: FamilyMemberWhereUniqueInput | FamilyMemberWhereUniqueInput[]
+    disconnect?: FamilyMemberWhereUniqueInput | FamilyMemberWhereUniqueInput[]
+    delete?: FamilyMemberWhereUniqueInput | FamilyMemberWhereUniqueInput[]
+    connect?: FamilyMemberWhereUniqueInput | FamilyMemberWhereUniqueInput[]
+    update?: FamilyMemberUpdateWithWhereUniqueWithoutUserInput | FamilyMemberUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: FamilyMemberUpdateManyWithWhereWithoutUserInput | FamilyMemberUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: FamilyMemberScalarWhereInput | FamilyMemberScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutFamilyMembersInput = {
+    create?: XOR<UserCreateWithoutFamilyMembersInput, UserUncheckedCreateWithoutFamilyMembersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFamilyMembersInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type NullableEnumFamilyRelationFieldUpdateOperationsInput = {
+    set?: $Enums.FamilyRelation | null
+  }
+
+  export type EnumProductGenderFieldUpdateOperationsInput = {
+    set?: $Enums.ProductGender
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type UserUpdateOneRequiredWithoutFamilyMembersNestedInput = {
+    create?: XOR<UserCreateWithoutFamilyMembersInput, UserUncheckedCreateWithoutFamilyMembersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFamilyMembersInput
+    upsert?: UserUpsertWithoutFamilyMembersInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutFamilyMembersInput, UserUpdateWithoutFamilyMembersInput>, UserUncheckedUpdateWithoutFamilyMembersInput>
+  }
+
   export type OwnerPasskeyCreateNestedManyWithoutAdminInput = {
     create?: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput> | OwnerPasskeyCreateWithoutAdminInput[] | OwnerPasskeyUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: OwnerPasskeyCreateOrConnectWithoutAdminInput | OwnerPasskeyCreateOrConnectWithoutAdminInput[]
@@ -63078,10 +65373,6 @@ export namespace Prisma {
     connectOrCreate?: AskForChatMessagesCreateOrConnectWithoutAdminInput | AskForChatMessagesCreateOrConnectWithoutAdminInput[]
     createMany?: AskForChatMessagesCreateManyAdminInputEnvelope
     connect?: AskForChatMessagesWhereUniqueInput | AskForChatMessagesWhereUniqueInput[]
-  }
-
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
   }
 
   export type OwnerPasskeyUpdateManyWithoutAdminNestedInput = {
@@ -63236,6 +65527,10 @@ export namespace Prisma {
     set: string[]
   }
 
+  export type ProductsCreateage_groupsInput = {
+    set: $Enums.AgeGroup[]
+  }
+
   export type CategoriesCreateNestedManyWithoutProductsInput = {
     create?: XOR<CategoriesCreateWithoutProductsInput, CategoriesUncheckedCreateWithoutProductsInput> | CategoriesCreateWithoutProductsInput[] | CategoriesUncheckedCreateWithoutProductsInput[]
     connectOrCreate?: CategoriesCreateOrConnectWithoutProductsInput | CategoriesCreateOrConnectWithoutProductsInput[]
@@ -63363,12 +65658,17 @@ export namespace Prisma {
     divide?: number
   }
 
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
+  export type NullableEnumProductGenderFieldUpdateOperationsInput = {
+    set?: $Enums.ProductGender | null
+  }
+
+  export type ProductsUpdateage_groupsInput = {
+    set?: $Enums.AgeGroup[]
+    push?: $Enums.AgeGroup | $Enums.AgeGroup[]
+  }
+
+  export type NullableEnumPriceTierFieldUpdateOperationsInput = {
+    set?: $Enums.PriceTier | null
   }
 
   export type CategoriesUpdateManyWithoutProductsNestedInput = {
@@ -65395,6 +67695,20 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
+  export type NestedEnumFamilyRelationNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.FamilyRelation | EnumFamilyRelationFieldRefInput<$PrismaModel> | null
+    in?: $Enums.FamilyRelation[] | ListEnumFamilyRelationFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.FamilyRelation[] | ListEnumFamilyRelationFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumFamilyRelationNullableFilter<$PrismaModel> | $Enums.FamilyRelation | null
+  }
+
+  export type NestedEnumProductGenderFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductGender | EnumProductGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductGenderFilter<$PrismaModel> | $Enums.ProductGender
+  }
+
   export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
@@ -65403,39 +67717,24 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
-  export type NestedEnumFulfillmentTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.FulfillmentType | EnumFulfillmentTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.FulfillmentType[] | ListEnumFulfillmentTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.FulfillmentType[] | ListEnumFulfillmentTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumFulfillmentTypeFilter<$PrismaModel> | $Enums.FulfillmentType
+  export type NestedEnumFamilyRelationNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.FamilyRelation | EnumFamilyRelationFieldRefInput<$PrismaModel> | null
+    in?: $Enums.FamilyRelation[] | ListEnumFamilyRelationFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.FamilyRelation[] | ListEnumFamilyRelationFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumFamilyRelationNullableWithAggregatesFilter<$PrismaModel> | $Enums.FamilyRelation | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumFamilyRelationNullableFilter<$PrismaModel>
+    _max?: NestedEnumFamilyRelationNullableFilter<$PrismaModel>
   }
 
-  export type NestedEnumProductStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.ProductStatus | EnumProductStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumProductStatusFilter<$PrismaModel> | $Enums.ProductStatus
-  }
-
-  export type NestedFloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedEnumFulfillmentTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.FulfillmentType | EnumFulfillmentTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.FulfillmentType[] | ListEnumFulfillmentTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.FulfillmentType[] | ListEnumFulfillmentTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumFulfillmentTypeWithAggregatesFilter<$PrismaModel> | $Enums.FulfillmentType
+  export type NestedEnumProductGenderWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductGender | EnumProductGenderFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductGenderWithAggregatesFilter<$PrismaModel> | $Enums.ProductGender
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumFulfillmentTypeFilter<$PrismaModel>
-    _max?: NestedEnumFulfillmentTypeFilter<$PrismaModel>
+    _min?: NestedEnumProductGenderFilter<$PrismaModel>
+    _max?: NestedEnumProductGenderFilter<$PrismaModel>
   }
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -65452,6 +67751,55 @@ export namespace Prisma {
     _sum?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedIntNullableFilter<$PrismaModel>
     _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedEnumFulfillmentTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.FulfillmentType | EnumFulfillmentTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.FulfillmentType[] | ListEnumFulfillmentTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FulfillmentType[] | ListEnumFulfillmentTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumFulfillmentTypeFilter<$PrismaModel> | $Enums.FulfillmentType
+  }
+
+  export type NestedEnumProductStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductStatus | EnumProductStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductStatusFilter<$PrismaModel> | $Enums.ProductStatus
+  }
+
+  export type NestedEnumProductGenderNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductGender | EnumProductGenderFieldRefInput<$PrismaModel> | null
+    in?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumProductGenderNullableFilter<$PrismaModel> | $Enums.ProductGender | null
+  }
+
+  export type NestedEnumPriceTierNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.PriceTier | EnumPriceTierFieldRefInput<$PrismaModel> | null
+    in?: $Enums.PriceTier[] | ListEnumPriceTierFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.PriceTier[] | ListEnumPriceTierFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumPriceTierNullableFilter<$PrismaModel> | $Enums.PriceTier | null
+  }
+
+  export type NestedEnumFulfillmentTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.FulfillmentType | EnumFulfillmentTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.FulfillmentType[] | ListEnumFulfillmentTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FulfillmentType[] | ListEnumFulfillmentTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumFulfillmentTypeWithAggregatesFilter<$PrismaModel> | $Enums.FulfillmentType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumFulfillmentTypeFilter<$PrismaModel>
+    _max?: NestedEnumFulfillmentTypeFilter<$PrismaModel>
   }
 
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -65494,6 +67842,26 @@ export namespace Prisma {
     _sum?: NestedFloatNullableFilter<$PrismaModel>
     _min?: NestedFloatNullableFilter<$PrismaModel>
     _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumProductGenderNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductGender | EnumProductGenderFieldRefInput<$PrismaModel> | null
+    in?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.ProductGender[] | ListEnumProductGenderFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumProductGenderNullableWithAggregatesFilter<$PrismaModel> | $Enums.ProductGender | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumProductGenderNullableFilter<$PrismaModel>
+    _max?: NestedEnumProductGenderNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPriceTierNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PriceTier | EnumPriceTierFieldRefInput<$PrismaModel> | null
+    in?: $Enums.PriceTier[] | ListEnumPriceTierFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.PriceTier[] | ListEnumPriceTierFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumPriceTierNullableWithAggregatesFilter<$PrismaModel> | $Enums.PriceTier | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumPriceTierNullableFilter<$PrismaModel>
+    _max?: NestedEnumPriceTierNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumOrderStateFilter<$PrismaModel = never> = {
@@ -65940,6 +68308,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -65952,6 +68321,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutReferralsInput = {
@@ -65973,6 +68343,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -65984,6 +68355,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReferralsInput = {
@@ -66009,6 +68381,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -66021,6 +68394,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutReferrerInput = {
@@ -66041,6 +68415,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -66053,6 +68428,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReferrerInput = {
@@ -66164,6 +68540,55 @@ export namespace Prisma {
 
   export type AssistantMemoryCreateManyUserInputEnvelope = {
     data: AssistantMemoryCreateManyUserInput | AssistantMemoryCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type FamilyMemberCreateWithoutUserInput = {
+    is_self?: boolean
+    name: string
+    relation?: $Enums.FamilyRelation | null
+    gender: $Enums.ProductGender
+    birth_year?: number | null
+    birth_month?: number | null
+    height_cm?: number | null
+    chest_cm?: number | null
+    waist_cm?: number | null
+    hips_cm?: number | null
+    clothing_size?: string | null
+    shoe_size?: string | null
+    measured_by?: string | null
+    measured_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FamilyMemberUncheckedCreateWithoutUserInput = {
+    id?: number
+    is_self?: boolean
+    name: string
+    relation?: $Enums.FamilyRelation | null
+    gender: $Enums.ProductGender
+    birth_year?: number | null
+    birth_month?: number | null
+    height_cm?: number | null
+    chest_cm?: number | null
+    waist_cm?: number | null
+    hips_cm?: number | null
+    clothing_size?: string | null
+    shoe_size?: string | null
+    measured_by?: string | null
+    measured_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FamilyMemberCreateOrConnectWithoutUserInput = {
+    where: FamilyMemberWhereUniqueInput
+    create: XOR<FamilyMemberCreateWithoutUserInput, FamilyMemberUncheckedCreateWithoutUserInput>
+  }
+
+  export type FamilyMemberCreateManyUserInputEnvelope = {
+    data: FamilyMemberCreateManyUserInput | FamilyMemberCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -66403,6 +68828,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -66415,6 +68841,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReferralsInput = {
@@ -66436,6 +68863,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -66447,6 +68875,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithWhereUniqueWithoutReferrerInput = {
@@ -66487,6 +68916,7 @@ export namespace Prisma {
     availableBonus?: IntFilter<"User"> | number
     totalEarnedBonus?: IntFilter<"User"> | number
     totalUsedBonus?: IntFilter<"User"> | number
+    budget_tiers?: EnumPriceTierNullableListFilter<"User">
   }
 
   export type AdressesUpsertWithWhereUniqueWithoutUserInput = {
@@ -66597,6 +69027,198 @@ export namespace Prisma {
     userId?: StringFilter<"AssistantMemory"> | string
     fact?: StringFilter<"AssistantMemory"> | string
     createdAt?: DateTimeFilter<"AssistantMemory"> | Date | string
+  }
+
+  export type FamilyMemberUpsertWithWhereUniqueWithoutUserInput = {
+    where: FamilyMemberWhereUniqueInput
+    update: XOR<FamilyMemberUpdateWithoutUserInput, FamilyMemberUncheckedUpdateWithoutUserInput>
+    create: XOR<FamilyMemberCreateWithoutUserInput, FamilyMemberUncheckedCreateWithoutUserInput>
+  }
+
+  export type FamilyMemberUpdateWithWhereUniqueWithoutUserInput = {
+    where: FamilyMemberWhereUniqueInput
+    data: XOR<FamilyMemberUpdateWithoutUserInput, FamilyMemberUncheckedUpdateWithoutUserInput>
+  }
+
+  export type FamilyMemberUpdateManyWithWhereWithoutUserInput = {
+    where: FamilyMemberScalarWhereInput
+    data: XOR<FamilyMemberUpdateManyMutationInput, FamilyMemberUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type FamilyMemberScalarWhereInput = {
+    AND?: FamilyMemberScalarWhereInput | FamilyMemberScalarWhereInput[]
+    OR?: FamilyMemberScalarWhereInput[]
+    NOT?: FamilyMemberScalarWhereInput | FamilyMemberScalarWhereInput[]
+    id?: IntFilter<"FamilyMember"> | number
+    userId?: StringFilter<"FamilyMember"> | string
+    is_self?: BoolFilter<"FamilyMember"> | boolean
+    name?: StringFilter<"FamilyMember"> | string
+    relation?: EnumFamilyRelationNullableFilter<"FamilyMember"> | $Enums.FamilyRelation | null
+    gender?: EnumProductGenderFilter<"FamilyMember"> | $Enums.ProductGender
+    birth_year?: IntNullableFilter<"FamilyMember"> | number | null
+    birth_month?: IntNullableFilter<"FamilyMember"> | number | null
+    height_cm?: IntNullableFilter<"FamilyMember"> | number | null
+    chest_cm?: IntNullableFilter<"FamilyMember"> | number | null
+    waist_cm?: IntNullableFilter<"FamilyMember"> | number | null
+    hips_cm?: IntNullableFilter<"FamilyMember"> | number | null
+    clothing_size?: StringNullableFilter<"FamilyMember"> | string | null
+    shoe_size?: StringNullableFilter<"FamilyMember"> | string | null
+    measured_by?: StringNullableFilter<"FamilyMember"> | string | null
+    measured_at?: DateTimeNullableFilter<"FamilyMember"> | Date | string | null
+    createdAt?: DateTimeFilter<"FamilyMember"> | Date | string
+    updatedAt?: DateTimeFilter<"FamilyMember"> | Date | string
+  }
+
+  export type UserCreateWithoutFamilyMembersInput = {
+    id?: string
+    phone: string
+    refreshToken?: string | null
+    name: string
+    lastName: string
+    gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
+    profile_picture?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    referralCode?: string
+    availableBonus?: number
+    totalEarnedBonus?: number
+    totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
+    askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
+    reviews?: ReviewsCreateNestedManyWithoutUserInput
+    orders?: OrdersCreateNestedManyWithoutUserInput
+    helpChats?: HelpChatCreateNestedManyWithoutUserInput
+    askForChats?: AskForChatCreateNestedManyWithoutUserInput
+    transactions?: TransactionsCreateNestedManyWithoutUserInput
+    referrer?: UserCreateNestedOneWithoutReferralsInput
+    referrals?: UserCreateNestedManyWithoutReferrerInput
+    adresses?: AdressesCreateNestedManyWithoutUserInput
+    tryOns?: TryOnCreateNestedManyWithoutUserInput
+    assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
+    assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutFamilyMembersInput = {
+    id?: string
+    phone: string
+    refreshToken?: string | null
+    name: string
+    lastName: string
+    gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
+    profile_picture?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    referralCode?: string
+    referredBy?: string | null
+    availableBonus?: number
+    totalEarnedBonus?: number
+    totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
+    askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
+    reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrdersUncheckedCreateNestedManyWithoutUserInput
+    helpChats?: HelpChatUncheckedCreateNestedManyWithoutUserInput
+    askForChats?: AskForChatUncheckedCreateNestedManyWithoutUserInput
+    transactions?: TransactionsUncheckedCreateNestedManyWithoutUserInput
+    referrals?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    adresses?: AdressesUncheckedCreateNestedManyWithoutUserInput
+    tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
+    assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
+    assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutFamilyMembersInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutFamilyMembersInput, UserUncheckedCreateWithoutFamilyMembersInput>
+  }
+
+  export type UserUpsertWithoutFamilyMembersInput = {
+    update: XOR<UserUpdateWithoutFamilyMembersInput, UserUncheckedUpdateWithoutFamilyMembersInput>
+    create: XOR<UserCreateWithoutFamilyMembersInput, UserUncheckedCreateWithoutFamilyMembersInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutFamilyMembersInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutFamilyMembersInput, UserUncheckedUpdateWithoutFamilyMembersInput>
+  }
+
+  export type UserUpdateWithoutFamilyMembersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_picture?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    referralCode?: StringFieldUpdateOperationsInput | string
+    availableBonus?: IntFieldUpdateOperationsInput | number
+    totalEarnedBonus?: IntFieldUpdateOperationsInput | number
+    totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
+    askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
+    reviews?: ReviewsUpdateManyWithoutUserNestedInput
+    orders?: OrdersUpdateManyWithoutUserNestedInput
+    helpChats?: HelpChatUpdateManyWithoutUserNestedInput
+    askForChats?: AskForChatUpdateManyWithoutUserNestedInput
+    transactions?: TransactionsUpdateManyWithoutUserNestedInput
+    referrer?: UserUpdateOneWithoutReferralsNestedInput
+    referrals?: UserUpdateManyWithoutReferrerNestedInput
+    adresses?: AdressesUpdateManyWithoutUserNestedInput
+    tryOns?: TryOnUpdateManyWithoutUserNestedInput
+    assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
+    assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutFamilyMembersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_picture?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    referralCode?: StringFieldUpdateOperationsInput | string
+    referredBy?: NullableStringFieldUpdateOperationsInput | string | null
+    availableBonus?: IntFieldUpdateOperationsInput | number
+    totalEarnedBonus?: IntFieldUpdateOperationsInput | number
+    totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
+    askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
+    reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrdersUncheckedUpdateManyWithoutUserNestedInput
+    helpChats?: HelpChatUncheckedUpdateManyWithoutUserNestedInput
+    askForChats?: AskForChatUncheckedUpdateManyWithoutUserNestedInput
+    transactions?: TransactionsUncheckedUpdateManyWithoutUserNestedInput
+    referrals?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    adresses?: AdressesUncheckedUpdateManyWithoutUserNestedInput
+    tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
+    assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
+    assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OwnerPasskeyCreateWithoutAdminInput = {
@@ -66862,6 +69484,8 @@ export namespace Prisma {
   }
 
   export type CategoriesCreateWithoutProductsInput = {
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     translations?: CategoryTranslationsCreateNestedManyWithoutCategoryInput
@@ -66873,6 +69497,8 @@ export namespace Prisma {
   export type CategoriesUncheckedCreateWithoutProductsInput = {
     id?: number
     parentId?: number | null
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     translations?: CategoryTranslationsUncheckedCreateNestedManyWithoutCategoryInput
@@ -67167,6 +69793,8 @@ export namespace Prisma {
     NOT?: CategoriesScalarWhereInput | CategoriesScalarWhereInput[]
     id?: IntFilter<"Categories"> | number
     parentId?: IntNullableFilter<"Categories"> | number | null
+    tier_mid_from?: IntNullableFilter<"Categories"> | number | null
+    tier_premium_from?: IntNullableFilter<"Categories"> | number | null
     createdAt?: DateTimeFilter<"Categories"> | Date | string
     updatedAt?: DateTimeFilter<"Categories"> | Date | string
   }
@@ -67455,6 +70083,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesCreateNestedManyWithoutProductsInput
     sizes?: SizesCreateNestedManyWithoutProductsInput
     colors?: ColorsCreateNestedManyWithoutProductsInput
@@ -67484,6 +70115,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
     sizes?: SizesUncheckedCreateNestedManyWithoutProductsInput
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
@@ -67526,6 +70160,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
     sizes?: SizesUpdateManyWithoutProductsNestedInput
     colors?: ColorsUpdateManyWithoutProductsNestedInput
@@ -67555,6 +70192,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
     sizes?: SizesUncheckedUpdateManyWithoutProductsNestedInput
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
@@ -67581,6 +70221,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesCreateNestedManyWithoutProductsInput
     sizes?: SizesCreateNestedManyWithoutProductsInput
     colors?: ColorsCreateNestedManyWithoutProductsInput
@@ -67610,6 +70253,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
     sizes?: SizesUncheckedCreateNestedManyWithoutProductsInput
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
@@ -67652,6 +70298,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
     sizes?: SizesUpdateManyWithoutProductsNestedInput
     colors?: ColorsUpdateManyWithoutProductsNestedInput
@@ -67681,6 +70330,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
     sizes?: SizesUncheckedUpdateManyWithoutProductsNestedInput
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
@@ -67707,6 +70359,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     sizes?: SizesCreateNestedManyWithoutProductsInput
     colors?: ColorsCreateNestedManyWithoutProductsInput
     translations?: ProductTranslationsCreateNestedManyWithoutProductInput
@@ -67736,6 +70391,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     sizes?: SizesUncheckedCreateNestedManyWithoutProductsInput
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
@@ -67798,6 +70456,8 @@ export namespace Prisma {
   }
 
   export type CategoriesCreateWithoutChildrenInput = {
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     products?: ProductsCreateNestedManyWithoutCategoriesInput
@@ -67809,6 +70469,8 @@ export namespace Prisma {
   export type CategoriesUncheckedCreateWithoutChildrenInput = {
     id?: number
     parentId?: number | null
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     products?: ProductsUncheckedCreateNestedManyWithoutCategoriesInput
@@ -67822,6 +70484,8 @@ export namespace Prisma {
   }
 
   export type CategoriesCreateWithoutParentInput = {
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     products?: ProductsCreateNestedManyWithoutCategoriesInput
@@ -67832,6 +70496,8 @@ export namespace Prisma {
 
   export type CategoriesUncheckedCreateWithoutParentInput = {
     id?: number
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     products?: ProductsUncheckedCreateNestedManyWithoutCategoriesInput
@@ -67889,6 +70555,9 @@ export namespace Prisma {
     channel_posted_at?: DateTimeNullableFilter<"Products"> | Date | string | null
     createdAt?: DateTimeFilter<"Products"> | Date | string
     updatedAt?: DateTimeFilter<"Products"> | Date | string
+    gender?: EnumProductGenderNullableFilter<"Products"> | $Enums.ProductGender | null
+    age_groups?: EnumAgeGroupNullableListFilter<"Products">
+    price_tier?: EnumPriceTierNullableFilter<"Products"> | $Enums.PriceTier | null
   }
 
   export type CategoryTranslationsUpsertWithWhereUniqueWithoutCategoryInput = {
@@ -67958,6 +70627,8 @@ export namespace Prisma {
   }
 
   export type CategoriesUpdateWithoutChildrenInput = {
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     products?: ProductsUpdateManyWithoutCategoriesNestedInput
@@ -67969,6 +70640,8 @@ export namespace Prisma {
   export type CategoriesUncheckedUpdateWithoutChildrenInput = {
     id?: IntFieldUpdateOperationsInput | number
     parentId?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     products?: ProductsUncheckedUpdateManyWithoutCategoriesNestedInput
@@ -67993,6 +70666,8 @@ export namespace Prisma {
   }
 
   export type CategoriesCreateWithoutStylesInput = {
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     products?: ProductsCreateNestedManyWithoutCategoriesInput
@@ -68004,6 +70679,8 @@ export namespace Prisma {
   export type CategoriesUncheckedCreateWithoutStylesInput = {
     id?: number
     parentId?: number | null
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     products?: ProductsUncheckedCreateNestedManyWithoutCategoriesInput
@@ -68028,6 +70705,8 @@ export namespace Prisma {
   }
 
   export type CategoriesUpdateWithoutStylesInput = {
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     products?: ProductsUpdateManyWithoutCategoriesNestedInput
@@ -68039,6 +70718,8 @@ export namespace Prisma {
   export type CategoriesUncheckedUpdateWithoutStylesInput = {
     id?: IntFieldUpdateOperationsInput | number
     parentId?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     products?: ProductsUncheckedUpdateManyWithoutCategoriesNestedInput
@@ -68047,6 +70728,8 @@ export namespace Prisma {
   }
 
   export type CategoriesCreateWithoutTranslationsInput = {
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     products?: ProductsCreateNestedManyWithoutCategoriesInput
@@ -68058,6 +70741,8 @@ export namespace Prisma {
   export type CategoriesUncheckedCreateWithoutTranslationsInput = {
     id?: number
     parentId?: number | null
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     products?: ProductsUncheckedCreateNestedManyWithoutCategoriesInput
@@ -68082,6 +70767,8 @@ export namespace Prisma {
   }
 
   export type CategoriesUpdateWithoutTranslationsInput = {
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     products?: ProductsUpdateManyWithoutCategoriesNestedInput
@@ -68093,6 +70780,8 @@ export namespace Prisma {
   export type CategoriesUncheckedUpdateWithoutTranslationsInput = {
     id?: IntFieldUpdateOperationsInput | number
     parentId?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     products?: ProductsUncheckedUpdateManyWithoutCategoriesNestedInput
@@ -68118,6 +70807,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesCreateNestedManyWithoutProductsInput
     colors?: ColorsCreateNestedManyWithoutProductsInput
     translations?: ProductTranslationsCreateNestedManyWithoutProductInput
@@ -68147,6 +70839,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
@@ -68346,6 +71041,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesCreateNestedManyWithoutProductsInput
     sizes?: SizesCreateNestedManyWithoutProductsInput
     translations?: ProductTranslationsCreateNestedManyWithoutProductInput
@@ -68375,6 +71073,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
     sizes?: SizesUncheckedCreateNestedManyWithoutProductsInput
     translations?: ProductTranslationsUncheckedCreateNestedManyWithoutProductInput
@@ -68574,6 +71275,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     orders?: OrdersCreateNestedManyWithoutUserInput
@@ -68586,6 +71288,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutReviewsInput = {
@@ -68607,6 +71310,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     orders?: OrdersUncheckedCreateNestedManyWithoutUserInput
@@ -68618,6 +71322,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReviewsInput = {
@@ -68643,6 +71348,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesCreateNestedManyWithoutProductsInput
     sizes?: SizesCreateNestedManyWithoutProductsInput
     colors?: ColorsCreateNestedManyWithoutProductsInput
@@ -68672,6 +71380,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
     sizes?: SizesUncheckedCreateNestedManyWithoutProductsInput
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
@@ -68714,6 +71425,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     orders?: OrdersUpdateManyWithoutUserNestedInput
@@ -68726,6 +71438,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReviewsInput = {
@@ -68747,6 +71460,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     orders?: OrdersUncheckedUpdateManyWithoutUserNestedInput
@@ -68758,6 +71472,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ProductsUpsertWithoutReviewsInput = {
@@ -68789,6 +71504,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
     sizes?: SizesUpdateManyWithoutProductsNestedInput
     colors?: ColorsUpdateManyWithoutProductsNestedInput
@@ -68818,6 +71536,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
     sizes?: SizesUncheckedUpdateManyWithoutProductsNestedInput
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
@@ -68895,6 +71616,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -68907,6 +71629,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOrdersInput = {
@@ -68928,6 +71651,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -68939,6 +71663,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOrdersInput = {
@@ -69137,6 +71862,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -69149,6 +71875,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -69170,6 +71897,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -69181,6 +71909,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrderItemUpsertWithWhereUniqueWithoutOrderInput = {
@@ -69382,6 +72111,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesCreateNestedManyWithoutProductsInput
     sizes?: SizesCreateNestedManyWithoutProductsInput
     colors?: ColorsCreateNestedManyWithoutProductsInput
@@ -69411,6 +72143,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
     sizes?: SizesUncheckedCreateNestedManyWithoutProductsInput
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
@@ -69569,6 +72304,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
     sizes?: SizesUpdateManyWithoutProductsNestedInput
     colors?: ColorsUpdateManyWithoutProductsNestedInput
@@ -69598,6 +72336,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
     sizes?: SizesUncheckedUpdateManyWithoutProductsNestedInput
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
@@ -69722,6 +72463,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -69734,6 +72476,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutHelpChatsInput = {
@@ -69755,6 +72498,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -69766,6 +72510,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutHelpChatsInput = {
@@ -69829,6 +72574,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -69841,6 +72587,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutHelpChatsInput = {
@@ -69862,6 +72609,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -69873,6 +72621,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type HelpChatMessagesUpsertWithWhereUniqueWithoutChatInput = {
@@ -69929,6 +72678,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
     orders?: OrdersCreateNestedManyWithoutUserInput
@@ -69941,6 +72691,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutHelpChatMessagesInput = {
@@ -69962,6 +72713,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
     orders?: OrdersUncheckedCreateNestedManyWithoutUserInput
@@ -69973,6 +72725,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutHelpChatMessagesInput = {
@@ -70071,6 +72824,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
     orders?: OrdersUpdateManyWithoutUserNestedInput
@@ -70083,6 +72837,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutHelpChatMessagesInput = {
@@ -70104,6 +72859,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrdersUncheckedUpdateManyWithoutUserNestedInput
@@ -70115,6 +72871,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AdminsUpsertWithoutHelpChatMessagesInput = {
@@ -70206,6 +72963,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -70218,6 +72976,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAskForChatsInput = {
@@ -70239,6 +72998,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -70250,6 +73010,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAskForChatsInput = {
@@ -70302,6 +73063,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -70314,6 +73076,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAskForChatsInput = {
@@ -70335,6 +73098,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -70346,6 +73110,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AskForChatCreateWithoutMessagesInput = {
@@ -70386,6 +73151,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
     orders?: OrdersCreateNestedManyWithoutUserInput
@@ -70398,6 +73164,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAskForChatMessagesInput = {
@@ -70419,6 +73186,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
     orders?: OrdersUncheckedCreateNestedManyWithoutUserInput
@@ -70430,6 +73198,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAskForChatMessagesInput = {
@@ -70528,6 +73297,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
     orders?: OrdersUpdateManyWithoutUserNestedInput
@@ -70540,6 +73310,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAskForChatMessagesInput = {
@@ -70561,6 +73332,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrdersUncheckedUpdateManyWithoutUserNestedInput
@@ -70572,6 +73344,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AdminsUpsertWithoutAskForChatMessagesInput = {
@@ -70634,6 +73407,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -70646,6 +73420,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTransactionsInput = {
@@ -70667,6 +73442,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -70678,6 +73454,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTransactionsInput = {
@@ -70744,6 +73521,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -70756,6 +73534,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTransactionsInput = {
@@ -70777,6 +73556,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -70788,6 +73568,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrdersUpsertWithoutTransactionsInput = {
@@ -70844,6 +73625,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesCreateNestedManyWithoutProductsInput
     sizes?: SizesCreateNestedManyWithoutProductsInput
     colors?: ColorsCreateNestedManyWithoutProductsInput
@@ -70872,6 +73656,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
     categories?: CategoriesUncheckedCreateNestedManyWithoutProductsInput
     sizes?: SizesUncheckedCreateNestedManyWithoutProductsInput
     colors?: ColorsUncheckedCreateNestedManyWithoutProductsInput
@@ -71639,6 +74426,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -71651,6 +74439,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAdressesInput = {
@@ -71672,6 +74461,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -71683,6 +74473,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAdressesInput = {
@@ -71754,6 +74545,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -71766,6 +74558,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAdressesInput = {
@@ -71787,6 +74580,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -71798,6 +74592,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrdersUpsertWithWhereUniqueWithoutAddressInput = {
@@ -72163,6 +74958,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -72175,6 +74971,7 @@ export namespace Prisma {
     adresses?: AdressesCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTryOnsInput = {
@@ -72196,6 +74993,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -72207,6 +75005,7 @@ export namespace Prisma {
     adresses?: AdressesUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTryOnsInput = {
@@ -72243,6 +75042,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -72255,6 +75055,7 @@ export namespace Prisma {
     adresses?: AdressesUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTryOnsInput = {
@@ -72276,6 +75077,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -72287,6 +75089,7 @@ export namespace Prisma {
     adresses?: AdressesUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAssistantThreadsInput = {
@@ -72307,6 +75110,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -72319,6 +75123,7 @@ export namespace Prisma {
     adresses?: AdressesCreateNestedManyWithoutUserInput
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAssistantThreadsInput = {
@@ -72340,6 +75145,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -72351,6 +75157,7 @@ export namespace Prisma {
     adresses?: AdressesUncheckedCreateNestedManyWithoutUserInput
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAssistantThreadsInput = {
@@ -72412,6 +75219,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -72424,6 +75232,7 @@ export namespace Prisma {
     adresses?: AdressesUpdateManyWithoutUserNestedInput
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAssistantThreadsInput = {
@@ -72445,6 +75254,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -72456,6 +75266,7 @@ export namespace Prisma {
     adresses?: AdressesUncheckedUpdateManyWithoutUserNestedInput
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AssistantMessageUpsertWithWhereUniqueWithoutThreadInput = {
@@ -72552,6 +75363,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -72564,6 +75376,7 @@ export namespace Prisma {
     adresses?: AdressesCreateNestedManyWithoutUserInput
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAssistantMemoriesInput = {
@@ -72585,6 +75398,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -72596,6 +75410,7 @@ export namespace Prisma {
     adresses?: AdressesUncheckedCreateNestedManyWithoutUserInput
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAssistantMemoriesInput = {
@@ -72632,6 +75447,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -72644,6 +75460,7 @@ export namespace Prisma {
     adresses?: AdressesUpdateManyWithoutUserNestedInput
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAssistantMemoriesInput = {
@@ -72665,6 +75482,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -72676,6 +75494,7 @@ export namespace Prisma {
     adresses?: AdressesUncheckedUpdateManyWithoutUserNestedInput
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type FactoriesCreateWithoutPayoutsInput = {
@@ -73261,6 +76080,7 @@ export namespace Prisma {
     availableBonus?: number
     totalEarnedBonus?: number
     totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
   }
 
   export type AdressesCreateManyUserInput = {
@@ -73291,6 +76111,26 @@ export namespace Prisma {
     id?: number
     fact: string
     createdAt?: Date | string
+  }
+
+  export type FamilyMemberCreateManyUserInput = {
+    id?: number
+    is_self?: boolean
+    name: string
+    relation?: $Enums.FamilyRelation | null
+    gender: $Enums.ProductGender
+    birth_year?: number | null
+    birth_month?: number | null
+    height_cm?: number | null
+    chest_cm?: number | null
+    waist_cm?: number | null
+    hips_cm?: number | null
+    clothing_size?: string | null
+    shoe_size?: string | null
+    measured_by?: string | null
+    measured_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type HelpChatMessagesUpdateWithoutSenderInput = {
@@ -73515,6 +76355,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -73527,6 +76368,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReferrerInput = {
@@ -73547,6 +76389,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -73559,6 +76402,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutReferrerInput = {
@@ -73579,6 +76423,7 @@ export namespace Prisma {
     availableBonus?: IntFieldUpdateOperationsInput | number
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
   }
 
   export type AdressesUpdateWithoutUserInput = {
@@ -73671,6 +76516,65 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     fact?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FamilyMemberUpdateWithoutUserInput = {
+    is_self?: BoolFieldUpdateOperationsInput | boolean
+    name?: StringFieldUpdateOperationsInput | string
+    relation?: NullableEnumFamilyRelationFieldUpdateOperationsInput | $Enums.FamilyRelation | null
+    gender?: EnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender
+    birth_year?: NullableIntFieldUpdateOperationsInput | number | null
+    birth_month?: NullableIntFieldUpdateOperationsInput | number | null
+    height_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    chest_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    waist_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    hips_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    clothing_size?: NullableStringFieldUpdateOperationsInput | string | null
+    shoe_size?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_by?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FamilyMemberUncheckedUpdateWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    is_self?: BoolFieldUpdateOperationsInput | boolean
+    name?: StringFieldUpdateOperationsInput | string
+    relation?: NullableEnumFamilyRelationFieldUpdateOperationsInput | $Enums.FamilyRelation | null
+    gender?: EnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender
+    birth_year?: NullableIntFieldUpdateOperationsInput | number | null
+    birth_month?: NullableIntFieldUpdateOperationsInput | number | null
+    height_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    chest_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    waist_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    hips_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    clothing_size?: NullableStringFieldUpdateOperationsInput | string | null
+    shoe_size?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_by?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FamilyMemberUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    is_self?: BoolFieldUpdateOperationsInput | boolean
+    name?: StringFieldUpdateOperationsInput | string
+    relation?: NullableEnumFamilyRelationFieldUpdateOperationsInput | $Enums.FamilyRelation | null
+    gender?: EnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender
+    birth_year?: NullableIntFieldUpdateOperationsInput | number | null
+    birth_month?: NullableIntFieldUpdateOperationsInput | number | null
+    height_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    chest_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    waist_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    hips_cm?: NullableIntFieldUpdateOperationsInput | number | null
+    clothing_size?: NullableStringFieldUpdateOperationsInput | string | null
+    shoe_size?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_by?: NullableStringFieldUpdateOperationsInput | string | null
+    measured_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type OwnerPasskeyCreateManyAdminInput = {
@@ -73896,6 +76800,8 @@ export namespace Prisma {
   }
 
   export type CategoriesUpdateWithoutProductsInput = {
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     translations?: CategoryTranslationsUpdateManyWithoutCategoryNestedInput
@@ -73907,6 +76813,8 @@ export namespace Prisma {
   export type CategoriesUncheckedUpdateWithoutProductsInput = {
     id?: IntFieldUpdateOperationsInput | number
     parentId?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     translations?: CategoryTranslationsUncheckedUpdateManyWithoutCategoryNestedInput
@@ -73917,6 +76825,8 @@ export namespace Prisma {
   export type CategoriesUncheckedUpdateManyWithoutProductsInput = {
     id?: IntFieldUpdateOperationsInput | number
     parentId?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -74099,6 +77009,8 @@ export namespace Prisma {
 
   export type CategoriesCreateManyParentInput = {
     id?: number
+    tier_mid_from?: number | null
+    tier_premium_from?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -74121,6 +77033,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     sizes?: SizesUpdateManyWithoutProductsNestedInput
     colors?: ColorsUpdateManyWithoutProductsNestedInput
     translations?: ProductTranslationsUpdateManyWithoutProductNestedInput
@@ -74150,6 +77065,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     sizes?: SizesUncheckedUpdateManyWithoutProductsNestedInput
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
@@ -74178,6 +77096,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
   }
 
   export type CategoryTranslationsUpdateWithoutCategoryInput = {
@@ -74224,6 +77145,8 @@ export namespace Prisma {
   }
 
   export type CategoriesUpdateWithoutParentInput = {
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     products?: ProductsUpdateManyWithoutCategoriesNestedInput
@@ -74234,6 +77157,8 @@ export namespace Prisma {
 
   export type CategoriesUncheckedUpdateWithoutParentInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     products?: ProductsUncheckedUpdateManyWithoutCategoriesNestedInput
@@ -74244,6 +77169,8 @@ export namespace Prisma {
 
   export type CategoriesUncheckedUpdateManyWithoutParentInput = {
     id?: IntFieldUpdateOperationsInput | number
+    tier_mid_from?: NullableIntFieldUpdateOperationsInput | number | null
+    tier_premium_from?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -74288,6 +77215,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
     colors?: ColorsUpdateManyWithoutProductsNestedInput
     translations?: ProductTranslationsUpdateManyWithoutProductNestedInput
@@ -74317,6 +77247,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
@@ -74345,6 +77278,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
   }
 
   export type SizeTranslationsUpdateWithoutSizeInput = {
@@ -74451,6 +77387,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
     sizes?: SizesUpdateManyWithoutProductsNestedInput
     translations?: ProductTranslationsUpdateManyWithoutProductNestedInput
@@ -74480,6 +77419,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
     sizes?: SizesUncheckedUpdateManyWithoutProductsNestedInput
     translations?: ProductTranslationsUncheckedUpdateManyWithoutProductNestedInput
@@ -74508,6 +77450,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
   }
 
   export type ColorTranslationsUpdateWithoutColorInput = {
@@ -74836,6 +77781,9 @@ export namespace Prisma {
     channel_posted_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    gender?: $Enums.ProductGender | null
+    age_groups?: ProductsCreateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: $Enums.PriceTier | null
   }
 
   export type WorkersCreateManyFactoryInput = {
@@ -74912,6 +77860,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUpdateManyWithoutProductsNestedInput
     sizes?: SizesUpdateManyWithoutProductsNestedInput
     colors?: ColorsUpdateManyWithoutProductsNestedInput
@@ -74940,6 +77891,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
     categories?: CategoriesUncheckedUpdateManyWithoutProductsNestedInput
     sizes?: SizesUncheckedUpdateManyWithoutProductsNestedInput
     colors?: ColorsUncheckedUpdateManyWithoutProductsNestedInput
@@ -74968,6 +77922,9 @@ export namespace Prisma {
     channel_posted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: NullableEnumProductGenderFieldUpdateOperationsInput | $Enums.ProductGender | null
+    age_groups?: ProductsUpdateage_groupsInput | $Enums.AgeGroup[]
+    price_tier?: NullableEnumPriceTierFieldUpdateOperationsInput | $Enums.PriceTier | null
   }
 
   export type WorkersUpdateWithoutFactoryInput = {

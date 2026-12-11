@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKBW — Kim uçun va narx toifasi filtrlari (maket)</title>
+<style>
+@font-face { font-family: "Didot"; src: url("../akbw-design/client/public/fonts/DidotBold.otf"); font-display: swap; }
+@font-face { font-family: "Futura"; src: url("../akbw-design/client/public/fonts/futuralight.ttf"); font-display: swap; }
+@font-face { font-family: "Kenao"; src: url("../akbw-design/client/public/fonts/Kenao.otf"); font-display: swap; }
+:root {
+  --bg: #0e0d0b; --s1: #16140f; --s2: #1f1b15; --line: rgba(239,232,219,.10); --line2: rgba(239,232,219,.22);
+  --ink: #efe8db; --mute: rgba(239,232,219,.58); --dim: rgba(239,232,219,.36);
+  --gold: #c8986a; --serif: "Didot", Georgia, serif; --label: "Futura", -apple-system, sans-serif;
+  --sans: -apple-system, system-ui, Inter, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #070605; color: var(--ink); font: 400 15px/1.5 var(--sans); padding: 40px 24px 80px; }
+.doc { max-width: 1500px; margin: 0 auto; }
+.doc > h1 { font: 700 34px/1.1 var(--serif); }
+.doc > p { color: var(--mute); margin: 8px 0 10px; max-width: 820px; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 14px 0 6px; color: var(--mute); font-size: 13px; }
+.legend b { color: var(--gold); font-weight: 600; }
+.step { margin: 60px 0 18px; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+.step b { font: 600 11px var(--label); letter-spacing: .2em; color: var(--gold); text-transform: uppercase; }
+.step h2 { font: 700 24px var(--serif); }
+.step span { color: var(--mute); font-size: 13px; }
+.row { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+.frame-label { font: 600 10px var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+.why { max-width: 330px; color: var(--mute); font-size: 13px; }
+.why h4 { font: 600 10px var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 18px 0 6px; }
+.why h4:first-child { margin-top: 0; }
+.why li { margin: 0 0 6px 16px; }
+
+/* ekranlar */
+.desk { width: 1040px; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.mob { width: 375px; min-height: 740px; background: var(--bg); border: 1px solid var(--line); border-radius: 36px; overflow: hidden; position: relative; }
+.ticker { height: 26px; background: #efe8db; color: #000; font: 600 9px var(--label); letter-spacing: .2em; display: flex; align-items: center; justify-content: center; text-transform: uppercase; }
+.nav { height: 60px; display: flex; align-items: center; gap: 28px; padding: 0 28px; border-bottom: 1px solid var(--line); }
+.logo { font: 400 24px "Kenao", var(--serif); letter-spacing: .04em; }
+.nav a { font: 600 10px var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); text-decoration: none; }
+.nav a.on { color: var(--ink); }
+.nav .sp { flex: 1; }
+.mnav { height: 54px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); position: relative; }
+.mnav .ic { position: absolute; right: 16px; color: var(--mute); font-size: 15px; letter-spacing: 10px; }
+.pad { padding: 28px; }
+.mpad { padding: 18px 16px 96px; }
+.eyebrow { font: 600 10px var(--label); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.h2 { font: 700 30px/1.1 var(--serif); margin-top: 6px; }
+.mh2 { font: 700 26px/1.1 var(--serif); margin-top: 4px; }
+.more { font: 600 10px var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; }
+.new-tag { display: inline-block; font: 600 8px var(--label); letter-spacing: .12em; background: var(--gold); color: #000; padding: 2px 6px; border-radius: 5px; vertical-align: middle; margin-left: 6px; }
+
+/* «Kim uçun» doiralari */
+.who { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.who .it { text-align: center; }
+.who .ph { width: 132px; height: 132px; margin: 0 auto; border-radius: 50%; position: relative; overflow: hidden; border: 1px solid var(--line); }
+.who .ph::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 30%, rgba(255,255,255,.18), transparent 70%); }
+.who p { font: 700 17px var(--serif); margin-top: 10px; }
+.who small { color: var(--dim); font-size: 11px; }
+.mwho { display: flex; gap: 12px; overflow: hidden; }
+.mwho .it { width: 74px; flex-shrink: 0; text-align: center; }
+.mwho .ph { width: 74px; height: 74px; border-radius: 50%; border: 1px solid var(--line); }
+.mwho p { font-size: 12px; font-weight: 600; margin-top: 6px; }
+.mwho small { display: block; color: var(--dim); font-size: 10px; margin-top: -2px; }
+
+/* toifa kartalari */
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tier { border-radius: 22px; padding: 22px; border: 1px solid var(--line); background: var(--s1); position: relative; overflow: hidden; min-height: 150px; }
+.tier .k { font: 600 10px var(--label); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.tier h3 { font: 700 26px var(--serif); margin: 6px 0 6px; }
+.tier p { color: var(--mute); font-size: 12.5px; max-width: 220px; }
+.tier .go { position: absolute; right: 18px; bottom: 16px; font: 600 9px var(--label); letter-spacing: .2em; text-transform: uppercase; }
+.tier.prem { background: radial-gradient(80% 120% at 90% 0%, #6e4a2e, #24180f 60%, #120d09); border-color: rgba(200,152,106,.35); }
+.tier.prem h3 { color: #f1d7b6; }
+.mtiers { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.mtiers .tier { min-height: 0; padding: 16px 18px; display: flex; align-items: center; gap: 14px; border-radius: 18px; }
+.mtiers .tier h3 { font-size: 20px; margin: 0; }
+.mtiers .tier p { font-size: 11.5px; }
+.mtiers .tier .go { position: static; margin-left: auto; color: var(--mute); font-size: 16px; letter-spacing: 0; }
+
+/* chiplar */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips.scroll { flex-wrap: nowrap; overflow: hidden; }
+.chip { height: 36px; padding: 0 16px; border-radius: 18px; border: 1px solid var(--line2); display: inline-flex; align-items: center; gap: 6px; font: 600 10px var(--label); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); white-space: nowrap; flex-shrink: 0; }
+.chip.on { background: var(--ink); color: #000; border-color: var(--ink); }
+.chip small { font: 500 10px var(--sans); letter-spacing: 0; text-transform: none; opacity: .6; }
+.chip.sm { height: 30px; padding: 0 12px; font-size: 9px; }
+.chip.x { background: rgba(200,152,106,.12); border-color: rgba(200,152,106,.4); color: #e6c9a8; }
+.seg { display: inline-flex; border: 1px solid var(--line2); border-radius: 18px; padding: 3px; gap: 2px; }
+.seg span { height: 30px; padding: 0 14px; border-radius: 15px; display: grid; place-items: center; font: 600 9px var(--label); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.seg span.on { background: var(--ink); color: #000; }
+.search { height: 46px; border-radius: 23px; border: 1px solid var(--line2); display: flex; align-items: center; padding: 0 20px; color: var(--dim); font-size: 14px; flex: 1; }
+.fbtn { height: 46px; padding: 0 20px; border-radius: 23px; border: 1px solid var(--line2); display: grid; place-items: center; font: 600 10px var(--label); letter-spacing: .2em; text-transform: uppercase; position: relative; }
+.fbtn i { position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); color: #000; font: 700 10px var(--sans); font-style: normal; display: grid; place-items: center; }
+.sub { margin: 10px 0 0; padding: 12px; border-radius: 18px; background: var(--s1); border: 1px solid var(--line); }
+.sub .lbl { font: 600 9px var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin: 0 0 8px 2px; }
+
+/* mahsulot kartalari */
+.pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.mpgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.pc .img { aspect-ratio: 3/4; border-radius: 18px; position: relative; overflow: hidden; }
+.pc .heart { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.35); display: grid; place-items: center; font-size: 13px; }
+.badge { position: absolute; left: 8px; top: 8px; font: 600 8px var(--label); letter-spacing: .16em; text-transform: uppercase; padding: 4px 8px; border-radius: 8px; }
+.badge.prem { background: rgba(14,13,11,.72); color: #f1d7b6; border: 1px solid rgba(200,152,106,.55); backdrop-filter: blur(6px); }
+.badge.sale { background: #8c3b2b; color: #fff; top: auto; bottom: 8px; }
+.pc .cat { font: 600 9px var(--label); letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-top: 8px; }
+.pc .nm { font-size: 13px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc .br { font-size: 11px; color: var(--gold); }
+.pc .pr { font-weight: 700; font-size: 14px; margin-top: 2px; }
+.pc .pr s { color: var(--dim); font-weight: 400; font-size: 11px; margin-left: 4px; }
+.g1 { background: linear-gradient(160deg,#cfc6b6,#8f8676); } .g2 { background: linear-gradient(160deg,#3a3530,#15130f); }
+.g3 { background: linear-gradient(160deg,#a58a6b,#5a4632); } .g4 { background: linear-gradient(160deg,#e9e4da,#b9b1a3); }
+.g5 { background: linear-gradient(160deg,#4d5546,#262b22); } .g6 { background: linear-gradient(160deg,#7d6a5a,#3d3128); }
+.g7 { background: linear-gradient(160deg,#d9b9a5,#9a6f5c); } .g8 { background: linear-gradient(160deg,#a9b6c4,#5d6b7a); }
+.g9 { background: linear-gradient(160deg,#e6d5a8,#b0985a); }
+
+/* filtr oynasi (sheet) */
+.dim-bg { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; top: 64px; background: var(--s1); border-radius: 28px 28px 0 0; border-top: 1px solid var(--line2); padding: 12px 20px 90px; overflow: hidden; }
+.sheet .grab { width: 40px; height: 4px; border-radius: 2px; background: var(--line2); margin: 0 auto 14px; }
+.sheet h3 { font: 700 24px var(--serif); display: flex; justify-content: space-between; align-items: center; }
+.sheet h3 small { font: 600 9px var(--label); letter-spacing: .2em; color: var(--mute); text-transform: uppercase; }
+.sec { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.sec .t { font: 600 9px var(--label); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; display: flex; justify-content: space-between; }
+.sec .t em { font-style: normal; color: var(--gold); letter-spacing: .12em; }
+.tcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tcards div { border: 1px solid var(--line2); border-radius: 14px; padding: 10px; text-align: center; }
+.tcards b { display: block; font: 700 15px var(--serif); }
+.tcards small { color: var(--dim); font-size: 10px; }
+.tcards .on { background: var(--ink); color: #000; border-color: var(--ink); }
+.tcards .on small { color: rgba(0,0,0,.55); }
+.hint { font-size: 11px; color: var(--dim); margin-top: 8px; }
+.apply { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 52px; border-radius: 26px; background: var(--ink); color: #000; display: grid; place-items: center; font: 600 10px var(--label); letter-spacing: .2em; text-transform: uppercase; }
+.side { width: 250px; flex-shrink: 0; }
+.side .sec:first-child { padding-top: 0; }
+
+/* mahsulot sahifasi */
+.ppage { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.ppage .big { aspect-ratio: 4/5; border-radius: 22px; position: relative; }
+.ppage h1 { font: 700 30px/1.15 var(--serif); margin: 6px 0 8px; }
+.price { font: 700 24px var(--serif); }
+.forwho { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+.tag { height: 28px; padding: 0 12px; border-radius: 14px; background: var(--s2); border: 1px solid var(--line); display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mute); }
+.tag b { color: var(--ink); font-weight: 600; }
+.tag.prem { color: #f1d7b6; border-color: rgba(200,152,106,.45); background: rgba(200,152,106,.08); }
+.sizes { display: flex; gap: 8px; flex-wrap: wrap; }
+.sz { min-width: 52px; height: 40px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--line2); display: grid; place-items: center; font-size: 13px; }
+.sz.on { background: var(--ink); color: #000; }
+.sz small { font-size: 9px; color: var(--dim); display: block; line-height: 1; }
+.cta { height: 50px; border-radius: 25px; background: var(--ink); color: #000; display: grid; place-items: center; font: 600 10px var(--label); letter-spacing: .2em; text-transform: uppercase; margin-top: 20px; }
+.tabbar { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 62px; border-radius: 31px; background: rgba(30,27,22,.94); border: 1px solid var(--line); display: flex; justify-content: space-around; align-items: center; font: 600 8px var(--label); letter-spacing: .14em; color: var(--dim); }
+.tabbar .on { color: var(--ink); }
+.note { margin-top: 14px; background: rgba(200,152,106,.10); border: 1px dashed rgba(200,152,106,.45); color: #e6c9a8; border-radius: 12px; padding: 10px 12px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1>Kim uçun va narx toifasi — saytda va ilovada (maket)</h1>
+  <p>3-bosqich: mijoz kiyimni kimga olayotganiga (ayol, erkak, bola — yoşi bilan, çaqaloq) va byudjetiga (hamyonbop, örta, premium) qarab tez topadi. Uslub — hozirgi akbw.uz (töq fon, Didot sarlavhalar, Futura yozuvlar). Telefon ekrani = ilova 1:1. Rasmlar örnida rangli joy tutgiçlar.</p>
+  <div class="legend">
+    <span><b>Yangi</b> — oltin belgili joylar</span>
+    <span>Mijozga «Arzon» emas — <b>«Hamyonbop»</b> deb yozish taklifi (adminda «Arzon» qoladi)</span>
+  </div>
+
+  <!-- 1 -->
+  <div class="step"><b>1</b><h2>Bosh sahifa — «Kim uçun?» va «Byudjet»</h2><span>bannerdan keyin; bosilsa katalog şu filtr bilan oçiladi</span></div>
+  <div class="row">
+    <div>
+      <div class="frame-label">Desktop</div>
+      <div class="desk">
+        <div class="ticker">Payme · Click · Uzum · Paynet orqali tölov</div>
+        <div class="nav"><span class="logo">AKBW</span><a>Ayollar</a><a>Erkaklar</a><a>Bolalar<span class="new-tag">YANGI</span></a><a>Brendlar</a><span class="sp"></span><a>⌕</a><a>Savat</a></div>
+        <div class="pad">
+          <div class="head"><div><div class="eyebrow">Butun oila uçun</div><div class="h2">Kim uçun?</div></div><span class="more">Katalog →</span></div>
+          <div class="who">
+            <div class="it"><div class="ph g7"></div><p>Ayollar</p><small>214 ta kiyim</small></div>
+            <div class="it"><div class="ph g2"></div><p>Erkaklar</p><small>168 ta</small></div>
+            <div class="it"><div class="ph g9"></div><p>Bolalar</p><small>2–12 yoş · 96 ta</small></div>
+            <div class="it"><div class="ph g8"></div><p>Ösmirlar</p><small>12–17 yoş · 41 ta</small></div>
+            <div class="it"><div class="ph g4"></div><p>Çaqaloqlar</p><small>0–2 yoş · 37 ta</small></div>
+          </div>
+
+          <div class="head" style="margin-top:34px"><div><div class="eyebrow">Har qanday hamyonga</div><div class="h2">Byudjetingiz böyiça</div></div></div>
+          <div class="tiers">
+            <div class="tier"><div class="k">Har kuni uçun</div><h3>Hamyonbop</h3><p>Sifatli, lekin qulay narxda — kundalik va oilaviy xaridlar.</p><span class="go">Körish →</span></div>
+            <div class="tier"><div class="k">Narx va sifat</div><h3>Örta</h3><p>Brendlarning asosiy kolleksiyalari, yaxşi mato va biçim.</p><span class="go">Körish →</span></div>
+            <div class="tier prem"><div class="k">Tanlanganlar</div><h3>Premium</h3><p>Yuqori sifatli mato, kiçik partiya va rasmiy brendlar.</p><span class="go">Körish →</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="frame-label">Mobil (= ilova)</div>
+      <div class="mob">
+        <div class="ticker">Payme · Click · Uzum · Paynet</div>
+        <div class="mnav"><span class="logo">AKBW</span><span class="ic">⌕ ▢</span></div>
+        <div class="mpad">
+          <div class="head"><div><div class="eyebrow">Butun oila uçun</div><div class="mh2">Kim uçun?</div></div></div>
+          <div class="mwho">
+            <div class="it"><div class="ph g7"></div><p>Ayollar</p></div>
+            <div class="it"><div class="ph g2"></div><p>Erkaklar</p></div>
+            <div class="it"><div class="ph g9"></div><p>Bolalar</p><small>2–12 yoş</small></div>
+            <div class="it"><div class="ph g8"></div><p>Ösmirlar</p><small>12–17</small></div>
+            <div class="it"><div class="ph g4"></div><p>Çaqaloq</p></div>
+          </div>
+          <div class="head" style="margin-top:28px"><div><div class="eyebrow">Har qanday hamyonga</div><div class="mh2">Byudjet böyiça</div></div></div>
+          <div class="mtiers">
+            <div class="tier"><div><h3>Hamyonbop</h3><p>Kundalik va oilaviy xaridlar</p></div><span class="go">›</span></div>
+            <div class="tier"><div><h3>Örta</h3><p>Brendlarning asosiy kolleksiyalari</p></div><span class="go">›</span></div>
+            <div class="tier prem"><div><h3>Premium</h3><p>Yuqori sifat, rasmiy brendlar</p></div><span class="go">›</span></div>
+          </div>
+        </div>
+        <div class="tabbar"><span class="on">ASOSIY</span><span>KATALOG</span><span>AI</span><span>SAVAT</span><span>PROFIL</span></div>
+      </div>
+    </div>
+    <div class="why">
+      <h4>Nega</h4>
+      <ul><li>Bosh sahifadan bir bosişda kerakli bölimga — ota-ona bolasi uçun, buvi nabirasi uçun tez topadi.</li><li>«Ösmirlar» alohida: 12–17 yoşdagilar kattalar ham, bolalar ham emas.</li><li>Sonlar (214 ta) — bölim böş emasligini körsatadi; kam bölsa yaşiriladi.</li></ul>
+      <h4>Keyinroq (4-bosqiç)</h4>
+      <ul><li>Mijoz kirgan bölsa, uning jinsiga qarab tartib özgaradi (ayolga «Ayollar» birinçi).</li></ul>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="step"><b>2</b><h2>Katalog — «Kim uçun» qatori va toifa</h2><span>hozirgi «Ayollar / Erkaklar» chiplari örnida; tanlangan filtrlar ostida körinadi</span></div>
+  <div class="row">
+    <div>
+      <div class="frame-label">Desktop — «Bolalar» tanlangan</div>
+      <div class="desk">
+        <div class="nav"><span class="logo">AKBW</span><a>Ayollar</a><a>Erkaklar</a><a class="on">Bolalar</a><a>Brendlar</a><span class="sp"></span><a>⌕</a><a>Savat</a></div>
+        <div class="pad" style="display:flex; gap:28px">
+          <div class="side">
+            <div class="sec"><div class="t">Kim uçun</div>
+              <div class="chips"><span class="chip sm">Hammasi</span><span class="chip sm">Ayollar</span><span class="chip sm">Erkaklar</span><span class="chip sm on">Bolalar</span><span class="chip sm">Çaqaloqlar</span></div></div>
+            <div class="sec"><div class="t">Yoşi <em>yangi</em></div>
+              <div class="chips"><span class="chip sm">2–7</span><span class="chip sm on">7–12</span><span class="chip sm">12–17</span></div></div>
+            <div class="sec"><div class="t">Bola</div>
+              <div class="chips"><span class="chip sm on">Qiz</span><span class="chip sm">Öğil</span><span class="chip sm">Farqi yöq</span></div></div>
+            <div class="sec"><div class="t">Narx toifasi <em>yangi</em></div>
+              <div class="chips"><span class="chip sm on">Hamyonbop</span><span class="chip sm">Örta</span><span class="chip sm">Premium</span></div>
+              <div class="hint">Har kategoriyada özgaça: masalan, futbolkada «hamyonbop» — 120 ming sömgaça.</div></div>
+            <div class="sec"><div class="t">Ölçam — böy, sm</div>
+              <div class="chips"><span class="chip sm">122</span><span class="chip sm on">128</span><span class="chip sm">134</span><span class="chip sm">140</span><span class="chip sm">146</span></div></div>
+            <div class="sec" style="border:0"><div class="t">Narx, söm</div><div class="chips"><span class="chip sm">dan</span><span class="chip sm">gaça</span></div></div>
+          </div>
+          <div style="flex:1">
+            <div class="eyebrow">Katalog · 23 ta</div><div class="h2" style="margin-bottom:14px">Qizlar uçun, 7–12 yoş</div>
+            <div class="chips" style="margin-bottom:18px"><span class="chip sm x">Bolalar ✕</span><span class="chip sm x">7–12 yoş ✕</span><span class="chip sm x">Qiz ✕</span><span class="chip sm x">Hamyonbop ✕</span><span class="chip sm x">128 sm ✕</span><span class="more" style="align-self:center; margin-left:6px">Tozalaş</span></div>
+            <div class="pgrid" style="grid-template-columns:repeat(3,1fr)">
+              <div class="pc"><div class="img g7"><span class="heart">♡</span></div><div class="cat">Köylaklar</div><div class="nm">Paxta yozgi köylak</div><div class="br">Bahor Kids ✓</div><div class="pr">89 000 söm</div></div>
+              <div class="pc"><div class="img g9"><span class="heart">♡</span><span class="badge sale">−20%</span></div><div class="cat">Futbolka</div><div class="nm">Rasmli futbolka</div><div class="br">Mitti</div><div class="pr">56 000 söm <s>70 000</s></div></div>
+              <div class="pc"><div class="img g8"><span class="heart">♡</span></div><div class="cat">Şimlar</div><div class="nm">Jinsi şim, keng</div><div class="br">Urban Kids</div><div class="pr">95 000 söm</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="frame-label">Mobil — «Bolalar» bosilganda yoş qatori çiqadi</div>
+      <div class="mob">
+        <div class="mnav"><span class="logo">AKBW</span><span class="ic">⌕ ▢</span></div>
+        <div class="mpad">
+          <div class="eyebrow">AKBW · 23 ta mahsulot</div><div class="mh2" style="margin-bottom:14px">Katalog</div>
+          <div style="display:flex; gap:10px; margin-bottom:12px"><div class="search">Kiyim qidiriş…</div><div class="fbtn">Filtr<i>2</i></div></div>
+          <div class="chips scroll"><span class="chip">Hammasi</span><span class="chip">Ayollar</span><span class="chip">Erkaklar</span><span class="chip on">Bolalar</span><span class="chip">Çaqa…</span></div>
+          <div class="sub">
+            <div class="lbl">Yoşi</div>
+            <div class="chips" style="margin-bottom:10px"><span class="chip sm">2–7</span><span class="chip sm on">7–12</span><span class="chip sm">12–17</span></div>
+            <div class="seg"><span class="on">Qiz</span><span>Öğil</span><span>Hammasi</span></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 12px">
+            <div class="seg"><span class="on">Hamyonbop</span><span>Örta</span><span>Premium</span></div>
+          </div>
+          <div class="mpgrid">
+            <div class="pc"><div class="img g7"><span class="heart">♡</span></div><div class="cat">Köylaklar</div><div class="nm">Paxta yozgi köylak</div><div class="pr">89 000 söm</div></div>
+            <div class="pc"><div class="img g9"><span class="heart">♡</span><span class="badge sale">−20%</span></div><div class="cat">Futbolka</div><div class="nm">Rasmli futbolka</div><div class="pr">56 000 söm</div></div>
+          </div>
+        </div>
+        <div class="tabbar"><span>ASOSIY</span><span class="on">KATALOG</span><span>AI</span><span>SAVAT</span><span>PROFIL</span></div>
+      </div>
+    </div>
+    <div class="why">
+      <h4>Qanday işlaydi</h4>
+      <ul><li>«Ayollar» tanlansa — uniseks kiyimlar ham çiqadi.</li><li>«Bolalar» tanlanganda yoş va qiz/öğil qatori oçiladi; kattalar uçun bu qator yöq — joy tejaladi.</li><li>Toifa — 3 tugmali almaştirgiç; tanlanmasa hammasi körinadi.</li><li>Tanlangan filtrlar ✕ bilan körinadi, bir bosişda olib taşlanadi.</li><li>Ölçamlar tanlangan yoşga mos: bolalarga böy (sm), kattalarga S–XL.</li></ul>
+      <h4>Manzil</h4>
+      <ul><li>Filtr manzilda saqlanadi: <code>/filters?who=kids&amp;age=7-12&amp;tier=budget</code> — ulaşsa böladi, orqaga tugmasi işlaydi.</li></ul>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="step"><b>3</b><h2>Filtr oynasi (telefon)</h2><span>hozirgi oynaga ikki yangi bölim: «Kim uçun» va «Narx toifasi»</span></div>
+  <div class="row">
+    <div>
+      <div class="frame-label">Mobil — «Filtr» bosilganda</div>
+      <div class="mob">
+        <div class="mnav"><span class="logo">AKBW</span></div>
+        <div class="dim-bg"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <h3>Filtrlar <small>Tozalaş</small></h3>
+          <div class="sec"><div class="t">Kim uçun <em>yangi</em></div>
+            <div class="chips"><span class="chip sm">Ayollar</span><span class="chip sm">Erkaklar</span><span class="chip sm on">Bolalar</span><span class="chip sm">Çaqaloqlar</span></div>
+            <div class="chips" style="margin-top:8px"><span class="chip sm">2–7 yoş</span><span class="chip sm on">7–12 yoş</span><span class="chip sm">12–17 yoş</span></div>
+          </div>
+          <div class="sec"><div class="t">Narx toifasi <em>yangi</em></div>
+            <div class="tcards"><div class="on"><b>Hamyonbop</b><small>qulay narx</small></div><div><b>Örta</b><small>narx va sifat</small></div><div><b>Premium</b><small>yuqori sifat</small></div></div>
+          </div>
+          <div class="sec"><div class="t">Saralaş</div><div class="chips"><span class="chip sm on">Eng yangi</span><span class="chip sm">Eng arzon</span><span class="chip sm">Eng qimmat</span></div></div>
+          <div class="sec"><div class="t">Ölçam — böy, sm</div><div class="chips"><span class="chip sm">116</span><span class="chip sm">122</span><span class="chip sm on">128</span><span class="chip sm">134</span><span class="chip sm">140</span></div></div>
+          <div class="sec" style="border:0"><div class="t">Kategoriya, narx, ranglar…</div></div>
+          <div class="apply">23 ta mahsulotni körsatiş</div>
+        </div>
+      </div>
+    </div>
+    <div class="why">
+      <h4>Özgarişlar</h4>
+      <ul><li>Eng yuqorida — «Kim uçun» va «Narx toifasi»: köp mijoz şundan boşlaydi.</li><li>Pastki tugmada natija soni — «23 ta mahsulotni körsatiş» (hozir «Filterlarni qöllaş»).</li><li>Ölçamlar ham guruhlanadi: bolalar tanlansa — böy (sm), aks holda — harfli va raqamli.</li><li>Qolgan bölimlar (kategoriya, narx, ranglar) — hozirgidek.</li></ul>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="step"><b>4</b><h2>Mahsulot kartasi va sahifasi</h2><span>premium belgisi, «kim uçun» yozuvi</span></div>
+  <div class="row">
+    <div>
+      <div class="frame-label">Desktop — mahsulot sahifasi</div>
+      <div class="desk">
+        <div class="nav"><span class="logo">AKBW</span><a>Ayollar</a><a>Erkaklar</a><a>Bolalar</a><a>Brendlar</a></div>
+        <div class="pad ppage">
+          <div class="big g3"><span class="badge prem" style="left:14px; top:14px">Premium</span></div>
+          <div>
+            <div class="eyebrow">Ustki kiyim · Silk Road ✓</div>
+            <h1>Jun palto, klassik biçim</h1>
+            <div class="price">2 900 000 söm</div>
+            <div class="forwho">
+              <span class="tag">Kim uçun: <b>Ayollar</b></span>
+              <span class="tag">Yoşi: <b>Kattalar</b></span>
+              <span class="tag prem">✦ Premium toifa</span>
+            </div>
+            <div class="eyebrow" style="margin-bottom:8px">Ölçam</div>
+            <div class="sizes"><span class="sz">S</span><span class="sz on">M</span><span class="sz">L</span><span class="sz">XL</span></div>
+            <div class="cta">Savatga qöşiş</div>
+            <div class="note">Bolalar kiyimida ölçam böy böyiça: «128 sm» va tagida «7–8 yoş» — ota-onaga tuşunarli.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="frame-label">Mobil — kartalar</div>
+      <div class="mob" style="min-height:560px">
+        <div class="mnav"><span class="logo">AKBW</span></div>
+        <div class="mpad" style="padding-bottom:20px">
+          <div class="mpgrid">
+            <div class="pc"><div class="img g3"><span class="heart">♡</span><span class="badge prem">Premium</span></div><div class="cat">Ustki kiyim</div><div class="nm">Jun palto, klassik</div><div class="br">Silk Road ✓</div><div class="pr">2 900 000 söm</div></div>
+            <div class="pc"><div class="img g6"><span class="heart">♡</span></div><div class="cat">Hudi</div><div class="nm">Oversize hudi</div><div class="br">KIP Wear</div><div class="pr">249 000 söm</div></div>
+          </div>
+          <div class="eyebrow" style="margin:20px 0 8px">Bolalar ölçami</div>
+          <div class="sizes"><span class="sz">122<small>6–7 y</small></span><span class="sz on">128<small>7–8 y</small></span><span class="sz">134<small>8–9 y</small></span><span class="sz">140<small>9–10 y</small></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="why">
+      <h4>Belgilar</h4>
+      <ul><li>Kartada faqat <b>Premium</b> belgisi (oltin çiziq). «Hamyonbop» va «Örta» belgisi qöyilmaydi — kartalar toza qoladi, arzon kiyim «arzon» deb tamğalanmaydi.</li><li>Mahsulot sahifasida «Kim uçun» va «Yoşi» — mijoz kiyim kimga mösligini darhol köradi.</li><li>Bolalar ölçamida böy ostida taxminiy yoş.</li></ul>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

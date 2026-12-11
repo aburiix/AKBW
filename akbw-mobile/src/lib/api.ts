@@ -18,6 +18,8 @@ import type {
   StyleItem,
   TryOnMe,
   User,
+  FamilyMember,
+  FamilyMemberInput,
 } from './types';
 
 export const API_URL = process.env.EXPO_PUBLIC_API_URL || 'https://api.akbw.uz/api';
@@ -165,8 +167,15 @@ export const api = {
     region?: string;
     district?: string;
     email?: string;
+    budget_tiers?: ('BUDGET' | 'MID' | 'PREMIUM')[];
   }) =>
     request<{ data: User; ok: boolean }>('/user/me', { method: 'PUT', body }),
+  // «Oilam»
+  family: () => request<{ ok: boolean; data: FamilyMember[] }>('/user/me/family'),
+  createMember: (body: FamilyMemberInput) => request<{ ok: boolean; data: FamilyMember }>('/user/me/family', { method: 'POST', body }),
+  updateMember: (id: number, body: FamilyMemberInput) =>
+    request<{ ok: boolean; data: FamilyMember }>(`/user/me/family/${id}`, { method: 'PUT', body }),
+  deleteMember: (id: number) => request<{ ok: boolean }>(`/user/me/family/${id}`, { method: 'DELETE' }),
   // sharhlar
   reviews: (productId: number | string, page = 1) =>
     request<{ data: Review[]; meta: { total: number; totalPages: number } }>(`/review/product/${productId}?page=${page}&limit=10`),

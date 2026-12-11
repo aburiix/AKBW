@@ -58,7 +58,7 @@ export const getMe = async (req: Request, res: Response, next: NextFunction) => 
 export const updateProfile = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const user_id = (req as any).user;
-        const { name, lastName, gender, profile_picture, birthDate, region, district, email } = req.body;
+        const { name, lastName, gender, profile_picture, birthDate, region, district, email, budget_tiers } = req.body;
 
         // faqat yuborilgan maydonlar yangilanadi
         const data: Record<string, unknown> = {};
@@ -71,6 +71,7 @@ export const updateProfile = async (req: Request, res: Response, next: NextFunct
         if (district !== undefined) data.district = district;
         // bo'sh satr — emailni o'chirish
         if (email !== undefined) data.email = String(email).trim().toLowerCase() || null;
+        if (Array.isArray(budget_tiers)) data.budget_tiers = budget_tiers;
 
         const user = await prisma.user.update({
             where: { id: user_id },
@@ -106,6 +107,7 @@ export const deleteMe = async (req: Request, res: Response, next: NextFunction) 
             prisma.assistantThread.deleteMany({ where: { userId: id } }),
             prisma.assistantMemory.deleteMany({ where: { userId: id } }),
             prisma.tryOn.deleteMany({ where: { userId: id } }),
+            prisma.familyMember.deleteMany({ where: { userId: id } }),
             prisma.helpChatMessages.deleteMany({ where: { sender_id: id } }),
             prisma.askForChatMessages.deleteMany({ where: { sender_id: id } }),
             prisma.user.update({
@@ -117,6 +119,7 @@ export const deleteMe = async (req: Request, res: Response, next: NextFunction) 
                     gender: "",
                     profile_picture: "",
                     refreshToken: null,
+                    budget_tiers: [],
                 },
             }),
         ]);

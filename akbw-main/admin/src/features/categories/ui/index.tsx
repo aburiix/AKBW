@@ -9,7 +9,9 @@ import {
   Trash2,
   Layers,
   Eye,
+  Tags,
 } from 'lucide-react';
+import Link from 'next/link';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import {
@@ -27,8 +29,8 @@ import { useCategories, useDeleteCategory } from '../lib/hooks';
 import { ICategory } from '@/shared/config/api/product/product.model';
 import { useDebounce } from '@/shared/lib/hooks';
 
-
 export default function Categories() {
+  const locale = (useParams()?.locale as string) || 'uz';
   const [searchQuery, setSearchQuery] = React.useState<string>('');
   const debounceQuery = useDebounce(searchQuery, 1000);
 
@@ -72,7 +74,7 @@ export default function Categories() {
       <div className="p-8 font-black uppercase tracking-widest text-xs text-gray-400">
         Yuklanmoqda...
       </div>
-  );
+    );
 
   return (
     <div className="space-y-6">
@@ -86,17 +88,28 @@ export default function Categories() {
             Mahsulot kategoriyalarini boshqarish
           </p>
         </div>
-        <Button
-          onClick={() => {
-            setEditingCategory(null);
-            setViewOnly(false);
-            setOpen(true);
-          }}
-          className="rounded-2xl bg-black text-white px-6 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 shadow-xl shadow-black/10 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-        >
-          <Plus size={18} />
-          Kategoriya qo‘shish
-        </Button>
+        <div className="flex gap-3">
+          <Link href={`/${locale}/price-tiers`}>
+            <Button
+              variant="ghost"
+              className="rounded-2xl border border-gray-200 px-6 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 cursor-pointer"
+            >
+              <Tags size={18} />
+              Narx toifalari
+            </Button>
+          </Link>
+          <Button
+            onClick={() => {
+              setEditingCategory(null);
+              setViewOnly(false);
+              setOpen(true);
+            }}
+            className="rounded-2xl bg-black text-white px-6 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 shadow-xl shadow-black/10 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <Plus size={18} />
+            Kategoriya qo‘shish
+          </Button>
+        </div>
       </div>
 
       <AddCategoryModal

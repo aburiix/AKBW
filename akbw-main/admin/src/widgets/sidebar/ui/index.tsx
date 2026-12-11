@@ -8,6 +8,7 @@ import { useAdminAuthStore } from '@/shared/store/auth.store';
 import { useAdminMe } from '@/widgets/header/lib/hooks';
 import { NAV_GROUPS, findNavItem } from '@/widgets/layout/model/nav';
 import { useBadges } from '@/widgets/layout/model/use-badges';
+import BrandMark from '@/shared/ui/brand-mark';
 
 type Props = {
   collapsed: boolean;
@@ -48,18 +49,10 @@ export default function Sidebar({ collapsed, mobileOpen, onNavigate }: Props) {
           collapsed && 'md:justify-center md:px-0',
         )}
       >
-        <span className="font-logo text-[26px] leading-none tracking-wide">
-          {collapsed ? <span className="hidden md:inline">AK</span> : null}
-          <span className={cn(collapsed && 'md:hidden')}>AKBW</span>
-        </span>
-        <span
-          className={cn(
-            'lbl border border-line2 rounded-md px-1.5 py-1',
-            collapsed && 'md:hidden',
-          )}
-        >
-          Admin
-        </span>
+        {collapsed ? (
+          <span className="hidden md:inline font-logo text-[20px] leading-none tracking-wide">AKBW</span>
+        ) : null}
+        <BrandMark part="Admin" className={cn(collapsed && 'md:hidden')} />
       </Link>
 
       {/* Navigatsiya */}

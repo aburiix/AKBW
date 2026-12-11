@@ -112,7 +112,7 @@ export default function PayoutsView() {
           qöşiladi. Masalan, 1 000 000 söm sotuvdan {som(exampleFee)} komissiya,
           sizga {som(1_000_000 - exampleFee)}. AKBW pulni bank
           rekvizitlaringizga ötkazgaç, summa balansdan ayriladi va pastdagi
-          röyxatga tuşadi. Xabar kabinetga va HST botga ham keladi. Stavka
+          röyxatga tuşadi. Xabar kabinetga va Hamkor botiga ham keladi. Stavka
           özgarsa, yangisi özgarişdan keyin qöşilgan mahsulotlarga qöllanadi;
           oldingi mahsulotlar qöşilgan kundagi stavkada qoladi.
         </p>

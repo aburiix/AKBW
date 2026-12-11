@@ -35,6 +35,21 @@ import StockEditor, {
   type StockDraft,
 } from './StockEditor';
 import { STATUS_LABEL, STATUS_STYLE } from './ProductsView';
+import {
+  AGE_OPTIONS,
+  AGE_ORDER,
+  GENDER_OPTIONS,
+  SIZE_GROUP_LABEL,
+  inferAudience,
+  sizeGroup,
+  type AgeGroup,
+  type Gender,
+} from '@/shared/lib/audience';
+import {
+  PRICE_TIER_LABEL,
+  thresholdsFor,
+  tierOf,
+} from '@/shared/lib/priceTier';
 
 const MAX_IMAGES = 10;
 const LANGS: { key: 'uz' | 'ru' | 'en'; label: string }[] = [
@@ -55,6 +70,8 @@ interface FormState {
   volume_x: string;
   volume_y: string;
   volume_z: string;
+  gender: Gender | '';
+  age_groups: AgeGroup[];
 }
 
 const empty: FormState = {
@@ -73,6 +90,8 @@ const empty: FormState = {
   volume_x: '',
   volume_y: '',
   volume_z: '',
+  gender: '',
+  age_groups: [],
 };
 
 const fromProduct = (p: FactoryProduct): FormState => {
@@ -92,13 +111,17 @@ const fromProduct = (p: FactoryProduct): FormState => {
     volume_x: num(p.volume_x),
     volume_y: num(p.volume_y),
     volume_z: num(p.volume_z),
+    gender: p.gender ?? '',
+    age_groups: p.age_groups ?? [],
   };
 };
 
 /** Forma → API ma'lumoti (raqamlar, bo'sh tarjimalarsiz) */
-const toPayload = (
-  f: FormState,
-): Required<Omit<FactoryProductInput, 'stock'>> => ({
+type Payload = Required<Omit<FactoryProductInput, 'stock' | 'gender'>> & {
+  gender: Gender | '';
+};
+
+const toPayload = (f: FormState): Payload => ({
   price: Math.round(Number(f.price.replace(/\s/g, ''))),
   discount: f.discount ? Math.round(Number(f.discount)) : 0,
   product_images: f.images,
@@ -114,25 +137,28 @@ const toPayload = (
   volume_x: Number(f.volume_x.replace(',', '.')) || 0,
   volume_y: Number(f.volume_y.replace(',', '.')) || 0,
   volume_z: Number(f.volume_z.replace(',', '.')) || 0,
+  gender: f.gender,
+  age_groups: AGE_ORDER.filter((a) => f.age_groups.includes(a)),
 });
 
 const sameSet = (a: number[], b: number[]) =>
   a.length === b.length && a.every((x) => b.includes(x));
 
 /** Faqat o'zgargan maydonlar — server narx/chegirma o'zgarishini alohida ko'radi (sotuvda qoladi) */
-const diff = (
-  next: Required<Omit<FactoryProductInput, 'stock'>>,
-  prev: Required<Omit<FactoryProductInput, 'stock'>>,
-): FactoryProductInput => {
+const diff = (next: Payload, prev: Payload): FactoryProductInput => {
   const out: FactoryProductInput = {};
   (Object.keys(next) as (keyof typeof next)[]).forEach((k) => {
     const a = next[k] as any;
     const b = prev[k] as any;
     const changed =
-      k === 'categories' || k === 'sizes' || k === 'colors'
+      k === 'categories' ||
+      k === 'sizes' ||
+      k === 'colors' ||
+      k === 'age_groups'
         ? !sameSet(a, b)
         : JSON.stringify(a) !== JSON.stringify(b);
-    if (changed) (out as any)[k] = a;
+    // bo'sh jins yuborilmaydi (server faqat FEMALE/MALE/UNISEX qabul qiladi)
+    if (changed && !(k === 'gender' && !a)) (out as any)[k] = a;
   });
   return out;
 };
@@ -146,6 +172,9 @@ function validate(f: FormState): string | null {
   if (p.discount < 0 || p.discount > 90)
     return 'Çegirma 0–90% oraliğida bölsin';
   if (!p.categories.length) return 'Kategoriyani tanlang';
+  if (!p.gender) return 'Kim uçun: jinsni tanlang';
+  if (!p.age_groups.length)
+    return 'Kim uçun: kamida bitta yoş guruhini tanlang';
   if (!p.sizes.length) return 'Kamida bitta ölçam tanlang';
   if (!p.colors.length) return 'Kamida bitta rang tanlang';
   if (!(p.weight > 0)) return 'Oğirligini kiriting (kg)';
@@ -204,6 +233,37 @@ function Chip({
   );
 }
 
+/** Narx ostida: mahsulot qaysi toifaga tuşadi (Arzon / Örta / Premium) va şu kategoriya chegaralari */
+function TierHint({
+  price,
+  t,
+  noCategory,
+}: {
+  price: number;
+  t: { mid: number; premium: number; category?: string };
+  noCategory: boolean;
+}) {
+  const tier = tierOf(price, t);
+  const n = (x: number) => x.toLocaleString('ru-RU');
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+      <span className="text-gray-400">Toifa:</span>
+      <span className="px-3 py-1 rounded-full border border-gray-200 font-black uppercase tracking-widest text-[10px]">
+        {PRICE_TIER_LABEL[tier]}
+      </span>
+      <span className="text-gray-400">
+        {noCategory
+          ? 'Kategoriyani tanlang — har bir kategoriyada çegara özgaça. '
+          : t.category
+            ? `«${t.category}» da: `
+            : ''}
+        Arzon — {n(t.mid)} sömgaça · Örta — {n(t.premium)} sömgaça · Premium —
+        undan qimmat. Mijozlar şu toifalar böyiça saralaydi.
+      </span>
+    </div>
+  );
+}
+
 export default function ProductForm({ productId }: { productId?: number }) {
   const router = useRouter();
   const locale = (useParams()?.locale as string) || 'uz';
@@ -247,6 +307,21 @@ export default function ProductForm({ productId }: { productId?: number }) {
     v: string,
   ) =>
     setF((s) => ({ ...s, tr: { ...s.tr, [lang]: { ...s.tr[lang], [k]: v } } }));
+  // «Kim uçun» ni sotuvchi özi tanlamaguncha kategoriyadan taxmin qilinadi
+  const audienceTouched = useRef(false);
+  const toggleAge = (a: AgeGroup) => {
+    audienceTouched.current = true;
+    setF((s) => ({
+      ...s,
+      age_groups: s.age_groups.includes(a)
+        ? s.age_groups.filter((x) => x !== a)
+        : [...s.age_groups, a],
+    }));
+  };
+  const pickGender = (g: Gender) => {
+    audienceTouched.current = true;
+    set('gender', g);
+  };
   const toggle = (k: 'categories' | 'sizes' | 'colors', id: number) =>
     setF((s) => ({
       ...s,
@@ -258,6 +333,50 @@ export default function ProductForm({ productId }: { productId?: number }) {
     () => catalog.categories.filter((c) => !c.parentId),
     [catalog.categories],
   );
+
+  // kategoriya tanlanganda «Kim uçun» taxmini (yangi mahsulotda yoki belgilanmagan eski mahsulotda)
+  const catKey = f.categories.join(',');
+  useEffect(() => {
+    if (audienceTouched.current || !groups.length) return;
+    if (isEdit && (product?.gender || product?.age_groups?.length)) return;
+    const refs = f.categories.flatMap((id) => {
+      for (const g of groups) {
+        if (g.id === id) return [{ name: g.name }];
+        const c = g.children?.find((x) => x.id === id);
+        if (c) return [{ name: c.name, parentName: g.name }];
+      }
+      return [];
+    });
+    const guess = inferAudience(refs);
+    setF((s) => ({
+      ...s,
+      gender: guess.gender ?? s.gender,
+      age_groups: guess.age_groups.length ? guess.age_groups : s.age_groups,
+    }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [catKey, groups]);
+
+  // ölçamlar guruhlab körsatiladi (harfli / raqamli / bolalar böyi)
+  const sizeGroups = useMemo(() => {
+    const m = new Map<string, { id: number; name: string }[]>();
+    for (const s of catalog.sizes) {
+      const g = sizeGroup(s.name);
+      m.set(g, [...(m.get(g) ?? []), s]);
+    }
+    return (['letter', 'number', 'height', 'other'] as const)
+      .filter((g) => m.has(g))
+      .map((g) => ({
+        key: g,
+        label: SIZE_GROUP_LABEL[g],
+        // raqamli va böy — öşiş tartibida (bolalar poyabzali 16–24 keyin qöşilgan)
+        items:
+          g === 'number' || g === 'height'
+            ? [...m.get(g)!].sort(
+                (a, b) => parseFloat(a.name) - parseFloat(b.name),
+              )
+            : m.get(g)!,
+      }));
+  }, [catalog.sizes]);
 
   const onFiles = async (files: FileList | null) => {
     if (!files?.length) return;
@@ -353,7 +472,11 @@ export default function ProductForm({ productId }: { productId?: number }) {
         return toast.error(
           'Qoldiqni kiriting: har bir ölçam/rang uçun neçta borligini (yöq bölsa — 0)',
         );
-      await create.mutateAsync({ ...payload, stock: input });
+      await create.mutateAsync({
+        ...payload,
+        gender: payload.gender || undefined,
+        stock: input,
+      });
     }
     router.push(`/${locale}/products`);
   };
@@ -606,6 +729,13 @@ export default function ProductForm({ productId }: { productId?: number }) {
             </b>
           </div>
         </div>
+        {catalog.priceTiers && payload.price >= 1000 && (
+          <TierHint
+            price={payload.price}
+            t={thresholdsFor(f.categories, catalog.priceTiers)}
+            noCategory={!f.categories.length}
+          />
+        )}
       </Section>
 
       <Section title="Kategoriya *" hint="Mahsulot qaysi bölimda körinadi">
@@ -633,16 +763,58 @@ export default function ProductForm({ productId }: { productId?: number }) {
         )}
       </Section>
 
+      <Section
+        title="Kim uçun *"
+        hint="Mijozlar «Ayollar», «Bolalar 7–12 yoş» kabi filtrlar bilan topadi. Kategoriyadan taxmin qilinadi — tekşirib, keragini belgilang."
+      >
+        <div className="space-y-2">
+          <p className={label}>Jinsi</p>
+          <div className="flex flex-wrap gap-2">
+            {GENDER_OPTIONS.map((g) => (
+              <Chip
+                key={g.value}
+                active={f.gender === g.value}
+                onClick={() => pickGender(g.value)}
+              >
+                {g.label}
+              </Chip>
+            ))}
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className={label}>Yoşi (bir neçtasini tanlaş mumkin)</p>
+          <div className="flex flex-wrap gap-2">
+            {AGE_OPTIONS.map((a) => (
+              <Chip
+                key={a.value}
+                active={f.age_groups.includes(a.value)}
+                onClick={() => toggleAge(a.value)}
+              >
+                {a.label}{' '}
+                <span className="opacity-60 font-medium">{a.hint}</span>
+              </Chip>
+            ))}
+          </div>
+        </div>
+      </Section>
+
       <Section title="Ölçamlar *" hint="Bor bölgan barça ölçamlarni belgilang">
-        <div className="flex flex-wrap gap-2">
-          {catalog.sizes.map((s) => (
-            <Chip
-              key={s.id}
-              active={f.sizes.includes(s.id)}
-              onClick={() => toggle('sizes', s.id)}
-            >
-              {s.name}
-            </Chip>
+        <div className="space-y-4">
+          {sizeGroups.map((g) => (
+            <div key={g.key} className="space-y-2">
+              {sizeGroups.length > 1 && <p className={label}>{g.label}</p>}
+              <div className="flex flex-wrap gap-2">
+                {g.items.map((s) => (
+                  <Chip
+                    key={s.id}
+                    active={f.sizes.includes(s.id)}
+                    onClick={() => toggle('sizes', s.id)}
+                  >
+                    {s.name}
+                  </Chip>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </Section>

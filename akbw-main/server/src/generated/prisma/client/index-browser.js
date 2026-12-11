@@ -138,7 +138,29 @@ exports.Prisma.UserScalarFieldEnum = {
   referredBy: 'referredBy',
   availableBonus: 'availableBonus',
   totalEarnedBonus: 'totalEarnedBonus',
-  totalUsedBonus: 'totalUsedBonus'
+  totalUsedBonus: 'totalUsedBonus',
+  budget_tiers: 'budget_tiers'
+};
+
+exports.Prisma.FamilyMemberScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  is_self: 'is_self',
+  name: 'name',
+  relation: 'relation',
+  gender: 'gender',
+  birth_year: 'birth_year',
+  birth_month: 'birth_month',
+  height_cm: 'height_cm',
+  chest_cm: 'chest_cm',
+  waist_cm: 'waist_cm',
+  hips_cm: 'hips_cm',
+  clothing_size: 'clothing_size',
+  shoe_size: 'shoe_size',
+  measured_by: 'measured_by',
+  measured_at: 'measured_at',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.VerifyScalarFieldEnum = {
@@ -188,7 +210,10 @@ exports.Prisma.ProductsScalarFieldEnum = {
   channel_message_id: 'channel_message_id',
   channel_posted_at: 'channel_posted_at',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  gender: 'gender',
+  age_groups: 'age_groups',
+  price_tier: 'price_tier'
 };
 
 exports.Prisma.ProductStockScalarFieldEnum = {
@@ -214,6 +239,8 @@ exports.Prisma.ProductTranslationsScalarFieldEnum = {
 exports.Prisma.CategoriesScalarFieldEnum = {
   id: 'id',
   parentId: 'parentId',
+  tier_mid_from: 'tier_mid_from',
+  tier_premium_from: 'tier_premium_from',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -603,6 +630,25 @@ exports.Prisma.JsonNullValueFilter = {
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
 };
+exports.PriceTier = exports.$Enums.PriceTier = {
+  BUDGET: 'BUDGET',
+  MID: 'MID',
+  PREMIUM: 'PREMIUM'
+};
+
+exports.FamilyRelation = exports.$Enums.FamilyRelation = {
+  SPOUSE: 'SPOUSE',
+  CHILD: 'CHILD',
+  PARENT: 'PARENT',
+  OTHER: 'OTHER'
+};
+
+exports.ProductGender = exports.$Enums.ProductGender = {
+  FEMALE: 'FEMALE',
+  MALE: 'MALE',
+  UNISEX: 'UNISEX'
+};
+
 exports.FulfillmentType = exports.$Enums.FulfillmentType = {
   SELF: 'SELF',
   FACTORY: 'FACTORY'
@@ -611,6 +657,14 @@ exports.FulfillmentType = exports.$Enums.FulfillmentType = {
 exports.ProductStatus = exports.$Enums.ProductStatus = {
   DRAFT: 'DRAFT',
   PUBLISHED: 'PUBLISHED'
+};
+
+exports.AgeGroup = exports.$Enums.AgeGroup = {
+  BABY: 'BABY',
+  TODDLER: 'TODDLER',
+  KID: 'KID',
+  TEEN: 'TEEN',
+  ADULT: 'ADULT'
 };
 
 exports.OrderState = exports.$Enums.OrderState = {
@@ -660,6 +714,7 @@ exports.ShipmentState = exports.$Enums.ShipmentState = {
 
 exports.Prisma.ModelName = {
   User: 'User',
+  FamilyMember: 'FamilyMember',
   Verify: 'Verify',
   Admins: 'Admins',
   Access: 'Access',

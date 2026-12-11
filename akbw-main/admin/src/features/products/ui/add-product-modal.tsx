@@ -34,6 +34,14 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { toast } from 'sonner';
 import { extractError } from '@/shared/lib/extractError';
+import {
+  AGE_LABEL,
+  GENDER_LABEL,
+  type AgeGroup,
+  type ProductGender,
+} from '@/shared/config/api/product/product.model';
+
+const AGE_ORDER = Object.keys(AGE_LABEL) as AgeGroup[];
 
 interface AddProductModalProps {
   isOpen: boolean;
@@ -73,6 +81,9 @@ export default function AddProductModal({
   const [selectedCategories, setSelectedCategories] = useState<number[]>([]);
   const [selectedSizes, setSelectedSizes] = useState<number[]>([]);
   const [selectedColors, setSelectedColors] = useState<number[]>([]);
+  // kim uchun: bo'sh qolsa server kategoriyadan taxmin qiladi
+  const [gender, setGender] = useState<ProductGender | ''>('');
+  const [ageGroups, setAgeGroups] = useState<AgeGroup[]>([]);
   const [productType, setProductType] = useState<'SELF' | 'FACTORY'>('SELF');
   // Telegram kanalga yuborish (faqat yangi mahsulot yaratishda, ixtiyoriy)
   const [postToChannel, setPostToChannel] = useState(false);
@@ -223,6 +234,8 @@ export default function AddProductModal({
       setSelectedCategories(product.categories?.map((c: any) => c.id) || []);
       setSelectedSizes(product.sizes?.map((s: any) => s.id) || []);
       setSelectedColors(product.colors?.map((c: any) => c.id) || []);
+      setGender(product.gender || '');
+      setAgeGroups(product.age_groups || []);
       setImages(product.product_images || []);
       setProductType(product.type || 'SELF');
       setSelectedFactoryId(product.factory_id || null);
@@ -276,6 +289,8 @@ export default function AddProductModal({
         setSelectedCategories([]);
         setSelectedSizes([]);
         setSelectedColors([]);
+        setGender('');
+        setAgeGroups([]);
         setProductType('SELF');
         setSelectedFactoryId(null);
         setWeight('');
@@ -365,6 +380,10 @@ export default function AddProductModal({
       volume_x: Number(volumeX) || 0,
       volume_y: Number(volumeY) || 0,
       volume_z: Number(volumeZ) || 0,
+      ...(gender ? { gender } : {}),
+      ...(ageGroups.length
+        ? { age_groups: AGE_ORDER.filter((a) => ageGroups.includes(a)) }
+        : {}),
       translations: Object.entries(translations)
         .filter(([_, data]) => data.name.trim() !== '')
         .map(([lang, data]) => ({
@@ -495,6 +514,57 @@ export default function AddProductModal({
                         </button>
                       ))}
                     </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <label className="text-[10px] uppercase tracking-widest font-black text-gray-400">
+                    Kim uchun{' '}
+                    <span className="normal-case tracking-normal font-medium">
+                      (bo‘sh qolsa — kategoriyadan avtomatik)
+                    </span>
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {(Object.keys(GENDER_LABEL) as ProductGender[]).map((g) => (
+                      <button
+                        key={g}
+                        type="button"
+                        disabled={viewOnly}
+                        onClick={() => setGender((cur) => (cur === g ? '' : g))}
+                        className={cn(
+                          'px-3 py-1.5 cursor-pointer rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all border',
+                          gender === g
+                            ? 'bg-black text-white border-black'
+                            : 'bg-white text-gray-400 border-gray-100 hover:border-gray-300',
+                        )}
+                      >
+                        {GENDER_LABEL[g]}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {AGE_ORDER.map((a) => (
+                      <button
+                        key={a}
+                        type="button"
+                        disabled={viewOnly}
+                        onClick={() =>
+                          setAgeGroups((cur) =>
+                            cur.includes(a)
+                              ? cur.filter((x) => x !== a)
+                              : [...cur, a],
+                          )
+                        }
+                        className={cn(
+                          'px-3 py-1.5 cursor-pointer rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all border',
+                          ageGroups.includes(a)
+                            ? 'bg-black text-white border-black'
+                            : 'bg-white text-gray-400 border-gray-100 hover:border-gray-300',
+                        )}
+                      >
+                        {AGE_LABEL[a]}
+                      </button>
+                    ))}
                   </div>
                 </div>
 

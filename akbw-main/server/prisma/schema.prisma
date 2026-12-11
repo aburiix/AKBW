@@ -39,6 +39,47 @@ model User {
   tryOns             TryOn[]
   assistantThreads   AssistantThread[]
   assistantMemories  AssistantMemory[]
+  /// «Oilam»: mijozning o'zi (is_self) va oila a'zolari — o'lcham va tavsiya uchun
+  familyMembers      FamilyMember[]
+  /// Byudjet: qaysi narx toifalari qulay (bo'sh — hammasi)
+  budget_tiers       PriceTier[]          @default([])
+}
+
+/// Oila a'zosi: kim (jins, tug'ilgan oy/yil) va o'lchamlari. VIP menejer o'lchasa — measured_by/measured_at.
+model FamilyMember {
+  id            Int             @id @default(autoincrement())
+  userId        String
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// mijozning o'zi («Men») — bittadan ko'p emas
+  is_self       Boolean         @default(false)
+  name          String
+  relation      FamilyRelation?
+  /// FEMALE | MALE (UNISEX ishlatilmaydi)
+  gender        ProductGender
+  birth_year    Int?
+  birth_month   Int?
+  height_cm     Int?
+  chest_cm      Int?
+  waist_cm      Int?
+  hips_cm       Int?
+  /// harfli o'lcham: S, M, XL…
+  clothing_size String?
+  /// poyabzal: 31, 42…
+  shoe_size     String?
+  /// kim o'lchagan: null — mijozning o'zi, "AKBW" — menejer (VIP)
+  measured_by   String?
+  measured_at   DateTime?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([userId])
+}
+
+enum FamilyRelation {
+  SPOUSE
+  CHILD
+  PARENT
+  OTHER
 }
 
 model Verify {
@@ -76,41 +117,72 @@ model Access {
 }
 
 model Products {
-  id             Int                   @id @default(autoincrement())
-  price          Int
-  product_images String[]
-  categories     Categories[]
-  sizes          Sizes[]
-  colors         Colors[]
-  translations   ProductTranslations[]
-  type           FulfillmentType
+  id                  Int                   @id @default(autoincrement())
+  price               Int
+  product_images      String[]
+  categories          Categories[]
+  sizes               Sizes[]
+  colors              Colors[]
+  translations        ProductTranslations[]
+  type                FulfillmentType
   actual_product_link String
-  factory_id     Int?
-  weight         Float
-  volume_x       Float
-  volume_y       Float
-  volume_z       Float
-  factory        Factories?            @relation(fields: [factory_id], references: [id])
-  discount       Int                   @default(0)
+  factory_id          Int?
+  weight              Float
+  volume_x            Float
+  volume_y            Float
+  volume_z            Float
+  factory             Factories?            @relation(fields: [factory_id], references: [id])
+  discount            Int                   @default(0)
   /// DRAFT — importdan kelgan, admin tekshirmagan (saytda/ilovada/botda ko'rinmaydi)
-  status         ProductStatus         @default(PUBLISHED)
+  status              ProductStatus         @default(PUBLISHED)
   /// Admin brend mahsulotini rad etgan sabab (status DRAFT qoladi; brend tuzatib qayta yuborsa — null)
-  reject_reason  String?
+  reject_reason       String?
   /// Import manbasi: asl narx va valyuta (masalan 89 CNY)
-  source_price    Float?
-  source_currency String?
+  source_price        Float?
+  source_currency     String?
   /// Telegram kanaldagi post (mahsulot kanalga yuborilgan bo'lsa)
-  channel_message_id Int?
-  channel_posted_at  DateTime?
-  reviews        Reviews[]
-  createdAt      DateTime              @default(now())
-  updatedAt      DateTime              @default(now()) @updatedAt
-  orderItems     OrderItem[]
+  channel_message_id  Int?
+  channel_posted_at   DateTime?
+  reviews             Reviews[]
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @default(now()) @updatedAt
+  orderItems          OrderItem[]
   /// Qoldiq (sotuvchi kiritadi, o'lcham × rang bo'yicha). Bo'sh bo'lsa — qoldiq kuzatilmaydi (import / eski mahsulot)
-  stock          ProductStock[]
+  stock               ProductStock[]
+  /// Kim uchun: jins (null — belgilanmagan, masalan aksessuar yoki eski mahsulot)
+  gender              ProductGender?
+  /// Kim uchun: yosh guruhlari (bir mahsulot bir nechta guruhga mos kelishi mumkin; bo'sh — belgilanmagan)
+  age_groups          AgeGroup[]            @default([])
+  /// Narx toifasi — narx (chegirmasiz) va kategoriya chegaralaridan avtomatik (services/priceTier.service.ts)
+  price_tier          PriceTier?
 
   @@index([factory_id])
   @@index([status])
+  @@index([gender])
+  @@index([price_tier])
+}
+
+/// Arzon / O'rta / Premium
+enum PriceTier {
+  BUDGET
+  MID
+  PREMIUM
+}
+
+/// Mahsulot kimga: ayol, erkak yoki ikkalasiga (uniseks)
+enum ProductGender {
+  FEMALE
+  MALE
+  UNISEX
+}
+
+/// Yosh guruhlari: BABY 0–2, TODDLER 2–7, KID 7–12, TEEN 12–17, ADULT 18+ (utils/audience.util.ts)
+enum AgeGroup {
+  BABY
+  TODDLER
+  KID
+  TEEN
+  ADULT
 }
 
 /// Mahsulot qoldig'i: sotuvchi set_at paytida `quantity` dona borligini kiritgan.
@@ -145,15 +217,19 @@ model ProductTranslations {
 }
 
 model Categories {
-  id           Int                    @id @default(autoincrement())
-  products     Products[]
-  translations CategoryTranslations[]
-  styles       Styles[]
-  parentId     Int?
-  parent       Categories?            @relation("SubCategories", fields: [parentId], references: [id])
-  children     Categories[]           @relation("SubCategories")
-  createdAt    DateTime               @default(now())
-  updatedAt    DateTime               @updatedAt
+  id                Int                    @id @default(autoincrement())
+  products          Products[]
+  translations      CategoryTranslations[]
+  styles            Styles[]
+  parentId          Int?
+  /// Narx toifasi chegaralari (so'm): narx < tier_mid_from — Arzon; < tier_premium_from — O'rta; qolgani — Premium.
+  /// null — ota bo'limdan, u ham bo'lmasa umumiy standartdan (utils/priceTier.util.ts)
+  tier_mid_from     Int?
+  tier_premium_from Int?
+  parent            Categories?            @relation("SubCategories", fields: [parentId], references: [id])
+  children          Categories[]           @relation("SubCategories")
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
 }
 
 model Styles {
@@ -262,23 +338,23 @@ model Orders {
 }
 
 model OrderItem {
-  id         Int            @id @default(autoincrement())
-  orderId    Int
-  order      Orders         @relation(fields: [orderId], references: [id])
-  productId  Int
-  product    Products       @relation(fields: [productId], references: [id])
-  quantity   Int            @default(1)
-  colorId    Int?
-  color      Colors?        @relation(fields: [colorId], references: [id])
-  sizeId     Int?
-  size       Sizes?         @relation(fields: [sizeId], references: [id])
-  price      Int
-  actual_product_link String @default("")
-  state      OrderItemState @default(PENDING)
-  shipmentId Int?
-  shipment   Shipment?      @relation(fields: [shipmentId], references: [id])
-  createdAt  DateTime       @default(now())
-  updatedAt  DateTime       @default(now()) @updatedAt
+  id                  Int            @id @default(autoincrement())
+  orderId             Int
+  order               Orders         @relation(fields: [orderId], references: [id])
+  productId           Int
+  product             Products       @relation(fields: [productId], references: [id])
+  quantity            Int            @default(1)
+  colorId             Int?
+  color               Colors?        @relation(fields: [colorId], references: [id])
+  sizeId              Int?
+  size                Sizes?         @relation(fields: [sizeId], references: [id])
+  price               Int
+  actual_product_link String         @default("")
+  state               OrderItemState @default(PENDING)
+  shipmentId          Int?
+  shipment            Shipment?      @relation(fields: [shipmentId], references: [id])
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @default(now()) @updatedAt
 
   @@index([orderId])
   @@index([productId])
@@ -365,48 +441,48 @@ model Transactions {
 }
 
 model Factories {
-  id              Int                     @id @default(autoincrement())
-  name            String
-  products        Products[]
-  createdAt       DateTime                @default(now())
-  updatedAt       DateTime                @default(now())
-  payment_type    PaymentDateForFactories @default(MONTH)
-  phone           String
-  address         String
-  workers         Workers[]
-  bts_region_code String
-  bts_city_code   String
-  bts_branch_code String
-  login           String                  @unique
-  password        String
-  bank_name       String?
-  bank_account    String?
-  bank_mfo        String?
-  bank_inn        String?
-  shipments       Shipment[]
+  id                    Int                      @id @default(autoincrement())
+  name                  String
+  products              Products[]
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @default(now())
+  payment_type          PaymentDateForFactories  @default(MONTH)
+  phone                 String
+  address               String
+  workers               Workers[]
+  bts_region_code       String
+  bts_city_code         String
+  bts_branch_code       String
+  login                 String                   @unique
+  password              String
+  bank_name             String?
+  bank_account          String?
+  bank_mfo              String?
+  bank_inn              String?
+  shipments             Shipment[]
   // Brend holati: o'zi ro'yxatdan o'tgan brend admin tasdiqlaguncha PENDING (kabinetga kira olmaydi)
-  status          FactoryStatus           @default(ACTIVE)
-  reject_reason   String?
+  status                FactoryStatus            @default(ACTIVE)
+  reject_reason         String?
   /// Brend logotipi (kabinet profilida yuklanadi) va qisqa tavsifi
-  logo            String?
-  description     String?
+  logo                  String?
+  description           String?
   /// «Xabarchi»: HST botga ulanish kodi (link ichida). Yangilansa eski link ishlamaydi
-  tg_link_code    String?                 @unique
-  notifications   FactoryNotifications[]
+  tg_link_code          String?                  @unique
+  notifications         FactoryNotifications[]
   /// AKBW brendga o'tkazgan pullar (balans = yetkazilgan sotuv − komissiya − to'langan)
-  payouts         FactoryPayouts[]
+  payouts               FactoryPayouts[]
   /// AKBW komissiyasi, % — joriy stavka (komissiya shartnomasi 1-ilovasi; standart 5). Faqat admin o'zgartiradi
-  commission_percent Float                @default(5)
+  commission_percent    Float                    @default(5)
   /// Stavka tarixi: mahsulot qo'shilgan kundagi stavka qo'llanadi (shartnoma 5.8–5.9)
-  commission_rates FactoryCommissionRates[]
+  commission_rates      FactoryCommissionRates[]
   /// Brend o'zi o'zgartirgan vaqt — 30 kunda 1 marta (admin uchun cheklov yo'q)
-  name_changed_at  DateTime?
-  logo_changed_at  DateTime?
-  login_changed_at DateTime?
+  name_changed_at       DateTime?
+  logo_changed_at       DateTime?
+  login_changed_at      DateTime?
   /// Parol almashtirilgan vaqt: undan oldin berilgan tokenlar ishlamaydi (brend o'zi — 30 kunda 1 marta)
-  password_changed_at DateTime?
+  password_changed_at   DateTime?
   /// Login-parol SMS bilan yuborilgan vaqt (admin arizani tasdiqlaganda / qayta yuborganda)
-  credentials_sent_at DateTime?
+  credentials_sent_at   DateTime?
   /// Verifikatsiya = komissiya shartnomasi (Didox, ERI). Imzolanmaguncha brend mahsuloti sotuvga chiqmaydi
   contract_signed_at    DateTime?
   /// Shartnoma raqami / Didox hujjat raqami (admin kiritadi)
@@ -414,28 +490,27 @@ model Factories {
   /// Brend kabinetdan «shartnoma yuboring» degan vaqt
   contract_requested_at DateTime?
   /// Huquqiy shakl (ro'yxatda tanlanadi): MChJ / YATT / jismoniy shaxs. STIR yoki JShShIR — bank_inn da
-  legal_type    LegalType?
+  legal_type            LegalType?
   /// MChJ: korxonaning rasmiy nomi; YATT va jismoniy shaxs — F.I.Sh.
-  legal_name    String?
+  legal_name            String?
   /// MChJ: direktor F.I.Sh. (shartnomani imzolaydi)
-  director_name String?
+  director_name         String?
   /// Jismoniy shaxs: pasport seriya va raqami — AES-256-GCM bilan SHIFRLANGAN (utils/pii.util.ts). Global omit: API ga chiqmaydi
-  passport      String?
+  passport              String?
   /// Pasport xeshi — bir pasport bilan ikki marta ro'yxatdan o'tishni tekshirish uchun (shifrni ochmasdan)
-  passport_hash String?
+  passport_hash         String?
   /// Jismoniy shaxs «o'zini o'zi band qilgan» sifatida ro'yxatdan o'tganini tasdiqlagan (Soliq ilovasi)
-  self_employed Boolean @default(false)
+  self_employed         Boolean                  @default(false)
   /// Shaxsga doir ma'lumotlarni qayta ishlashga alohida rozilik vaqti («Shaxsga doir ma'lumotlar to'g'risida»gi qonun)
-  pd_consent_at DateTime?
+  pd_consent_at         DateTime?
   /// Jismoniy shaxs: pasport ma'lumotlarini yig'ish va qayta ishlashga ALOHIDA rozilik vaqti (pasport maydoni yonidagi belgi)
-  passport_consent_at DateTime?
+  passport_consent_at   DateTime?
+  /// Ro'yxatda «Hamkorlik shartlari (oferta) bilan tanishdim va roziman» belgisi: vaqt, oferta tahriri, IP (aksept, FK 370)
+  terms_accepted_at     DateTime?
+  terms_version         String?
+  terms_accepted_ip     String?
 
   @@index([passport_hash])
-  /// Ro'yxatda «Hamkorlik shartlari (oferta) bilan tanishdim va roziman» belgisi: vaqt, oferta tahriri, IP (aksept, FK 370)
-  terms_accepted_at      DateTime?
-  terms_version          String?
-  terms_accepted_ip      String?
-
   @@index([status])
 }
 
@@ -453,17 +528,17 @@ enum FactoryStatus {
 }
 
 model Workers {
-  id         Int       @id @default(autoincrement())
-  factory    Factories @relation(fields: [factory_id], references: [id])
-  factory_id Int
-  name       String
-  phone      String
-  role       String    @default("")
-  tg_id      String    @unique
+  id          Int       @id @default(autoincrement())
+  factory     Factories @relation(fields: [factory_id], references: [id])
+  factory_id  Int
+  name        String
+  phone       String
+  role        String    @default("")
+  tg_id       String    @unique
   /// Telegram @username (HST botga ulanganda)
   tg_username String?
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @default(now()) @updatedAt
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now()) @updatedAt
 
   @@index([factory_id])
 }
@@ -683,7 +758,6 @@ model FactoryCommissionRates {
 
   @@index([factory_id, effective_from])
 }
-
 
 /// Loyiha egasining passkey'lari (Touch ID / Face ID). Serverda faqat ochiq kalit; barmoq izi qurilmadan chiqmaydi
 model OwnerPasskey {

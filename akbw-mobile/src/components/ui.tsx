@@ -61,15 +61,35 @@ export function Button({ title, variant = 'ivory', size = 'md', loading, disable
   );
 }
 
-export function Chip({ label: text, active, onPress, disabled }: { label: string; active?: boolean; onPress?: () => void; disabled?: boolean }) {
+export function Chip({
+  label: text,
+  active,
+  onPress,
+  disabled,
+  sub,
+}: {
+  label: string;
+  active?: boolean;
+  onPress?: () => void;
+  disabled?: boolean;
+  /** ikkinchi qator (masalan, bo'y o'lchami tagida taxminiy yosh) */
+  sub?: string | null;
+}) {
   const c = useColors();
   const s = useStyles(mk);
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
-      style={({ pressed }) => [s.chip, active && { backgroundColor: c.ivory, borderColor: c.ivory }, disabled && { opacity: 0.35 }, pressed && { opacity: 0.7 }]}>
+      style={({ pressed }) => [
+        s.chip,
+        !!sub && s.chipTall,
+        active && { backgroundColor: c.ivory, borderColor: c.ivory },
+        disabled && { opacity: 0.35 },
+        pressed && { opacity: 0.7 },
+      ]}>
       <Text style={[label(10.5), { color: active ? c.onIvory : c.text }, disabled && { textDecorationLine: 'line-through' }]}>{text}</Text>
+      {!!sub && <Text style={{ fontSize: 9.5, color: active ? c.onIvory : c.mute2, opacity: active ? 0.6 : 1 }}>{sub}</Text>}
     </Pressable>
   );
 }
@@ -112,6 +132,7 @@ const mk = (c: Palette) =>
   StyleSheet.create({
     btn: { height: 50, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, flexDirection: 'row', gap: 10 },
     chip: { paddingHorizontal: 16, height: 36, borderRadius: 999, borderWidth: 1, borderColor: c.line2, justifyContent: 'center' },
+    chipTall: { height: 46, borderRadius: 16, paddingHorizontal: 14, alignItems: 'center', gap: 2 },
     section: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', paddingHorizontal: 16, marginBottom: 16, gap: 12 },
     sectionText: { fontFamily: F.serif, fontSize: 28, lineHeight: 30, color: c.text },
     pageTitle: { fontFamily: F.serif, fontSize: 34, lineHeight: 36, color: c.text },

@@ -1,5 +1,5 @@
 const PRODUCT_INFO = {
-  name: 'HST',
+  name: 'AKBW | HAMKOR',
   description: 'AKBW marketpleysi — brendlar kabineti',
   logo: '/favicon.png',
   favicon: '/favicon.svg',

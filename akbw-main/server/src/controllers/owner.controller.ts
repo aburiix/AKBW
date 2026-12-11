@@ -72,7 +72,7 @@ export const ownerRegisterVerify = async (req: Request, res: Response, next: Nex
             },
         });
         void audit(admin.id, "passkey_added", "", req);
-        return res.json({ ok: true, message: "Touch ID ulandi. Endi admin, HST va akbw.uz ga u bilan kirasiz." });
+        return res.json({ ok: true, message: "Touch ID ulandi. Endi admin, hamkor kabineti va akbw.uz ga u bilan kirasiz." });
     } catch (e) {
         next(e);
     }

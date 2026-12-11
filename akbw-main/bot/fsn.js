@@ -10,12 +10,12 @@ api.interceptors.request.use((cfg) => {
   return cfg;
 });
 
-// «Xabarchi»: HST kabinetidagi link (yoki undagi kod) — HST-XXXXXXXXXX
-const LINK_CODE_RE = /HST-[A-Z0-9]{10}/i;
+// «Xabarchi»: hamkor kabinetidagi link (yoki undagi kod) — AKBW-XXXXXXXXXX (eski: HST-…)
+const LINK_CODE_RE = /(?:AKBW|HST)-[A-Z0-9]{10}/i;
 
 const ASK_LINK =
-  "Assalomu alaykum! 👋\n\nBu — HST, AKBW sotuvchilari boti. Yangi buyurtmalar haqida shu yerga xabar keladi.\n\n" +
-  "Ulaş uçun:\n1. Pastdagi «Kabinetni oçiş» tugmasi bilan HST kabinetiga kiring\n2. Profil → «Xabarchi» bölimidan linkni nusxalang\n3. Linkni şu yerga yuboring 👇";
+  "Assalomu alaykum! 👋\n\nBu — AKBW | HAMKOR, AKBW sotuvchilari boti. Yangi buyurtmalar haqida shu yerga xabar keladi.\n\n" +
+  "Ulaş uçun:\n1. Pastdagi «Kabinetni oçiş» tugmasi bilan hamkor kabinetiga kiring\n2. Profil → «Xabarchi» bölimidan linkni nusxalang\n3. Linkni şu yerga yuboring 👇";
 
 // Ulangan akkauntlar 60 s eslab qolinadi: har xabar/tugmada serverga so'rov ketmaydi.
 // Faqat «ulangan» natija keshlanadi — yangi ulangan odam darhol taniladi.
@@ -60,7 +60,7 @@ const linkWithCode = async (ctx, codeText) => {
 };
 
 const start = async (ctx) => {
-  // t.me/<bot>?start=HST-... — link bosilganda kod start bilan keladi
+  // t.me/<bot>?start=AKBW-... — link bosilganda kod start bilan keladi
   const payload = ctx.startPayload || "";
   if (LINK_CODE_RE.test(payload)) return linkWithCode(ctx, payload);
   if (await isWorkerTg(ctx.from.id)) {
@@ -71,7 +71,7 @@ const start = async (ctx) => {
 
 /** /kabinet — HST kabinetini Telegram ichida oçadi (kiriş: login va parol) */
 const cabinet = (ctx) =>
-  ctx.reply("📊 HST kabineti — mahsulotlar, buyurtmalar, tölovlar.\nBirinçi marta login va parol bilan kirasiz.", cabinetButton);
+  ctx.reply("📊 AKBW | HAMKOR kabineti — mahsulotlar, buyurtmalar, tölovlar.\nBirinçi marta login va parol bilan kirasiz.", cabinetButton);
 
 const help = (ctx) => {
   ctx.reply(`🤖 Yordam\n\nQuyidagi buyruqlardan foydalanishingiz mumkin:\n\n/start - Botni boshlash\n/bugungi_buyurtmalar - Bugungi buyurtmalarni ko'rish\n/hisobotlar - Yuborilgan buyurtmalar tarixi\n/help - Yordam olish\n\nYuk holatini yangilash uchun inline tugmalardan foydalaning.`);
@@ -155,7 +155,7 @@ const checkWorker = async (ctx, next) => {
   if (!ctx.from) return;
   if (await isWorkerTg(ctx.from.id)) return next();
   // ulanmagan: linkni so'raymiz
-  if (ctx.callbackQuery) return ctx.answerCbQuery("Avval HST kabinetidagi link orqali ulaning");
+  if (ctx.callbackQuery) return ctx.answerCbQuery("Avval hamkor kabinetidagi link orqali ulaning");
   return ctx.reply(ASK_LINK, cabinetButton);
 };
 

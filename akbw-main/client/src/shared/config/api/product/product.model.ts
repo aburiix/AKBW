@@ -39,9 +39,19 @@ export interface IProduct {
   /** sotuvchi brend (AKBW o'z mahsulotida — null) */
   brand?: IProductBrand | null;
   /** qoldiq: har bir ölçam × rang uçun neçta bor (bo'sh — qoldiq kuzatilmaydi) */
-  stock?: { sizeId: number | null; colorId: number | null; available: number }[];
+  stock?: {
+    sizeId: number | null;
+    colorId: number | null;
+    available: number;
+  }[];
   /** false — hammasi tugagan; null — qoldiq kuzatilmaydi */
   in_stock?: boolean | null;
+  /** kim uchun: jins (uniseks — hamma) */
+  gender?: 'FEMALE' | 'MALE' | 'UNISEX' | null;
+  /** yosh guruhlari */
+  age_groups?: ('BABY' | 'TODDLER' | 'KID' | 'TEEN' | 'ADULT')[];
+  /** narx toifasi — narxdan avtomatik */
+  price_tier?: 'BUDGET' | 'MID' | 'PREMIUM' | null;
 }
 
 export interface IProductListResponse {
@@ -67,6 +77,12 @@ export interface IProductFilters {
   sortOrder?: 'asc' | 'desc';
   /** faqat shu brend mahsulotlari */
   brand_id?: number;
+  /** FEMALE | MALE (uniseks ham chiqadi) */
+  gender?: string;
+  /** BABY,TODDLER,KID,TEEN,ADULT — vergul bilan */
+  age_group?: string;
+  /** BUDGET,MID,PREMIUM — vergul bilan */
+  price_tier?: string;
 }
 
 export interface IRecommendedProductsResponse {

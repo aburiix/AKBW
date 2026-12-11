@@ -17,11 +17,19 @@ export function ProductCard({ product, width }: { product: Product; width: numbe
       <Pressable style={({ pressed }) => [{ width, gap: 10 }, pressed && { opacity: 0.8 }]}>
         <View style={[s.imgWrap, { width, height: (width * 4) / 3 }]}>
           <Image source={product.product_images?.[0]} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
-          {product.discount > 0 && (
-            <View style={s.badge}>
-              <Text style={s.badgeText}>-{product.discount}%</Text>
-            </View>
-          )}
+          {/* Kartada faqat Premium belgisi; chegirma — uning ostida */}
+          <View style={s.badges}>
+            {product.price_tier === 'PREMIUM' && (
+              <View style={s.premium}>
+                <Text style={s.premiumText}>{t('Premium')}</Text>
+              </View>
+            )}
+            {product.discount > 0 && (
+              <View style={s.badge}>
+                <Text style={s.badgeText}>-{product.discount}%</Text>
+              </View>
+            )}
+          </View>
         </View>
         <View style={{ gap: 4, paddingHorizontal: 2 }}>
           {!!cat && <Text style={s.cat}>{cat}</Text>}
@@ -47,7 +55,10 @@ export function ProductCard({ product, width }: { product: Product; width: numbe
 const mk = (c: Palette) =>
   StyleSheet.create({
     imgWrap: { borderRadius: 16, overflow: 'hidden', backgroundColor: c.s2 },
-    badge: { position: 'absolute', top: 10, left: 10, height: 24, paddingHorizontal: 10, borderRadius: 999, backgroundColor: c.sale, justifyContent: 'center' },
+    badges: { position: 'absolute', top: 10, left: 10, gap: 4, alignItems: 'flex-start' },
+    badge: { height: 24, paddingHorizontal: 10, borderRadius: 999, backgroundColor: c.sale, justifyContent: 'center' },
+    premium: { height: 22, paddingHorizontal: 9, borderRadius: 999, backgroundColor: 'rgba(14,13,11,0.6)', borderWidth: 1, borderColor: 'rgba(230,197,138,0.5)', justifyContent: 'center' },
+    premiumText: { ...label(8.5), color: '#E6C58A' },
     badgeText: { color: '#0E0D0B', fontSize: 11, fontWeight: '600' },
     cat: { ...label(9.5), color: c.mute2 },
     name: { fontSize: 14, color: c.text },

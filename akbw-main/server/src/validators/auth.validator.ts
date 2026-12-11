@@ -29,4 +29,6 @@ export const updateProfileSchema = Joi.object({
   region: Joi.string().trim().min(2).max(80),
   district: Joi.string().trim().min(2).max(80),
   email: Joi.string().trim().email().max(120).allow(""),
+  /** byudjet: qulay narx toifalari (bo'sh — hammasi) */
+  budget_tiers: Joi.array().items(Joi.string().valid("BUDGET", "MID", "PREMIUM")).unique().max(3),
 });

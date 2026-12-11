@@ -5,6 +5,8 @@ import { useCallback, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { OptionSheet } from '@/components/OptionSheet';
+import { FamilySection } from '@/components/FamilySection';
+import { useFamilyStore } from '@/lib/familyStore';
 import { Button, Label, Screen, Wordmark } from '@/components/ui';
 import { Image } from 'expo-image';
 import { api, BRAND, httpsUrl } from '@/lib/api';
@@ -37,6 +39,7 @@ export default function Profile() {
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [sheet, setSheet] = useState<'lang' | 'theme' | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const loadFamily = useFamilyStore((st) => st.load);
 
   // App Store talabi: foydalanuvchi akkauntini ilovaning o'zidan o'chira olishi kerak
   const deleteAccount = () =>
@@ -66,6 +69,7 @@ export default function Profile() {
 
   useFocusEffect(
     useCallback(() => {
+      loadFamily();
       if (!token) {
         setUser(null);
         setOrders(null);
@@ -79,7 +83,7 @@ export default function Profile() {
         .orders()
         .then((r) => setOrders(r.data ?? []))
         .catch(notifyError);
-    }, [token]),
+    }, [token, loadFamily]),
   );
 
   const invite = () =>
@@ -228,6 +232,8 @@ export default function Profile() {
           <Row icon="★" title={t('Mening sharhlarim')} onPress={() => router.push('/my-reviews')} />
           <Row icon="⌕" title={t("Mahsulot so'rash")} onPress={() => router.push({ pathname: '/chat', params: { kind: 'ask' } })} last />
         </Section>
+
+        <FamilySection />
 
         {!!user?.referralCode && (
           <Pressable onPress={invite} style={({ pressed }) => [s.invite, { backgroundImage: c.heroBg }, pressed && { opacity: 0.85 }]}>

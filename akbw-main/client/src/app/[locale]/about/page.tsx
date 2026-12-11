@@ -1,9 +1,8 @@
 import AboutPage from '@/features/about/ui';
 import React from 'react';
 import type { Metadata } from 'next';
-import { routing } from '@/shared/config/i18n/routing';
+import { pageMetadata, seoText } from '@/shared/config/seo';
 import { PRODUCT_INFO } from '@/shared/constants/data';
-import Script from 'next/script';
 
 export const revalidate = 86400;
 
@@ -17,60 +16,23 @@ export async function generateMetadata({
   params,
 }: AboutPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const baseUrl = 'https://akbw.uz';
-  const canonicalUrl = `${baseUrl}/${locale}/about`;
-
-  return {
-    title: `About Us - ${PRODUCT_INFO.name}`,
-    description: `Learn more about ${PRODUCT_INFO.fullName} and our mission to provide quality fashion products.`,
-    keywords:
-      'about AKBW, ABURIIX KRAFT BRAND WEAR, company info, fashion brand, our story, mission, vision',
-    metadataBase: new URL(baseUrl),
-    alternates: {
-      canonical: canonicalUrl,
-      languages: Object.fromEntries(
-        routing.locales.map((loc) => [loc, `${baseUrl}/${loc}/about`]),
-      ),
-    },
-    openGraph: {
-      type: 'website',
-      locale: locale,
-      url: canonicalUrl,
-      title: `About Us - ${PRODUCT_INFO.name}`,
-      description: `Learn more about ${PRODUCT_INFO.fullName} and our mission to provide quality fashion products.`,
-      siteName: PRODUCT_INFO.name,
-      images: [
-        {
-          url: PRODUCT_INFO.logo,
-          width: 1200,
-          height: 630,
-          alt: PRODUCT_INFO.name,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `About Us - ${PRODUCT_INFO.name}`,
-      description: `Learn more about ${PRODUCT_INFO.fullName} and our mission to provide quality fashion products.`,
-      images: [PRODUCT_INFO.logo],
-    },
-  };
+  return pageMetadata(locale, 'about', '/about');
 }
 
 export default async function page({ params }: AboutPageProps) {
   const { locale } = await params;
   const baseUrl = 'https://akbw.uz';
+  const seo = seoText(locale, 'about');
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    name: `About Us - ${PRODUCT_INFO.name}`,
-    description: `Learn more about ${PRODUCT_INFO.fullName} and our mission to provide quality fashion products.`,
+    name: seo.title,
+    description: seo.description,
     url: `${baseUrl}/${locale}/about`,
     mainEntity: {
       '@type': 'Organization',
-      name: PRODUCT_INFO.fullName,
-      alternateName: PRODUCT_INFO.name,
+      name: PRODUCT_INFO.name,
       url: baseUrl,
     },
   };
@@ -88,7 +50,7 @@ export default async function page({ params }: AboutPageProps) {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'About Us',
+        name: seo.title,
         item: `${baseUrl}/${locale}/about`,
       },
     ],
@@ -96,15 +58,19 @@ export default async function page({ params }: AboutPageProps) {
 
   return (
     <>
-      <Script
+      <script
         id="about-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
       />
-      <Script
+      <script
         id="about-breadcrumb-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c'),
+        }}
       />
       <AboutPage />
     </>

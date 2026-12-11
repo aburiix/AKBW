@@ -1,3 +1,7 @@
+import net from "node:net";
+// Telegram kabi IPv4+IPv6 manzilli serverlarga ulanishda Node har biriga 250 ms beradi —
+// sekin tarmoqda ikkalasi ham «ETIMEDOUT» bo'lib qoladi. 2 s beramiz.
+net.setDefaultAutoSelectFamilyAttemptTimeout(2000);
 import type {
   NextFunction,
   Request,

@@ -2,7 +2,7 @@ const PRODUCT_INFO = {
   name: 'AKBW',
   fullName: 'ABURIIX KRAFT BRAND WEAR',
   description:
-    'AKBW - ABURIIX KRAFT BRAND WEAR. Premium fashion brand offering high-quality clothing and accessories. Discover our latest collections and shop the best in fashion.',
+    'AKBW — kiyim-kechak savdosiga ixtisoslashgan marketplace. Turli sotuvchilar, do‘konlar va brendlarning kiyimlarini bir platformada toping.',
   logo: '/icons/akbw.png',
   favicon: '/icons/akbw.ico',
   url: 'https://akbw.uz',
@@ -12,8 +12,7 @@ const PRODUCT_INFO = {
     website: '/',
   },
   contact: {
-    phone: '+998901234567',
-    email: 'hello@akbw.com',
+    phone: '+998905661107',
   },
   terms_of_use: '/terms',
   privacy_policy: '/privacy',

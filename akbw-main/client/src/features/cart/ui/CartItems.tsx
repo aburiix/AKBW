@@ -10,6 +10,7 @@ import { Link } from '@/shared/config/i18n/navigation';
 
 export default function CartItems() {
   const t = useTranslations('Cart');
+  const tf = useTranslations('Family');
   const cartItems = useCartStore((s) => s.items);
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const removeItem = useCartStore((s) => s.removeItem);
@@ -54,6 +55,11 @@ export default function CartItems() {
                     {item.selectedColor && (
                       <span className="rounded-full border border-line-2 px-2.5 py-1 text-[11px] text-ivory/60">
                         {t('color')}: {item.selectedColor}
+                      </span>
+                    )}
+                    {item.forName && (
+                      <span className="rounded-full bg-ivory/[0.08] px-2.5 py-1 text-[11px] text-ivory/80">
+                        {tf('for_name', { name: item.forName })}
                       </span>
                     )}
                   </div>

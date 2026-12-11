@@ -1,9 +1,8 @@
 import ContactPage from '@/features/contact/ui';
 import React from 'react';
 import type { Metadata } from 'next';
-import { routing } from '@/shared/config/i18n/routing';
+import { pageMetadata, seoText } from '@/shared/config/seo';
 import { PRODUCT_INFO } from '@/shared/constants/data';
-import Script from 'next/script';
 
 export const revalidate = 86400;
 
@@ -17,65 +16,27 @@ export async function generateMetadata({
   params,
 }: ContactPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const baseUrl = 'https://akbw.uz';
-  const canonicalUrl = `${baseUrl}/${locale}/contact`;
-
-  return {
-    title: `Contact Us - ${PRODUCT_INFO.name}`,
-    description: `Get in touch with ${PRODUCT_INFO.fullName}. Contact us for any questions or support.`,
-    keywords:
-      'contact AKBW, ABURIIX KRAFT BRAND WEAR, customer service, support, phone, email, address',
-    metadataBase: new URL(baseUrl),
-    alternates: {
-      canonical: canonicalUrl,
-      languages: Object.fromEntries(
-        routing.locales.map((loc) => [loc, `${baseUrl}/${loc}/contact`]),
-      ),
-    },
-    openGraph: {
-      type: 'website',
-      locale: locale,
-      url: canonicalUrl,
-      title: `Contact Us - ${PRODUCT_INFO.name}`,
-      description: `Get in touch with ${PRODUCT_INFO.fullName}. Contact us for any questions or support.`,
-      siteName: PRODUCT_INFO.name,
-      images: [
-        {
-          url: PRODUCT_INFO.logo,
-          width: 1200,
-          height: 630,
-          alt: PRODUCT_INFO.name,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `Contact Us - ${PRODUCT_INFO.name}`,
-      description: `Get in touch with ${PRODUCT_INFO.fullName}. Contact us for any questions or support.`,
-      images: [PRODUCT_INFO.logo],
-    },
-  };
+  return pageMetadata(locale, 'contact', '/contact');
 }
 
 export default async function page({ params }: ContactPageProps) {
   const { locale } = await params;
   const baseUrl = 'https://akbw.uz';
+  const seo = seoText(locale, 'contact');
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: `Contact Us - ${PRODUCT_INFO.name}`,
-    description: `Get in touch with ${PRODUCT_INFO.fullName}. Contact us for any questions or support.`,
+    name: seo.title,
+    description: seo.description,
     url: `${baseUrl}/${locale}/contact`,
     mainEntity: {
       '@type': 'Organization',
-      name: PRODUCT_INFO.fullName,
-      alternateName: PRODUCT_INFO.name,
+      name: PRODUCT_INFO.name,
       url: baseUrl,
       contactPoint: {
         '@type': 'ContactPoint',
         telephone: PRODUCT_INFO.contact.phone,
-        email: PRODUCT_INFO.contact.email,
         contactType: 'customer service',
         areaServed: 'UZ',
         availableLanguage: ['en', 'ru', 'uz'],
@@ -96,7 +57,7 @@ export default async function page({ params }: ContactPageProps) {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Contact Us',
+        name: seo.title,
         item: `${baseUrl}/${locale}/contact`,
       },
     ],
@@ -104,15 +65,19 @@ export default async function page({ params }: ContactPageProps) {
 
   return (
     <>
-      <Script
+      <script
         id="contact-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
       />
-      <Script
+      <script
         id="contact-breadcrumb-jsonld"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c'),
+        }}
       />
       <ContactPage />
     </>

@@ -63,7 +63,7 @@ export default function XabarchiCard() {
   }
 
   const link = data.link ?? data.code;
-  const botName = data.bot.username ? `@${data.bot.username}` : 'HST bot';
+  const botName = data.bot.username ? `@${data.bot.username}` : 'Hamkor boti';
   const connected = data.connected;
 
   const copy = async () => {
@@ -81,7 +81,7 @@ export default function XabarchiCard() {
     <div className="space-y-6">
       <Card
         icon={Send}
-        title="HST botni ulaş"
+        title="Hamkor botini ulaş"
         hint="Yangi buyurtma tuşsa, xabar şu kabinetga va Telegram'ga keladi."
         done={connected.length > 0}
       >

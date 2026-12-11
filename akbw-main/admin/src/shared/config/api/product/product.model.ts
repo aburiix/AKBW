@@ -1,3 +1,19 @@
+export type ProductGender = 'FEMALE' | 'MALE' | 'UNISEX';
+export type AgeGroup = 'BABY' | 'TODDLER' | 'KID' | 'TEEN' | 'ADULT';
+
+export const GENDER_LABEL: Record<ProductGender, string> = {
+  FEMALE: 'Ayollar / qizlar',
+  MALE: 'Erkaklar / öğil bolalar',
+  UNISEX: 'Uniseks',
+};
+export const AGE_LABEL: Record<AgeGroup, string> = {
+  BABY: 'Çaqaloq 0–2',
+  TODDLER: 'Kiçik bola 2–7',
+  KID: 'Bola 7–12',
+  TEEN: 'Ösmir 12–17',
+  ADULT: 'Kattalar 18+',
+};
+
 interface IProductTranslation {
   name: string;
   description: string;
@@ -18,6 +34,9 @@ export interface ICreateProduct {
   volume_x: number;
   volume_y: number;
   volume_z: number;
+  /** kim uchun; yuborilmasa server kategoriyadan taxmin qiladi */
+  gender?: ProductGender | null;
+  age_groups?: AgeGroup[];
   /** yaratishda: Telegram kanalga ham yuborilsinmi */
   post_to_channel?: boolean;
 }
@@ -57,6 +76,8 @@ export interface IProduct {
   volume_x: number;
   volume_y: number;
   volume_z: number;
+  gender?: ProductGender | null;
+  age_groups?: AgeGroup[];
   createdAt: string;
   updatedAt: string;
   /** Telegram kanaldagi post (yuborilgan bo'lsa) */

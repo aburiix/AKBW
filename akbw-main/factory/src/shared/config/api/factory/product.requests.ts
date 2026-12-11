@@ -1,3 +1,5 @@
+import type { AgeGroup, Gender } from '@/shared/lib/audience';
+import type { PriceTier, PriceTiersInfo } from '@/shared/lib/priceTier';
 import httpClient from '../httpClient';
 import {
   ENDP_CATALOG_CATEGORIES,
@@ -31,6 +33,11 @@ export interface FactoryProduct {
   categories: { id: number; name: string }[];
   sizes: { id: number; name: string }[];
   colors: { id: number; name: string }[];
+  /** kim uçun (null / [] — belgilanmagan, eski mahsulot) */
+  gender: Gender | null;
+  age_groups: AgeGroup[];
+  /** narx toifasi (server hisoblaydi) */
+  price_tier: PriceTier | null;
   orders_count: number;
   /** Qoldiq: har bir ölçam × rang — kiritilgan, sotilgan, hozir bor */
   stock: StockItem[];
@@ -69,6 +76,8 @@ export interface FactoryProductInput {
   volume_x?: number;
   volume_y?: number;
   volume_z?: number;
+  gender?: Gender;
+  age_groups?: AgeGroup[];
 }
 
 export interface CatalogItem {
@@ -114,6 +123,9 @@ export const getSizesRequest = async (): Promise<CatalogItem[]> =>
   (await httpClient.get(ENDP_CATALOG_SIZES)).data;
 export const getColorsRequest = async (): Promise<CatalogItem[]> =>
   (await httpClient.get(ENDP_CATALOG_COLORS)).data;
+/** Narx toifalari chegaralari (kategoriya böyiça) */
+export const getPriceTiersRequest = async (): Promise<PriceTiersInfo> =>
+  (await httpClient.get('/product/price-tiers')).data;
 
 /** Rasm yuklash: serverdagi /upload (har qanday kirgan foydalanuvchi tokeni bilan) */
 export const uploadImageRequest = async (file: File): Promise<string> => {

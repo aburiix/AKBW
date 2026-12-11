@@ -495,7 +495,7 @@ export const linkTelegram = async (req: Request, res: Response, next: NextFuncti
     const tgId = String(req.body?.tg_id ?? "").trim();
     const code = extractLinkCode(String(req.body?.code ?? ""));
     if (!/^\d{3,20}$/.test(tgId) || !code) {
-      return res.status(400).json({ ok: false, message: "Link notoğri. HST kabinetidagi «Xabarchi» bölimidan linkni qayta nusxalang." });
+      return res.status(400).json({ ok: false, message: "Link notoğri. Hamkor kabinetidagi «Xabarchi» bölimidan linkni qayta nusxalang." });
     }
     const factory = await prisma.factories.findUnique({ where: { tg_link_code: code }, select: { id: true, name: true, status: true } });
     if (!factory) {
@@ -524,7 +524,7 @@ export const linkTelegram = async (req: Request, res: Response, next: NextFuncti
     await addFactoryNotification(factory.id, {
       type: "TELEGRAM_LINKED",
       title: "Telegram ulandi",
-      body: `${name}${username ? ` (@${username})` : ""} endi buyurtmalar haqida HST botdan xabar oladi.`,
+      body: `${name}${username ? ` (@${username})` : ""} endi buyurtmalar haqida Hamkor botidan xabar oladi.`,
       link: "/profile/xabarchi",
     });
     return res.json({ ok: true, already: false, factory_name: factory.name });

@@ -15,6 +15,7 @@ import { useUser } from '@/features/user/lib/hooks';
 import { userRequest } from '@/shared/config/api/user/user.request';
 import { toast } from '@/shared/ui/toast';
 import { cn } from '@/shared/lib/utils';
+import { FamilySection } from '@/features/family/ui/FamilySection';
 
 const Login = dynamic(() => import('@/widgets/login'), { ssr: false });
 const Register = dynamic(() => import('@/widgets/register'), { ssr: false });
@@ -386,6 +387,8 @@ export default function ProfilePage() {
           onClick={() => router.push('/chat?kind=ask')}
         />
       </Section>
+
+      <FamilySection />
 
       {!!user?.referralCode && (
         <button

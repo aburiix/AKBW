@@ -32,6 +32,7 @@ import {
   rejectProduct,
 } from "../controllers/product.controller.js";
 import { langaugeMiddleware } from "../middleware/language.middleware.js";
+import { getPriceTiers, updatePriceTiers } from "../controllers/priceTier.controller.js";
 import { checkAdmins } from "../middleware/admin.middleware.js";
 const router = Router();
 
@@ -51,6 +52,25 @@ router.put(
   langaugeMiddleware,
   validate(categoriesUpdateSchema),
   updateCategory,
+);
+
+// Narx toifalari (Arzon / O'rta / Premium) chegaralari
+const tierValue = Joi.number().integer().min(1000).max(1_000_000_000).allow(null).required();
+router.get("/price-tiers", langaugeMiddleware, getPriceTiers);
+router.put(
+  "/price-tiers",
+  checkAdmins,
+  validate(
+    Joi.object({
+      categories: Joi.array()
+        .items(Joi.object({ id: Joi.number().integer().positive().required(), tier_mid_from: tierValue, tier_premium_from: tierValue }))
+        .min(1)
+        .max(500)
+        .unique("id")
+        .required(),
+    }),
+  ),
+  updatePriceTiers,
 );
 
 // Sizes section

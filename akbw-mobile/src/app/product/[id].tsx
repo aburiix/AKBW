@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { useLang, useT } from '@/lib/i18n';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -14,6 +14,9 @@ import { finalPrice, formatPrice } from '@/lib/format';
 import { SITE_TEXT } from '@/lib/siteText';
 import { F, useColors, useStyles, type Palette } from '@/lib/theme';
 import type { Product } from '@/lib/types';
+import { AGE_LABEL, genderLabelOf, heightAge, sortSizes } from '@/lib/audience';
+import { fitSize, productFitsMember } from '@/lib/family';
+import { useMembers } from '@/lib/familyStore';
 
 export default function ProductScreen() {
   const t = useT();
@@ -30,6 +33,25 @@ export default function ProductScreen() {
   const [size, setSize] = useState<string>();
   const [color, setColor] = useState<string>();
   const [slide, setSlide] = useState(0);
+
+  // «Oilam»: mahsulot kimga mos — o'shaning o'lchami avtomatik tanlanadi
+  const { all: members } = useMembers();
+  const fits = useMemo(
+    () =>
+      p
+        ? members
+            .filter((m) => productFitsMember(p, m))
+            .map((m) => ({ m, fit: fitSize(p.sizes ?? [], m) }))
+            .filter((x) => x.fit)
+        : [],
+    [members, p],
+  );
+  const [forKey, setForKey] = useState<string | null | undefined>(undefined);
+  const forFit = forKey === null ? null : (fits.find((x) => x.m.key === forKey) ?? (forKey === undefined ? fits[0] : null) ?? null);
+  const forSize = forFit?.fit?.size.name;
+  useEffect(() => {
+    if (forSize) setSize(forSize);
+  }, [forSize]);
 
   useEffect(() => {
     api
@@ -59,6 +81,12 @@ export default function ProductScreen() {
 
   const images = p.product_images?.length ? p.product_images : [undefined];
   const price = finalPrice(p.price, p.discount);
+  const ages = p.age_groups ?? [];
+  const genderLabel = genderLabelOf(p.gender, ages);
+  const sizeAgeText = (name: string) => {
+    const a = heightAge(name);
+    return a ? t(a.unit === 'm' ? '{range} oy' : '{range} yosh', { range: a.range }) : null;
+  };
   const needSize = p.sizes?.length > 0;
   const needColor = p.colors?.length > 0;
   const liked = fav.items.some((i) => i.id === p.id);
@@ -82,7 +110,8 @@ export default function ProductScreen() {
     if (needSize && !size) return Alert.alert(t("O'lchamni tanlang"));
     if (needColor && !color) return Alert.alert(t('Rangni tanlang'));
     if (soldOut) return Alert.alert(t("Bu o'lcham/rang tugagan"));
-    add(p, size, color);
+    const forName = forFit && !forFit.m.is_self && forFit.fit?.size.name === size ? forFit.m.name : undefined;
+    add(p, size, color, forName);
     Alert.alert(t("Savatga qo'shildi"), p.name, [
       { text: t('Xarid davom etsin'), style: 'cancel' },
       { text: t("Savatga o'tish"), onPress: () => router.navigate('/cart') },
@@ -136,6 +165,22 @@ export default function ProductScreen() {
             {p.discount > 0 && <Text style={s.old}>{formatPrice(p.price)}</Text>}
             {p.discount > 0 && <Text style={{ color: c.sale, fontSize: 13 }}>-{p.discount}%</Text>}
           </View>
+          {/* Kim uchun / yoshi / premium */}
+          {(!!genderLabel || ages.length > 0 || p.price_tier === 'PREMIUM') && (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
+              {!!genderLabel && (
+                <Text style={s.tag}>
+                  {t('Kim uchun')}: <Text style={{ color: c.text }}>{t(genderLabel)}</Text>
+                </Text>
+              )}
+              {ages.length > 0 && (
+                <Text style={s.tag}>
+                  {t('Yoshi')}: <Text style={{ color: c.text }}>{ages.map((a) => t(AGE_LABEL[a])).join(' · ')}</Text>
+                </Text>
+              )}
+              {p.price_tier === 'PREMIUM' && <Text style={[s.tag, s.tagPremium]}>✦ {t('Premium toifa')}</Text>}
+            </View>
+          )}
         </View>
 
         {!!p.brand && (
@@ -172,16 +217,39 @@ export default function ProductScreen() {
           <View style={s.block}>
             <Label>{t("O'lcham")}</Label>
             <View style={s.wrap}>
-              {p.sizes.map((x) => (
+              {sortSizes(p.sizes).map((x) => (
                 <Chip
                   key={x.id}
-                  label={x.name}
+                  label={heightAge(x.name) ? String(parseInt(x.name, 10)) : x.name}
+                  sub={sizeAgeText(x.name)}
                   active={size === x.name}
                   disabled={availableFor(x.id, idOf(p.colors, color)) === 0}
                   onPress={() => setSize(x.name)}
                 />
               ))}
             </View>
+            {fits.length > 0 && (
+              <View style={s.fitBox}>
+                {!!forFit?.fit && (
+                  <Text style={{ color: c.text, fontSize: 13, lineHeight: 19 }}>
+                    {t("{name} uchun mos o'lcham — {size}.", {
+                      name: forFit.m.is_self ? t('Men') : forFit.m.name,
+                      size: heightAge(forFit.fit.size.name)?.cm ?? forFit.fit.size.name,
+                    })}
+                    <Text style={{ color: c.mute }}>
+                      {forFit.m.height_cm && heightAge(forFit.fit.size.name) ? ' ' + t("Bo'yi {cm} sm.", { cm: forFit.m.height_cm }) : ''}
+                      {forFit.fit.roomy ? ' ' + t('Biroz erkin.') : ''}
+                    </Text>
+                  </Text>
+                )}
+                <View style={[s.wrap, { gap: 6 }]}>
+                  {fits.map(({ m }) => (
+                    <Chip key={m.key} label={m.is_self ? t('Men') : m.name} active={forFit?.m.key === m.key} onPress={() => setForKey(m.key)} />
+                  ))}
+                  <Chip label={t('Boshqasi uchun')} active={!forFit} onPress={() => setForKey(null)} />
+                </View>
+              </View>
+            )}
           </View>
         )}
         {left !== null && left > 0 && left <= 5 && (
@@ -234,7 +302,17 @@ export default function ProductScreen() {
       </ScrollView>
 
       <View style={[s.bar, { paddingBottom: Math.max(insets.bottom, 12) }]}>
-        <Button title={soldOut ? t('Tugagan') : t("Savatga qo'shish")} onPress={onAdd} disabled={soldOut} />
+        <Button
+          title={
+            soldOut
+              ? t('Tugagan')
+              : forFit && !forFit.m.is_self && forFit.fit?.size.name === size
+                ? `${t("Savatga qo'shish")} — ${t('{name} uchun', { name: forFit.m.name })}`
+                : t("Savatga qo'shish")
+          }
+          onPress={onAdd}
+          disabled={soldOut}
+        />
       </View>
     </Screen>
   );
@@ -267,6 +345,18 @@ function Faq() {
 
 const mk = (c: Palette) =>
   StyleSheet.create({
+    fitBox: { marginTop: 12, gap: 10, padding: 12, borderRadius: 16, borderWidth: 1, borderColor: c.line, backgroundColor: c.s1 },
+    tag: {
+      fontSize: 12.5,
+      color: c.mute,
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+      borderRadius: 999,
+      borderWidth: 1,
+      borderColor: c.line2,
+      overflow: 'hidden',
+    },
+    tagPremium: { color: c.star, borderColor: 'rgba(230,197,138,0.45)' },
     brandBox: {
       marginHorizontal: 16,
       marginTop: 18,

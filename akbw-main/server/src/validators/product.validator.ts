@@ -1,4 +1,9 @@
 import Joi from "joi";
+import { AGE_GROUPS, GENDERS } from "../utils/audience.util.js";
+
+// kim uchun: yuborilmasa kategoriyadan taxmin qilinadi (services/audience.service.ts)
+const gender = Joi.string().valid(...GENDERS).allow(null);
+const ageGroups = Joi.array().items(Joi.string().valid(...AGE_GROUPS)).max(5).unique();
 
 const createProductSchema = Joi.object({
     price: Joi.number().required(),
@@ -19,6 +24,8 @@ const createProductSchema = Joi.object({
     volume_x: Joi.number().required(),
     volume_y: Joi.number().required(),
     volume_z: Joi.number().required(),
+    gender: gender.optional(),
+    age_groups: ageGroups.optional(),
     // admin panel: "Telegram kanalga yuborish" belgisi
     post_to_channel: Joi.boolean().optional(),
 });
@@ -42,6 +49,8 @@ const updateProductSchema = Joi.object({
     volume_x: Joi.number().optional(),
     volume_y: Joi.number().optional(),
     volume_z: Joi.number().optional(),
+    gender: gender.optional(),
+    age_groups: ageGroups.optional(),
 });
 
 const categoriesSchema = Joi.object({

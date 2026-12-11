@@ -8,6 +8,7 @@ import { Moon, PanelLeft, Plus, Sun } from 'lucide-react';
 import { useGetMeFactory } from '@/features/auth/lib/hooks';
 import NotificationBell from '@/features/messenger/ui/NotificationBell';
 import { pageTitle, stripLocale } from '@/widgets/layout/model/nav';
+import BrandMark from '@/shared/ui/brand-mark';
 
 type Props = {
   onCollapse: () => void;
@@ -42,7 +43,7 @@ export default function Header({ onCollapse }: Props) {
 
       {/* Telefonda — logo (sahifa nomi sahifaning o'zida yozilgan), kompyuterda — brend nomi */}
       <Link href={`/${locale}/dashboard`} className="md:hidden flex-1 min-w-0 flex items-center gap-2" aria-label={title}>
-        <span className="font-logo text-[22px] leading-none tracking-wide">HST</span>
+        <BrandMark part="Hamkor" size="sm" />
       </Link>
       <div className="hidden md:block flex-1 min-w-0">
         <span className="lbl block">Hamkor paneli</span>

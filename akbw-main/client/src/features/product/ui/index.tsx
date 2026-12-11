@@ -24,6 +24,9 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import ReviewView from './ReviewView';
 import Faq from './Faq';
+import { heightAge, sortSizes } from '@/shared/lib/audience';
+import { useMembers } from '@/features/family/lib/hooks';
+import { fitSize, productFitsMember } from '@/shared/lib/family';
 
 interface ProductProps {
   id: string;
@@ -49,6 +52,28 @@ export default function Product({ id, initialProduct }: ProductProps) {
   const t = useTranslations('ProductPage');
   const tUi = useTranslations('Ui');
   const tBrands = useTranslations('Brands');
+  const ta = useTranslations('Audience');
+  const tf = useTranslations('Family');
+
+  // «Oilam»: mahsulot kimga mos — o'shaning o'lchami avtomatik tanlanadi
+  const { all: members } = useMembers();
+  const fits = useMemo(
+    () =>
+      product
+        ? members
+            .filter((m) => productFitsMember(product, m))
+            .map((m) => ({ m, fit: fitSize(product.sizes ?? [], m) }))
+            .filter((x) => x.fit)
+        : [],
+    [members, product],
+  );
+  const [forKey, setForKey] = useState<string | null | undefined>(undefined);
+  const forFit =
+    forKey === null
+      ? null
+      : (fits.find((x) => x.m.key === forKey) ??
+        (forKey === undefined ? fits[0] : null) ??
+        null);
 
   const productImages = useMemo(() => {
     if (product?.product_images && product.product_images.length > 0) {
@@ -88,6 +113,14 @@ export default function Product({ id, initialProduct }: ProductProps) {
       if (size) setSelectedSize(size.id);
     }
   }, [product, availableFor]);
+
+  // tanlangan oila a'zosining o'lchami (tugagan bo'lsa — tegilmaydi)
+  const forSizeId = forFit?.fit?.size.id;
+  React.useEffect(() => {
+    if (forSizeId && availableFor(forSizeId, selectedColor) !== 0)
+      setSelectedSize(forSizeId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [forSizeId]);
 
   // AI yordamchi o'lcham tavsiya qilsa ("Tanlash" tugmasi) — sahifadagi o'lchamni belgilaydi
   React.useEffect(() => {
@@ -147,7 +180,11 @@ export default function Product({ id, initialProduct }: ProductProps) {
     const colorName = product.colors?.find((c) => c.id === selectedColor)?.name;
     const sizeName = product.sizes?.find((s) => s.id === selectedSize)?.name;
 
-    addItem(product, quantity, sizeName, colorName);
+    const forName =
+      forFit && forFit.fit?.size.id === selectedSize && !forFit.m.is_self
+        ? forFit.m.name
+        : undefined;
+    addItem(product, quantity, sizeName, colorName, forName);
 
     toast.success(t('add_to_cart_success', { name: product.name }), {
       description: `${quantity} dona, ${colorName ? `rang: ${colorName}, ` : ''}${sizeName ? `o'lcham: ${sizeName}` : ''}`,
@@ -161,6 +198,27 @@ export default function Product({ id, initialProduct }: ProductProps) {
       ? Math.round(product.price * (1 + product.discount / 100))
       : null;
   const categoryName = product.categories?.[0]?.name;
+
+  // Kim uchun: bolalar kiyimida «Qizlar» / «O'g'il bolalar»
+  const ages = product.age_groups ?? [];
+  const kidsOnly = ages.length > 0 && !ages.includes('ADULT');
+  const genderLabel = product.gender
+    ? product.gender !== 'UNISEX' && kidsOnly
+      ? ta(product.gender === 'FEMALE' ? 'g_FEMALE_kid' : 'g_MALE_kid')
+      : ta(`g_${product.gender}`)
+    : null;
+  const ageLabel = ages.map((a) => ta(`a_${a}`)).join(' · ');
+  const sizes = sortSizes(product.sizes ?? []);
+  const sizeAge = (name: string) => {
+    const a = heightAge(name);
+    return a
+      ? {
+          cm: a.cm,
+          text: ta(a.unit === 'm' ? 'months' : 'years', { range: a.range }),
+        }
+      : null;
+  };
+  const firstHeight = sizes.map((s) => sizeAge(s.name)).find(Boolean);
 
   return (
     <div className="min-h-screen">
@@ -333,6 +391,28 @@ export default function Product({ id, initialProduct }: ProductProps) {
               )}
             </div>
 
+            {(genderLabel || ageLabel || product.price_tier === 'PREMIUM') && (
+              <div className="flex flex-wrap gap-2 mt-5">
+                {genderLabel && (
+                  <span className="h-8 px-3.5 rounded-full border border-line-2 bg-surface text-[12.5px] text-ivory/55 flex items-center gap-1.5">
+                    {ta('for_label')}:
+                    <span className="text-ivory">{genderLabel}</span>
+                  </span>
+                )}
+                {ageLabel && (
+                  <span className="h-8 px-3.5 rounded-full border border-line-2 bg-surface text-[12.5px] text-ivory/55 flex items-center gap-1.5">
+                    {ta('age_label')}:
+                    <span className="text-ivory">{ageLabel}</span>
+                  </span>
+                )}
+                {product.price_tier === 'PREMIUM' && (
+                  <span className="h-8 px-3.5 rounded-full border border-star/45 bg-star/[0.07] text-[12.5px] text-star flex items-center">
+                    ✦ {ta('premium_tier')}
+                  </span>
+                )}
+              </div>
+            )}
+
             {product.brand && (
               <Link
                 href={`/brands/${product.brand.slug}`}
@@ -433,30 +513,108 @@ export default function Product({ id, initialProduct }: ProductProps) {
                     </span>
                   </div>
                   <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
-                    {product.sizes.map((size) => (
-                      <button
-                        type="button"
-                        key={size.id}
-                        onClick={() => setSelectedSize(size.id)}
-                        disabled={availableFor(size.id, selectedColor) === 0}
-                        title={
-                          availableFor(size.id, selectedColor) === 0
-                            ? t('soldOut')
-                            : undefined
-                        }
-                        className={cn(
-                          'h-12 rounded-xl border text-[14px] transition-all cursor-pointer',
-                          selectedSize === size.id
-                            ? 'bg-ivory text-night border-ivory'
-                            : 'border-line-2 text-ivory/70 hover:border-ivory/50 hover:text-ivory',
-                          availableFor(size.id, selectedColor) === 0 &&
-                            'line-through opacity-35 cursor-not-allowed hover:border-line-2 hover:text-ivory/70',
-                        )}
-                      >
-                        {size.name}
-                      </button>
-                    ))}
+                    {sizes.map((size) => {
+                      const age = sizeAge(size.name);
+                      return (
+                        <button
+                          type="button"
+                          key={size.id}
+                          onClick={() => setSelectedSize(size.id)}
+                          disabled={availableFor(size.id, selectedColor) === 0}
+                          title={
+                            availableFor(size.id, selectedColor) === 0
+                              ? t('soldOut')
+                              : undefined
+                          }
+                          className={cn(
+                            'rounded-xl border text-[14px] transition-all cursor-pointer flex flex-col items-center justify-center',
+                            age ? 'h-14' : 'h-12',
+                            selectedSize === size.id
+                              ? 'bg-ivory text-night border-ivory'
+                              : 'border-line-2 text-ivory/70 hover:border-ivory/50 hover:text-ivory',
+                            availableFor(size.id, selectedColor) === 0 &&
+                              'line-through opacity-35 cursor-not-allowed hover:border-line-2 hover:text-ivory/70',
+                          )}
+                        >
+                          {age ? (
+                            <>
+                              <span className="leading-tight">{age.cm}</span>
+                              <span
+                                className={cn(
+                                  'text-[10px] leading-tight',
+                                  selectedSize === size.id
+                                    ? 'text-night/55'
+                                    : 'text-ivory/40',
+                                )}
+                              >
+                                {age.text}
+                              </span>
+                            </>
+                          ) : (
+                            size.name
+                          )}
+                        </button>
+                      );
+                    })}
                   </div>
+                  {fits.length > 0 && (
+                    <div className="mt-3 rounded-[16px] border border-line bg-surface-2/60 p-3 flex flex-col gap-2.5">
+                      {forFit?.fit && (
+                        <p className="text-[13px] leading-snug text-ivory">
+                          {tf('fit', {
+                            name: forFit.m.is_self ? tf('me') : forFit.m.name,
+                            size:
+                              heightAge(forFit.fit.size.name)?.cm ??
+                              forFit.fit.size.name,
+                          })}{' '}
+                          <span className="text-ivory/55">
+                            {forFit.m.height_cm &&
+                            heightAge(forFit.fit.size.name)
+                              ? tf('fit_height', { cm: forFit.m.height_cm })
+                              : ''}{' '}
+                            {forFit.fit.roomy ? tf('fit_roomy') : ''}
+                          </span>
+                        </p>
+                      )}
+                      <div className="flex flex-wrap gap-1.5">
+                        {fits.map(({ m }) => (
+                          <button
+                            key={m.key}
+                            type="button"
+                            onClick={() => setForKey(m.key)}
+                            className={cn(
+                              'h-8 px-3 rounded-full border text-[12.5px] cursor-pointer',
+                              forFit?.m.key === m.key
+                                ? 'bg-ivory text-night border-ivory'
+                                : 'border-line-2 text-ivory/70 hover:text-ivory',
+                            )}
+                          >
+                            {m.is_self ? tf('me') : m.name}
+                          </button>
+                        ))}
+                        <button
+                          type="button"
+                          onClick={() => setForKey(null)}
+                          className={cn(
+                            'h-8 px-3 rounded-full border text-[12.5px] cursor-pointer',
+                            !forFit
+                              ? 'bg-ivory text-night border-ivory'
+                              : 'border-line-2 text-ivory/70 hover:text-ivory',
+                          )}
+                        >
+                          {tf('fit_other')}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                  {firstHeight && (
+                    <p className="mt-2.5 text-[12.5px] leading-snug text-ivory/45">
+                      {ta('height_hint', {
+                        cm: firstHeight.cm,
+                        age: firstHeight.text,
+                      })}
+                    </p>
+                  )}
                   {left !== null && left > 0 && left <= 5 && (
                     <p className="mt-2.5 text-[13px] text-amber-300/90">
                       {t('onlyLeft', { count: left })}
@@ -511,7 +669,13 @@ export default function Product({ id, initialProduct }: ProductProps) {
                   className="pill pill-ivory flex-1 !h-[52px] cursor-pointer active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <ShoppingBag size={16} />
-                  {soldOut ? t('soldOut') : t('addToCart')}
+                  {soldOut
+                    ? t('soldOut')
+                    : forFit &&
+                        !forFit.m.is_self &&
+                        forFit.fit?.size.id === selectedSize
+                      ? `${t('addToCart')} — ${tf('for_name', { name: forFit.m.name })}`
+                      : t('addToCart')}
                 </button>
               </div>
 
@@ -632,7 +796,13 @@ export default function Product({ id, initialProduct }: ProductProps) {
           disabled={soldOut}
           className="pill pill-ivory w-full cursor-pointer active:scale-[0.98] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)] disabled:opacity-40"
         >
-          {soldOut ? t('soldOut') : t('addToCart')}
+          {soldOut
+            ? t('soldOut')
+            : forFit &&
+                !forFit.m.is_self &&
+                forFit.fit?.size.id === selectedSize
+              ? `${t('addToCart')} — ${tf('for_name', { name: forFit.m.name })}`
+              : t('addToCart')}
         </button>
       </div>
     </div>

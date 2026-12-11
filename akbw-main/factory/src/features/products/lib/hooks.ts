@@ -5,6 +5,7 @@ import {
   deleteFactoryProductRequest,
   getCategoriesRequest,
   getColorsRequest,
+  getPriceTiersRequest,
   getFactoryProductRequest,
   getFactoryProductsRequest,
   getSizesRequest,
@@ -43,10 +44,16 @@ export const useCatalog = () => {
     queryFn: getColorsRequest,
     staleTime: 10 * 60_000,
   });
+  const tiers = useQuery({
+    queryKey: ['catalog-price-tiers'],
+    queryFn: getPriceTiersRequest,
+    staleTime: 10 * 60_000,
+  });
   return {
     categories: categories.data ?? [],
     sizes: sizes.data ?? [],
     colors: colors.data ?? [],
+    priceTiers: tiers.data ?? null,
     isLoading: categories.isLoading || sizes.isLoading || colors.isLoading,
   };
 };

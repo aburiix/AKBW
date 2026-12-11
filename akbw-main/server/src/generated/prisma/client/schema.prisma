@@ -39,6 +39,47 @@ model User {
   tryOns             TryOn[]
   assistantThreads   AssistantThread[]
   assistantMemories  AssistantMemory[]
+  /// «Oilam»: mijozning o'zi (is_self) va oila a'zolari — o'lcham va tavsiya uchun
+  familyMembers      FamilyMember[]
+  /// Byudjet: qaysi narx toifalari qulay (bo'sh — hammasi)
+  budget_tiers       PriceTier[]          @default([])
+}
+
+/// Oila a'zosi: kim (jins, tug'ilgan oy/yil) va o'lchamlari. VIP menejer o'lchasa — measured_by/measured_at.
+model FamilyMember {
+  id            Int             @id @default(autoincrement())
+  userId        String
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// mijozning o'zi («Men») — bittadan ko'p emas
+  is_self       Boolean         @default(false)
+  name          String
+  relation      FamilyRelation?
+  /// FEMALE | MALE (UNISEX ishlatilmaydi)
+  gender        ProductGender
+  birth_year    Int?
+  birth_month   Int?
+  height_cm     Int?
+  chest_cm      Int?
+  waist_cm      Int?
+  hips_cm       Int?
+  /// harfli o'lcham: S, M, XL…
+  clothing_size String?
+  /// poyabzal: 31, 42…
+  shoe_size     String?
+  /// kim o'lchagan: null — mijozning o'zi, "AKBW" — menejer (VIP)
+  measured_by   String?
+  measured_at   DateTime?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([userId])
+}
+
+enum FamilyRelation {
+  SPOUSE
+  CHILD
+  PARENT
+  OTHER
 }
 
 model Verify {
@@ -108,9 +149,40 @@ model Products {
   orderItems          OrderItem[]
   /// Qoldiq (sotuvchi kiritadi, o'lcham × rang bo'yicha). Bo'sh bo'lsa — qoldiq kuzatilmaydi (import / eski mahsulot)
   stock               ProductStock[]
+  /// Kim uchun: jins (null — belgilanmagan, masalan aksessuar yoki eski mahsulot)
+  gender              ProductGender?
+  /// Kim uchun: yosh guruhlari (bir mahsulot bir nechta guruhga mos kelishi mumkin; bo'sh — belgilanmagan)
+  age_groups          AgeGroup[]            @default([])
+  /// Narx toifasi — narx (chegirmasiz) va kategoriya chegaralaridan avtomatik (services/priceTier.service.ts)
+  price_tier          PriceTier?
 
   @@index([factory_id])
   @@index([status])
+  @@index([gender])
+  @@index([price_tier])
+}
+
+/// Arzon / O'rta / Premium
+enum PriceTier {
+  BUDGET
+  MID
+  PREMIUM
+}
+
+/// Mahsulot kimga: ayol, erkak yoki ikkalasiga (uniseks)
+enum ProductGender {
+  FEMALE
+  MALE
+  UNISEX
+}
+
+/// Yosh guruhlari: BABY 0–2, TODDLER 2–7, KID 7–12, TEEN 12–17, ADULT 18+ (utils/audience.util.ts)
+enum AgeGroup {
+  BABY
+  TODDLER
+  KID
+  TEEN
+  ADULT
 }
 
 /// Mahsulot qoldig'i: sotuvchi set_at paytida `quantity` dona borligini kiritgan.
@@ -145,15 +217,19 @@ model ProductTranslations {
 }
 
 model Categories {
-  id           Int                    @id @default(autoincrement())
-  products     Products[]
-  translations CategoryTranslations[]
-  styles       Styles[]
-  parentId     Int?
-  parent       Categories?            @relation("SubCategories", fields: [parentId], references: [id])
-  children     Categories[]           @relation("SubCategories")
-  createdAt    DateTime               @default(now())
-  updatedAt    DateTime               @updatedAt
+  id                Int                    @id @default(autoincrement())
+  products          Products[]
+  translations      CategoryTranslations[]
+  styles            Styles[]
+  parentId          Int?
+  /// Narx toifasi chegaralari (so'm): narx < tier_mid_from — Arzon; < tier_premium_from — O'rta; qolgani — Premium.
+  /// null — ota bo'limdan, u ham bo'lmasa umumiy standartdan (utils/priceTier.util.ts)
+  tier_mid_from     Int?
+  tier_premium_from Int?
+  parent            Categories?            @relation("SubCategories", fields: [parentId], references: [id])
+  children          Categories[]           @relation("SubCategories")
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
 }
 
 model Styles {

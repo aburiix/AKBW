@@ -8,6 +8,8 @@ import crypto from "node:crypto";
 import { prisma } from "../db/client.js";
 import { toNewLatin } from "./channel.service.js";
 import { hasCjk, stripSourcePrice } from "../utils/productText.util.js";
+import { resolveAudience } from "./audience.service.js";
+import { computeTier } from "./priceTier.service.js";
 
 /**
  * Xitoy saytlaridan (1688, Taobao, Pinduoduo…) mahsulot import qilish:
@@ -495,9 +497,14 @@ export async function importProduct(input: ImportInput, publicBase: string) {
         // AI'siz: manba narxi (¥) tavsifga yozilmaydi — u faqat AI uchun kontekst
         : [{ lang: "uz", name: title.slice(0, 200), description: stripSourcePrice(desc).slice(0, 2000) || title.slice(0, 200) }];
 
+    // kim uchun — kategoriyadan (admin tasdiqlashda tekshiradi)
+    const audience = await resolveAudience(categoryIds, {});
     const product = await prisma.products.create({
         data: {
             status: "DRAFT",
+            gender: audience.gender,
+            age_groups: audience.age_groups,
+            price_tier: await computeTier(price, categoryIds),
             price,
             source_price: src.amount,
             source_currency: src.currency,

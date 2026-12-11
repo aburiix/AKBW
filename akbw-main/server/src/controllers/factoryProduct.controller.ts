@@ -3,6 +3,9 @@ import { prisma } from "../db/client.js";
 import { removeProductPost, updateProductPost } from "../services/channel.service.js";
 import { saveStock, stockRows, totalAvailable, viewOf } from "../services/stock.service.js";
 import { validateStockInput, type StockRow } from "../utils/stock.util.js";
+import { resolveAudience } from "../services/audience.service.js";
+import { sortAges } from "../utils/audience.util.js";
+import { computeTier, refreshTier } from "../services/priceTier.service.js";
 
 /**
  * Brend (Factories) kabineti: o'z mahsulotlari.
@@ -33,6 +36,9 @@ const shape = (p: any) => ({
     volume_x: p.volume_x,
     volume_y: p.volume_y,
     volume_z: p.volume_z,
+    gender: p.gender ?? null,
+    age_groups: p.age_groups ?? [],
+    price_tier: p.price_tier ?? null,
     // PUBLISHED — sotuvda; DRAFT + sabab — rad etilgan; DRAFT — tekshiruvda
     status: p.status === "PUBLISHED" ? "PUBLISHED" : p.reject_reason ? "REJECTED" : "PENDING",
     reject_reason: p.reject_reason,
@@ -132,6 +138,7 @@ export const createFactoryProduct = async (req: Request, res: Response, next: Ne
         if (stockErr) return res.status(400).json({ ok: false, message: stockErr });
 
         const translations = cleanTranslations(b.translations);
+        const audience = await resolveAudience(b.categories, { gender: b.gender, age_groups: b.age_groups });
         const p = await prisma.products.create({
             data: {
                 price: b.price,
@@ -145,6 +152,9 @@ export const createFactoryProduct = async (req: Request, res: Response, next: Ne
                 factory_id: factoryId,
                 actual_product_link: "",
                 status: "DRAFT",
+                gender: audience.gender,
+                age_groups: audience.age_groups,
+                price_tier: await computeTier(b.price, b.categories),
                 categories: { connect: b.categories.map((id: number) => ({ id })) },
                 sizes: { connect: b.sizes.map((id: number) => ({ id })) },
                 colors: { connect: b.colors.map((id: number) => ({ id })) },
@@ -192,9 +202,10 @@ export const updateFactoryProduct = async (req: Request, res: Response, next: Ne
         const backToReview = !priceOnly;
 
         const data: any = {};
-        for (const k of ["price", "discount", "product_images", "weight", "volume_x", "volume_y", "volume_z"]) {
+        for (const k of ["price", "discount", "product_images", "weight", "volume_x", "volume_y", "volume_z", "gender"]) {
             if (b[k] !== undefined) data[k] = b[k];
         }
+        if (b.age_groups) data.age_groups = sortAges(b.age_groups);
         if (b.categories) data.categories = { set: b.categories.map((x: number) => ({ id: x })) };
         if (b.sizes) data.sizes = { set: b.sizes.map((x: number) => ({ id: x })) };
         if (b.colors) data.colors = { set: b.colors.map((x: number) => ({ id: x })) };
@@ -209,6 +220,13 @@ export const updateFactoryProduct = async (req: Request, res: Response, next: Ne
             data,
             include: { ...include(lang), factory: { select: { name: true } } },
         });
+
+        // narx yoki kategoriya o'zgarsa — toifa qayta hisoblanadi
+        if (b.price !== undefined || b.categories) {
+            await refreshTier(id);
+            const t = await prisma.products.findUnique({ where: { id }, select: { price_tier: true } });
+            (p as any).price_tier = t?.price_tier ?? null;
+        }
 
         if (b.sizes || b.colors) {
             // olib tashlangan o'lcham/rangning qoldig'i o'chadi (yangi qo'shilganini sotuvchi «Qoldiq» da kiritadi)

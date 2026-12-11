@@ -76,6 +76,7 @@ export default function RootLayout() {
         <Stack.Screen name="brand/[slug]" options={{ title: '' }} />
         <Stack.Screen name="tryon" options={{ title: t("KIYIB KO'RISH") }} />
         <Stack.Screen name="profile-edit" options={{ title: t('PROFILNI TAHRIRLASH') }} />
+        <Stack.Screen name="family-member" options={{ title: t('OILAM') }} />
         <Stack.Screen name="notifications" options={{ title: t('BILDIRISHNOMALAR') }} />
         <Stack.Screen name="contact" options={{ title: t("BOG'LANISH") }} />
         <Stack.Screen name="my-reviews" options={{ title: t('MENING SHARHLARIM') }} />

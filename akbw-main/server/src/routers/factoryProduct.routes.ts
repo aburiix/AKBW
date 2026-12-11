@@ -3,6 +3,7 @@ import { Router } from "express";
 import { factoryAuth } from "../middleware/auth.middleware.js";
 import { langaugeMiddleware } from "../middleware/language.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
+import { AGE_GROUPS, GENDERS } from "../utils/audience.util.js";
 import {
     createFactoryProduct,
     deleteFactoryProduct,
@@ -49,6 +50,9 @@ const fields = {
     volume_x: Joi.number().min(0).max(300),
     volume_y: Joi.number().min(0).max(300),
     volume_z: Joi.number().min(0).max(300),
+    // kim uchun: jins va yosh guruhlari (utils/audience.util.ts)
+    gender: Joi.string().valid(...GENDERS),
+    age_groups: Joi.array().items(Joi.string().valid(...AGE_GROUPS)).min(1).max(5).unique(),
 };
 
 const createSchema = Joi.object({
@@ -60,6 +64,8 @@ const createSchema = Joi.object({
     colors: fields.colors.required(),
     translations: fields.translations.required(),
     weight: fields.weight.required(),
+    gender: fields.gender.required(),
+    age_groups: fields.age_groups.required(),
     stock: stock.required(),
 });
 const updateSchema = Joi.object(fields).min(1);

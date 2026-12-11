@@ -22,6 +22,7 @@ const SIZES = '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw';
 export default React.memo(function Product({ product }: ProductProps) {
   const t = useTranslations('Brands');
   const tProduct = useTranslations('ProductPage');
+  const tAudience = useTranslations('Audience');
   const toggleWishlist = useWishlistStore((s) => s.toggleWishlist);
   const isInWishlist = useWishlistStore((s) => s.isInWishlist);
   const token = useUserStore((s) => s.token);
@@ -81,9 +82,19 @@ export default React.memo(function Product({ product }: ProductProps) {
             {tProduct('soldOut')}
           </span>
         )}
-        {product.discount > 0 && (
-          <span className="absolute z-10 left-2.5 top-2.5 h-6 px-2.5 rounded-full bg-sale text-night text-[11px] font-semibold leading-6">
-            −{product.discount}%
+        {/* Kartada faqat Premium belgisi; chegirma — uning ostida */}
+        {(product.price_tier === 'PREMIUM' || product.discount > 0) && (
+          <span className="absolute z-10 left-2.5 top-2.5 flex flex-col items-start gap-1">
+            {product.price_tier === 'PREMIUM' && (
+              <span className="h-6 px-2.5 rounded-full bg-night/60 backdrop-blur-md border border-star/45 text-star lbl !text-[9px] !tracking-[0.16em] leading-6">
+                {tAudience('premium_badge')}
+              </span>
+            )}
+            {product.discount > 0 && (
+              <span className="h-6 px-2.5 rounded-full bg-sale text-night text-[11px] font-semibold leading-6">
+                −{product.discount}%
+              </span>
+            )}
           </span>
         )}
 

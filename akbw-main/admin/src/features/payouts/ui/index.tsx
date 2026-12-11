@@ -271,7 +271,7 @@ function PayoutSheet({
                   </Button>
                   <p className="text-[11px] text-gray-400">
                     Pulni bankda ötkazgandan keyin kiriting. Brendga kabinet va
-                    HST bot orqali xabar boradi.
+                    Hamkor boti orqali xabar boradi.
                   </p>
                 </>
               )}

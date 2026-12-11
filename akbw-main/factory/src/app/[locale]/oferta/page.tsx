@@ -1,6 +1,6 @@
 import OfertaPage from '@/features/legal/OfertaPage';
 
-export const metadata = { title: 'Hamkorlik şartlari — HST' };
+export const metadata = { title: 'Hamkorlik şartlari — AKBW | HAMKOR' };
 
 export default async function Page({
   params,

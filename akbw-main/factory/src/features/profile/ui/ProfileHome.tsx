@@ -425,7 +425,7 @@ export default function ProfileHome() {
             {[
               missing.includes('bts') && 'BTS jönatiş filiali',
               missing.includes('bank') && 'bank rekvizitlari',
-              missing.includes('telegram') && 'HST botni ulaş (Xabarchi)',
+              missing.includes('telegram') && 'Hamkor botini ulaş (Xabarchi)',
             ]
               .filter(Boolean)
               .join(', ')}
@@ -460,7 +460,7 @@ export default function ProfileHome() {
       <Section title="Xabarlar">
         <Row
           icon={Send}
-          title="Xabarchi — HST bot"
+          title="Xabarchi — Hamkor boti"
           warn={missing.includes('telegram')}
           value={stats?.workers ? `${stats.workers} ta ulangan` : undefined}
           href={to('/profile/xabarchi')}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { routing } from '@/shared/config/i18n/routing';
+import { buildMetadata } from '@/shared/config/seo';
 import { PRODUCT_INFO } from '@/shared/constants/data';
 import { getBrandForPage } from '@/shared/config/api/brand/brand.server';
 import BrandPageClient from './BrandPageClient';
@@ -17,31 +17,22 @@ export async function generateMetadata({
   if (brand === 'not-found') notFound();
   if (!brand) return { title: PRODUCT_INFO.name };
 
-  const baseUrl = 'https://akbw.uz';
-  const url = `${baseUrl}/${locale}/brands/${brand.slug}`;
-  const title = `${brand.name} - ${PRODUCT_INFO.name}`;
-  const description =
-    brand.description || `${brand.name} — ${PRODUCT_INFO.fullName}`;
-  return {
+  const title = `${brand.name} — ${PRODUCT_INFO.name}`;
+  const fallback = {
+    uz: `${brand.name} brendi kiyimlari AKBW marketpleysida.`,
+    ru: `Одежда бренда ${brand.name} на маркетплейсе AKBW.`,
+    en: `${brand.name} clothing on the AKBW marketplace.`,
+  } as Record<string, string>;
+  const description = (brand.description || fallback[locale] || fallback.uz)
+    .replace(/\s+/g, ' ')
+    .slice(0, 300);
+  return buildMetadata({
+    locale,
+    path: `/brands/${brand.slug}`,
     title,
     description,
-    metadataBase: new URL(baseUrl),
-    alternates: {
-      canonical: url,
-      languages: Object.fromEntries(
-        routing.locales.map((l) => [l, `${baseUrl}/${l}/brands/${brand.slug}`]),
-      ),
-    },
-    openGraph: {
-      type: 'website',
-      locale,
-      url,
-      title,
-      description,
-      siteName: PRODUCT_INFO.name,
-      ...(brand.logo ? { images: [{ url: brand.logo }] } : {}),
-    },
-  };
+    images: brand.logo ? [brand.logo] : undefined,
+  });
 }
 
 export default async function Page({ params }: BrandPageProps) {

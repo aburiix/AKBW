@@ -75,6 +75,7 @@ function Row({ item, onQty, onRemove }: { item: CartItem; onQty: (q: number) => 
           {item.name}
         </Text>
         {!!(item.size || item.color) && <Label size={9.5}>{[item.size, item.color].filter(Boolean).join(' · ')}</Label>}
+        {!!item.forName && <Label size={9.5} color={c.text}>{t('{name} uchun', { name: item.forName })}</Label>}
         <Text style={s.price}>{formatPrice(finalPrice(item.price, item.discount))}</Text>
         <View style={s.qtyRow}>
           <View style={s.qty}>

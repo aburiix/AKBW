@@ -15,6 +15,8 @@ import TelegramProvider from '@/shared/config/telegram-provider';
 import Assistant from '@/features/assistant/ui';
 
 import { Kenao, Radiant, Didot, Granjon, Rosan } from '@/shared/fonts';
+import type { Metadata } from 'next';
+import { SITE_URL, seoText } from '@/shared/config/seo';
 
 type Props = {
   children: ReactNode;
@@ -23,6 +25,18 @@ type Props = {
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+// Öz sarlavhasi yöq sahifalar uçun umumiy qiymatlar
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const home = seoText(locale, 'home');
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: home.title, template: '%s — AKBW' },
+    description: home.description,
+    applicationName: 'AKBW',
+  };
 }
 
 export default async function RootLayout({ children, params }: Props) {

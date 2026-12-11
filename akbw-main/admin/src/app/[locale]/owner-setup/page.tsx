@@ -5,6 +5,7 @@ import axios from 'axios';
 import { startRegistration } from '@simplewebauthn/browser';
 import { Fingerprint, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { BASE_URL } from '@/shared/config/api/URLs';
+import BrandMark from '@/shared/ui/brand-mark';
 
 /**
  * Loyiha egasi: parolsiz birinçi Touch ID ulaş. Havola serverda yaratiladi (15 daqiqa, bir marta),
@@ -70,12 +71,8 @@ export default function OwnerSetupPage() {
   return (
     <div className="min-h-screen bg-bg flex items-center justify-center p-6">
       <div className="max-w-md w-full text-center">
-        <div className="font-logo text-6xl leading-none tracking-wide mb-4">
-          AKBW
-        </div>
-        <span className="lbl inline-block border border-line2 rounded-md px-2 py-1.5 mb-6">
-          Loyiha egasi
-        </span>
+        <BrandMark part="Admin" size="lg" className="mb-4" />
+        <span className="lbl block mb-6">Loyiha egasi</span>
 
         <div className="bg-s1 p-8 rounded-[18px] border border-line space-y-5">
           {state === 'done' ? (

@@ -24,7 +24,7 @@ const ACTION: Record<string, string> = {
 };
 const TARGET: Record<string, string> = {
   admin: 'Admin panel',
-  hst: 'HST',
+  hst: 'AKBW | HAMKOR',
   site: 'akbw.uz',
 };
 const fmt = (s: string | null) =>
@@ -106,7 +106,7 @@ export default function OwnerCard() {
               Loyiha egasi
             </h2>
             <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
-              Touch ID bilan admin, HST va akbw.uz ga kiriş
+              Touch ID bilan admin, hamkor kabineti va akbw.uz ga kiriş
             </p>
           </div>
         </div>

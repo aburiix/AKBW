@@ -3,6 +3,7 @@
 import React from 'react';
 import { Shirt, Truck, Wallet } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
+import BrandMark from '@/shared/ui/brand-mark';
 
 const points = [
   {
@@ -22,7 +23,7 @@ const points = [
   },
 ];
 
-/** Kiriş va röyxatdan ötiş: çapda HST haqida, öngda forma */
+/** Kiriş va röyxatdan ötiş: çapda AKBW | HAMKOR haqida, öngda forma */
 export default function AuthShell({
   children,
   wide,
@@ -40,7 +41,7 @@ export default function AuthShell({
       <aside className="hidden lg:flex flex-col justify-between bg-black text-white p-10">
         <div>
           <p className="flex items-center gap-2.5">
-            <span className="font-logo text-[30px] leading-none tracking-wide">HST</span>
+            <BrandMark part="Hamkor" className="[&_*]:!text-current [&>span:nth-child(2)]:!bg-current/40" />
           </p>
           <p className="text-xs text-white/50 font-bold uppercase tracking-widest mt-2">
             Brendlar kabineti
@@ -70,7 +71,7 @@ export default function AuthShell({
       <div className="p-6 sm:p-12 flex flex-col justify-center">
         {/* telefonda çap panel yöq — logo forma tepasida */}
         <p className="lg:hidden flex items-center gap-2.5 mb-8">
-          <span className="font-logo text-[26px] leading-none tracking-wide">HST</span>
+          <BrandMark part="Hamkor" />
         </p>
         {children}
       </div>

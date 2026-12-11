@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BrandStrip } from '@/components/BrandStrip';
+import { PersonalBlocks } from '@/components/PersonalBlocks';
 import { ProductCard } from '@/components/ProductCard';
 import { RingCarousel, type RingItem } from '@/components/RingCarousel';
 import { Stars } from '@/components/Reviews';
@@ -21,6 +22,24 @@ const STYLES = [
   { title: 'Sport', img: require('../../../assets/img/sport-style.jpg') },
   { title: 'Glamour', img: require('../../../assets/img/giamour.webp') },
 ];
+
+/** «Kim uchun?» doiralari — katalogni shu filtr bilan ochadi (sayt bilan bir xil) */
+const WHO_CIRCLES = [
+  { key: 'women', title: 'Ayollar', sub: null, params: { who: 'women' }, bg: 'radial-gradient(80% 80% at 35% 30%, #E2B4A2, #A87664 60%, #5A3A30)' },
+  { key: 'men', title: 'Erkaklar', sub: null, params: { who: 'men' }, bg: 'radial-gradient(80% 80% at 35% 30%, #55524E, #2A2826 60%, #141312)' },
+  { key: 'kids', title: 'Bolalar', sub: '2–12 yosh', params: { who: 'kids' }, bg: 'radial-gradient(80% 80% at 35% 30%, #F1DC9C, #C9AC62 60%, #7A6532)' },
+  { key: 'teen', title: "O'smirlar", sub: '12–17 yosh', params: { who: 'kids', age: 'teen' }, bg: 'radial-gradient(80% 80% at 35% 30%, #B9C9DD, #7F94AE 60%, #44536A)' },
+  { key: 'baby', title: 'Chaqaloqlar', sub: '0–2 yosh', params: { who: 'baby' }, bg: 'radial-gradient(80% 80% at 35% 30%, #FBF6EC, #DCD3C2 60%, #9C937F)' },
+] as const;
+
+const BUDGETS = [
+  { tier: 'budget', title: 'Hamyonbop', text: 'Kundalik va oilaviy xaridlar' },
+  { tier: 'mid', title: "O'rta", text: 'Brendlarning asosiy kolleksiyalari' },
+  { tier: 'premium', title: 'Premium', text: 'Yuqori sifat, rasmiy brendlar' },
+] as const;
+
+/** Katalogni filtr bilan ochish; k — har bosishda yangi, aks holda qayta bosish e'tiborsiz qoladi */
+const openCatalog = (params: Record<string, string>) => router.navigate({ pathname: '/catalog', params: { ...params, k: String(Date.now()) } });
 
 const SEASONS = [
   { name: 'Bahor', icon: '✿', bg: 'radial-gradient(90% 80% at 70% 20%, #7C8466, #2A2C22 65%, #151610)' },
@@ -131,6 +150,45 @@ export default function Home() {
               </View>
             </Pressable>
           ))}
+        </View>
+
+        {/* Mijozga moslashgan: «Siz uchun», «Oilangiz uchun» */}
+        <PersonalBlocks cardW={cardW} />
+
+        {/* Kim uchun? — butun oila uchun */}
+        <View style={{ marginTop: 44 }}>
+          <SectionTitle kicker={t('Butun oila uchun')}>{t('Kim uchun?')}</SectionTitle>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 14 }}>
+            {WHO_CIRCLES.map((w) => (
+              <Pressable key={w.key} onPress={() => openCatalog(w.params)} style={({ pressed }) => [s.who, pressed && { opacity: 0.8 }]}>
+                <View style={[s.whoCircle, { backgroundImage: w.bg }]} />
+                <Text style={s.whoName}>{t(w.title)}</Text>
+                {!!w.sub && <Text style={s.whoSub}>{t(w.sub)}</Text>}
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
+
+        {/* Byudjet bo'yicha */}
+        <View style={{ marginTop: 40 }}>
+          <SectionTitle kicker={t('Har qanday hamyonga')}>{t("Byudjet bo'yicha")}</SectionTitle>
+          <View style={{ paddingHorizontal: 16, gap: 10 }}>
+            {BUDGETS.map((b) => {
+              const premium = b.tier === 'premium';
+              return (
+                <Pressable
+                  key={b.tier}
+                  onPress={() => openCatalog({ tier: b.tier })}
+                  style={({ pressed }) => [s.budget, premium && s.budgetPremium, pressed && { opacity: 0.8 }]}>
+                  <View style={{ flex: 1, gap: 4 }}>
+                    <Text style={[s.budgetTitle, premium && { color: c.star }]}>{t(b.title)}</Text>
+                    <Text style={{ color: premium ? 'rgba(239,232,219,0.6)' : c.mute, fontSize: 12.5 }}>{t(b.text)}</Text>
+                  </View>
+                  <Text style={{ color: premium ? c.star : c.mute, fontSize: 20 }}>›</Text>
+                </Pressable>
+              );
+            })}
+          </View>
         </View>
 
         {/* Brendlar — saytdagi kabi fasllardan keyin */}
@@ -246,6 +304,13 @@ const mk = (c: Palette) =>
     },
     seasonIcon: { color: '#EFE8DB', fontSize: 18, opacity: 0.85 },
     seasonName: { fontFamily: F.serif, fontSize: 19, color: '#EFE8DB' },
+    who: { width: 84, alignItems: 'center', gap: 6 },
+    whoCircle: { width: 84, height: 84, borderRadius: 42, borderWidth: 1, borderColor: c.line },
+    whoName: { fontFamily: F.serif, fontSize: 15, color: c.text, textAlign: 'center' },
+    whoSub: { fontSize: 10.5, color: c.mute2, marginTop: -3 },
+    budget: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 18, borderRadius: 20, borderWidth: 1, borderColor: c.line, backgroundColor: c.s1 },
+    budgetPremium: { borderColor: 'rgba(230,197,138,0.4)', backgroundImage: 'radial-gradient(90% 140% at 85% 0%, #7a5a33, #2b1f13 60%, #15100a)' },
+    budgetTitle: { fontFamily: F.serif, fontSize: 22, color: c.text },
     about: { marginTop: 48, marginHorizontal: 16, borderRadius: 28, overflow: 'hidden', borderWidth: 1, borderColor: c.line, backgroundColor: c.s1 },
     review: { backgroundColor: c.s1, borderRadius: 18, borderWidth: 1, borderColor: c.line, padding: 20, gap: 14, minHeight: 190, justifyContent: 'space-between' },
     reviewText: { fontFamily: F.serif, fontSize: 19, lineHeight: 26, color: c.text },
