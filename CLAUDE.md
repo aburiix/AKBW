@@ -91,7 +91,7 @@ Joylashuv: `~/Documents/CLOUDE/AKBW PROJECTS/code` (eski `~/Desktop/work pro/AKB
 - Deploy: server (3 migratsiya: audience, price_tier, family) + client + factory + admin.
 
 ## Ochiq ishlar
-0. **Disk 97% to'la (2026-12-11):** VPS'da 2.6 GB bo'sh; Docker build cache ~40 GB va eski <none> image'lar ~17 GB. Keyingi deploydan oldin tozalash kerak (`docker builder prune`, `docker image prune`) — foydalanuvchi roziligi bilan.
+0. **Disk tozalandi (2026-12-11):** build kesh + dangling image'lar o'chirildi → 19% band, 62 GB bo'sh. Har bir necha deploydan keyin: `docker builder prune -af && docker image prune -f` (volume'larga tegilmaydi).
 1. App Store: foydalanuvchi Apple Developer'ga yozilmoqda ($99). Keyin: `eas.json`, skrinshotlar, do'kon matnlari (uz/ru/en), privacy labels, `apple-app-site-association` → EAS build → TestFlight → review.
    Review'dan OLDIN: to'lov (kamida bittasi), BTS, 10–20 ta haqiqiy mahsulot.
 2. BTS login, Payme/Click/Paynet, AI kaliti (yuqoridagi jadval).
