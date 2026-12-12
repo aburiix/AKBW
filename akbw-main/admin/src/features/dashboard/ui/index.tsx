@@ -520,9 +520,9 @@ export default function Dashboard() {
                 show: badges.support > 0,
                 icon: Headphones,
                 tone: 'text-mute',
-                title: `${badges.support} ta javobsiz murojaat`,
-                sub: 'Yordam bo\'limi',
-                href: '/support',
+                title: `${badges.support} ta suhbat operator kutmoqda`,
+                sub: 'Chatlar bölimi',
+                href: '/chats',
               },
               {
                 show: cancelled > 0,

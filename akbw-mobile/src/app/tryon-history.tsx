@@ -2,12 +2,13 @@ import { notifyError } from '@/lib/notify';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, Text, useWindowDimensions } from 'react-native';
+import { Alert, FlatList, Pressable, StyleSheet, Text, useWindowDimensions } from 'react-native';
 import { Button, Center, Label, Screen } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useT } from '@/lib/i18n';
 import { useColors, useStyles, type Palette } from '@/lib/theme';
 import type { TryOnItem } from '@/lib/types';
+import { Loader } from '@/components/Loader';
 
 export default function TryOnHistory() {
   const t = useT();
@@ -47,7 +48,7 @@ export default function TryOnHistory() {
     return (
       <Screen>
         <Center>
-          <ActivityIndicator color={c.text} />
+          <Loader />
         </Center>
       </Screen>
     );

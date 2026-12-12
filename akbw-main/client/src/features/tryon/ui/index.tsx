@@ -335,7 +335,7 @@ export default function TryOn() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="lbl text-ivory/55">{t('kicker')}</span>
-          <h1 className="serif text-[34px] md:text-[56px] leading-none text-ivory mt-2.5">
+          <h1 className="serif text-[28px] md:text-[56px] leading-none text-ivory mt-2.5">
             {t('title')}
           </h1>
           <p className="text-ivory/60 max-w-[540px] mt-3 text-[14px] md:text-[15px]">
@@ -383,7 +383,7 @@ export default function TryOn() {
               <div className="grid place-items-center size-[84px] rounded-full border border-line-2 bg-ivory/[0.04]">
                 <Sparkles size={32} strokeWidth={1.1} />
               </div>
-              <h3 className="serif text-[26px] leading-tight text-ivory">
+              <h3 className="serif text-[22px] md:text-[26px] leading-tight text-ivory">
                 {t('login_title')}
               </h3>
               <p className="text-ivory/60 max-w-[340px] text-[14px]">
@@ -411,7 +411,7 @@ export default function TryOn() {
               <div className="grid place-items-center size-[84px] rounded-full border border-line-2 bg-ivory/[0.04]">
                 <Camera size={32} strokeWidth={1.1} />
               </div>
-              <h3 className="serif text-[26px] leading-tight text-ivory">
+              <h3 className="serif text-[22px] md:text-[26px] leading-tight text-ivory">
                 {t('empty_title')}
               </h3>
               <p className="text-ivory/60 max-w-[360px] text-[14px]">
@@ -444,17 +444,17 @@ export default function TryOn() {
                 )}
               />
               <div className="absolute inset-[7%_18%_4%] border-[1.5px] border-dashed border-ivory/45 rounded-[46%_46%_18%_18%/22%_22%_10%_10%] pointer-events-none">
-                <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap px-3 py-1.5 rounded-full bg-night/70 lbl !text-[10px] !tracking-[0.14em] text-ivory/60">
+                <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap px-3 py-1.5 rounded-full bg-night/70 lbl !text-[11px] md:!text-[10px] !tracking-[0.14em] text-ivory/60">
                   {t('frame_hint')}
                 </span>
               </div>
               <div className="absolute inset-x-3.5 top-3.5 flex justify-between">
-                <span className="glass lbl !text-[10.5px] inline-flex items-center gap-2 h-[34px] px-3.5 rounded-full">
+                <span className="glass lbl !text-[11px] md:!text-[10.5px] inline-flex items-center gap-2 h-[34px] px-3.5 rounded-full">
                   <i className="size-[7px] rounded-full bg-[#e0896f] animate-pulse" />{' '}
                   {t('live')}
                 </span>
                 <button
-                  className="glass lbl !text-[10.5px] h-[34px] px-3.5 rounded-full cursor-pointer"
+                  className="glass lbl !text-[11px] md:!text-[10.5px] h-[34px] px-3.5 rounded-full cursor-pointer"
                   onClick={() => {
                     stopCam();
                     setView('empty');
@@ -508,7 +508,7 @@ export default function TryOn() {
                 alt=""
                 className="absolute inset-0 size-full object-cover"
               />
-              <span className="glass lbl !text-[10.5px] absolute left-3.5 top-3.5 inline-flex items-center h-[34px] px-3.5 rounded-full">
+              <span className="glass lbl !text-[11px] md:!text-[10.5px] absolute left-3.5 top-3.5 inline-flex items-center h-[34px] px-3.5 rounded-full">
                 {t('your_photo')}
               </span>
               <div className="absolute inset-x-3.5 bottom-3.5 flex gap-2">
@@ -537,7 +537,7 @@ export default function TryOn() {
               <div className="tryon-scan absolute inset-x-0 h-[30%] bg-gradient-to-b from-transparent via-ivory/20 to-transparent" />
               <div className="absolute inset-0 flex flex-col items-center justify-end gap-3.5 px-6 pb-9 text-center bg-gradient-to-b from-transparent via-transparent to-night/85">
                 <span className="lbl text-ivory/60">{t('gen_eta')}</span>
-                <h3 className="serif text-[26px] text-ivory">
+                <h3 className="serif text-[22px] md:text-[26px] text-ivory">
                   {t('gen_title')}
                 </h3>
                 <div className="w-[min(320px,80%)] h-[3px] rounded bg-ivory/20 overflow-hidden">
@@ -593,10 +593,10 @@ export default function TryOn() {
                     aria-label={t('compare')}
                     className="absolute inset-0 size-full opacity-0 cursor-ew-resize"
                   />
-                  <span className="absolute left-3.5 top-[60px] px-2.5 py-1 rounded-full bg-night/60 lbl !text-[9.5px] pointer-events-none">
+                  <span className="absolute left-3.5 top-[60px] px-2.5 py-1 rounded-full bg-night/60 lbl !text-[11px] md:!text-[9.5px] pointer-events-none">
                     {t('before')}
                   </span>
-                  <span className="absolute right-3.5 top-[60px] px-2.5 py-1 rounded-full bg-night/60 lbl !text-[9.5px] pointer-events-none">
+                  <span className="absolute right-3.5 top-[60px] px-2.5 py-1 rounded-full bg-night/60 lbl !text-[11px] md:!text-[9.5px] pointer-events-none">
                     {t('after')}
                   </span>
                 </>
@@ -610,7 +610,7 @@ export default function TryOn() {
                   <Trash2 size={14} />
                 </button>
                 <button
-                  className="glass lbl !text-[10.5px] h-[34px] px-3.5 rounded-full cursor-pointer"
+                  className="glass lbl !text-[11px] md:!text-[10.5px] h-[34px] px-3.5 rounded-full cursor-pointer"
                   onClick={reset}
                 >
                   {t('new_photo')}

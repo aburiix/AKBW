@@ -41,7 +41,7 @@ export function AuthHeader({
           ))}
         </div>
       )}
-      <h2 className="serif text-[30px] md:text-[34px] leading-[1.05] text-ivory">
+      <h2 className="serif text-[24px] md:text-[34px] leading-[1.05] text-ivory">
         {title}
       </h2>
       {subtitle && (
@@ -110,7 +110,7 @@ export function OtpInput({
             <div
               key={i}
               className={cn(
-                'relative grid place-items-center h-[62px] md:h-[68px] rounded-2xl border bg-ivory/[0.04] transition-all duration-200',
+                'relative grid place-items-center h-[54px] md:h-[68px] rounded-2xl border bg-ivory/[0.04] transition-all duration-200',
                 error
                   ? 'border-sale/70'
                   : isActive
@@ -120,7 +120,7 @@ export function OtpInput({
                       : 'border-line-2',
               )}
             >
-              <span className="serif text-[30px] text-ivory leading-none">
+              <span className="serif text-[24px] md:text-[30px] text-ivory leading-none">
                 {ch ?? ''}
               </span>
               {isActive && !ch && (

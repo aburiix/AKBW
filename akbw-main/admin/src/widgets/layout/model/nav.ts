@@ -1,4 +1,5 @@
 import {
+  MessagesSquare,
   Fingerprint,
   Store,
   Briefcase,
@@ -7,22 +8,20 @@ import {
   Package,
   ShoppingBag,
   Users,
-  BarChart3,
   CreditCard,
   ShieldCheck,
   Layers,
-  Headphones,
-  HelpCircle,
   Bell,
   CloudSun,
   Building2,
   Ticket,
   Truck,
-  Sparkles,
-  UserCog,
-  Banknote,
+  Gauge,
+  Calculator,
+  Info,
   type LucideIcon,
 } from 'lucide-react';
+import { canOpen, type MeLike } from '@/shared/lib/access';
 
 export type NavItem = {
   name: string;
@@ -36,43 +35,82 @@ export type NavGroup = { title: string; items: NavItem[] };
 
 export const NAV_GROUPS: NavGroup[] = [
   {
+    // Butun tizim böyiça: statistika, hamma mahsulot, mijoz va sotuvçilar
     title: 'Umumiy',
     items: [
       {
-        name: 'Dashboard',
+        name: 'Statistika',
         icon: LayoutDashboard,
         href: '/dashboard',
-        keywords: 'asosiy bosh sahifa',
+        keywords: 'asosiy bosh sahifa dashboard statistika hisobot grafik',
       },
       {
-        name: 'Statistika',
-        icon: BarChart3,
-        href: '/statistics',
-        keywords: 'hisobot grafik',
+        name: 'Mahsulotlar',
+        icon: Package,
+        href: '/products',
+        keywords: 'tovar product barça hamma brend',
       },
-    ],
-  },
-  {
-    title: 'Savdo',
-    items: [
       {
-        name: 'Buyurtmalar',
+        name: 'Barça buyurtmalar',
         icon: ShoppingBag,
         href: '/orders',
         badge: 'orders',
         keywords: 'order zakaz',
       },
       {
-        name: "To'lovlar",
-        icon: CreditCard,
-        href: '/payments',
-        keywords: 'payme click tranzaksiya',
+        name: 'Mijozlar',
+        icon: Users,
+        href: '/users',
+        keywords: 'user klient',
+      },
+      {
+        name: 'Sotuvçilar',
+        icon: Store,
+        href: '/factory',
+        keywords: 'factory zavod brend hamkor excel ariza sheets',
+      },
+    ],
+  },
+  {
+    // AKBW'ning özi (Xitoydan) olib keladigan mahsulotlar: import, narx, yuklar, buyurtmalar
+    title: 'AKBW Mahsulotlari',
+    items: [
+      {
+        name: 'Import va narx',
+        icon: Calculator,
+        href: '/import-settings',
+        keywords:
+          'import kurs yuan dollar kargo ustama yaxlitlash ai 1688 sozlama',
       },
       {
         name: 'Yuklar',
         icon: Truck,
         href: '/shipments',
         keywords: 'yetkazish bts shipment',
+      },
+      {
+        name: 'Mahsulotlar',
+        icon: Package,
+        href: '/akbw-products',
+        keywords: 'akbw özimiz import 1688 tovar',
+      },
+      {
+        name: 'Buyurtmalar',
+        icon: ShoppingBag,
+        href: '/akbw-orders',
+        keywords: 'akbw order zakaz',
+      },
+    ],
+  },
+  {
+    title: 'Moliya',
+    items: [
+      {
+        name: "To'lovlar",
+        icon: CreditCard,
+        href: '/payments',
+        keywords:
+          'payme click tranzaksiya sotuvçilarga tölov qarz payout brend tuşum',
       },
       {
         name: 'Kuponlar',
@@ -83,37 +121,8 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    title: 'Katalog',
-    items: [
-      {
-        name: 'Mahsulotlar',
-        icon: Package,
-        href: '/products',
-        keywords: 'tovar product',
-      },
-      {
-        name: 'Kategoriyalar',
-        icon: Layers,
-        href: '/categories',
-        keywords: 'category',
-      },
-      {
-        name: 'Fasllar',
-        icon: CloudSun,
-        href: '/styles',
-        keywords: 'style mavsum',
-      },
-    ],
-  },
-  {
     title: 'Sotuvçilar',
     items: [
-      {
-        name: 'Barça sotuvçilar',
-        icon: Store,
-        href: '/factory',
-        keywords: 'factory zavod brend hamkor excel ariza sheets',
-      },
       {
         name: 'MChJ',
         icon: Building2,
@@ -132,47 +141,18 @@ export const NAV_GROUPS: NavGroup[] = [
         href: '/factory/oobq',
         keywords: 'oobq ozini ozi band jismoniy shaxs pasport',
       },
-      {
-        name: 'Brendlarga tölov',
-        icon: Banknote,
-        href: '/payouts',
-        keywords: 'qarz balans hamkor payout tolov',
-      },
-      {
-        name: 'Ishchilar',
-        icon: UserCog,
-        href: '/workers',
-        keywords: 'xodim worker',
-      },
     ],
   },
   {
-    title: 'Mijozlar',
+    title: 'Mijozlar bilan ishlash',
     items: [
       {
-        name: 'Mijozlar',
-        icon: Users,
-        href: '/users',
-        keywords: 'user klient',
-      },
-      {
-        name: 'Yordam',
-        icon: Headphones,
-        href: '/support',
+        name: 'Chatlar',
+        icon: MessagesSquare,
+        href: '/chats',
         badge: 'support',
-        keywords: 'chat murojaat support',
-      },
-      {
-        name: 'AI suhbatlar',
-        icon: Sparkles,
-        href: '/ai-chats',
-        keywords: 'assistant ai',
-      },
-      {
-        name: "Mahsulot so'rovi",
-        icon: HelpCircle,
-        href: '/product-support',
-        keywords: 'savol ask',
+        keywords:
+          'chat yordam murojaat support ai suhbat operator mahsulot sorovi savol',
       },
       {
         name: 'Bildirishnomalar',
@@ -183,19 +163,44 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    // Saytning özini sozlaydigan bölimlar: katalog tuzilmasi, narx qoidalari, kirish
     title: 'Tizim',
     items: [
       {
-        name: 'Rollar',
-        icon: ShieldCheck,
-        href: '/users-roles',
-        keywords: 'admin ruxsat role',
+        name: 'Kategoriyalar',
+        icon: Layers,
+        href: '/categories',
+        keywords: 'category',
+      },
+      {
+        name: 'Fasllar',
+        icon: CloudSun,
+        href: '/styles',
+        keywords: 'style mavsum',
+      },
+      {
+        name: 'Narx toifalari',
+        icon: Gauge,
+        href: '/price-tiers',
+        keywords: 'arzon orta premium narx chegara toifa tier',
+      },
+      {
+        name: 'AKBW haqida',
+        icon: Info,
+        href: '/about-akbw',
+        keywords: 'akbw haqida bosh sahifa banner sarlavha matn tanishtiruv',
       },
       {
         name: 'Touch ID (ega)',
         icon: Fingerprint,
         href: '/settings',
         keywords: 'ega owner touch id face id passkey sozlamalar',
+      },
+      {
+        name: 'Xodimlar',
+        icon: ShieldCheck,
+        href: '/staff',
+        keywords: 'xodim direktor menejer ishchi admin ruxsat rol login parol',
       },
     ],
   },
@@ -205,6 +210,13 @@ export const NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((g) => g.items);
 
 /** Mobil pastki panel */
 export const BOTTOM_NAV = ['/dashboard', '/orders', '/products', '/users'];
+
+/** Faqat shu xodimga ruxsat berilgan menyu (ega/Direktor — hammasi) */
+export const visibleGroups = (me: MeLike | null | undefined): NavGroup[] =>
+  NAV_GROUPS.map((g) => ({
+    ...g,
+    items: g.items.filter((i) => canOpen(me, i.href)),
+  })).filter((g) => g.items.length > 0);
 
 /** Eng aniq mos bölim (/factory/mchj → MChJ, /factory emas) */
 export const findNavItem = (path: string) =>

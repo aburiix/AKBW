@@ -37,7 +37,7 @@ export default function SupportChat({
             <span className="grid place-items-center size-14 rounded-full glass">
               <MessageCircle size={22} className="text-ivory/70" />
             </span>
-            <p className="serif text-[22px] text-ivory">
+            <p className="serif text-[20px] md:text-[22px] text-ivory">
               {t('menu_items.support.title')}
             </p>
             <p className="text-[13px] text-ivory/45">

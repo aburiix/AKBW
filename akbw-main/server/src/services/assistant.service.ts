@@ -10,8 +10,34 @@ import { stripSourcePrice } from "../utils/productText.util.js";
  * Tarix "faqat qo'shiladi" (append-only): API bloklari o'zgartirilmasdan qaytariladi.
  */
 
-export const MODEL = process.env.ASSISTANT_MODEL || "claude-opus-5-5";
-export const DAILY_LIMIT = Number(process.env.ASSISTANT_DAILY_LIMIT) || 40;
+// Arzon va tez: Haiku 5.5. Sifat yetmasa — ASSISTANT_MODEL=claude-sonnet-5-5
+export const MODEL = process.env.ASSISTANT_MODEL || "claude-haiku-5-5";
+// Bir mijozga kuniga nechta xabar (byudjetni himoya qiladi). Admin paneldan özgartiriladi (AppSetting),
+// u yerda berilmagan bölsa — ASSISTANT_DAILY_LIMIT yoki 5.
+const DEFAULT_DAILY_LIMIT = Number(process.env.ASSISTANT_DAILY_LIMIT) || 5;
+const LIMIT_KEY = "assistant_daily_limit";
+export const MAX_DAILY_LIMIT = 500;
+let limitCache: { value: number; at: number } | null = null;
+
+export async function getDailyLimit(): Promise<number> {
+  if (limitCache && Date.now() - limitCache.at < 30_000) return limitCache.value;
+  const row = await prisma.appSetting.findUnique({ where: { key: LIMIT_KEY } });
+  const n = row ? Number(row.value) : NaN;
+  const value = Number.isInteger(n) && n >= 0 && n <= MAX_DAILY_LIMIT ? n : DEFAULT_DAILY_LIMIT;
+  limitCache = { value, at: Date.now() };
+  return value;
+}
+
+export async function setDailyLimit(n: number) {
+  await prisma.appSetting.upsert({
+    where: { key: LIMIT_KEY },
+    create: { key: LIMIT_KEY, value: String(n) },
+    update: { value: String(n) },
+  });
+  limitCache = { value: n, at: Date.now() };
+}
+// Haiku'da server tomonidagi fallback yo'q — faqat Opus/Sonnet uchun yoqamiz
+const USE_FALLBACKS = !MODEL.includes("haiku");
 export const MAX_THREAD_MESSAGES = 120; // juda uzun suhbat — yangi suhbat ochish taklif qilinadi
 const MAX_MEMORIES = 40;
 
@@ -47,7 +73,11 @@ Do'kon qoidalari (faqat shularga tayan; bilmagan narsangni taxmin qilma — oper
 - To'lov: Click, Payme, Uzum, Paynet. Buyurtma oldindan to'lanadi (mahsulotni tayyorlash va yuborishni boshlash uchun).
 - Qaytarish: mahsulot noto'g'ri yuborilgan yoki jiddiy nuqson bilan kelgan bo'lsa — qabul qilingan kundan 3 kun ichida murojaat qilinadi.
   O'lcham yoki did sababli qaytarish individual tartibda ko'riladi.
-- Aloqa: telefon +998 90 566 11 07, saytdagi "Biz bilan bog'lanish" sahifasi va yordam chati (operator).
+- Aloqa: telefon +998 90 566 11 07, saytdagi "Biz bilan bog'lanish" sahifasi va shu chatning o'zida operator.
+
+Operator (jonli AKBW xodimi) shu chatning o'zida qo'shiladi:
+- Bilmagan, bazada yo'q yoki qaror talab qiladigan savolda (to'lov muammosi, qaytarish, buyurtmani o'zgartirish, shikoyat, sotuvchidan aniqlash kerak bo'lgan savol) yoki mijoz odam/operator so'rasa — request_operator ni chaqir va mijozga operator tez orada shu yerda javob berishini ayt.
+- Suhbatda "[AKBW operatori ...]:" bilan boshlangan xabarlar — jonli xodim yozgan. Ularga zid gapirma, ularni takrorlama.
 - Buyurtma faqat 18 yoshdan katta shaxslar uchun.
 
 Boshqa mavzular: kiyimga aloqasi bo'lmagan savollarga ham qisqa va foydali javob berishing mumkin, keyin xohlasa kiyim mavzusiga qaytishni taklif qil.
@@ -104,6 +134,17 @@ const tools: Anthropic.Beta.BetaTool[] = [
     description: "Shu mijozning oxirgi buyurtmalari va ularning holati.",
     eager_input_streaming: true,
     input_schema: { type: "object", properties: {}, required: [] },
+  },
+  {
+    name: "request_operator",
+    description:
+      "Jonli AKBW operatorini shu chatga chaqiradi. Bilmagan yoki qaror talab qiladigan savolda yoki mijoz odam so'rasa chaqir.",
+    eager_input_streaming: true,
+    input_schema: {
+      type: "object",
+      properties: { reason: { type: "string", description: "Qisqa sabab (operator uchun), 1 gap" } },
+      required: [],
+    },
   },
   {
     name: "remember",
@@ -310,6 +351,8 @@ export async function runTurn(opts: {
   emit: Emit;
   save: (role: "user" | "assistant", api: unknown, ui: unknown | null) => Promise<void>;
   signal?: AbortSignal;
+  /** AI operatorni chaqirdi (request_operator) */
+  onHandoff?: (reason: string) => Promise<void>;
 }) {
   const { userId, lang, emit, save } = opts;
   const messages: Anthropic.Beta.BetaMessageParam[] = [...opts.history, { role: "user", content: opts.userContent }];
@@ -330,8 +373,7 @@ export async function runTurn(opts: {
       {
         model: MODEL,
         max_tokens: 16000,
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
+        ...(USE_FALLBACKS ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
         output_config: { effort: "low" },
         system,
         tools,
@@ -408,6 +450,10 @@ export async function runTurn(opts: {
             break;
           case "forget":
             out = await forget(userId, input);
+            break;
+          case "request_operator":
+            await opts.onHandoff?.(String(input.reason ?? "").slice(0, 300));
+            out = { ok: true, note: "Operator chaqirildi. Mijozga operator tez orada shu chatda javob berishini qisqa ayt." };
             break;
           default:
             out = { error: "Noma'lum vosita" };

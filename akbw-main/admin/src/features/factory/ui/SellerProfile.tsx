@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowLeft,
@@ -15,10 +15,16 @@ import {
   Wallet,
   Check,
   X,
+  Activity,
+  Undo2,
 } from 'lucide-react';
 import { Link } from '@/shared/config/i18n/navigation';
-import { getFactoryProfileRequest } from '@/shared/config/api/factory/factory.requests';
+import {
+  getFactoryProfileRequest,
+  type FactoryProfile,
+} from '@/shared/config/api/factory/factory.requests';
 import Loading from '@/widgets/loading/ui';
+import Workers from '@/features/workers/ui';
 
 const LEGAL: Record<string, { label: string; back: string; href: string }> = {
   MCHJ: {
@@ -103,6 +109,64 @@ function Row({
   );
 }
 
+type PFilter = 'ALL' | 'ON_SALE' | 'WAITING' | 'RETURNED' | 'OUT';
+const P_TABS: [PFilter, string][] = [
+  ['ALL', 'Hammasi'],
+  ['ON_SALE', 'Sotuvda'],
+  ['WAITING', 'Kutişda'],
+  ['RETURNED', 'Qaytarilgan'],
+  ['OUT', 'Tugagan'],
+];
+type PItem = FactoryProfile['products'][number];
+/** Mahsulot holati: sotuvda / kutişda / qaytarilgan (rad etilgan) / tugagan */
+const pKind = (p: PItem): Exclude<PFilter, 'ALL'> => {
+  if (p.status !== 'PUBLISHED') return p.reject_reason ? 'RETURNED' : 'WAITING';
+  if (p.stock_tracked && p.stock <= 0) return 'OUT';
+  return 'ON_SALE';
+};
+const KIND: Record<Exclude<PFilter, 'ALL'>, { label: string; cls: string }> = {
+  ON_SALE: { label: 'Sotuvda', cls: 'bg-green-50 text-green-700' },
+  WAITING: { label: 'Kutişda', cls: 'bg-amber-50 text-amber-700' },
+  RETURNED: { label: 'Qaytarilgan', cls: 'bg-red-50 text-red-700' },
+  OUT: { label: 'Tugagan', cls: 'bg-gray-100 text-gray-600' },
+};
+const MONTHS = [
+  'yan',
+  'fev',
+  'mar',
+  'apr',
+  'may',
+  'iyn',
+  'iyl',
+  'avg',
+  'sen',
+  'okt',
+  'noy',
+  'dek',
+];
+
+function Stat({
+  k,
+  v,
+  s,
+  tone,
+}: {
+  k: string;
+  v: string;
+  s?: string;
+  tone?: string;
+}) {
+  return (
+    <div className="bg-white rounded-2xl border border-gray-100 p-4">
+      <div className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
+        {k}
+      </div>
+      <div className={`text-lg font-black mt-1 ${tone ?? ''}`}>{v}</div>
+      {s && <div className="text-[11px] text-gray-400 mt-0.5">{s}</div>}
+    </div>
+  );
+}
+
 const Yes = ({ at }: { at?: string | null }) =>
   at ? (
     <span className="inline-flex items-center gap-1 text-green-700">
@@ -116,6 +180,7 @@ const Yes = ({ at }: { at?: string | null }) =>
 
 /** Admin: sotuvçi profili — barça ma'lumot bir joyda */
 export default function SellerProfile({ id }: { id: number }) {
+  const [pFilter, setPFilter] = useState<PFilter>('ALL');
   const { data, isLoading, error } = useQuery({
     queryKey: ['factory-profile', id],
     queryFn: () => getFactoryProfileRequest(id),
@@ -132,7 +197,26 @@ export default function SellerProfile({ id }: { id: number }) {
       <div className="p-10 text-center text-gray-500">Sotuvçi topilmadi</div>
     );
 
-  const { factory: f, stats, balance, payouts, products, recent_items } = data;
+  const {
+    factory: f,
+    stats,
+    balance,
+    payouts,
+    products,
+    recent_items,
+    activity,
+    cancelled,
+  } = data;
+  const counts = {
+    ALL: products.length,
+    ON_SALE: 0,
+    WAITING: 0,
+    RETURNED: 0,
+    OUT: 0,
+  };
+  for (const p of products) counts[pKind(p)]++;
+  const shown =
+    pFilter === 'ALL' ? products : products.filter((p) => pKind(p) === pFilter);
   const legal = f.legal_type ? LEGAL[f.legal_type] : null;
   const st = STATUS[f.status] ?? { label: f.status, cls: 'bg-gray-100' };
   const isPerson = f.legal_type === 'JISMONIY';
@@ -140,10 +224,10 @@ export default function SellerProfile({ id }: { id: number }) {
   return (
     <div className="space-y-6">
       <Link
-        href={legal?.href ?? '/factory'}
+        href={legal?.href ?? '/factory/boshqa'}
         className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-black"
       >
-        <ArrowLeft size={14} /> {legal?.back ?? 'Barça sotuvçilar'}
+        <ArrowLeft size={14} /> {legal?.back ?? 'Turi belgilanmagan'}
       </Link>
 
       {/* sarlavha */}
@@ -187,36 +271,115 @@ export default function SellerProfile({ id }: { id: number }) {
         </div>
       </div>
 
-      {/* raqamlar */}
-      <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
-        {[
-          ['Mahsulotlar', `${stats.products}`, `${stats.published} sotuvda`],
-          ['Ombordagi qoldiq', `${stats.stock_units} dona`, ''],
-          [
-            'Buyurtmalar',
-            `${stats.orders}`,
-            `oxirgisi: ${dt(stats.last_order_at)}`,
-          ],
-          ['Sotilgan', `${stats.items_sold} dona`, ''],
-          [
-            'Yetkazilgan savdo',
-            sum(balance.earned),
-            `komissiya ${sum(balance.commission)}`,
-          ],
-          ['AKBW qarzi', sum(balance.debt), `tölangan ${sum(balance.paid)}`],
-        ].map(([k, v, s]) => (
-          <div
-            key={k}
-            className="bg-white rounded-2xl border border-gray-100 p-4"
-          >
-            <div className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
-              {k}
-            </div>
-            <div className="text-lg font-black mt-1">{v}</div>
-            {s && <div className="text-[11px] text-gray-400 mt-0.5">{s}</div>}
-          </div>
-        ))}
+      {/* mahsulotlar soni */}
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        <Stat
+          k="Jami mahsulot"
+          v={`${stats.products}`}
+          s={`ombordagi qoldiq: ${stats.stock_units} dona`}
+        />
+        <Stat
+          k="Hozir sotuvda"
+          v={`${stats.on_sale ?? stats.published}`}
+          tone="text-green-700"
+        />
+        <Stat
+          k="Kutişda"
+          v={`${stats.waiting ?? counts.WAITING}`}
+          s="tekşiruvga yuborilgan"
+          tone="text-amber-700"
+        />
+        <Stat
+          k="Qaytarilgan"
+          v={`${stats.returned ?? counts.RETURNED}`}
+          s="rad etilib, tuzatişga qaytgan"
+          tone="text-red-600"
+        />
+        <Stat
+          k="Tugagan"
+          v={`${stats.out_of_stock ?? counts.OUT}`}
+          s="qoldiq 0"
+        />
       </div>
+
+      {/* savdo */}
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        <Stat
+          k="Buyurtmalar"
+          v={`${stats.orders}`}
+          s={`oxirgisi: ${dt(stats.last_order_at)}`}
+        />
+        <Stat k="Sotilgan" v={`${stats.items_sold} dona`} />
+        <Stat
+          k="Savdo"
+          v={sum(stats.revenue ?? balance.earned)}
+          s={`yetkazilgan: ${sum(balance.earned)} · komissiya ${sum(balance.commission)}`}
+        />
+        <Stat
+          k="Bekor qilingan"
+          v={`${stats.cancelled_orders ?? 0} ta`}
+          s={
+            stats.cancelled_items != null
+              ? `${stats.cancelled_items} dona mahsulot`
+              : undefined
+          }
+          tone={stats.cancelled_orders ? 'text-red-600' : ''}
+        />
+        <Stat
+          k="AKBW qarzi"
+          v={sum(balance.debt)}
+          s={`tölangan ${sum(balance.paid)}`}
+        />
+      </div>
+
+      {activity && (
+        <Card title="Faoliyat" icon={Activity}>
+          <div className="grid lg:grid-cols-[280px_1fr] gap-6">
+            <div>
+              <Row k="Röyxatdan ötgan" v={dt(activity.registered_at)} />
+              <Row k="Şartnoma" v={<Yes at={activity.contract_signed_at} />} />
+              <Row k="Birinçi mahsulot" v={dt(activity.first_product_at)} />
+              <Row k="Oxirgi mahsulot" v={dt(activity.last_product_at)} />
+              <Row k="Birinçi buyurtma" v={dt(activity.first_order_at)} />
+              <Row k="Oxirgi buyurtma" v={dt(activity.last_order_at)} />
+            </div>
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-3">
+                Oxirgi 12 oy — sotilgan dona (bekor qilinganlarsiz)
+              </div>
+              <div className="flex items-end gap-1.5 h-40">
+                {activity.months.map((m) => {
+                  const max = Math.max(
+                    1,
+                    ...activity.months.map((x) => x.items),
+                  );
+                  const mi = Number(m.month.slice(5, 7)) - 1;
+                  return (
+                    <div
+                      key={m.month}
+                      className="flex-1 flex flex-col items-center justify-end h-full gap-1"
+                      title={`${MONTHS[mi]} ${m.month.slice(0, 4)}: ${m.items} dona · ${m.orders} buyurtma · ${sum(m.revenue)}`}
+                    >
+                      <span className="text-[10px] font-bold text-gray-500">
+                        {m.items || ''}
+                      </span>
+                      <div
+                        className={`w-full rounded-md ${m.items ? 'bg-black' : 'bg-gray-100'}`}
+                        style={{
+                          height: `${Math.max(4, (m.items / max) * 100)}%`,
+                        }}
+                      />
+                      <span className="text-[10px] text-gray-400">
+                        {MONTHS[mi]}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </Card>
+      )}
 
       <div className="grid lg:grid-cols-2 gap-6">
         <Card
@@ -342,8 +505,27 @@ export default function SellerProfile({ id }: { id: number }) {
       </div>
 
       <Card title={`Mahsulotlar (${products.length})`} icon={Package}>
-        {products.length === 0 ? (
-          <div className="text-sm text-gray-400">Hali mahsulot qöşilmagan</div>
+        <div className="flex flex-wrap gap-2 mb-4">
+          {P_TABS.map(([k, label]) => (
+            <button
+              key={k}
+              onClick={() => setPFilter(k)}
+              className={`px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest border transition ${
+                pFilter === k
+                  ? 'bg-black text-white border-black'
+                  : 'border-gray-200 text-gray-500 hover:border-gray-400'
+              }`}
+            >
+              {label} · {counts[k]}
+            </button>
+          ))}
+        </div>
+        {shown.length === 0 ? (
+          <div className="text-sm text-gray-400">
+            {products.length === 0
+              ? 'Hali mahsulot qöşilmagan'
+              : 'Bu bölimda mahsulot yöq'}
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -358,7 +540,7 @@ export default function SellerProfile({ id }: { id: number }) {
                 </tr>
               </thead>
               <tbody>
-                {products.map((p) => (
+                {shown.map((p) => (
                   <tr key={p.id} className="border-t border-gray-50">
                     <td className="py-2 pr-3">
                       <div className="flex items-center gap-3">
@@ -372,7 +554,13 @@ export default function SellerProfile({ id }: { id: number }) {
                         ) : (
                           <div className="w-10 h-10 rounded-lg bg-gray-100" />
                         )}
-                        <span className="font-semibold">{p.name}</span>
+                        <Link
+                          href={`/products?view=${p.id}&q=${encodeURIComponent(p.name)}`}
+                          className="font-semibold hover:underline underline-offset-4"
+                          title="Mahsulotni oçish"
+                        >
+                          {p.name}
+                        </Link>
                       </div>
                     </td>
                     <td className="py-2 pr-3 whitespace-nowrap">
@@ -385,9 +573,20 @@ export default function SellerProfile({ id }: { id: number }) {
                       )}
                     </td>
                     <td className="py-2 pr-3">
-                      {p.status === 'PUBLISHED' ? 'Sotuvda' : 'Qoralama'}
+                      <span
+                        className={`text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded ${KIND[pKind(p)].cls}`}
+                      >
+                        {KIND[pKind(p)].label}
+                      </span>
+                      {p.reject_reason && p.status !== 'PUBLISHED' && (
+                        <div className="text-[11px] text-red-600 mt-1 max-w-[260px]">
+                          Sabab: {p.reject_reason}
+                        </div>
+                      )}
                     </td>
-                    <td className="py-2 pr-3">{p.stock}</td>
+                    <td className="py-2 pr-3">
+                      {p.stock_tracked === false ? '—' : p.stock}
+                    </td>
                     <td className="py-2 pr-3">{p.sold}</td>
                     <td className="py-2 text-gray-400 whitespace-nowrap">
                       {dt(p.createdAt)}
@@ -399,6 +598,9 @@ export default function SellerProfile({ id }: { id: number }) {
           </div>
         )}
       </Card>
+
+      {/* sotuvçining ishchilari — admin qöşganlari ham, sotuvçi öz kabinetidan qöşganlari ham */}
+      <Workers factoryId={id} />
 
       <Card title="Oxirgi buyurtmalar" icon={ShoppingCart}>
         {recent_items.length === 0 ? (
@@ -452,6 +654,58 @@ export default function SellerProfile({ id }: { id: number }) {
           </div>
         )}
       </Card>
+
+      {cancelled && (
+        <Card
+          title={`Bekor qilingan buyurtmalar (${stats.cancelled_orders ?? 0})`}
+          icon={Undo2}
+        >
+          {cancelled.length === 0 ? (
+            <div className="text-sm text-gray-400">
+              Bekor qilingan buyurtma yöq
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-[10px] uppercase tracking-widest text-gray-400 text-left">
+                    <th className="py-2 pr-3">Buyurtma</th>
+                    <th className="py-2 pr-3">Sana</th>
+                    <th className="py-2 pr-3">Mahsulot</th>
+                    <th className="py-2 pr-3">Soni</th>
+                    <th className="py-2">Summa</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {cancelled.map((c, n) => (
+                    <tr
+                      key={`${c.orderId}-${n}`}
+                      className="border-t border-gray-50"
+                    >
+                      <td className="py-2 pr-3">
+                        <Link
+                          href={`/orders?order=${c.orderId}`}
+                          className="underline font-mono"
+                        >
+                          #{c.orderId}
+                        </Link>
+                      </td>
+                      <td className="py-2 pr-3 text-gray-400 whitespace-nowrap">
+                        {dt(c.createdAt)}
+                      </td>
+                      <td className="py-2 pr-3">{c.product}</td>
+                      <td className="py-2 pr-3">{c.quantity}</td>
+                      <td className="py-2 whitespace-nowrap">
+                        {sum(c.price * c.quantity)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Card>
+      )}
     </div>
   );
 }

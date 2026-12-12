@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useAdminAuthStore } from '@/shared/store/auth.store';
-import { Phone, Lock, Fingerprint } from 'lucide-react';
+import { UserRound, Lock, Fingerprint } from 'lucide-react';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { toast } from 'sonner';
@@ -21,7 +21,7 @@ export default function LoginPage() {
     e.preventDefault();
 
     if (!phone || phone.trim().length === 0) {
-      toast.error('Telefon raqami kiritilmadi');
+      toast.error('Login yoki telefon raqami kiritilmadi');
       return;
     }
 
@@ -32,7 +32,7 @@ export default function LoginPage() {
 
     setIsLoading(true);
     try {
-      const res = await adminLoginRequest({ phone, password });
+      const res = await adminLoginRequest({ phone: phone.trim(), password });
       if (res.ok) {
         setAdminToken(res.token, res.refreshToken, res.admin?.access);
       } else {
@@ -66,7 +66,7 @@ export default function LoginPage() {
         <div className="text-center mb-10">
           <BrandMark part="Admin" size="lg" className="mb-6" />
           <p className="text-sm text-mute">
-            Boshqaruv paneliga telefon raqam va parol orqali kiring
+            Boshqaruv paneliga login (yoki telefon) va parol orqali kiring
           </p>
         </div>
 
@@ -74,18 +74,20 @@ export default function LoginPage() {
           <form onSubmit={handleLogin} className="space-y-6">
             <div>
               <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-3 block px-1">
-                Telefon raqami
+                Login yoki telefon
               </label>
               <div className="relative group">
-                <Phone
+                <UserRound
                   className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-black transition-colors"
                   size={20}
                 />
                 <Input
-                  type="tel"
+                  type="text"
+                  autoComplete="username"
+                  autoCapitalize="none"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+998 XX XXX XX XX"
+                  placeholder="aziz.karimov yoki +998…"
                   className="pl-14 h-16 bg-gray-50 border-none rounded-xl font-bold text-lg tracking-widest focus:ring-2 focus:ring-black/5 transition-all"
                   required
                 />

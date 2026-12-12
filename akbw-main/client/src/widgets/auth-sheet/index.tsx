@@ -26,8 +26,8 @@ type Step = 'form' | 'code';
 // Ilovadagi uslublar (px)
 const LBL = 'font-[family-name:var(--font-futura)] uppercase';
 const input =
-  'w-full h-14 rounded-full bg-surface border border-line-2 px-[22px] text-[18px] text-ivory placeholder:text-ivory/40 outline-none focus:border-ivory/40';
-const btnBase = `${LBL} h-[50px] w-full rounded-full grid place-items-center text-[11.5px] tracking-[0.2em] transition active:scale-[0.98] disabled:opacity-40`;
+  'w-full h-12 md:h-14 rounded-full bg-surface border border-line-2 px-5 md:px-[22px] text-[16px] md:text-[18px] text-ivory placeholder:text-ivory/40 outline-none focus:border-ivory/40';
+const btnBase = `${LBL} h-[52px] md:h-[50px] w-full rounded-full grid place-items-center text-[12px] md:text-[11.5px] tracking-[0.2em] transition active:scale-[0.98] disabled:opacity-40`;
 
 const formatPhone = (value: string) => {
   let cleaned = value.replace(/[^\d+]/g, '');
@@ -95,7 +95,7 @@ export default function AuthSheet({
             />
             {/* Telefonda — ilovadagi modal kabi tepadan biroz pastda, yumaloq yuqori burchaklar; kompyuterda — o'rtada */}
             <div className="relative flex-1 min-h-0 w-full md:flex-none md:w-[440px] md:max-w-full md:max-h-full rounded-t-[22px] md:rounded-[28px] overflow-hidden bg-night border border-line flex flex-col">
-              <div className="relative h-[54px] shrink-0 bg-surface/60 border-b border-line">
+              <div className="relative h-12 md:h-[54px] shrink-0 bg-surface/60 border-b border-line">
                 <span className="absolute left-1/2 top-2 -translate-x-1/2 h-1 w-9 rounded-full bg-ivory/20" />
                 <button
                   onClick={() => setOpen(false)}
@@ -269,7 +269,7 @@ function AuthForm({
     <div className="px-6 pt-9 pb-[calc(24px+env(safe-area-inset-bottom))] flex flex-col gap-[18px]">
       <div className="flex flex-col items-center gap-3.5 mb-1">
         <h2
-          className={`${LBL} !font-[family-name:var(--font-futura)] text-[20px] tracking-[0.2em] text-ivory text-center`}
+          className={`${LBL} !font-[family-name:var(--font-futura)] text-[18px] md:text-[20px] tracking-[0.2em] text-ivory text-center`}
         >
           {reg ? t('heading_register') : t('heading_login')}
         </h2>
@@ -300,7 +300,7 @@ function AuthForm({
                 onChange={(e) => setLastName(e.target.value)}
               />
               <span
-                className={`${LBL} text-[10px] tracking-[0.2em] text-ivory/60 ml-2 -mb-2`}
+                className={`${LBL} text-[11px] md:text-[10px] tracking-[0.2em] text-ivory/60 ml-2 -mb-2`}
               >
                 {t('birth')}
               </span>
@@ -511,7 +511,7 @@ export function Chip({
       type="button"
       onClick={onClick}
       className={cn(
-        `${LBL} h-9 px-4 rounded-full border text-[10.5px] tracking-[0.2em]`,
+        `${LBL} h-9 px-4 rounded-full border text-[11px] md:text-[10.5px] tracking-[0.2em]`,
         on ? 'bg-ivory border-ivory text-night' : 'border-line-2 text-ivory',
       )}
     >
@@ -601,7 +601,7 @@ export function PickerField({
         onClick={() => setOpen(true)}
         className="w-full text-left bg-surface rounded-[20px] border border-line px-4 py-3 flex flex-col gap-0.5 disabled:opacity-45"
       >
-        <span className={`${LBL} text-[10px] tracking-[0.2em] text-ivory/40`}>
+        <span className={`${LBL} text-[11px] md:text-[10px] tracking-[0.2em] text-ivory/40`}>
           {label}
         </span>
         <span
@@ -613,7 +613,7 @@ export function PickerField({
       {open && (
         <div className="fixed inset-0 z-[210] bg-night flex flex-col pt-[calc(env(safe-area-inset-top)+16px)] md:pt-4">
           <div className="flex justify-between items-center px-4 mb-3">
-            <h3 className="serif text-[26px] text-ivory">{label}</h3>
+            <h3 className="serif text-[22px] md:text-[26px] text-ivory">{label}</h3>
             <button
               onClick={() => setOpen(false)}
               className="text-[15px] text-ivory/60"

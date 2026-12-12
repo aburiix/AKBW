@@ -3,14 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useRouter } from '@/shared/config/i18n/navigation';
-import {
-  MoreHorizontal,
-  Eye,
-  Copy,
-  Search,
-  Download,
-  X,
-} from 'lucide-react';
+import { MoreHorizontal, Eye, Copy, Search, Download, X } from 'lucide-react';
 import { Pill, stateOf } from '@/shared/ui/order-state';
 import {
   DropdownMenu,
@@ -24,7 +17,14 @@ import { useOrders, useOrderStatus, useUpdateOrderStatus } from '../lib/hooks';
 import { IOrder } from '@/shared/config/api/order/order.model';
 import { toast } from 'sonner';
 
-export default function Orders() {
+/** AKBW buyurtmasi: kamida bitta mahsuloti brendsiz (AKBW'ning özi) */
+const isAkbwOrder = (o: IOrder) =>
+  ((o as any).orderItems || []).some(
+    (it: any) => it?.product && it.product.factory_id == null,
+  );
+
+/** owner='akbw' — «AKBW Mahsulotlari» bölimi: faqat AKBW mahsulotlari bor buyurtmalar */
+export default function Orders({ owner }: { owner?: 'akbw' } = {}) {
   const { data: ordersData, isLoading } = useOrders();
   const updateStatusMutation = useUpdateOrderStatus();
   const { data: statusData } = useOrderStatus();
@@ -56,10 +56,10 @@ export default function Orders() {
 
   const allOrders: IOrder[] = useMemo(
     () =>
-      [...((ordersData?.data || []) as IOrder[])].sort(
-        (a, b) => +new Date(b.createdAt) - +new Date(a.createdAt),
-      ),
-    [ordersData],
+      [...((ordersData?.data || []) as IOrder[])]
+        .filter((o) => owner !== 'akbw' || isAkbwOrder(o))
+        .sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)),
+    [ordersData, owner],
   );
 
   // URL: ?status=PENDING, ?order=123 (bildirishnoma / qidiruvdan)
@@ -81,8 +81,12 @@ export default function Orders() {
   useEffect(() => setPage(1), [filterStatus, query]);
 
   const statuses: string[] = useMemo(() => {
-    const fromApi = (statusData?.data || []).filter((s: string) => s !== 'Hammasi');
-    const list = fromApi.length ? fromApi : Array.from(new Set(allOrders.map((o) => o.state)));
+    const fromApi = (statusData?.data || []).filter(
+      (s: string) => s !== 'Hammasi',
+    );
+    const list = fromApi.length
+      ? fromApi
+      : Array.from(new Set(allOrders.map((o) => o.state)));
     return ['Hammasi', ...list];
   }, [statusData, allOrders]);
 
@@ -94,17 +98,31 @@ export default function Orders() {
 
   const nq = query.trim().toLowerCase().replace(/^#/, '');
   const filteredOrders = allOrders.filter((order) => {
-    if (filterStatus !== 'Hammasi' && order.state !== filterStatus) return false;
+    if (filterStatus !== 'Hammasi' && order.state !== filterStatus)
+      return false;
     if (!nq) return true;
-    const hay = `${order.id} ${order.user?.name || ''} ${order.user?.lastName || ''} ${order.user?.phone || ''} ${order.coupon?.code || ''}`.toLowerCase();
+    const hay =
+      `${order.id} ${order.user?.name || ''} ${order.user?.lastName || ''} ${order.user?.phone || ''} ${order.coupon?.code || ''}`.toLowerCase();
     return hay.includes(nq);
   });
   const totalPages = Math.max(1, Math.ceil(filteredOrders.length / PER_PAGE));
-  const pageOrders = filteredOrders.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const pageOrders = filteredOrders.slice(
+    (page - 1) * PER_PAGE,
+    page * PER_PAGE,
+  );
 
   const exportCsv = () => {
     const rows = [
-      ['ID', 'Sana', 'Mijoz', 'Telefon', 'Mahsulotlar soni', "Summa (so'm)", 'Kupon', 'Holat'],
+      [
+        'ID',
+        'Sana',
+        'Mijoz',
+        'Telefon',
+        'Mahsulotlar soni',
+        "Summa (so'm)",
+        'Kupon',
+        'Holat',
+      ],
       ...filteredOrders.map((o) => [
         o.id,
         new Date(o.createdAt).toLocaleString('ru-RU'),
@@ -116,24 +134,38 @@ export default function Orders() {
         stateOf(o.state).label,
       ]),
     ];
-    const csv = '\ufeff' + rows.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
+    const csv =
+      '\ufeff' +
+      rows
+        .map((r) =>
+          r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(';'),
+        )
+        .join('\n');
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.href = URL.createObjectURL(
+      new Blob([csv], { type: 'text/csv;charset=utf-8' }),
+    );
     a.download = `akbw-buyurtmalar-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(a.href);
   };
 
-  if (isLoading) return <div className="lbl animate-pulse p-10 text-center">Yuklanmoqda…</div>;
+  if (isLoading)
+    return (
+      <div className="lbl animate-pulse p-10 text-center">Yuklanmoqda…</div>
+    );
   return (
     <div className="pb-6">
       {/* Sarlavha */}
       <div className="flex items-end justify-between gap-4 flex-wrap mb-6">
         <div>
           <span className="lbl">Savdo</span>
-          <h1 className="mt-2">Buyurtmalar</h1>
+          <h1 className="mt-2">
+            {owner === 'akbw' ? 'AKBW buyurtmalari' : 'Buyurtmalar'}
+          </h1>
           <p className="text-mute mt-1.5">
-            Jami {allOrders.length} ta buyurtma · qatorni bossangiz tafsilot ochiladi
+            Jami {allOrders.length} ta buyurtma · qatorni bossangiz tafsilot
+            ochiladi
           </p>
         </div>
         <button
@@ -161,11 +193,15 @@ export default function Orders() {
                 onClick={() => setFilterStatus(status)}
                 className={cn(
                   'h-[34px] px-3 rounded-lg whitespace-nowrap text-[13.5px] cursor-pointer',
-                  filterStatus === status ? 'bg-s3 text-ink' : 'text-mute hover:text-ink',
+                  filterStatus === status
+                    ? 'bg-s3 text-ink'
+                    : 'text-mute hover:text-ink',
                 )}
               >
                 {status === 'Hammasi' ? 'Hammasi' : stateOf(status).label}
-                <em className="not-italic text-mute2 ml-1.5 text-xs">{counts[status] || 0}</em>
+                <em className="not-italic text-mute2 ml-1.5 text-xs">
+                  {counts[status] || 0}
+                </em>
               </button>
             ))}
           </div>
@@ -179,7 +215,10 @@ export default function Orders() {
               className="flex-1 bg-transparent outline-none text-[14px] min-w-0"
             />
             {query && (
-              <button onClick={() => setQuery('')} className="text-mute2 hover:text-ink cursor-pointer">
+              <button
+                onClick={() => setQuery('')}
+                className="text-mute2 hover:text-ink cursor-pointer"
+              >
                 <X size={15} />
               </button>
             )}
@@ -214,7 +253,8 @@ export default function Orders() {
                 <tr
                   key={order.id}
                   onClick={(e) => {
-                    if ((e.target as HTMLElement).closest('button,[role=menu]')) return;
+                    if ((e.target as HTMLElement).closest('button,[role=menu]'))
+                      return;
                     handleViewOrder(order);
                   }}
                   className="hover:bg-s2 transition-colors group cursor-pointer"
@@ -248,7 +288,8 @@ export default function Orders() {
                   </td>
                   <td className="px-8 py-6 max-w-[200px]">
                     <p className="text-xs text-gray-600 font-medium truncate">
-                      Buyurtma qilingan mahsulotlar: {order.orderItems.length} ta
+                      Buyurtma qilingan mahsulotlar: {order.orderItems.length}{' '}
+                      ta
                     </p>
                   </td>
                   <td className="px-8 py-6">
@@ -285,8 +326,9 @@ export default function Orders() {
                           <DropdownMenuLabel className="text-[10px] uppercase tracking-widest font-black text-gray-400 px-3 py-2">
                             Statusni o‘zgartirish
                           </DropdownMenuLabel>
-                          {
-                            statuses.filter((st) => st !== 'Hammasi').map((status: string, _) => (
+                          {statuses
+                            .filter((st) => st !== 'Hammasi')
+                            .map((status: string, _) => (
                               <DropdownMenuItem
                                 key={_}
                                 onClick={() =>
@@ -296,8 +338,7 @@ export default function Orders() {
                               >
                                 <Pill state={status} />
                               </DropdownMenuItem>
-                            ))
-                          }
+                            ))}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>
@@ -307,7 +348,9 @@ export default function Orders() {
             </tbody>
           </table>
           {pageOrders.length === 0 && (
-            <p className="text-center text-mute2 py-14 text-sm">Buyurtma topilmadi</p>
+            <p className="text-center text-mute2 py-14 text-sm">
+              Buyurtma topilmadi
+            </p>
           )}
         </div>
         <div className="flex items-center justify-between gap-3 px-4 py-3.5 border-t border-line text-mute2 text-[13px] flex-wrap">

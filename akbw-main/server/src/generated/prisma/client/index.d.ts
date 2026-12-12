@@ -182,7 +182,8 @@ export type ImportSettings = $Result.DefaultSelection<Prisma.$ImportSettingsPayl
 export type TryOn = $Result.DefaultSelection<Prisma.$TryOnPayload>
 /**
  * Model AssistantThread
- * 
+ * Umumiy chat (2026-12-12): AI yordamçi + AKBW operatori bitta suhbatda.
+ * Eski «Yordam» (HelpChat) va «Mahsulot sörovi» (AskForChat) örnini bosadi.
  */
 export type AssistantThread = $Result.DefaultSelection<Prisma.$AssistantThreadPayload>
 /**
@@ -234,6 +235,15 @@ export namespace $Enums {
 };
 
 export type FamilyRelation = (typeof FamilyRelation)[keyof typeof FamilyRelation]
+
+
+export const AdminLevel: {
+  DIRECTOR: 'DIRECTOR',
+  MANAGER: 'MANAGER',
+  WORKER: 'WORKER'
+};
+
+export type AdminLevel = (typeof AdminLevel)[keyof typeof AdminLevel]
 
 
 export const PriceTier: {
@@ -364,11 +374,25 @@ export const ShipmentState: {
 
 export type ShipmentState = (typeof ShipmentState)[keyof typeof ShipmentState]
 
+
+export const ChatStatus: {
+  AI: 'AI',
+  WAITING: 'WAITING',
+  OPERATOR: 'OPERATOR',
+  CLOSED: 'CLOSED'
+};
+
+export type ChatStatus = (typeof ChatStatus)[keyof typeof ChatStatus]
+
 }
 
 export type FamilyRelation = $Enums.FamilyRelation
 
 export const FamilyRelation: typeof $Enums.FamilyRelation
+
+export type AdminLevel = $Enums.AdminLevel
+
+export const AdminLevel: typeof $Enums.AdminLevel
 
 export type PriceTier = $Enums.PriceTier
 
@@ -421,6 +445,10 @@ export const OrderState: typeof $Enums.OrderState
 export type ShipmentState = $Enums.ShipmentState
 
 export const ShipmentState: typeof $Enums.ShipmentState
+
+export type ChatStatus = $Enums.ChatStatus
+
+export const ChatStatus: typeof $Enums.ChatStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -4876,17 +4904,23 @@ export namespace Prisma {
    */
 
   export type AdminsCountOutputType = {
+    createdStaff: number
     passkeys: number
     access: number
     helpChatMessages: number
     askForChatMessages: number
+    chatThreads: number
+    chatMessages: number
   }
 
   export type AdminsCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdStaff?: boolean | AdminsCountOutputTypeCountCreatedStaffArgs
     passkeys?: boolean | AdminsCountOutputTypeCountPasskeysArgs
     access?: boolean | AdminsCountOutputTypeCountAccessArgs
     helpChatMessages?: boolean | AdminsCountOutputTypeCountHelpChatMessagesArgs
     askForChatMessages?: boolean | AdminsCountOutputTypeCountAskForChatMessagesArgs
+    chatThreads?: boolean | AdminsCountOutputTypeCountChatThreadsArgs
+    chatMessages?: boolean | AdminsCountOutputTypeCountChatMessagesArgs
   }
 
   // Custom InputTypes
@@ -4898,6 +4932,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the AdminsCountOutputType
      */
     select?: AdminsCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AdminsCountOutputType without action
+   */
+  export type AdminsCountOutputTypeCountCreatedStaffArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AdminsWhereInput
   }
 
   /**
@@ -4926,6 +4967,20 @@ export namespace Prisma {
    */
   export type AdminsCountOutputTypeCountAskForChatMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AskForChatMessagesWhereInput
+  }
+
+  /**
+   * AdminsCountOutputType without action
+   */
+  export type AdminsCountOutputTypeCountChatThreadsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AssistantThreadWhereInput
+  }
+
+  /**
+   * AdminsCountOutputType without action
+   */
+  export type AdminsCountOutputTypeCountChatMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AssistantMessageWhereInput
   }
 
 
@@ -9534,10 +9589,12 @@ export namespace Prisma {
 
   export type AdminsAvgAggregateOutputType = {
     id: number | null
+    createdById: number | null
   }
 
   export type AdminsSumAggregateOutputType = {
     id: number | null
+    createdById: number | null
   }
 
   export type AdminsMinAggregateOutputType = {
@@ -9547,6 +9604,9 @@ export namespace Prisma {
     phone: string | null
     password: string | null
     role: string | null
+    level: $Enums.AdminLevel | null
+    login: string | null
+    createdById: number | null
     refreshToken: string | null
     is_owner: boolean | null
     createdAt: Date | null
@@ -9560,6 +9620,9 @@ export namespace Prisma {
     phone: string | null
     password: string | null
     role: string | null
+    level: $Enums.AdminLevel | null
+    login: string | null
+    createdById: number | null
     refreshToken: string | null
     is_owner: boolean | null
     createdAt: Date | null
@@ -9573,6 +9636,10 @@ export namespace Prisma {
     phone: number
     password: number
     role: number
+    level: number
+    login: number
+    permissions: number
+    createdById: number
     refreshToken: number
     is_owner: number
     createdAt: number
@@ -9583,10 +9650,12 @@ export namespace Prisma {
 
   export type AdminsAvgAggregateInputType = {
     id?: true
+    createdById?: true
   }
 
   export type AdminsSumAggregateInputType = {
     id?: true
+    createdById?: true
   }
 
   export type AdminsMinAggregateInputType = {
@@ -9596,6 +9665,9 @@ export namespace Prisma {
     phone?: true
     password?: true
     role?: true
+    level?: true
+    login?: true
+    createdById?: true
     refreshToken?: true
     is_owner?: true
     createdAt?: true
@@ -9609,6 +9681,9 @@ export namespace Prisma {
     phone?: true
     password?: true
     role?: true
+    level?: true
+    login?: true
+    createdById?: true
     refreshToken?: true
     is_owner?: true
     createdAt?: true
@@ -9622,6 +9697,10 @@ export namespace Prisma {
     phone?: true
     password?: true
     role?: true
+    level?: true
+    login?: true
+    permissions?: true
+    createdById?: true
     refreshToken?: true
     is_owner?: true
     createdAt?: true
@@ -9722,6 +9801,10 @@ export namespace Prisma {
     phone: string
     password: string
     role: string | null
+    level: $Enums.AdminLevel
+    login: string | null
+    permissions: string[]
+    createdById: number | null
     refreshToken: string | null
     is_owner: boolean
     createdAt: Date
@@ -9754,14 +9837,22 @@ export namespace Prisma {
     phone?: boolean
     password?: boolean
     role?: boolean
+    level?: boolean
+    login?: boolean
+    permissions?: boolean
+    createdById?: boolean
     refreshToken?: boolean
     is_owner?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    createdBy?: boolean | Admins$createdByArgs<ExtArgs>
+    createdStaff?: boolean | Admins$createdStaffArgs<ExtArgs>
     passkeys?: boolean | Admins$passkeysArgs<ExtArgs>
     access?: boolean | Admins$accessArgs<ExtArgs>
     helpChatMessages?: boolean | Admins$helpChatMessagesArgs<ExtArgs>
     askForChatMessages?: boolean | Admins$askForChatMessagesArgs<ExtArgs>
+    chatThreads?: boolean | Admins$chatThreadsArgs<ExtArgs>
+    chatMessages?: boolean | Admins$chatMessagesArgs<ExtArgs>
     _count?: boolean | AdminsCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["admins"]>
 
@@ -9772,10 +9863,15 @@ export namespace Prisma {
     phone?: boolean
     password?: boolean
     role?: boolean
+    level?: boolean
+    login?: boolean
+    permissions?: boolean
+    createdById?: boolean
     refreshToken?: boolean
     is_owner?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    createdBy?: boolean | Admins$createdByArgs<ExtArgs>
   }, ExtArgs["result"]["admins"]>
 
   export type AdminsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -9785,10 +9881,15 @@ export namespace Prisma {
     phone?: boolean
     password?: boolean
     role?: boolean
+    level?: boolean
+    login?: boolean
+    permissions?: boolean
+    createdById?: boolean
     refreshToken?: boolean
     is_owner?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    createdBy?: boolean | Admins$createdByArgs<ExtArgs>
   }, ExtArgs["result"]["admins"]>
 
   export type AdminsSelectScalar = {
@@ -9798,30 +9899,46 @@ export namespace Prisma {
     phone?: boolean
     password?: boolean
     role?: boolean
+    level?: boolean
+    login?: boolean
+    permissions?: boolean
+    createdById?: boolean
     refreshToken?: boolean
     is_owner?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AdminsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "lastName" | "phone" | "password" | "role" | "refreshToken" | "is_owner" | "createdAt" | "updatedAt", ExtArgs["result"]["admins"]>
+  export type AdminsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "lastName" | "phone" | "password" | "role" | "level" | "login" | "permissions" | "createdById" | "refreshToken" | "is_owner" | "createdAt" | "updatedAt", ExtArgs["result"]["admins"]>
   export type AdminsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBy?: boolean | Admins$createdByArgs<ExtArgs>
+    createdStaff?: boolean | Admins$createdStaffArgs<ExtArgs>
     passkeys?: boolean | Admins$passkeysArgs<ExtArgs>
     access?: boolean | Admins$accessArgs<ExtArgs>
     helpChatMessages?: boolean | Admins$helpChatMessagesArgs<ExtArgs>
     askForChatMessages?: boolean | Admins$askForChatMessagesArgs<ExtArgs>
+    chatThreads?: boolean | Admins$chatThreadsArgs<ExtArgs>
+    chatMessages?: boolean | Admins$chatMessagesArgs<ExtArgs>
     _count?: boolean | AdminsCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type AdminsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type AdminsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type AdminsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBy?: boolean | Admins$createdByArgs<ExtArgs>
+  }
+  export type AdminsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBy?: boolean | Admins$createdByArgs<ExtArgs>
+  }
 
   export type $AdminsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Admins"
     objects: {
+      createdBy: Prisma.$AdminsPayload<ExtArgs> | null
+      createdStaff: Prisma.$AdminsPayload<ExtArgs>[]
       passkeys: Prisma.$OwnerPasskeyPayload<ExtArgs>[]
       access: Prisma.$AccessPayload<ExtArgs>[]
       helpChatMessages: Prisma.$HelpChatMessagesPayload<ExtArgs>[]
       askForChatMessages: Prisma.$AskForChatMessagesPayload<ExtArgs>[]
+      chatThreads: Prisma.$AssistantThreadPayload<ExtArgs>[]
+      chatMessages: Prisma.$AssistantMessagePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -9830,6 +9947,22 @@ export namespace Prisma {
       phone: string
       password: string
       role: string | null
+      /**
+       * Xodim darajasi: Direktor (hammasi + xodimlar), Menejer, Ishchi (faqat berilgan bölimlar)
+       */
+      level: $Enums.AdminLevel
+      /**
+       * Avtomatik yaratilgan login (masalan aziz.karimov); telefon bilan ham kirsa böladi
+       */
+      login: string | null
+      /**
+       * Bölimlarga ruxsat: "orders.view", "orders.edit" … (Direktor va egaga kerak emas)
+       */
+      permissions: string[]
+      /**
+       * Kim qöşgan: Menejer faqat öz qöşgan Ishçilarini boshqaradi, ularning huquqi Menejernikidan oşmaydi
+       */
+      createdById: number | null
       refreshToken: string | null
       /**
        * Loyiha egasi: hamma huquq (requireAccess chetlab o'tiladi), Touch ID (passkey) bilan admin / HST / akbw.uz ga kiradi
@@ -10231,10 +10364,14 @@ export namespace Prisma {
    */
   export interface Prisma__AdminsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    createdBy<T extends Admins$createdByArgs<ExtArgs> = {}>(args?: Subset<T, Admins$createdByArgs<ExtArgs>>): Prisma__AdminsClient<$Result.GetResult<Prisma.$AdminsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    createdStaff<T extends Admins$createdStaffArgs<ExtArgs> = {}>(args?: Subset<T, Admins$createdStaffArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     passkeys<T extends Admins$passkeysArgs<ExtArgs> = {}>(args?: Subset<T, Admins$passkeysArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OwnerPasskeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     access<T extends Admins$accessArgs<ExtArgs> = {}>(args?: Subset<T, Admins$accessArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     helpChatMessages<T extends Admins$helpChatMessagesArgs<ExtArgs> = {}>(args?: Subset<T, Admins$helpChatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HelpChatMessagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     askForChatMessages<T extends Admins$askForChatMessagesArgs<ExtArgs> = {}>(args?: Subset<T, Admins$askForChatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AskForChatMessagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    chatThreads<T extends Admins$chatThreadsArgs<ExtArgs> = {}>(args?: Subset<T, Admins$chatThreadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    chatMessages<T extends Admins$chatMessagesArgs<ExtArgs> = {}>(args?: Subset<T, Admins$chatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10270,6 +10407,10 @@ export namespace Prisma {
     readonly phone: FieldRef<"Admins", 'String'>
     readonly password: FieldRef<"Admins", 'String'>
     readonly role: FieldRef<"Admins", 'String'>
+    readonly level: FieldRef<"Admins", 'AdminLevel'>
+    readonly login: FieldRef<"Admins", 'String'>
+    readonly permissions: FieldRef<"Admins", 'String[]'>
+    readonly createdById: FieldRef<"Admins", 'Int'>
     readonly refreshToken: FieldRef<"Admins", 'String'>
     readonly is_owner: FieldRef<"Admins", 'Boolean'>
     readonly createdAt: FieldRef<"Admins", 'DateTime'>
@@ -10528,6 +10669,10 @@ export namespace Prisma {
      */
     data: AdminsCreateManyInput | AdminsCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminsIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -10598,6 +10743,10 @@ export namespace Prisma {
      * Limit how many Admins to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminsIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -10664,6 +10813,49 @@ export namespace Prisma {
      * Limit how many Admins to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Admins.createdBy
+   */
+  export type Admins$createdByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admins
+     */
+    select?: AdminsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admins
+     */
+    omit?: AdminsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminsInclude<ExtArgs> | null
+    where?: AdminsWhereInput
+  }
+
+  /**
+   * Admins.createdStaff
+   */
+  export type Admins$createdStaffArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admins
+     */
+    select?: AdminsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admins
+     */
+    omit?: AdminsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminsInclude<ExtArgs> | null
+    where?: AdminsWhereInput
+    orderBy?: AdminsOrderByWithRelationInput | AdminsOrderByWithRelationInput[]
+    cursor?: AdminsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AdminsScalarFieldEnum | AdminsScalarFieldEnum[]
   }
 
   /**
@@ -10760,6 +10952,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AskForChatMessagesScalarFieldEnum | AskForChatMessagesScalarFieldEnum[]
+  }
+
+  /**
+   * Admins.chatThreads
+   */
+  export type Admins$chatThreadsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantThread
+     */
+    select?: AssistantThreadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AssistantThread
+     */
+    omit?: AssistantThreadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AssistantThreadInclude<ExtArgs> | null
+    where?: AssistantThreadWhereInput
+    orderBy?: AssistantThreadOrderByWithRelationInput | AssistantThreadOrderByWithRelationInput[]
+    cursor?: AssistantThreadWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AssistantThreadScalarFieldEnum | AssistantThreadScalarFieldEnum[]
+  }
+
+  /**
+   * Admins.chatMessages
+   */
+  export type Admins$chatMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AssistantMessage
+     */
+    select?: AssistantMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AssistantMessage
+     */
+    omit?: AssistantMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AssistantMessageInclude<ExtArgs> | null
+    where?: AssistantMessageWhereInput
+    orderBy?: AssistantMessageOrderByWithRelationInput | AssistantMessageOrderByWithRelationInput[]
+    cursor?: AssistantMessageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AssistantMessageScalarFieldEnum | AssistantMessageScalarFieldEnum[]
   }
 
   /**
@@ -45362,14 +45602,33 @@ export namespace Prisma {
 
   export type AggregateAssistantThread = {
     _count: AssistantThreadCountAggregateOutputType | null
+    _avg: AssistantThreadAvgAggregateOutputType | null
+    _sum: AssistantThreadSumAggregateOutputType | null
     _min: AssistantThreadMinAggregateOutputType | null
     _max: AssistantThreadMaxAggregateOutputType | null
+  }
+
+  export type AssistantThreadAvgAggregateOutputType = {
+    operator_id: number | null
+    product_id: number | null
+  }
+
+  export type AssistantThreadSumAggregateOutputType = {
+    operator_id: number | null
+    product_id: number | null
   }
 
   export type AssistantThreadMinAggregateOutputType = {
     id: string | null
     userId: string | null
     title: string | null
+    status: $Enums.ChatStatus | null
+    ai_enabled: boolean | null
+    operator_id: number | null
+    product_id: number | null
+    source: string | null
+    last_customer_at: Date | null
+    admin_seen_at: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -45378,6 +45637,13 @@ export namespace Prisma {
     id: string | null
     userId: string | null
     title: string | null
+    status: $Enums.ChatStatus | null
+    ai_enabled: boolean | null
+    operator_id: number | null
+    product_id: number | null
+    source: string | null
+    last_customer_at: Date | null
+    admin_seen_at: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -45386,16 +45652,40 @@ export namespace Prisma {
     id: number
     userId: number
     title: number
+    status: number
+    ai_enabled: number
+    operator_id: number
+    product_id: number
+    source: number
+    last_customer_at: number
+    admin_seen_at: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
 
+  export type AssistantThreadAvgAggregateInputType = {
+    operator_id?: true
+    product_id?: true
+  }
+
+  export type AssistantThreadSumAggregateInputType = {
+    operator_id?: true
+    product_id?: true
+  }
+
   export type AssistantThreadMinAggregateInputType = {
     id?: true
     userId?: true
     title?: true
+    status?: true
+    ai_enabled?: true
+    operator_id?: true
+    product_id?: true
+    source?: true
+    last_customer_at?: true
+    admin_seen_at?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -45404,6 +45694,13 @@ export namespace Prisma {
     id?: true
     userId?: true
     title?: true
+    status?: true
+    ai_enabled?: true
+    operator_id?: true
+    product_id?: true
+    source?: true
+    last_customer_at?: true
+    admin_seen_at?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -45412,6 +45709,13 @@ export namespace Prisma {
     id?: true
     userId?: true
     title?: true
+    status?: true
+    ai_enabled?: true
+    operator_id?: true
+    product_id?: true
+    source?: true
+    last_customer_at?: true
+    admin_seen_at?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -45455,6 +45759,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: AssistantThreadAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AssistantThreadSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: AssistantThreadMinAggregateInputType
@@ -45485,6 +45801,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: AssistantThreadCountAggregateInputType | true
+    _avg?: AssistantThreadAvgAggregateInputType
+    _sum?: AssistantThreadSumAggregateInputType
     _min?: AssistantThreadMinAggregateInputType
     _max?: AssistantThreadMaxAggregateInputType
   }
@@ -45493,9 +45811,18 @@ export namespace Prisma {
     id: string
     userId: string
     title: string
+    status: $Enums.ChatStatus
+    ai_enabled: boolean
+    operator_id: number | null
+    product_id: number | null
+    source: string
+    last_customer_at: Date | null
+    admin_seen_at: Date | null
     createdAt: Date
     updatedAt: Date
     _count: AssistantThreadCountAggregateOutputType | null
+    _avg: AssistantThreadAvgAggregateOutputType | null
+    _sum: AssistantThreadSumAggregateOutputType | null
     _min: AssistantThreadMinAggregateOutputType | null
     _max: AssistantThreadMaxAggregateOutputType | null
   }
@@ -45518,10 +45845,18 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     title?: boolean
+    status?: boolean
+    ai_enabled?: boolean
+    operator_id?: boolean
+    product_id?: boolean
+    source?: boolean
+    last_customer_at?: boolean
+    admin_seen_at?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     messages?: boolean | AssistantThread$messagesArgs<ExtArgs>
+    operator?: boolean | AssistantThread$operatorArgs<ExtArgs>
     _count?: boolean | AssistantThreadCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["assistantThread"]>
 
@@ -45529,39 +45864,65 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     title?: boolean
+    status?: boolean
+    ai_enabled?: boolean
+    operator_id?: boolean
+    product_id?: boolean
+    source?: boolean
+    last_customer_at?: boolean
+    admin_seen_at?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    operator?: boolean | AssistantThread$operatorArgs<ExtArgs>
   }, ExtArgs["result"]["assistantThread"]>
 
   export type AssistantThreadSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
     title?: boolean
+    status?: boolean
+    ai_enabled?: boolean
+    operator_id?: boolean
+    product_id?: boolean
+    source?: boolean
+    last_customer_at?: boolean
+    admin_seen_at?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    operator?: boolean | AssistantThread$operatorArgs<ExtArgs>
   }, ExtArgs["result"]["assistantThread"]>
 
   export type AssistantThreadSelectScalar = {
     id?: boolean
     userId?: boolean
     title?: boolean
+    status?: boolean
+    ai_enabled?: boolean
+    operator_id?: boolean
+    product_id?: boolean
+    source?: boolean
+    last_customer_at?: boolean
+    admin_seen_at?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AssistantThreadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "title" | "createdAt" | "updatedAt", ExtArgs["result"]["assistantThread"]>
+  export type AssistantThreadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "title" | "status" | "ai_enabled" | "operator_id" | "product_id" | "source" | "last_customer_at" | "admin_seen_at" | "createdAt" | "updatedAt", ExtArgs["result"]["assistantThread"]>
   export type AssistantThreadInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     messages?: boolean | AssistantThread$messagesArgs<ExtArgs>
+    operator?: boolean | AssistantThread$operatorArgs<ExtArgs>
     _count?: boolean | AssistantThreadCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AssistantThreadIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    operator?: boolean | AssistantThread$operatorArgs<ExtArgs>
   }
   export type AssistantThreadIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    operator?: boolean | AssistantThread$operatorArgs<ExtArgs>
   }
 
   export type $AssistantThreadPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -45569,11 +45930,37 @@ export namespace Prisma {
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
       messages: Prisma.$AssistantMessagePayload<ExtArgs>[]
+      operator: Prisma.$AdminsPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       userId: string
       title: string
+      /**
+       * AI — AI javob beradi; WAITING — operator kutilmoqda; OPERATOR — operator olib bormoqda; CLOSED — yopilgan
+       */
+      status: $Enums.ChatStatus
+      /**
+       * false — AI javob bermaydi (operator yozganda avtomatik öçadi)
+       */
+      ai_enabled: boolean
+      operator_id: number | null
+      /**
+       * Oxirgi sörlgan mahsulot (mahsulot sahifasidagi «Savol berish»)
+       */
+      product_id: number | null
+      /**
+       * site | app
+       */
+      source: string
+      /**
+       * Mijoz oxirgi yozgan vaqt — admin röyxatida «javobsiz» hisoblaş uçun
+       */
+      last_customer_at: Date | null
+      /**
+       * Operator oxirgi körgan vaqt
+       */
+      admin_seen_at: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["assistantThread"]>
@@ -45972,6 +46359,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     messages<T extends AssistantThread$messagesArgs<ExtArgs> = {}>(args?: Subset<T, AssistantThread$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    operator<T extends AssistantThread$operatorArgs<ExtArgs> = {}>(args?: Subset<T, AssistantThread$operatorArgs<ExtArgs>>): Prisma__AdminsClient<$Result.GetResult<Prisma.$AdminsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -46004,6 +46392,13 @@ export namespace Prisma {
     readonly id: FieldRef<"AssistantThread", 'String'>
     readonly userId: FieldRef<"AssistantThread", 'String'>
     readonly title: FieldRef<"AssistantThread", 'String'>
+    readonly status: FieldRef<"AssistantThread", 'ChatStatus'>
+    readonly ai_enabled: FieldRef<"AssistantThread", 'Boolean'>
+    readonly operator_id: FieldRef<"AssistantThread", 'Int'>
+    readonly product_id: FieldRef<"AssistantThread", 'Int'>
+    readonly source: FieldRef<"AssistantThread", 'String'>
+    readonly last_customer_at: FieldRef<"AssistantThread", 'DateTime'>
+    readonly admin_seen_at: FieldRef<"AssistantThread", 'DateTime'>
     readonly createdAt: FieldRef<"AssistantThread", 'DateTime'>
     readonly updatedAt: FieldRef<"AssistantThread", 'DateTime'>
   }
@@ -46431,6 +46826,25 @@ export namespace Prisma {
   }
 
   /**
+   * AssistantThread.operator
+   */
+  export type AssistantThread$operatorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admins
+     */
+    select?: AdminsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admins
+     */
+    omit?: AdminsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminsInclude<ExtArgs> | null
+    where?: AdminsWhereInput
+  }
+
+  /**
    * AssistantThread without action
    */
   export type AssistantThreadDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -46463,16 +46877,19 @@ export namespace Prisma {
 
   export type AssistantMessageAvgAggregateOutputType = {
     id: number | null
+    admin_id: number | null
   }
 
   export type AssistantMessageSumAggregateOutputType = {
     id: number | null
+    admin_id: number | null
   }
 
   export type AssistantMessageMinAggregateOutputType = {
     id: number | null
     threadId: string | null
     role: string | null
+    admin_id: number | null
     createdAt: Date | null
   }
 
@@ -46480,6 +46897,7 @@ export namespace Prisma {
     id: number | null
     threadId: string | null
     role: string | null
+    admin_id: number | null
     createdAt: Date | null
   }
 
@@ -46488,6 +46906,7 @@ export namespace Prisma {
     threadId: number
     role: number
     api: number
+    admin_id: number
     ui: number
     createdAt: number
     _all: number
@@ -46496,16 +46915,19 @@ export namespace Prisma {
 
   export type AssistantMessageAvgAggregateInputType = {
     id?: true
+    admin_id?: true
   }
 
   export type AssistantMessageSumAggregateInputType = {
     id?: true
+    admin_id?: true
   }
 
   export type AssistantMessageMinAggregateInputType = {
     id?: true
     threadId?: true
     role?: true
+    admin_id?: true
     createdAt?: true
   }
 
@@ -46513,6 +46935,7 @@ export namespace Prisma {
     id?: true
     threadId?: true
     role?: true
+    admin_id?: true
     createdAt?: true
   }
 
@@ -46521,6 +46944,7 @@ export namespace Prisma {
     threadId?: true
     role?: true
     api?: true
+    admin_id?: true
     ui?: true
     createdAt?: true
     _all?: true
@@ -46617,6 +47041,7 @@ export namespace Prisma {
     threadId: string
     role: string
     api: JsonValue
+    admin_id: number | null
     ui: JsonValue | null
     createdAt: Date
     _count: AssistantMessageCountAggregateOutputType | null
@@ -46645,9 +47070,11 @@ export namespace Prisma {
     threadId?: boolean
     role?: boolean
     api?: boolean
+    admin_id?: boolean
     ui?: boolean
     createdAt?: boolean
     thread?: boolean | AssistantThreadDefaultArgs<ExtArgs>
+    admin?: boolean | AssistantMessage$adminArgs<ExtArgs>
   }, ExtArgs["result"]["assistantMessage"]>
 
   export type AssistantMessageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -46655,9 +47082,11 @@ export namespace Prisma {
     threadId?: boolean
     role?: boolean
     api?: boolean
+    admin_id?: boolean
     ui?: boolean
     createdAt?: boolean
     thread?: boolean | AssistantThreadDefaultArgs<ExtArgs>
+    admin?: boolean | AssistantMessage$adminArgs<ExtArgs>
   }, ExtArgs["result"]["assistantMessage"]>
 
   export type AssistantMessageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -46665,9 +47094,11 @@ export namespace Prisma {
     threadId?: boolean
     role?: boolean
     api?: boolean
+    admin_id?: boolean
     ui?: boolean
     createdAt?: boolean
     thread?: boolean | AssistantThreadDefaultArgs<ExtArgs>
+    admin?: boolean | AssistantMessage$adminArgs<ExtArgs>
   }, ExtArgs["result"]["assistantMessage"]>
 
   export type AssistantMessageSelectScalar = {
@@ -46675,31 +47106,40 @@ export namespace Prisma {
     threadId?: boolean
     role?: boolean
     api?: boolean
+    admin_id?: boolean
     ui?: boolean
     createdAt?: boolean
   }
 
-  export type AssistantMessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "threadId" | "role" | "api" | "ui" | "createdAt", ExtArgs["result"]["assistantMessage"]>
+  export type AssistantMessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "threadId" | "role" | "api" | "admin_id" | "ui" | "createdAt", ExtArgs["result"]["assistantMessage"]>
   export type AssistantMessageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     thread?: boolean | AssistantThreadDefaultArgs<ExtArgs>
+    admin?: boolean | AssistantMessage$adminArgs<ExtArgs>
   }
   export type AssistantMessageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     thread?: boolean | AssistantThreadDefaultArgs<ExtArgs>
+    admin?: boolean | AssistantMessage$adminArgs<ExtArgs>
   }
   export type AssistantMessageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     thread?: boolean | AssistantThreadDefaultArgs<ExtArgs>
+    admin?: boolean | AssistantMessage$adminArgs<ExtArgs>
   }
 
   export type $AssistantMessagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "AssistantMessage"
     objects: {
       thread: Prisma.$AssistantThreadPayload<ExtArgs>
+      admin: Prisma.$AdminsPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
       threadId: string
       role: string
       api: Prisma.JsonValue
+      /**
+       * operator xabari — qaysi xodim yozgan
+       */
+      admin_id: number | null
       ui: Prisma.JsonValue | null
       createdAt: Date
     }, ExtArgs["result"]["assistantMessage"]>
@@ -47097,6 +47537,7 @@ export namespace Prisma {
   export interface Prisma__AssistantMessageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     thread<T extends AssistantThreadDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AssistantThreadDefaultArgs<ExtArgs>>): Prisma__AssistantThreadClient<$Result.GetResult<Prisma.$AssistantThreadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    admin<T extends AssistantMessage$adminArgs<ExtArgs> = {}>(args?: Subset<T, AssistantMessage$adminArgs<ExtArgs>>): Prisma__AdminsClient<$Result.GetResult<Prisma.$AdminsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -47130,6 +47571,7 @@ export namespace Prisma {
     readonly threadId: FieldRef<"AssistantMessage", 'String'>
     readonly role: FieldRef<"AssistantMessage", 'String'>
     readonly api: FieldRef<"AssistantMessage", 'Json'>
+    readonly admin_id: FieldRef<"AssistantMessage", 'Int'>
     readonly ui: FieldRef<"AssistantMessage", 'Json'>
     readonly createdAt: FieldRef<"AssistantMessage", 'DateTime'>
   }
@@ -47530,6 +47972,25 @@ export namespace Prisma {
      * Limit how many AssistantMessages to delete.
      */
     limit?: number
+  }
+
+  /**
+   * AssistantMessage.admin
+   */
+  export type AssistantMessage$adminArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Admins
+     */
+    select?: AdminsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Admins
+     */
+    omit?: AdminsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AdminsInclude<ExtArgs> | null
+    where?: AdminsWhereInput
   }
 
   /**
@@ -54189,6 +54650,10 @@ export namespace Prisma {
     phone: 'phone',
     password: 'password',
     role: 'role',
+    level: 'level',
+    login: 'login',
+    permissions: 'permissions',
+    createdById: 'createdById',
     refreshToken: 'refreshToken',
     is_owner: 'is_owner',
     createdAt: 'createdAt',
@@ -54634,6 +55099,13 @@ export namespace Prisma {
     id: 'id',
     userId: 'userId',
     title: 'title',
+    status: 'status',
+    ai_enabled: 'ai_enabled',
+    operator_id: 'operator_id',
+    product_id: 'product_id',
+    source: 'source',
+    last_customer_at: 'last_customer_at',
+    admin_seen_at: 'admin_seen_at',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -54646,6 +55118,7 @@ export namespace Prisma {
     threadId: 'threadId',
     role: 'role',
     api: 'api',
+    admin_id: 'admin_id',
     ui: 'ui',
     createdAt: 'createdAt'
   };
@@ -54871,6 +55344,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'AdminLevel'
+   */
+  export type EnumAdminLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AdminLevel'>
+    
+
+
+  /**
+   * Reference to a field of type 'AdminLevel[]'
+   */
+  export type ListEnumAdminLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AdminLevel[]'>
+    
+
+
+  /**
    * Reference to a field of type 'FulfillmentType'
    */
   export type EnumFulfillmentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FulfillmentType'>
@@ -55021,6 +55508,20 @@ export namespace Prisma {
    * Reference to a field of type 'ShipmentState[]'
    */
   export type ListEnumShipmentStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShipmentState[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ChatStatus'
+   */
+  export type EnumChatStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChatStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'ChatStatus[]'
+   */
+  export type ListEnumChatStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChatStatus[]'>
     
 
 
@@ -55407,14 +55908,22 @@ export namespace Prisma {
     phone?: StringFilter<"Admins"> | string
     password?: StringFilter<"Admins"> | string
     role?: StringNullableFilter<"Admins"> | string | null
+    level?: EnumAdminLevelFilter<"Admins"> | $Enums.AdminLevel
+    login?: StringNullableFilter<"Admins"> | string | null
+    permissions?: StringNullableListFilter<"Admins">
+    createdById?: IntNullableFilter<"Admins"> | number | null
     refreshToken?: StringNullableFilter<"Admins"> | string | null
     is_owner?: BoolFilter<"Admins"> | boolean
     createdAt?: DateTimeFilter<"Admins"> | Date | string
     updatedAt?: DateTimeFilter<"Admins"> | Date | string
+    createdBy?: XOR<AdminsNullableScalarRelationFilter, AdminsWhereInput> | null
+    createdStaff?: AdminsListRelationFilter
     passkeys?: OwnerPasskeyListRelationFilter
     access?: AccessListRelationFilter
     helpChatMessages?: HelpChatMessagesListRelationFilter
     askForChatMessages?: AskForChatMessagesListRelationFilter
+    chatThreads?: AssistantThreadListRelationFilter
+    chatMessages?: AssistantMessageListRelationFilter
   }
 
   export type AdminsOrderByWithRelationInput = {
@@ -55424,19 +55933,28 @@ export namespace Prisma {
     phone?: SortOrder
     password?: SortOrder
     role?: SortOrderInput | SortOrder
+    level?: SortOrder
+    login?: SortOrderInput | SortOrder
+    permissions?: SortOrder
+    createdById?: SortOrderInput | SortOrder
     refreshToken?: SortOrderInput | SortOrder
     is_owner?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    createdBy?: AdminsOrderByWithRelationInput
+    createdStaff?: AdminsOrderByRelationAggregateInput
     passkeys?: OwnerPasskeyOrderByRelationAggregateInput
     access?: AccessOrderByRelationAggregateInput
     helpChatMessages?: HelpChatMessagesOrderByRelationAggregateInput
     askForChatMessages?: AskForChatMessagesOrderByRelationAggregateInput
+    chatThreads?: AssistantThreadOrderByRelationAggregateInput
+    chatMessages?: AssistantMessageOrderByRelationAggregateInput
   }
 
   export type AdminsWhereUniqueInput = Prisma.AtLeast<{
     id?: number
     phone?: string
+    login?: string
     refreshToken?: string
     AND?: AdminsWhereInput | AdminsWhereInput[]
     OR?: AdminsWhereInput[]
@@ -55445,14 +55963,21 @@ export namespace Prisma {
     lastName?: StringFilter<"Admins"> | string
     password?: StringFilter<"Admins"> | string
     role?: StringNullableFilter<"Admins"> | string | null
+    level?: EnumAdminLevelFilter<"Admins"> | $Enums.AdminLevel
+    permissions?: StringNullableListFilter<"Admins">
+    createdById?: IntNullableFilter<"Admins"> | number | null
     is_owner?: BoolFilter<"Admins"> | boolean
     createdAt?: DateTimeFilter<"Admins"> | Date | string
     updatedAt?: DateTimeFilter<"Admins"> | Date | string
+    createdBy?: XOR<AdminsNullableScalarRelationFilter, AdminsWhereInput> | null
+    createdStaff?: AdminsListRelationFilter
     passkeys?: OwnerPasskeyListRelationFilter
     access?: AccessListRelationFilter
     helpChatMessages?: HelpChatMessagesListRelationFilter
     askForChatMessages?: AskForChatMessagesListRelationFilter
-  }, "id" | "phone" | "refreshToken">
+    chatThreads?: AssistantThreadListRelationFilter
+    chatMessages?: AssistantMessageListRelationFilter
+  }, "id" | "phone" | "login" | "refreshToken">
 
   export type AdminsOrderByWithAggregationInput = {
     id?: SortOrder
@@ -55461,6 +55986,10 @@ export namespace Prisma {
     phone?: SortOrder
     password?: SortOrder
     role?: SortOrderInput | SortOrder
+    level?: SortOrder
+    login?: SortOrderInput | SortOrder
+    permissions?: SortOrder
+    createdById?: SortOrderInput | SortOrder
     refreshToken?: SortOrderInput | SortOrder
     is_owner?: SortOrder
     createdAt?: SortOrder
@@ -55482,6 +56011,10 @@ export namespace Prisma {
     phone?: StringWithAggregatesFilter<"Admins"> | string
     password?: StringWithAggregatesFilter<"Admins"> | string
     role?: StringNullableWithAggregatesFilter<"Admins"> | string | null
+    level?: EnumAdminLevelWithAggregatesFilter<"Admins"> | $Enums.AdminLevel
+    login?: StringNullableWithAggregatesFilter<"Admins"> | string | null
+    permissions?: StringNullableListFilter<"Admins">
+    createdById?: IntNullableWithAggregatesFilter<"Admins"> | number | null
     refreshToken?: StringNullableWithAggregatesFilter<"Admins"> | string | null
     is_owner?: BoolWithAggregatesFilter<"Admins"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Admins"> | Date | string
@@ -57825,20 +58358,36 @@ export namespace Prisma {
     id?: StringFilter<"AssistantThread"> | string
     userId?: StringFilter<"AssistantThread"> | string
     title?: StringFilter<"AssistantThread"> | string
+    status?: EnumChatStatusFilter<"AssistantThread"> | $Enums.ChatStatus
+    ai_enabled?: BoolFilter<"AssistantThread"> | boolean
+    operator_id?: IntNullableFilter<"AssistantThread"> | number | null
+    product_id?: IntNullableFilter<"AssistantThread"> | number | null
+    source?: StringFilter<"AssistantThread"> | string
+    last_customer_at?: DateTimeNullableFilter<"AssistantThread"> | Date | string | null
+    admin_seen_at?: DateTimeNullableFilter<"AssistantThread"> | Date | string | null
     createdAt?: DateTimeFilter<"AssistantThread"> | Date | string
     updatedAt?: DateTimeFilter<"AssistantThread"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     messages?: AssistantMessageListRelationFilter
+    operator?: XOR<AdminsNullableScalarRelationFilter, AdminsWhereInput> | null
   }
 
   export type AssistantThreadOrderByWithRelationInput = {
     id?: SortOrder
     userId?: SortOrder
     title?: SortOrder
+    status?: SortOrder
+    ai_enabled?: SortOrder
+    operator_id?: SortOrderInput | SortOrder
+    product_id?: SortOrderInput | SortOrder
+    source?: SortOrder
+    last_customer_at?: SortOrderInput | SortOrder
+    admin_seen_at?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
     messages?: AssistantMessageOrderByRelationAggregateInput
+    operator?: AdminsOrderByWithRelationInput
   }
 
   export type AssistantThreadWhereUniqueInput = Prisma.AtLeast<{
@@ -57848,21 +58397,38 @@ export namespace Prisma {
     NOT?: AssistantThreadWhereInput | AssistantThreadWhereInput[]
     userId?: StringFilter<"AssistantThread"> | string
     title?: StringFilter<"AssistantThread"> | string
+    status?: EnumChatStatusFilter<"AssistantThread"> | $Enums.ChatStatus
+    ai_enabled?: BoolFilter<"AssistantThread"> | boolean
+    operator_id?: IntNullableFilter<"AssistantThread"> | number | null
+    product_id?: IntNullableFilter<"AssistantThread"> | number | null
+    source?: StringFilter<"AssistantThread"> | string
+    last_customer_at?: DateTimeNullableFilter<"AssistantThread"> | Date | string | null
+    admin_seen_at?: DateTimeNullableFilter<"AssistantThread"> | Date | string | null
     createdAt?: DateTimeFilter<"AssistantThread"> | Date | string
     updatedAt?: DateTimeFilter<"AssistantThread"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     messages?: AssistantMessageListRelationFilter
+    operator?: XOR<AdminsNullableScalarRelationFilter, AdminsWhereInput> | null
   }, "id">
 
   export type AssistantThreadOrderByWithAggregationInput = {
     id?: SortOrder
     userId?: SortOrder
     title?: SortOrder
+    status?: SortOrder
+    ai_enabled?: SortOrder
+    operator_id?: SortOrderInput | SortOrder
+    product_id?: SortOrderInput | SortOrder
+    source?: SortOrder
+    last_customer_at?: SortOrderInput | SortOrder
+    admin_seen_at?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AssistantThreadCountOrderByAggregateInput
+    _avg?: AssistantThreadAvgOrderByAggregateInput
     _max?: AssistantThreadMaxOrderByAggregateInput
     _min?: AssistantThreadMinOrderByAggregateInput
+    _sum?: AssistantThreadSumOrderByAggregateInput
   }
 
   export type AssistantThreadScalarWhereWithAggregatesInput = {
@@ -57872,6 +58438,13 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"AssistantThread"> | string
     userId?: StringWithAggregatesFilter<"AssistantThread"> | string
     title?: StringWithAggregatesFilter<"AssistantThread"> | string
+    status?: EnumChatStatusWithAggregatesFilter<"AssistantThread"> | $Enums.ChatStatus
+    ai_enabled?: BoolWithAggregatesFilter<"AssistantThread"> | boolean
+    operator_id?: IntNullableWithAggregatesFilter<"AssistantThread"> | number | null
+    product_id?: IntNullableWithAggregatesFilter<"AssistantThread"> | number | null
+    source?: StringWithAggregatesFilter<"AssistantThread"> | string
+    last_customer_at?: DateTimeNullableWithAggregatesFilter<"AssistantThread"> | Date | string | null
+    admin_seen_at?: DateTimeNullableWithAggregatesFilter<"AssistantThread"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"AssistantThread"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"AssistantThread"> | Date | string
   }
@@ -57884,9 +58457,11 @@ export namespace Prisma {
     threadId?: StringFilter<"AssistantMessage"> | string
     role?: StringFilter<"AssistantMessage"> | string
     api?: JsonFilter<"AssistantMessage">
+    admin_id?: IntNullableFilter<"AssistantMessage"> | number | null
     ui?: JsonNullableFilter<"AssistantMessage">
     createdAt?: DateTimeFilter<"AssistantMessage"> | Date | string
     thread?: XOR<AssistantThreadScalarRelationFilter, AssistantThreadWhereInput>
+    admin?: XOR<AdminsNullableScalarRelationFilter, AdminsWhereInput> | null
   }
 
   export type AssistantMessageOrderByWithRelationInput = {
@@ -57894,9 +58469,11 @@ export namespace Prisma {
     threadId?: SortOrder
     role?: SortOrder
     api?: SortOrder
+    admin_id?: SortOrderInput | SortOrder
     ui?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     thread?: AssistantThreadOrderByWithRelationInput
+    admin?: AdminsOrderByWithRelationInput
   }
 
   export type AssistantMessageWhereUniqueInput = Prisma.AtLeast<{
@@ -57907,9 +58484,11 @@ export namespace Prisma {
     threadId?: StringFilter<"AssistantMessage"> | string
     role?: StringFilter<"AssistantMessage"> | string
     api?: JsonFilter<"AssistantMessage">
+    admin_id?: IntNullableFilter<"AssistantMessage"> | number | null
     ui?: JsonNullableFilter<"AssistantMessage">
     createdAt?: DateTimeFilter<"AssistantMessage"> | Date | string
     thread?: XOR<AssistantThreadScalarRelationFilter, AssistantThreadWhereInput>
+    admin?: XOR<AdminsNullableScalarRelationFilter, AdminsWhereInput> | null
   }, "id">
 
   export type AssistantMessageOrderByWithAggregationInput = {
@@ -57917,6 +58496,7 @@ export namespace Prisma {
     threadId?: SortOrder
     role?: SortOrder
     api?: SortOrder
+    admin_id?: SortOrderInput | SortOrder
     ui?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: AssistantMessageCountOrderByAggregateInput
@@ -57934,6 +58514,7 @@ export namespace Prisma {
     threadId?: StringWithAggregatesFilter<"AssistantMessage"> | string
     role?: StringWithAggregatesFilter<"AssistantMessage"> | string
     api?: JsonWithAggregatesFilter<"AssistantMessage">
+    admin_id?: IntNullableWithAggregatesFilter<"AssistantMessage"> | number | null
     ui?: JsonNullableWithAggregatesFilter<"AssistantMessage">
     createdAt?: DateTimeWithAggregatesFilter<"AssistantMessage"> | Date | string
   }
@@ -58714,14 +59295,21 @@ export namespace Prisma {
     phone: string
     password: string
     role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
     refreshToken?: string | null
     is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdBy?: AdminsCreateNestedOneWithoutCreatedStaffInput
+    createdStaff?: AdminsCreateNestedManyWithoutCreatedByInput
     passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
     access?: AccessCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageCreateNestedManyWithoutAdminInput
   }
 
   export type AdminsUncheckedCreateInput = {
@@ -58731,14 +59319,21 @@ export namespace Prisma {
     phone: string
     password: string
     role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    createdById?: number | null
     refreshToken?: string | null
     is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdStaff?: AdminsUncheckedCreateNestedManyWithoutCreatedByInput
     passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
     access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadUncheckedCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type AdminsUpdateInput = {
@@ -58747,14 +59342,21 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
     is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: AdminsUpdateOneWithoutCreatedStaffNestedInput
+    createdStaff?: AdminsUpdateManyWithoutCreatedByNestedInput
     passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
     access?: AccessUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUpdateManyWithoutAdminNestedInput
   }
 
   export type AdminsUncheckedUpdateInput = {
@@ -58764,14 +59366,21 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
     is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdStaff?: AdminsUncheckedUpdateManyWithoutCreatedByNestedInput
     passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
     access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUncheckedUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type AdminsCreateManyInput = {
@@ -58781,6 +59390,10 @@ export namespace Prisma {
     phone: string
     password: string
     role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    createdById?: number | null
     refreshToken?: string | null
     is_owner?: boolean
     createdAt?: Date | string
@@ -58793,6 +59406,9 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
     is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58806,6 +59422,10 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
     is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -61243,16 +61863,30 @@ export namespace Prisma {
   export type AssistantThreadCreateInput = {
     id?: string
     title?: string
+    status?: $Enums.ChatStatus
+    ai_enabled?: boolean
+    product_id?: number | null
+    source?: string
+    last_customer_at?: Date | string | null
+    admin_seen_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAssistantThreadsInput
     messages?: AssistantMessageCreateNestedManyWithoutThreadInput
+    operator?: AdminsCreateNestedOneWithoutChatThreadsInput
   }
 
   export type AssistantThreadUncheckedCreateInput = {
     id?: string
     userId: string
     title?: string
+    status?: $Enums.ChatStatus
+    ai_enabled?: boolean
+    operator_id?: number | null
+    product_id?: number | null
+    source?: string
+    last_customer_at?: Date | string | null
+    admin_seen_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     messages?: AssistantMessageUncheckedCreateNestedManyWithoutThreadInput
@@ -61261,16 +61895,30 @@ export namespace Prisma {
   export type AssistantThreadUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    status?: EnumChatStatusFieldUpdateOperationsInput | $Enums.ChatStatus
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    product_id?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: StringFieldUpdateOperationsInput | string
+    last_customer_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_seen_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAssistantThreadsNestedInput
     messages?: AssistantMessageUpdateManyWithoutThreadNestedInput
+    operator?: AdminsUpdateOneWithoutChatThreadsNestedInput
   }
 
   export type AssistantThreadUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    status?: EnumChatStatusFieldUpdateOperationsInput | $Enums.ChatStatus
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    operator_id?: NullableIntFieldUpdateOperationsInput | number | null
+    product_id?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: StringFieldUpdateOperationsInput | string
+    last_customer_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_seen_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     messages?: AssistantMessageUncheckedUpdateManyWithoutThreadNestedInput
@@ -61280,6 +61928,13 @@ export namespace Prisma {
     id?: string
     userId: string
     title?: string
+    status?: $Enums.ChatStatus
+    ai_enabled?: boolean
+    operator_id?: number | null
+    product_id?: number | null
+    source?: string
+    last_customer_at?: Date | string | null
+    admin_seen_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -61287,6 +61942,12 @@ export namespace Prisma {
   export type AssistantThreadUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    status?: EnumChatStatusFieldUpdateOperationsInput | $Enums.ChatStatus
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    product_id?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: StringFieldUpdateOperationsInput | string
+    last_customer_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_seen_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -61295,6 +61956,13 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    status?: EnumChatStatusFieldUpdateOperationsInput | $Enums.ChatStatus
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    operator_id?: NullableIntFieldUpdateOperationsInput | number | null
+    product_id?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: StringFieldUpdateOperationsInput | string
+    last_customer_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_seen_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -61305,6 +61973,7 @@ export namespace Prisma {
     ui?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     thread: AssistantThreadCreateNestedOneWithoutMessagesInput
+    admin?: AdminsCreateNestedOneWithoutChatMessagesInput
   }
 
   export type AssistantMessageUncheckedCreateInput = {
@@ -61312,6 +61981,7 @@ export namespace Prisma {
     threadId: string
     role: string
     api: JsonNullValueInput | InputJsonValue
+    admin_id?: number | null
     ui?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -61322,6 +61992,7 @@ export namespace Prisma {
     ui?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     thread?: AssistantThreadUpdateOneRequiredWithoutMessagesNestedInput
+    admin?: AdminsUpdateOneWithoutChatMessagesNestedInput
   }
 
   export type AssistantMessageUncheckedUpdateInput = {
@@ -61329,6 +62000,7 @@ export namespace Prisma {
     threadId?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     api?: JsonNullValueInput | InputJsonValue
+    admin_id?: NullableIntFieldUpdateOperationsInput | number | null
     ui?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -61338,6 +62010,7 @@ export namespace Prisma {
     threadId: string
     role: string
     api: JsonNullValueInput | InputJsonValue
+    admin_id?: number | null
     ui?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -61354,6 +62027,7 @@ export namespace Prisma {
     threadId?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     api?: JsonNullValueInput | InputJsonValue
+    admin_id?: NullableIntFieldUpdateOperationsInput | number | null
     ui?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -62285,6 +62959,32 @@ export namespace Prisma {
     id?: SortOrder
   }
 
+  export type EnumAdminLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.AdminLevel | EnumAdminLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.AdminLevel[] | ListEnumAdminLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AdminLevel[] | ListEnumAdminLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumAdminLevelFilter<$PrismaModel> | $Enums.AdminLevel
+  }
+
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type AdminsNullableScalarRelationFilter = {
+    is?: AdminsWhereInput | null
+    isNot?: AdminsWhereInput | null
+  }
+
+  export type AdminsListRelationFilter = {
+    every?: AdminsWhereInput
+    some?: AdminsWhereInput
+    none?: AdminsWhereInput
+  }
+
   export type OwnerPasskeyListRelationFilter = {
     every?: OwnerPasskeyWhereInput
     some?: OwnerPasskeyWhereInput
@@ -62297,11 +62997,25 @@ export namespace Prisma {
     none?: AccessWhereInput
   }
 
+  export type AssistantMessageListRelationFilter = {
+    every?: AssistantMessageWhereInput
+    some?: AssistantMessageWhereInput
+    none?: AssistantMessageWhereInput
+  }
+
+  export type AdminsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type OwnerPasskeyOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type AccessOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AssistantMessageOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -62312,6 +63026,10 @@ export namespace Prisma {
     phone?: SortOrder
     password?: SortOrder
     role?: SortOrder
+    level?: SortOrder
+    login?: SortOrder
+    permissions?: SortOrder
+    createdById?: SortOrder
     refreshToken?: SortOrder
     is_owner?: SortOrder
     createdAt?: SortOrder
@@ -62320,6 +63038,7 @@ export namespace Prisma {
 
   export type AdminsAvgOrderByAggregateInput = {
     id?: SortOrder
+    createdById?: SortOrder
   }
 
   export type AdminsMaxOrderByAggregateInput = {
@@ -62329,6 +63048,9 @@ export namespace Prisma {
     phone?: SortOrder
     password?: SortOrder
     role?: SortOrder
+    level?: SortOrder
+    login?: SortOrder
+    createdById?: SortOrder
     refreshToken?: SortOrder
     is_owner?: SortOrder
     createdAt?: SortOrder
@@ -62342,6 +63064,9 @@ export namespace Prisma {
     phone?: SortOrder
     password?: SortOrder
     role?: SortOrder
+    level?: SortOrder
+    login?: SortOrder
+    createdById?: SortOrder
     refreshToken?: SortOrder
     is_owner?: SortOrder
     createdAt?: SortOrder
@@ -62350,16 +63075,17 @@ export namespace Prisma {
 
   export type AdminsSumOrderByAggregateInput = {
     id?: SortOrder
+    createdById?: SortOrder
   }
 
-  export type AdminsListRelationFilter = {
-    every?: AdminsWhereInput
-    some?: AdminsWhereInput
-    none?: AdminsWhereInput
-  }
-
-  export type AdminsOrderByRelationAggregateInput = {
-    _count?: SortOrder
+  export type EnumAdminLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AdminLevel | EnumAdminLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.AdminLevel[] | ListEnumAdminLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AdminLevel[] | ListEnumAdminLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumAdminLevelWithAggregatesFilter<$PrismaModel> | $Enums.AdminLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAdminLevelFilter<$PrismaModel>
+    _max?: NestedEnumAdminLevelFilter<$PrismaModel>
   }
 
   export type AccessCountOrderByAggregateInput = {
@@ -62389,14 +63115,6 @@ export namespace Prisma {
 
   export type AccessSumOrderByAggregateInput = {
     id?: SortOrder
-  }
-
-  export type StringNullableListFilter<$PrismaModel = never> = {
-    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    has?: string | StringFieldRefInput<$PrismaModel> | null
-    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
-    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
-    isEmpty?: boolean
   }
 
   export type EnumFulfillmentTypeFilter<$PrismaModel = never> = {
@@ -63435,11 +64153,6 @@ export namespace Prisma {
     isNot?: HelpChatWhereInput
   }
 
-  export type AdminsNullableScalarRelationFilter = {
-    is?: AdminsWhereInput | null
-    isNot?: AdminsWhereInput | null
-  }
-
   export type HelpChatMessagesCountOrderByAggregateInput = {
     id?: SortOrder
     chat_id?: SortOrder
@@ -64281,28 +64994,44 @@ export namespace Prisma {
     productId?: SortOrder
   }
 
-  export type AssistantMessageListRelationFilter = {
-    every?: AssistantMessageWhereInput
-    some?: AssistantMessageWhereInput
-    none?: AssistantMessageWhereInput
-  }
-
-  export type AssistantMessageOrderByRelationAggregateInput = {
-    _count?: SortOrder
+  export type EnumChatStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ChatStatus | EnumChatStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ChatStatus[] | ListEnumChatStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ChatStatus[] | ListEnumChatStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumChatStatusFilter<$PrismaModel> | $Enums.ChatStatus
   }
 
   export type AssistantThreadCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
     title?: SortOrder
+    status?: SortOrder
+    ai_enabled?: SortOrder
+    operator_id?: SortOrder
+    product_id?: SortOrder
+    source?: SortOrder
+    last_customer_at?: SortOrder
+    admin_seen_at?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type AssistantThreadAvgOrderByAggregateInput = {
+    operator_id?: SortOrder
+    product_id?: SortOrder
   }
 
   export type AssistantThreadMaxOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
     title?: SortOrder
+    status?: SortOrder
+    ai_enabled?: SortOrder
+    operator_id?: SortOrder
+    product_id?: SortOrder
+    source?: SortOrder
+    last_customer_at?: SortOrder
+    admin_seen_at?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -64311,8 +65040,30 @@ export namespace Prisma {
     id?: SortOrder
     userId?: SortOrder
     title?: SortOrder
+    status?: SortOrder
+    ai_enabled?: SortOrder
+    operator_id?: SortOrder
+    product_id?: SortOrder
+    source?: SortOrder
+    last_customer_at?: SortOrder
+    admin_seen_at?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type AssistantThreadSumOrderByAggregateInput = {
+    operator_id?: SortOrder
+    product_id?: SortOrder
+  }
+
+  export type EnumChatStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ChatStatus | EnumChatStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ChatStatus[] | ListEnumChatStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ChatStatus[] | ListEnumChatStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumChatStatusWithAggregatesFilter<$PrismaModel> | $Enums.ChatStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumChatStatusFilter<$PrismaModel>
+    _max?: NestedEnumChatStatusFilter<$PrismaModel>
   }
   export type JsonFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -64371,18 +65122,21 @@ export namespace Prisma {
     threadId?: SortOrder
     role?: SortOrder
     api?: SortOrder
+    admin_id?: SortOrder
     ui?: SortOrder
     createdAt?: SortOrder
   }
 
   export type AssistantMessageAvgOrderByAggregateInput = {
     id?: SortOrder
+    admin_id?: SortOrder
   }
 
   export type AssistantMessageMaxOrderByAggregateInput = {
     id?: SortOrder
     threadId?: SortOrder
     role?: SortOrder
+    admin_id?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -64390,11 +65144,13 @@ export namespace Prisma {
     id?: SortOrder
     threadId?: SortOrder
     role?: SortOrder
+    admin_id?: SortOrder
     createdAt?: SortOrder
   }
 
   export type AssistantMessageSumOrderByAggregateInput = {
     id?: SortOrder
+    admin_id?: SortOrder
   }
   export type JsonWithAggregatesFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -65321,6 +66077,23 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutFamilyMembersInput, UserUpdateWithoutFamilyMembersInput>, UserUncheckedUpdateWithoutFamilyMembersInput>
   }
 
+  export type AdminsCreatepermissionsInput = {
+    set: string[]
+  }
+
+  export type AdminsCreateNestedOneWithoutCreatedStaffInput = {
+    create?: XOR<AdminsCreateWithoutCreatedStaffInput, AdminsUncheckedCreateWithoutCreatedStaffInput>
+    connectOrCreate?: AdminsCreateOrConnectWithoutCreatedStaffInput
+    connect?: AdminsWhereUniqueInput
+  }
+
+  export type AdminsCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<AdminsCreateWithoutCreatedByInput, AdminsUncheckedCreateWithoutCreatedByInput> | AdminsCreateWithoutCreatedByInput[] | AdminsUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: AdminsCreateOrConnectWithoutCreatedByInput | AdminsCreateOrConnectWithoutCreatedByInput[]
+    createMany?: AdminsCreateManyCreatedByInputEnvelope
+    connect?: AdminsWhereUniqueInput | AdminsWhereUniqueInput[]
+  }
+
   export type OwnerPasskeyCreateNestedManyWithoutAdminInput = {
     create?: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput> | OwnerPasskeyCreateWithoutAdminInput[] | OwnerPasskeyUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: OwnerPasskeyCreateOrConnectWithoutAdminInput | OwnerPasskeyCreateOrConnectWithoutAdminInput[]
@@ -65348,6 +66121,27 @@ export namespace Prisma {
     connect?: AskForChatMessagesWhereUniqueInput | AskForChatMessagesWhereUniqueInput[]
   }
 
+  export type AssistantThreadCreateNestedManyWithoutOperatorInput = {
+    create?: XOR<AssistantThreadCreateWithoutOperatorInput, AssistantThreadUncheckedCreateWithoutOperatorInput> | AssistantThreadCreateWithoutOperatorInput[] | AssistantThreadUncheckedCreateWithoutOperatorInput[]
+    connectOrCreate?: AssistantThreadCreateOrConnectWithoutOperatorInput | AssistantThreadCreateOrConnectWithoutOperatorInput[]
+    createMany?: AssistantThreadCreateManyOperatorInputEnvelope
+    connect?: AssistantThreadWhereUniqueInput | AssistantThreadWhereUniqueInput[]
+  }
+
+  export type AssistantMessageCreateNestedManyWithoutAdminInput = {
+    create?: XOR<AssistantMessageCreateWithoutAdminInput, AssistantMessageUncheckedCreateWithoutAdminInput> | AssistantMessageCreateWithoutAdminInput[] | AssistantMessageUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: AssistantMessageCreateOrConnectWithoutAdminInput | AssistantMessageCreateOrConnectWithoutAdminInput[]
+    createMany?: AssistantMessageCreateManyAdminInputEnvelope
+    connect?: AssistantMessageWhereUniqueInput | AssistantMessageWhereUniqueInput[]
+  }
+
+  export type AdminsUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<AdminsCreateWithoutCreatedByInput, AdminsUncheckedCreateWithoutCreatedByInput> | AdminsCreateWithoutCreatedByInput[] | AdminsUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: AdminsCreateOrConnectWithoutCreatedByInput | AdminsCreateOrConnectWithoutCreatedByInput[]
+    createMany?: AdminsCreateManyCreatedByInputEnvelope
+    connect?: AdminsWhereUniqueInput | AdminsWhereUniqueInput[]
+  }
+
   export type OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput = {
     create?: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput> | OwnerPasskeyCreateWithoutAdminInput[] | OwnerPasskeyUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: OwnerPasskeyCreateOrConnectWithoutAdminInput | OwnerPasskeyCreateOrConnectWithoutAdminInput[]
@@ -65373,6 +66167,53 @@ export namespace Prisma {
     connectOrCreate?: AskForChatMessagesCreateOrConnectWithoutAdminInput | AskForChatMessagesCreateOrConnectWithoutAdminInput[]
     createMany?: AskForChatMessagesCreateManyAdminInputEnvelope
     connect?: AskForChatMessagesWhereUniqueInput | AskForChatMessagesWhereUniqueInput[]
+  }
+
+  export type AssistantThreadUncheckedCreateNestedManyWithoutOperatorInput = {
+    create?: XOR<AssistantThreadCreateWithoutOperatorInput, AssistantThreadUncheckedCreateWithoutOperatorInput> | AssistantThreadCreateWithoutOperatorInput[] | AssistantThreadUncheckedCreateWithoutOperatorInput[]
+    connectOrCreate?: AssistantThreadCreateOrConnectWithoutOperatorInput | AssistantThreadCreateOrConnectWithoutOperatorInput[]
+    createMany?: AssistantThreadCreateManyOperatorInputEnvelope
+    connect?: AssistantThreadWhereUniqueInput | AssistantThreadWhereUniqueInput[]
+  }
+
+  export type AssistantMessageUncheckedCreateNestedManyWithoutAdminInput = {
+    create?: XOR<AssistantMessageCreateWithoutAdminInput, AssistantMessageUncheckedCreateWithoutAdminInput> | AssistantMessageCreateWithoutAdminInput[] | AssistantMessageUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: AssistantMessageCreateOrConnectWithoutAdminInput | AssistantMessageCreateOrConnectWithoutAdminInput[]
+    createMany?: AssistantMessageCreateManyAdminInputEnvelope
+    connect?: AssistantMessageWhereUniqueInput | AssistantMessageWhereUniqueInput[]
+  }
+
+  export type EnumAdminLevelFieldUpdateOperationsInput = {
+    set?: $Enums.AdminLevel
+  }
+
+  export type AdminsUpdatepermissionsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type AdminsUpdateOneWithoutCreatedStaffNestedInput = {
+    create?: XOR<AdminsCreateWithoutCreatedStaffInput, AdminsUncheckedCreateWithoutCreatedStaffInput>
+    connectOrCreate?: AdminsCreateOrConnectWithoutCreatedStaffInput
+    upsert?: AdminsUpsertWithoutCreatedStaffInput
+    disconnect?: AdminsWhereInput | boolean
+    delete?: AdminsWhereInput | boolean
+    connect?: AdminsWhereUniqueInput
+    update?: XOR<XOR<AdminsUpdateToOneWithWhereWithoutCreatedStaffInput, AdminsUpdateWithoutCreatedStaffInput>, AdminsUncheckedUpdateWithoutCreatedStaffInput>
+  }
+
+  export type AdminsUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<AdminsCreateWithoutCreatedByInput, AdminsUncheckedCreateWithoutCreatedByInput> | AdminsCreateWithoutCreatedByInput[] | AdminsUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: AdminsCreateOrConnectWithoutCreatedByInput | AdminsCreateOrConnectWithoutCreatedByInput[]
+    upsert?: AdminsUpsertWithWhereUniqueWithoutCreatedByInput | AdminsUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: AdminsCreateManyCreatedByInputEnvelope
+    set?: AdminsWhereUniqueInput | AdminsWhereUniqueInput[]
+    disconnect?: AdminsWhereUniqueInput | AdminsWhereUniqueInput[]
+    delete?: AdminsWhereUniqueInput | AdminsWhereUniqueInput[]
+    connect?: AdminsWhereUniqueInput | AdminsWhereUniqueInput[]
+    update?: AdminsUpdateWithWhereUniqueWithoutCreatedByInput | AdminsUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: AdminsUpdateManyWithWhereWithoutCreatedByInput | AdminsUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: AdminsScalarWhereInput | AdminsScalarWhereInput[]
   }
 
   export type OwnerPasskeyUpdateManyWithoutAdminNestedInput = {
@@ -65430,6 +66271,48 @@ export namespace Prisma {
     deleteMany?: AskForChatMessagesScalarWhereInput | AskForChatMessagesScalarWhereInput[]
   }
 
+  export type AssistantThreadUpdateManyWithoutOperatorNestedInput = {
+    create?: XOR<AssistantThreadCreateWithoutOperatorInput, AssistantThreadUncheckedCreateWithoutOperatorInput> | AssistantThreadCreateWithoutOperatorInput[] | AssistantThreadUncheckedCreateWithoutOperatorInput[]
+    connectOrCreate?: AssistantThreadCreateOrConnectWithoutOperatorInput | AssistantThreadCreateOrConnectWithoutOperatorInput[]
+    upsert?: AssistantThreadUpsertWithWhereUniqueWithoutOperatorInput | AssistantThreadUpsertWithWhereUniqueWithoutOperatorInput[]
+    createMany?: AssistantThreadCreateManyOperatorInputEnvelope
+    set?: AssistantThreadWhereUniqueInput | AssistantThreadWhereUniqueInput[]
+    disconnect?: AssistantThreadWhereUniqueInput | AssistantThreadWhereUniqueInput[]
+    delete?: AssistantThreadWhereUniqueInput | AssistantThreadWhereUniqueInput[]
+    connect?: AssistantThreadWhereUniqueInput | AssistantThreadWhereUniqueInput[]
+    update?: AssistantThreadUpdateWithWhereUniqueWithoutOperatorInput | AssistantThreadUpdateWithWhereUniqueWithoutOperatorInput[]
+    updateMany?: AssistantThreadUpdateManyWithWhereWithoutOperatorInput | AssistantThreadUpdateManyWithWhereWithoutOperatorInput[]
+    deleteMany?: AssistantThreadScalarWhereInput | AssistantThreadScalarWhereInput[]
+  }
+
+  export type AssistantMessageUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<AssistantMessageCreateWithoutAdminInput, AssistantMessageUncheckedCreateWithoutAdminInput> | AssistantMessageCreateWithoutAdminInput[] | AssistantMessageUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: AssistantMessageCreateOrConnectWithoutAdminInput | AssistantMessageCreateOrConnectWithoutAdminInput[]
+    upsert?: AssistantMessageUpsertWithWhereUniqueWithoutAdminInput | AssistantMessageUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: AssistantMessageCreateManyAdminInputEnvelope
+    set?: AssistantMessageWhereUniqueInput | AssistantMessageWhereUniqueInput[]
+    disconnect?: AssistantMessageWhereUniqueInput | AssistantMessageWhereUniqueInput[]
+    delete?: AssistantMessageWhereUniqueInput | AssistantMessageWhereUniqueInput[]
+    connect?: AssistantMessageWhereUniqueInput | AssistantMessageWhereUniqueInput[]
+    update?: AssistantMessageUpdateWithWhereUniqueWithoutAdminInput | AssistantMessageUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: AssistantMessageUpdateManyWithWhereWithoutAdminInput | AssistantMessageUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: AssistantMessageScalarWhereInput | AssistantMessageScalarWhereInput[]
+  }
+
+  export type AdminsUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<AdminsCreateWithoutCreatedByInput, AdminsUncheckedCreateWithoutCreatedByInput> | AdminsCreateWithoutCreatedByInput[] | AdminsUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: AdminsCreateOrConnectWithoutCreatedByInput | AdminsCreateOrConnectWithoutCreatedByInput[]
+    upsert?: AdminsUpsertWithWhereUniqueWithoutCreatedByInput | AdminsUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: AdminsCreateManyCreatedByInputEnvelope
+    set?: AdminsWhereUniqueInput | AdminsWhereUniqueInput[]
+    disconnect?: AdminsWhereUniqueInput | AdminsWhereUniqueInput[]
+    delete?: AdminsWhereUniqueInput | AdminsWhereUniqueInput[]
+    connect?: AdminsWhereUniqueInput | AdminsWhereUniqueInput[]
+    update?: AdminsUpdateWithWhereUniqueWithoutCreatedByInput | AdminsUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: AdminsUpdateManyWithWhereWithoutCreatedByInput | AdminsUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: AdminsScalarWhereInput | AdminsScalarWhereInput[]
+  }
+
   export type OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput = {
     create?: XOR<OwnerPasskeyCreateWithoutAdminInput, OwnerPasskeyUncheckedCreateWithoutAdminInput> | OwnerPasskeyCreateWithoutAdminInput[] | OwnerPasskeyUncheckedCreateWithoutAdminInput[]
     connectOrCreate?: OwnerPasskeyCreateOrConnectWithoutAdminInput | OwnerPasskeyCreateOrConnectWithoutAdminInput[]
@@ -65483,6 +66366,34 @@ export namespace Prisma {
     update?: AskForChatMessagesUpdateWithWhereUniqueWithoutAdminInput | AskForChatMessagesUpdateWithWhereUniqueWithoutAdminInput[]
     updateMany?: AskForChatMessagesUpdateManyWithWhereWithoutAdminInput | AskForChatMessagesUpdateManyWithWhereWithoutAdminInput[]
     deleteMany?: AskForChatMessagesScalarWhereInput | AskForChatMessagesScalarWhereInput[]
+  }
+
+  export type AssistantThreadUncheckedUpdateManyWithoutOperatorNestedInput = {
+    create?: XOR<AssistantThreadCreateWithoutOperatorInput, AssistantThreadUncheckedCreateWithoutOperatorInput> | AssistantThreadCreateWithoutOperatorInput[] | AssistantThreadUncheckedCreateWithoutOperatorInput[]
+    connectOrCreate?: AssistantThreadCreateOrConnectWithoutOperatorInput | AssistantThreadCreateOrConnectWithoutOperatorInput[]
+    upsert?: AssistantThreadUpsertWithWhereUniqueWithoutOperatorInput | AssistantThreadUpsertWithWhereUniqueWithoutOperatorInput[]
+    createMany?: AssistantThreadCreateManyOperatorInputEnvelope
+    set?: AssistantThreadWhereUniqueInput | AssistantThreadWhereUniqueInput[]
+    disconnect?: AssistantThreadWhereUniqueInput | AssistantThreadWhereUniqueInput[]
+    delete?: AssistantThreadWhereUniqueInput | AssistantThreadWhereUniqueInput[]
+    connect?: AssistantThreadWhereUniqueInput | AssistantThreadWhereUniqueInput[]
+    update?: AssistantThreadUpdateWithWhereUniqueWithoutOperatorInput | AssistantThreadUpdateWithWhereUniqueWithoutOperatorInput[]
+    updateMany?: AssistantThreadUpdateManyWithWhereWithoutOperatorInput | AssistantThreadUpdateManyWithWhereWithoutOperatorInput[]
+    deleteMany?: AssistantThreadScalarWhereInput | AssistantThreadScalarWhereInput[]
+  }
+
+  export type AssistantMessageUncheckedUpdateManyWithoutAdminNestedInput = {
+    create?: XOR<AssistantMessageCreateWithoutAdminInput, AssistantMessageUncheckedCreateWithoutAdminInput> | AssistantMessageCreateWithoutAdminInput[] | AssistantMessageUncheckedCreateWithoutAdminInput[]
+    connectOrCreate?: AssistantMessageCreateOrConnectWithoutAdminInput | AssistantMessageCreateOrConnectWithoutAdminInput[]
+    upsert?: AssistantMessageUpsertWithWhereUniqueWithoutAdminInput | AssistantMessageUpsertWithWhereUniqueWithoutAdminInput[]
+    createMany?: AssistantMessageCreateManyAdminInputEnvelope
+    set?: AssistantMessageWhereUniqueInput | AssistantMessageWhereUniqueInput[]
+    disconnect?: AssistantMessageWhereUniqueInput | AssistantMessageWhereUniqueInput[]
+    delete?: AssistantMessageWhereUniqueInput | AssistantMessageWhereUniqueInput[]
+    connect?: AssistantMessageWhereUniqueInput | AssistantMessageWhereUniqueInput[]
+    update?: AssistantMessageUpdateWithWhereUniqueWithoutAdminInput | AssistantMessageUpdateWithWhereUniqueWithoutAdminInput[]
+    updateMany?: AssistantMessageUpdateManyWithWhereWithoutAdminInput | AssistantMessageUpdateManyWithWhereWithoutAdminInput[]
+    deleteMany?: AssistantMessageScalarWhereInput | AssistantMessageScalarWhereInput[]
   }
 
   export type AdminsCreateNestedManyWithoutAccessInput = {
@@ -67412,11 +68323,21 @@ export namespace Prisma {
     connect?: AssistantMessageWhereUniqueInput | AssistantMessageWhereUniqueInput[]
   }
 
+  export type AdminsCreateNestedOneWithoutChatThreadsInput = {
+    create?: XOR<AdminsCreateWithoutChatThreadsInput, AdminsUncheckedCreateWithoutChatThreadsInput>
+    connectOrCreate?: AdminsCreateOrConnectWithoutChatThreadsInput
+    connect?: AdminsWhereUniqueInput
+  }
+
   export type AssistantMessageUncheckedCreateNestedManyWithoutThreadInput = {
     create?: XOR<AssistantMessageCreateWithoutThreadInput, AssistantMessageUncheckedCreateWithoutThreadInput> | AssistantMessageCreateWithoutThreadInput[] | AssistantMessageUncheckedCreateWithoutThreadInput[]
     connectOrCreate?: AssistantMessageCreateOrConnectWithoutThreadInput | AssistantMessageCreateOrConnectWithoutThreadInput[]
     createMany?: AssistantMessageCreateManyThreadInputEnvelope
     connect?: AssistantMessageWhereUniqueInput | AssistantMessageWhereUniqueInput[]
+  }
+
+  export type EnumChatStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ChatStatus
   }
 
   export type UserUpdateOneRequiredWithoutAssistantThreadsNestedInput = {
@@ -67441,6 +68362,16 @@ export namespace Prisma {
     deleteMany?: AssistantMessageScalarWhereInput | AssistantMessageScalarWhereInput[]
   }
 
+  export type AdminsUpdateOneWithoutChatThreadsNestedInput = {
+    create?: XOR<AdminsCreateWithoutChatThreadsInput, AdminsUncheckedCreateWithoutChatThreadsInput>
+    connectOrCreate?: AdminsCreateOrConnectWithoutChatThreadsInput
+    upsert?: AdminsUpsertWithoutChatThreadsInput
+    disconnect?: AdminsWhereInput | boolean
+    delete?: AdminsWhereInput | boolean
+    connect?: AdminsWhereUniqueInput
+    update?: XOR<XOR<AdminsUpdateToOneWithWhereWithoutChatThreadsInput, AdminsUpdateWithoutChatThreadsInput>, AdminsUncheckedUpdateWithoutChatThreadsInput>
+  }
+
   export type AssistantMessageUncheckedUpdateManyWithoutThreadNestedInput = {
     create?: XOR<AssistantMessageCreateWithoutThreadInput, AssistantMessageUncheckedCreateWithoutThreadInput> | AssistantMessageCreateWithoutThreadInput[] | AssistantMessageUncheckedCreateWithoutThreadInput[]
     connectOrCreate?: AssistantMessageCreateOrConnectWithoutThreadInput | AssistantMessageCreateOrConnectWithoutThreadInput[]
@@ -67461,12 +68392,28 @@ export namespace Prisma {
     connect?: AssistantThreadWhereUniqueInput
   }
 
+  export type AdminsCreateNestedOneWithoutChatMessagesInput = {
+    create?: XOR<AdminsCreateWithoutChatMessagesInput, AdminsUncheckedCreateWithoutChatMessagesInput>
+    connectOrCreate?: AdminsCreateOrConnectWithoutChatMessagesInput
+    connect?: AdminsWhereUniqueInput
+  }
+
   export type AssistantThreadUpdateOneRequiredWithoutMessagesNestedInput = {
     create?: XOR<AssistantThreadCreateWithoutMessagesInput, AssistantThreadUncheckedCreateWithoutMessagesInput>
     connectOrCreate?: AssistantThreadCreateOrConnectWithoutMessagesInput
     upsert?: AssistantThreadUpsertWithoutMessagesInput
     connect?: AssistantThreadWhereUniqueInput
     update?: XOR<XOR<AssistantThreadUpdateToOneWithWhereWithoutMessagesInput, AssistantThreadUpdateWithoutMessagesInput>, AssistantThreadUncheckedUpdateWithoutMessagesInput>
+  }
+
+  export type AdminsUpdateOneWithoutChatMessagesNestedInput = {
+    create?: XOR<AdminsCreateWithoutChatMessagesInput, AdminsUncheckedCreateWithoutChatMessagesInput>
+    connectOrCreate?: AdminsCreateOrConnectWithoutChatMessagesInput
+    upsert?: AdminsUpsertWithoutChatMessagesInput
+    disconnect?: AdminsWhereInput | boolean
+    delete?: AdminsWhereInput | boolean
+    connect?: AdminsWhereUniqueInput
+    update?: XOR<XOR<AdminsUpdateToOneWithWhereWithoutChatMessagesInput, AdminsUpdateWithoutChatMessagesInput>, AdminsUncheckedUpdateWithoutChatMessagesInput>
   }
 
   export type UserCreateNestedOneWithoutAssistantMemoriesInput = {
@@ -67764,6 +68711,23 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedEnumAdminLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.AdminLevel | EnumAdminLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.AdminLevel[] | ListEnumAdminLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AdminLevel[] | ListEnumAdminLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumAdminLevelFilter<$PrismaModel> | $Enums.AdminLevel
+  }
+
+  export type NestedEnumAdminLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AdminLevel | EnumAdminLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.AdminLevel[] | ListEnumAdminLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AdminLevel[] | ListEnumAdminLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumAdminLevelWithAggregatesFilter<$PrismaModel> | $Enums.AdminLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAdminLevelFilter<$PrismaModel>
+    _max?: NestedEnumAdminLevelFilter<$PrismaModel>
+  }
+
   export type NestedEnumFulfillmentTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.FulfillmentType | EnumFulfillmentTypeFieldRefInput<$PrismaModel>
     in?: $Enums.FulfillmentType[] | ListEnumFulfillmentTypeFieldRefInput<$PrismaModel>
@@ -68018,6 +68982,23 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumShipmentStateFilter<$PrismaModel>
     _max?: NestedEnumShipmentStateFilter<$PrismaModel>
+  }
+
+  export type NestedEnumChatStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ChatStatus | EnumChatStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ChatStatus[] | ListEnumChatStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ChatStatus[] | ListEnumChatStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumChatStatusFilter<$PrismaModel> | $Enums.ChatStatus
+  }
+
+  export type NestedEnumChatStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ChatStatus | EnumChatStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ChatStatus[] | ListEnumChatStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ChatStatus[] | ListEnumChatStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumChatStatusWithAggregatesFilter<$PrismaModel> | $Enums.ChatStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumChatStatusFilter<$PrismaModel>
+    _max?: NestedEnumChatStatusFilter<$PrismaModel>
   }
   export type NestedJsonFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -68499,14 +69480,28 @@ export namespace Prisma {
   export type AssistantThreadCreateWithoutUserInput = {
     id?: string
     title?: string
+    status?: $Enums.ChatStatus
+    ai_enabled?: boolean
+    product_id?: number | null
+    source?: string
+    last_customer_at?: Date | string | null
+    admin_seen_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     messages?: AssistantMessageCreateNestedManyWithoutThreadInput
+    operator?: AdminsCreateNestedOneWithoutChatThreadsInput
   }
 
   export type AssistantThreadUncheckedCreateWithoutUserInput = {
     id?: string
     title?: string
+    status?: $Enums.ChatStatus
+    ai_enabled?: boolean
+    operator_id?: number | null
+    product_id?: number | null
+    source?: string
+    last_customer_at?: Date | string | null
+    admin_seen_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     messages?: AssistantMessageUncheckedCreateNestedManyWithoutThreadInput
@@ -68999,6 +69994,13 @@ export namespace Prisma {
     id?: StringFilter<"AssistantThread"> | string
     userId?: StringFilter<"AssistantThread"> | string
     title?: StringFilter<"AssistantThread"> | string
+    status?: EnumChatStatusFilter<"AssistantThread"> | $Enums.ChatStatus
+    ai_enabled?: BoolFilter<"AssistantThread"> | boolean
+    operator_id?: IntNullableFilter<"AssistantThread"> | number | null
+    product_id?: IntNullableFilter<"AssistantThread"> | number | null
+    source?: StringFilter<"AssistantThread"> | string
+    last_customer_at?: DateTimeNullableFilter<"AssistantThread"> | Date | string | null
+    admin_seen_at?: DateTimeNullableFilter<"AssistantThread"> | Date | string | null
     createdAt?: DateTimeFilter<"AssistantThread"> | Date | string
     updatedAt?: DateTimeFilter<"AssistantThread"> | Date | string
   }
@@ -69221,6 +70223,111 @@ export namespace Prisma {
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
   }
 
+  export type AdminsCreateWithoutCreatedStaffInput = {
+    name: string
+    lastName: string
+    phone: string
+    password: string
+    role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    refreshToken?: string | null
+    is_owner?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: AdminsCreateNestedOneWithoutCreatedStaffInput
+    passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
+    access?: AccessCreateNestedManyWithoutAdminsInput
+    helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
+    askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminsUncheckedCreateWithoutCreatedStaffInput = {
+    id?: number
+    name: string
+    lastName: string
+    phone: string
+    password: string
+    role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    createdById?: number | null
+    refreshToken?: string | null
+    is_owner?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
+    access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
+    helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadUncheckedCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminsCreateOrConnectWithoutCreatedStaffInput = {
+    where: AdminsWhereUniqueInput
+    create: XOR<AdminsCreateWithoutCreatedStaffInput, AdminsUncheckedCreateWithoutCreatedStaffInput>
+  }
+
+  export type AdminsCreateWithoutCreatedByInput = {
+    name: string
+    lastName: string
+    phone: string
+    password: string
+    role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    refreshToken?: string | null
+    is_owner?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdStaff?: AdminsCreateNestedManyWithoutCreatedByInput
+    passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
+    access?: AccessCreateNestedManyWithoutAdminsInput
+    helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
+    askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminsUncheckedCreateWithoutCreatedByInput = {
+    id?: number
+    name: string
+    lastName: string
+    phone: string
+    password: string
+    role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    refreshToken?: string | null
+    is_owner?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdStaff?: AdminsUncheckedCreateNestedManyWithoutCreatedByInput
+    passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
+    access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
+    helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadUncheckedCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminsCreateOrConnectWithoutCreatedByInput = {
+    where: AdminsWhereUniqueInput
+    create: XOR<AdminsCreateWithoutCreatedByInput, AdminsUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type AdminsCreateManyCreatedByInputEnvelope = {
+    data: AdminsCreateManyCreatedByInput | AdminsCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
   export type OwnerPasskeyCreateWithoutAdminInput = {
     credential_id: string
     public_key: Bytes
@@ -69326,6 +70433,165 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type AssistantThreadCreateWithoutOperatorInput = {
+    id?: string
+    title?: string
+    status?: $Enums.ChatStatus
+    ai_enabled?: boolean
+    product_id?: number | null
+    source?: string
+    last_customer_at?: Date | string | null
+    admin_seen_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutAssistantThreadsInput
+    messages?: AssistantMessageCreateNestedManyWithoutThreadInput
+  }
+
+  export type AssistantThreadUncheckedCreateWithoutOperatorInput = {
+    id?: string
+    userId: string
+    title?: string
+    status?: $Enums.ChatStatus
+    ai_enabled?: boolean
+    product_id?: number | null
+    source?: string
+    last_customer_at?: Date | string | null
+    admin_seen_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: AssistantMessageUncheckedCreateNestedManyWithoutThreadInput
+  }
+
+  export type AssistantThreadCreateOrConnectWithoutOperatorInput = {
+    where: AssistantThreadWhereUniqueInput
+    create: XOR<AssistantThreadCreateWithoutOperatorInput, AssistantThreadUncheckedCreateWithoutOperatorInput>
+  }
+
+  export type AssistantThreadCreateManyOperatorInputEnvelope = {
+    data: AssistantThreadCreateManyOperatorInput | AssistantThreadCreateManyOperatorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AssistantMessageCreateWithoutAdminInput = {
+    role: string
+    api: JsonNullValueInput | InputJsonValue
+    ui?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    thread: AssistantThreadCreateNestedOneWithoutMessagesInput
+  }
+
+  export type AssistantMessageUncheckedCreateWithoutAdminInput = {
+    id?: number
+    threadId: string
+    role: string
+    api: JsonNullValueInput | InputJsonValue
+    ui?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type AssistantMessageCreateOrConnectWithoutAdminInput = {
+    where: AssistantMessageWhereUniqueInput
+    create: XOR<AssistantMessageCreateWithoutAdminInput, AssistantMessageUncheckedCreateWithoutAdminInput>
+  }
+
+  export type AssistantMessageCreateManyAdminInputEnvelope = {
+    data: AssistantMessageCreateManyAdminInput | AssistantMessageCreateManyAdminInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AdminsUpsertWithoutCreatedStaffInput = {
+    update: XOR<AdminsUpdateWithoutCreatedStaffInput, AdminsUncheckedUpdateWithoutCreatedStaffInput>
+    create: XOR<AdminsCreateWithoutCreatedStaffInput, AdminsUncheckedCreateWithoutCreatedStaffInput>
+    where?: AdminsWhereInput
+  }
+
+  export type AdminsUpdateToOneWithWhereWithoutCreatedStaffInput = {
+    where?: AdminsWhereInput
+    data: XOR<AdminsUpdateWithoutCreatedStaffInput, AdminsUncheckedUpdateWithoutCreatedStaffInput>
+  }
+
+  export type AdminsUpdateWithoutCreatedStaffInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: AdminsUpdateOneWithoutCreatedStaffNestedInput
+    passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
+    access?: AccessUpdateManyWithoutAdminsNestedInput
+    helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
+    askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUpdateManyWithoutAdminNestedInput
+  }
+
+  export type AdminsUncheckedUpdateWithoutCreatedStaffInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
+    access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
+    helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUncheckedUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type AdminsUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: AdminsWhereUniqueInput
+    update: XOR<AdminsUpdateWithoutCreatedByInput, AdminsUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<AdminsCreateWithoutCreatedByInput, AdminsUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type AdminsUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: AdminsWhereUniqueInput
+    data: XOR<AdminsUpdateWithoutCreatedByInput, AdminsUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type AdminsUpdateManyWithWhereWithoutCreatedByInput = {
+    where: AdminsScalarWhereInput
+    data: XOR<AdminsUpdateManyMutationInput, AdminsUncheckedUpdateManyWithoutCreatedByInput>
+  }
+
+  export type AdminsScalarWhereInput = {
+    AND?: AdminsScalarWhereInput | AdminsScalarWhereInput[]
+    OR?: AdminsScalarWhereInput[]
+    NOT?: AdminsScalarWhereInput | AdminsScalarWhereInput[]
+    id?: IntFilter<"Admins"> | number
+    name?: StringFilter<"Admins"> | string
+    lastName?: StringFilter<"Admins"> | string
+    phone?: StringFilter<"Admins"> | string
+    password?: StringFilter<"Admins"> | string
+    role?: StringNullableFilter<"Admins"> | string | null
+    level?: EnumAdminLevelFilter<"Admins"> | $Enums.AdminLevel
+    login?: StringNullableFilter<"Admins"> | string | null
+    permissions?: StringNullableListFilter<"Admins">
+    createdById?: IntNullableFilter<"Admins"> | number | null
+    refreshToken?: StringNullableFilter<"Admins"> | string | null
+    is_owner?: BoolFilter<"Admins"> | boolean
+    createdAt?: DateTimeFilter<"Admins"> | Date | string
+    updatedAt?: DateTimeFilter<"Admins"> | Date | string
+  }
+
   export type OwnerPasskeyUpsertWithWhereUniqueWithoutAdminInput = {
     where: OwnerPasskeyWhereUniqueInput
     update: XOR<OwnerPasskeyUpdateWithoutAdminInput, OwnerPasskeyUncheckedUpdateWithoutAdminInput>
@@ -69415,19 +70681,71 @@ export namespace Prisma {
     data: XOR<AskForChatMessagesUpdateManyMutationInput, AskForChatMessagesUncheckedUpdateManyWithoutAdminInput>
   }
 
+  export type AssistantThreadUpsertWithWhereUniqueWithoutOperatorInput = {
+    where: AssistantThreadWhereUniqueInput
+    update: XOR<AssistantThreadUpdateWithoutOperatorInput, AssistantThreadUncheckedUpdateWithoutOperatorInput>
+    create: XOR<AssistantThreadCreateWithoutOperatorInput, AssistantThreadUncheckedCreateWithoutOperatorInput>
+  }
+
+  export type AssistantThreadUpdateWithWhereUniqueWithoutOperatorInput = {
+    where: AssistantThreadWhereUniqueInput
+    data: XOR<AssistantThreadUpdateWithoutOperatorInput, AssistantThreadUncheckedUpdateWithoutOperatorInput>
+  }
+
+  export type AssistantThreadUpdateManyWithWhereWithoutOperatorInput = {
+    where: AssistantThreadScalarWhereInput
+    data: XOR<AssistantThreadUpdateManyMutationInput, AssistantThreadUncheckedUpdateManyWithoutOperatorInput>
+  }
+
+  export type AssistantMessageUpsertWithWhereUniqueWithoutAdminInput = {
+    where: AssistantMessageWhereUniqueInput
+    update: XOR<AssistantMessageUpdateWithoutAdminInput, AssistantMessageUncheckedUpdateWithoutAdminInput>
+    create: XOR<AssistantMessageCreateWithoutAdminInput, AssistantMessageUncheckedCreateWithoutAdminInput>
+  }
+
+  export type AssistantMessageUpdateWithWhereUniqueWithoutAdminInput = {
+    where: AssistantMessageWhereUniqueInput
+    data: XOR<AssistantMessageUpdateWithoutAdminInput, AssistantMessageUncheckedUpdateWithoutAdminInput>
+  }
+
+  export type AssistantMessageUpdateManyWithWhereWithoutAdminInput = {
+    where: AssistantMessageScalarWhereInput
+    data: XOR<AssistantMessageUpdateManyMutationInput, AssistantMessageUncheckedUpdateManyWithoutAdminInput>
+  }
+
+  export type AssistantMessageScalarWhereInput = {
+    AND?: AssistantMessageScalarWhereInput | AssistantMessageScalarWhereInput[]
+    OR?: AssistantMessageScalarWhereInput[]
+    NOT?: AssistantMessageScalarWhereInput | AssistantMessageScalarWhereInput[]
+    id?: IntFilter<"AssistantMessage"> | number
+    threadId?: StringFilter<"AssistantMessage"> | string
+    role?: StringFilter<"AssistantMessage"> | string
+    api?: JsonFilter<"AssistantMessage">
+    admin_id?: IntNullableFilter<"AssistantMessage"> | number | null
+    ui?: JsonNullableFilter<"AssistantMessage">
+    createdAt?: DateTimeFilter<"AssistantMessage"> | Date | string
+  }
+
   export type AdminsCreateWithoutAccessInput = {
     name: string
     lastName: string
     phone: string
     password: string
     role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
     refreshToken?: string | null
     is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdBy?: AdminsCreateNestedOneWithoutCreatedStaffInput
+    createdStaff?: AdminsCreateNestedManyWithoutCreatedByInput
     passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageCreateNestedManyWithoutAdminInput
   }
 
   export type AdminsUncheckedCreateWithoutAccessInput = {
@@ -69437,13 +70755,20 @@ export namespace Prisma {
     phone: string
     password: string
     role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    createdById?: number | null
     refreshToken?: string | null
     is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdStaff?: AdminsUncheckedCreateNestedManyWithoutCreatedByInput
     passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadUncheckedCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type AdminsCreateOrConnectWithoutAccessInput = {
@@ -69465,22 +70790,6 @@ export namespace Prisma {
   export type AdminsUpdateManyWithWhereWithoutAccessInput = {
     where: AdminsScalarWhereInput
     data: XOR<AdminsUpdateManyMutationInput, AdminsUncheckedUpdateManyWithoutAccessInput>
-  }
-
-  export type AdminsScalarWhereInput = {
-    AND?: AdminsScalarWhereInput | AdminsScalarWhereInput[]
-    OR?: AdminsScalarWhereInput[]
-    NOT?: AdminsScalarWhereInput | AdminsScalarWhereInput[]
-    id?: IntFilter<"Admins"> | number
-    name?: StringFilter<"Admins"> | string
-    lastName?: StringFilter<"Admins"> | string
-    phone?: StringFilter<"Admins"> | string
-    password?: StringFilter<"Admins"> | string
-    role?: StringNullableFilter<"Admins"> | string | null
-    refreshToken?: StringNullableFilter<"Admins"> | string | null
-    is_owner?: BoolFilter<"Admins"> | boolean
-    createdAt?: DateTimeFilter<"Admins"> | Date | string
-    updatedAt?: DateTimeFilter<"Admins"> | Date | string
   }
 
   export type CategoriesCreateWithoutProductsInput = {
@@ -72739,13 +74048,20 @@ export namespace Prisma {
     phone: string
     password: string
     role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
     refreshToken?: string | null
     is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdBy?: AdminsCreateNestedOneWithoutCreatedStaffInput
+    createdStaff?: AdminsCreateNestedManyWithoutCreatedByInput
     passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
     access?: AccessCreateNestedManyWithoutAdminsInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageCreateNestedManyWithoutAdminInput
   }
 
   export type AdminsUncheckedCreateWithoutHelpChatMessagesInput = {
@@ -72755,13 +74071,20 @@ export namespace Prisma {
     phone: string
     password: string
     role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    createdById?: number | null
     refreshToken?: string | null
     is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdStaff?: AdminsUncheckedCreateNestedManyWithoutCreatedByInput
     passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
     access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadUncheckedCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type AdminsCreateOrConnectWithoutHelpChatMessagesInput = {
@@ -72891,13 +74214,20 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
     is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: AdminsUpdateOneWithoutCreatedStaffNestedInput
+    createdStaff?: AdminsUpdateManyWithoutCreatedByNestedInput
     passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
     access?: AccessUpdateManyWithoutAdminsNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUpdateManyWithoutAdminNestedInput
   }
 
   export type AdminsUncheckedUpdateWithoutHelpChatMessagesInput = {
@@ -72907,13 +74237,20 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
     is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdStaff?: AdminsUncheckedUpdateManyWithoutCreatedByNestedInput
     passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
     access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUncheckedUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type AskForChatMessagesCreateWithoutChatInput = {
@@ -73212,13 +74549,20 @@ export namespace Prisma {
     phone: string
     password: string
     role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
     refreshToken?: string | null
     is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdBy?: AdminsCreateNestedOneWithoutCreatedStaffInput
+    createdStaff?: AdminsCreateNestedManyWithoutCreatedByInput
     passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
     access?: AccessCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageCreateNestedManyWithoutAdminInput
   }
 
   export type AdminsUncheckedCreateWithoutAskForChatMessagesInput = {
@@ -73228,13 +74572,20 @@ export namespace Prisma {
     phone: string
     password: string
     role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    createdById?: number | null
     refreshToken?: string | null
     is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdStaff?: AdminsUncheckedCreateNestedManyWithoutCreatedByInput
     passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
     access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadUncheckedCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type AdminsCreateOrConnectWithoutAskForChatMessagesInput = {
@@ -73364,13 +74715,20 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
     is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: AdminsUpdateOneWithoutCreatedStaffNestedInput
+    createdStaff?: AdminsUpdateManyWithoutCreatedByNestedInput
     passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
     access?: AccessUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUpdateManyWithoutAdminNestedInput
   }
 
   export type AdminsUncheckedUpdateWithoutAskForChatMessagesInput = {
@@ -73380,13 +74738,20 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
     is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdStaff?: AdminsUncheckedUpdateManyWithoutCreatedByNestedInput
     passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
     access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUncheckedUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type UserCreateWithoutTransactionsInput = {
@@ -75170,12 +76535,14 @@ export namespace Prisma {
     api: JsonNullValueInput | InputJsonValue
     ui?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    admin?: AdminsCreateNestedOneWithoutChatMessagesInput
   }
 
   export type AssistantMessageUncheckedCreateWithoutThreadInput = {
     id?: number
     role: string
     api: JsonNullValueInput | InputJsonValue
+    admin_id?: number | null
     ui?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -75188,6 +76555,56 @@ export namespace Prisma {
   export type AssistantMessageCreateManyThreadInputEnvelope = {
     data: AssistantMessageCreateManyThreadInput | AssistantMessageCreateManyThreadInput[]
     skipDuplicates?: boolean
+  }
+
+  export type AdminsCreateWithoutChatThreadsInput = {
+    name: string
+    lastName: string
+    phone: string
+    password: string
+    role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    refreshToken?: string | null
+    is_owner?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: AdminsCreateNestedOneWithoutCreatedStaffInput
+    createdStaff?: AdminsCreateNestedManyWithoutCreatedByInput
+    passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
+    access?: AccessCreateNestedManyWithoutAdminsInput
+    helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
+    askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
+    chatMessages?: AssistantMessageCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminsUncheckedCreateWithoutChatThreadsInput = {
+    id?: number
+    name: string
+    lastName: string
+    phone: string
+    password: string
+    role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    createdById?: number | null
+    refreshToken?: string | null
+    is_owner?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdStaff?: AdminsUncheckedCreateNestedManyWithoutCreatedByInput
+    passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
+    access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
+    helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    chatMessages?: AssistantMessageUncheckedCreateNestedManyWithoutAdminInput
+  }
+
+  export type AdminsCreateOrConnectWithoutChatThreadsInput = {
+    where: AdminsWhereUniqueInput
+    create: XOR<AdminsCreateWithoutChatThreadsInput, AdminsUncheckedCreateWithoutChatThreadsInput>
   }
 
   export type UserUpsertWithoutAssistantThreadsInput = {
@@ -75285,30 +76702,88 @@ export namespace Prisma {
     data: XOR<AssistantMessageUpdateManyMutationInput, AssistantMessageUncheckedUpdateManyWithoutThreadInput>
   }
 
-  export type AssistantMessageScalarWhereInput = {
-    AND?: AssistantMessageScalarWhereInput | AssistantMessageScalarWhereInput[]
-    OR?: AssistantMessageScalarWhereInput[]
-    NOT?: AssistantMessageScalarWhereInput | AssistantMessageScalarWhereInput[]
-    id?: IntFilter<"AssistantMessage"> | number
-    threadId?: StringFilter<"AssistantMessage"> | string
-    role?: StringFilter<"AssistantMessage"> | string
-    api?: JsonFilter<"AssistantMessage">
-    ui?: JsonNullableFilter<"AssistantMessage">
-    createdAt?: DateTimeFilter<"AssistantMessage"> | Date | string
+  export type AdminsUpsertWithoutChatThreadsInput = {
+    update: XOR<AdminsUpdateWithoutChatThreadsInput, AdminsUncheckedUpdateWithoutChatThreadsInput>
+    create: XOR<AdminsCreateWithoutChatThreadsInput, AdminsUncheckedCreateWithoutChatThreadsInput>
+    where?: AdminsWhereInput
+  }
+
+  export type AdminsUpdateToOneWithWhereWithoutChatThreadsInput = {
+    where?: AdminsWhereInput
+    data: XOR<AdminsUpdateWithoutChatThreadsInput, AdminsUncheckedUpdateWithoutChatThreadsInput>
+  }
+
+  export type AdminsUpdateWithoutChatThreadsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: AdminsUpdateOneWithoutCreatedStaffNestedInput
+    createdStaff?: AdminsUpdateManyWithoutCreatedByNestedInput
+    passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
+    access?: AccessUpdateManyWithoutAdminsNestedInput
+    helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
+    askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
+    chatMessages?: AssistantMessageUpdateManyWithoutAdminNestedInput
+  }
+
+  export type AdminsUncheckedUpdateWithoutChatThreadsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdStaff?: AdminsUncheckedUpdateManyWithoutCreatedByNestedInput
+    passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
+    access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
+    helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    chatMessages?: AssistantMessageUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type AssistantThreadCreateWithoutMessagesInput = {
     id?: string
     title?: string
+    status?: $Enums.ChatStatus
+    ai_enabled?: boolean
+    product_id?: number | null
+    source?: string
+    last_customer_at?: Date | string | null
+    admin_seen_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutAssistantThreadsInput
+    operator?: AdminsCreateNestedOneWithoutChatThreadsInput
   }
 
   export type AssistantThreadUncheckedCreateWithoutMessagesInput = {
     id?: string
     userId: string
     title?: string
+    status?: $Enums.ChatStatus
+    ai_enabled?: boolean
+    operator_id?: number | null
+    product_id?: number | null
+    source?: string
+    last_customer_at?: Date | string | null
+    admin_seen_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -75316,6 +76791,56 @@ export namespace Prisma {
   export type AssistantThreadCreateOrConnectWithoutMessagesInput = {
     where: AssistantThreadWhereUniqueInput
     create: XOR<AssistantThreadCreateWithoutMessagesInput, AssistantThreadUncheckedCreateWithoutMessagesInput>
+  }
+
+  export type AdminsCreateWithoutChatMessagesInput = {
+    name: string
+    lastName: string
+    phone: string
+    password: string
+    role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    refreshToken?: string | null
+    is_owner?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy?: AdminsCreateNestedOneWithoutCreatedStaffInput
+    createdStaff?: AdminsCreateNestedManyWithoutCreatedByInput
+    passkeys?: OwnerPasskeyCreateNestedManyWithoutAdminInput
+    access?: AccessCreateNestedManyWithoutAdminsInput
+    helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
+    askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadCreateNestedManyWithoutOperatorInput
+  }
+
+  export type AdminsUncheckedCreateWithoutChatMessagesInput = {
+    id?: number
+    name: string
+    lastName: string
+    phone: string
+    password: string
+    role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    createdById?: number | null
+    refreshToken?: string | null
+    is_owner?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdStaff?: AdminsUncheckedCreateNestedManyWithoutCreatedByInput
+    passkeys?: OwnerPasskeyUncheckedCreateNestedManyWithoutAdminInput
+    access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
+    helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadUncheckedCreateNestedManyWithoutOperatorInput
+  }
+
+  export type AdminsCreateOrConnectWithoutChatMessagesInput = {
+    where: AdminsWhereUniqueInput
+    create: XOR<AdminsCreateWithoutChatMessagesInput, AdminsUncheckedCreateWithoutChatMessagesInput>
   }
 
   export type AssistantThreadUpsertWithoutMessagesInput = {
@@ -75332,17 +76857,87 @@ export namespace Prisma {
   export type AssistantThreadUpdateWithoutMessagesInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    status?: EnumChatStatusFieldUpdateOperationsInput | $Enums.ChatStatus
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    product_id?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: StringFieldUpdateOperationsInput | string
+    last_customer_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_seen_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutAssistantThreadsNestedInput
+    operator?: AdminsUpdateOneWithoutChatThreadsNestedInput
   }
 
   export type AssistantThreadUncheckedUpdateWithoutMessagesInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    status?: EnumChatStatusFieldUpdateOperationsInput | $Enums.ChatStatus
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    operator_id?: NullableIntFieldUpdateOperationsInput | number | null
+    product_id?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: StringFieldUpdateOperationsInput | string
+    last_customer_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_seen_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AdminsUpsertWithoutChatMessagesInput = {
+    update: XOR<AdminsUpdateWithoutChatMessagesInput, AdminsUncheckedUpdateWithoutChatMessagesInput>
+    create: XOR<AdminsCreateWithoutChatMessagesInput, AdminsUncheckedCreateWithoutChatMessagesInput>
+    where?: AdminsWhereInput
+  }
+
+  export type AdminsUpdateToOneWithWhereWithoutChatMessagesInput = {
+    where?: AdminsWhereInput
+    data: XOR<AdminsUpdateWithoutChatMessagesInput, AdminsUncheckedUpdateWithoutChatMessagesInput>
+  }
+
+  export type AdminsUpdateWithoutChatMessagesInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: AdminsUpdateOneWithoutCreatedStaffNestedInput
+    createdStaff?: AdminsUpdateManyWithoutCreatedByNestedInput
+    passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
+    access?: AccessUpdateManyWithoutAdminsNestedInput
+    helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
+    askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUpdateManyWithoutOperatorNestedInput
+  }
+
+  export type AdminsUncheckedUpdateWithoutChatMessagesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdStaff?: AdminsUncheckedUpdateManyWithoutCreatedByNestedInput
+    passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
+    access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
+    helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUncheckedUpdateManyWithoutOperatorNestedInput
   }
 
   export type UserCreateWithoutAssistantMemoriesInput = {
@@ -75923,13 +77518,20 @@ export namespace Prisma {
     phone: string
     password: string
     role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
     refreshToken?: string | null
     is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdBy?: AdminsCreateNestedOneWithoutCreatedStaffInput
+    createdStaff?: AdminsCreateNestedManyWithoutCreatedByInput
     access?: AccessCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageCreateNestedManyWithoutAdminInput
   }
 
   export type AdminsUncheckedCreateWithoutPasskeysInput = {
@@ -75939,13 +77541,20 @@ export namespace Prisma {
     phone: string
     password: string
     role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    createdById?: number | null
     refreshToken?: string | null
     is_owner?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdStaff?: AdminsUncheckedCreateNestedManyWithoutCreatedByInput
     access?: AccessUncheckedCreateNestedManyWithoutAdminsInput
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutAdminInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutAdminInput
+    chatThreads?: AssistantThreadUncheckedCreateNestedManyWithoutOperatorInput
+    chatMessages?: AssistantMessageUncheckedCreateNestedManyWithoutAdminInput
   }
 
   export type AdminsCreateOrConnectWithoutPasskeysInput = {
@@ -75970,13 +77579,20 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
     is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: AdminsUpdateOneWithoutCreatedStaffNestedInput
+    createdStaff?: AdminsUpdateManyWithoutCreatedByNestedInput
     access?: AccessUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUpdateManyWithoutAdminNestedInput
   }
 
   export type AdminsUncheckedUpdateWithoutPasskeysInput = {
@@ -75986,13 +77602,20 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
     is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdStaff?: AdminsUncheckedUpdateManyWithoutCreatedByNestedInput
     access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUncheckedUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type HelpChatMessagesCreateManySenderInput = {
@@ -76103,6 +77726,13 @@ export namespace Prisma {
   export type AssistantThreadCreateManyUserInput = {
     id?: string
     title?: string
+    status?: $Enums.ChatStatus
+    ai_enabled?: boolean
+    operator_id?: number | null
+    product_id?: number | null
+    source?: string
+    last_customer_at?: Date | string | null
+    admin_seen_at?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -76481,14 +78111,28 @@ export namespace Prisma {
   export type AssistantThreadUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    status?: EnumChatStatusFieldUpdateOperationsInput | $Enums.ChatStatus
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    product_id?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: StringFieldUpdateOperationsInput | string
+    last_customer_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_seen_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     messages?: AssistantMessageUpdateManyWithoutThreadNestedInput
+    operator?: AdminsUpdateOneWithoutChatThreadsNestedInput
   }
 
   export type AssistantThreadUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    status?: EnumChatStatusFieldUpdateOperationsInput | $Enums.ChatStatus
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    operator_id?: NullableIntFieldUpdateOperationsInput | number | null
+    product_id?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: StringFieldUpdateOperationsInput | string
+    last_customer_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_seen_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     messages?: AssistantMessageUncheckedUpdateManyWithoutThreadNestedInput
@@ -76497,6 +78141,13 @@ export namespace Prisma {
   export type AssistantThreadUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    status?: EnumChatStatusFieldUpdateOperationsInput | $Enums.ChatStatus
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    operator_id?: NullableIntFieldUpdateOperationsInput | number | null
+    product_id?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: StringFieldUpdateOperationsInput | string
+    last_customer_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_seen_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -76577,6 +78228,22 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AdminsCreateManyCreatedByInput = {
+    id?: number
+    name: string
+    lastName: string
+    phone: string
+    password: string
+    role?: string | null
+    level?: $Enums.AdminLevel
+    login?: string | null
+    permissions?: AdminsCreatepermissionsInput | string[]
+    refreshToken?: string | null
+    is_owner?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type OwnerPasskeyCreateManyAdminInput = {
     id?: number
     credential_id: string
@@ -76605,6 +78272,90 @@ export namespace Prisma {
     photo?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type AssistantThreadCreateManyOperatorInput = {
+    id?: string
+    userId: string
+    title?: string
+    status?: $Enums.ChatStatus
+    ai_enabled?: boolean
+    product_id?: number | null
+    source?: string
+    last_customer_at?: Date | string | null
+    admin_seen_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AssistantMessageCreateManyAdminInput = {
+    id?: number
+    threadId: string
+    role: string
+    api: JsonNullValueInput | InputJsonValue
+    ui?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type AdminsUpdateWithoutCreatedByInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdStaff?: AdminsUpdateManyWithoutCreatedByNestedInput
+    passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
+    access?: AccessUpdateManyWithoutAdminsNestedInput
+    helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
+    askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUpdateManyWithoutAdminNestedInput
+  }
+
+  export type AdminsUncheckedUpdateWithoutCreatedByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdStaff?: AdminsUncheckedUpdateManyWithoutCreatedByNestedInput
+    passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
+    access?: AccessUncheckedUpdateManyWithoutAdminsNestedInput
+    helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUncheckedUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type AdminsUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    is_owner?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type OwnerPasskeyUpdateWithoutAdminInput = {
@@ -76714,19 +78465,96 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AssistantThreadUpdateWithoutOperatorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    status?: EnumChatStatusFieldUpdateOperationsInput | $Enums.ChatStatus
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    product_id?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: StringFieldUpdateOperationsInput | string
+    last_customer_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_seen_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAssistantThreadsNestedInput
+    messages?: AssistantMessageUpdateManyWithoutThreadNestedInput
+  }
+
+  export type AssistantThreadUncheckedUpdateWithoutOperatorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    status?: EnumChatStatusFieldUpdateOperationsInput | $Enums.ChatStatus
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    product_id?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: StringFieldUpdateOperationsInput | string
+    last_customer_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_seen_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: AssistantMessageUncheckedUpdateManyWithoutThreadNestedInput
+  }
+
+  export type AssistantThreadUncheckedUpdateManyWithoutOperatorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    status?: EnumChatStatusFieldUpdateOperationsInput | $Enums.ChatStatus
+    ai_enabled?: BoolFieldUpdateOperationsInput | boolean
+    product_id?: NullableIntFieldUpdateOperationsInput | number | null
+    source?: StringFieldUpdateOperationsInput | string
+    last_customer_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_seen_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AssistantMessageUpdateWithoutAdminInput = {
+    role?: StringFieldUpdateOperationsInput | string
+    api?: JsonNullValueInput | InputJsonValue
+    ui?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    thread?: AssistantThreadUpdateOneRequiredWithoutMessagesNestedInput
+  }
+
+  export type AssistantMessageUncheckedUpdateWithoutAdminInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    threadId?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    api?: JsonNullValueInput | InputJsonValue
+    ui?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AssistantMessageUncheckedUpdateManyWithoutAdminInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    threadId?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    api?: JsonNullValueInput | InputJsonValue
+    ui?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type AdminsUpdateWithoutAccessInput = {
     name?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
     is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: AdminsUpdateOneWithoutCreatedStaffNestedInput
+    createdStaff?: AdminsUpdateManyWithoutCreatedByNestedInput
     passkeys?: OwnerPasskeyUpdateManyWithoutAdminNestedInput
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUpdateManyWithoutAdminNestedInput
   }
 
   export type AdminsUncheckedUpdateWithoutAccessInput = {
@@ -76736,13 +78564,20 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
     is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdStaff?: AdminsUncheckedUpdateManyWithoutCreatedByNestedInput
     passkeys?: OwnerPasskeyUncheckedUpdateManyWithoutAdminNestedInput
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutAdminNestedInput
+    chatThreads?: AssistantThreadUncheckedUpdateManyWithoutOperatorNestedInput
+    chatMessages?: AssistantMessageUncheckedUpdateManyWithoutAdminNestedInput
   }
 
   export type AdminsUncheckedUpdateManyWithoutAccessInput = {
@@ -76752,6 +78587,10 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
     role?: NullableStringFieldUpdateOperationsInput | string | null
+    level?: EnumAdminLevelFieldUpdateOperationsInput | $Enums.AdminLevel
+    login?: NullableStringFieldUpdateOperationsInput | string | null
+    permissions?: AdminsUpdatepermissionsInput | string[]
+    createdById?: NullableIntFieldUpdateOperationsInput | number | null
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
     is_owner?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78196,6 +80035,7 @@ export namespace Prisma {
     id?: number
     role: string
     api: JsonNullValueInput | InputJsonValue
+    admin_id?: number | null
     ui?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -78205,12 +80045,14 @@ export namespace Prisma {
     api?: JsonNullValueInput | InputJsonValue
     ui?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    admin?: AdminsUpdateOneWithoutChatMessagesNestedInput
   }
 
   export type AssistantMessageUncheckedUpdateWithoutThreadInput = {
     id?: IntFieldUpdateOperationsInput | number
     role?: StringFieldUpdateOperationsInput | string
     api?: JsonNullValueInput | InputJsonValue
+    admin_id?: NullableIntFieldUpdateOperationsInput | number | null
     ui?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -78219,6 +80061,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     role?: StringFieldUpdateOperationsInput | string
     api?: JsonNullValueInput | InputJsonValue
+    admin_id?: NullableIntFieldUpdateOperationsInput | number | null
     ui?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

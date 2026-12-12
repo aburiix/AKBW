@@ -176,6 +176,25 @@ export interface AssistantUi {
   text: string;
   cards?: AssistantProduct[];
   size?: AssistantSize | null;
+  /** operator xabari — xodim ismi */
+  admin?: string;
+  /** «Savol berish» — mahsulot kartochkasi */
+  product?: { id: number; name: string; price: number; image: string; brand?: string };
+}
+export type ChatRole = 'user' | 'assistant' | 'operator' | 'system';
+export type ChatStatus = 'AI' | 'WAITING' | 'OPERATOR' | 'CLOSED';
+export interface ChatThreadInfo {
+  id: string;
+  title: string;
+  status: ChatStatus;
+  ai_enabled: boolean;
+  operator: string | null;
+}
+export interface ChatRow {
+  id: number;
+  role: ChatRole;
+  ui: AssistantUi;
+  createdAt: string;
 }
 
 export interface AssistantMe {

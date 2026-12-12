@@ -6,7 +6,7 @@ import { Button, Label, Screen } from '@/components/ui';
 import { api, BRAND } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useT } from '@/lib/i18n';
-import { label, useColors, useStyles, type Palette } from '@/lib/theme';
+import { DS, chipText, label, useColors, useStyles, type Palette } from '@/lib/theme';
 
 export default function Contact() {
   const t = useT();
@@ -54,15 +54,15 @@ export default function Contact() {
           <View style={s.quick}>
             <Pressable onPress={() => Linking.openURL(`tel:${BRAND.phone}`)} style={({ pressed }) => [s.quickBtn, pressed && { opacity: 0.7 }]}>
               <Text style={{ fontSize: 18, color: c.text }}>☏</Text>
-              <Text style={[label(9), { color: c.text }]}>{t("Qo'ng'iroq")}</Text>
+              <Text style={[chipText(), { color: c.text }]}>{t("Qo'ng'iroq")}</Text>
             </Pressable>
             <Pressable onPress={() => Linking.openURL(BRAND.telegram)} style={({ pressed }) => [s.quickBtn, pressed && { opacity: 0.7 }]}>
               <Text style={{ fontSize: 18, color: c.text }}>➤</Text>
-              <Text style={[label(9), { color: c.text }]}>Telegram</Text>
+              <Text style={[chipText(), { color: c.text }]}>Telegram</Text>
             </Pressable>
             <Pressable onPress={() => Linking.openURL(BRAND.instagram)} style={({ pressed }) => [s.quickBtn, pressed && { opacity: 0.7 }]}>
               <Text style={{ fontSize: 18, color: c.text }}>◎</Text>
-              <Text style={[label(9), { color: c.text }]}>Instagram</Text>
+              <Text style={[chipText(), { color: c.text }]}>Instagram</Text>
             </Pressable>
           </View>
 
@@ -99,5 +99,5 @@ const mk = (c: Palette) =>
     quick: { flexDirection: 'row', gap: 8 },
     quickBtn: { flex: 1, backgroundColor: c.s1, borderRadius: 18, borderWidth: 1, borderColor: c.line, paddingVertical: 14, alignItems: 'center', gap: 6 },
     field: { gap: 10 },
-    input: { minHeight: 54, borderRadius: 999, backgroundColor: c.s1, borderWidth: 1, borderColor: c.line2, paddingHorizontal: 22, fontSize: 16, color: c.text },
+    input: { minHeight: DS.input, borderRadius: 999, backgroundColor: c.s1, borderWidth: 1, borderColor: c.line2, paddingHorizontal: 22, fontSize: 16, color: c.text },
   });

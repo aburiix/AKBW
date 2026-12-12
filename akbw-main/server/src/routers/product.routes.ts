@@ -54,7 +54,7 @@ router.put(
   updateCategory,
 );
 
-// Narx toifalari (Arzon / O'rta / Premium) chegaralari
+// Narx toifalari (Arzon / Standart / Premium) chegaralari
 const tierValue = Joi.number().integer().min(1000).max(1_000_000_000).allow(null).required();
 router.get("/price-tiers", langaugeMiddleware, getPriceTiers);
 router.put(

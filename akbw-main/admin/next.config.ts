@@ -26,6 +26,13 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['lucide-react', '@tabler/icons-react', 'recharts', 'dayjs'],
   },
   poweredByHeader: false,
+  // Lokal sinov (bir Wi-Fi'da telefondan): AKBW_DEV_PROXY=1 bo'lsa so'rovlar
+  // shu server orqali api.akbw.uz ga uzatiladi — CORS'ga LAN manzil qo'shish shart emas
+  allowedDevOrigins: ['192.168.*.*', '*.local'],
+  async rewrites() {
+    if (!process.env.AKBW_DEV_PROXY) return [];
+    return [{ source: '/akbw-api/:path*', destination: 'https://api.akbw.uz/api/:path*' }];
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },

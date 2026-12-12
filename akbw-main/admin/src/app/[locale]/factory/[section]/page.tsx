@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Factories, { type SellerSection } from '@/features/factory/ui';
 
-const SECTIONS: SellerSection[] = ['mchj', 'yatt', 'oobq'];
+const SECTIONS: SellerSection[] = ['mchj', 'yatt', 'oobq', 'boshqa'];
 
 export default async function page({
   params,

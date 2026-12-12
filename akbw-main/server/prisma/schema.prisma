@@ -97,6 +97,18 @@ model Admins {
   phone              String               @unique
   password           String
   role               String?
+  /// Xodim darajasi: Direktor (hammasi + xodimlar), Menejer, Ishchi (faqat berilgan bölimlar)
+  level              AdminLevel           @default(WORKER)
+  /// Avtomatik yaratilgan login (masalan aziz.karimov); telefon bilan ham kirsa böladi
+  login              String?              @unique
+  /// Bölimlarga ruxsat: "orders.view", "orders.edit" … (Direktor va egaga kerak emas)
+  permissions        String[]             @default([])
+  /// Kim qöşgan: Menejer faqat öz qöşgan Ishçilarini boshqaradi, ularning huquqi Menejernikidan oşmaydi
+  createdById        Int?
+  createdBy          Admins?              @relation("StaffCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  createdStaff       Admins[]             @relation("StaffCreator")
+
+  @@index([createdById])
   refreshToken       String?              @unique
   /// Loyiha egasi: hamma huquq (requireAccess chetlab o'tiladi), Touch ID (passkey) bilan admin / HST / akbw.uz ga kiradi
   is_owner           Boolean              @default(false)
@@ -104,8 +116,16 @@ model Admins {
   access             Access[]
   helpChatMessages   HelpChatMessages[]
   askForChatMessages AskForChatMessages[]
+  chatThreads        AssistantThread[]    @relation("ChatOperator")
+  chatMessages       AssistantMessage[]   @relation("ChatOperatorMessages")
   createdAt          DateTime             @default(now())
   updatedAt          DateTime             @updatedAt
+}
+
+enum AdminLevel {
+  DIRECTOR
+  MANAGER
+  WORKER
 }
 
 model Access {
@@ -692,24 +712,51 @@ model TryOn {
 }
 
 // AKBW shaxsiy AI yordamchi: suhbatlar, xabarlar (API bloklari bilan) va uzoq muddatli xotira
+/// Umumiy chat (2026-12-12): AI yordamçi + AKBW operatori bitta suhbatda.
+/// Eski «Yordam» (HelpChat) va «Mahsulot sörovi» (AskForChat) örnini bosadi.
 model AssistantThread {
-  id        String             @id @default(uuid())
-  userId    String
-  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
-  title     String             @default("")
-  messages  AssistantMessage[]
-  createdAt DateTime           @default(now())
-  updatedAt DateTime           @updatedAt
+  id               String             @id @default(uuid())
+  userId           String
+  user             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title            String             @default("")
+  messages         AssistantMessage[]
+  /// AI — AI javob beradi; WAITING — operator kutilmoqda; OPERATOR — operator olib bormoqda; CLOSED — yopilgan
+  status           ChatStatus         @default(AI)
+  /// false — AI javob bermaydi (operator yozganda avtomatik öçadi)
+  ai_enabled       Boolean            @default(true)
+  operator_id      Int?
+  operator         Admins?            @relation("ChatOperator", fields: [operator_id], references: [id], onDelete: SetNull)
+  /// Oxirgi sörlgan mahsulot (mahsulot sahifasidagi «Savol berish»)
+  product_id       Int?
+  /// site | app
+  source           String             @default("site")
+  /// Mijoz oxirgi yozgan vaqt — admin röyxatida «javobsiz» hisoblaş uçun
+  last_customer_at DateTime?
+  /// Operator oxirgi körgan vaqt
+  admin_seen_at    DateTime?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
 
   @@index([userId, updatedAt])
+  @@index([status, updatedAt])
+}
+
+enum ChatStatus {
+  AI
+  WAITING
+  OPERATOR
+  CLOSED
 }
 
 model AssistantMessage {
   id        Int             @id @default(autoincrement())
   threadId  String
   thread    AssistantThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
-  role      String // user | assistant
+  role      String // user | assistant | operator (AKBW xodimi) | system (holat xabari)
   api       Json // Claude API'ga qaytariladigan content bloklari (o'zgartirilmaydi)
+  /// operator xabari — qaysi xodim yozgan
+  admin_id  Int?
+  admin     Admins?         @relation("ChatOperatorMessages", fields: [admin_id], references: [id], onDelete: SetNull)
   ui        Json? // foydalanuvchiga ko'rsatiladigan qism (matn, kartochkalar); null = yashirin
   createdAt DateTime        @default(now())
 

@@ -47,7 +47,7 @@ export function FamilySection() {
                 <span className="text-[15px] text-ivory truncate">
                   {m.is_self ? `${t('me')} · ${m.name}` : m.name}
                   {m.measured_by && (
-                    <span className="ml-2 text-[10px] font-semibold text-amber-300">
+                    <span className="ml-2 text-[11px] md:text-[10px] font-semibold text-amber-300">
                       ✦ AKBW
                     </span>
                   )}

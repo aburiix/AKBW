@@ -4,13 +4,14 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Appearance, Platform } from 'react-native';
 import { useAuth } from '@/lib/auth';
 import { F, useColors, useThemeMode } from '@/lib/theme';
 import { installGlobalErrorHandlers } from '@/lib/notify';
 import { Toasts } from '@/components/Toasts';
+import { Intro } from '@/components/Intro';
 
 SplashScreen.preventAutoHideAsync();
 // Har qanday kutilmagan xato foydalanuvchiga xabar bilan ko'rsatiladi
@@ -26,6 +27,9 @@ export default function RootLayout() {
   });
   const ready = useAuth((s) => s.ready);
   const mode = useThemeMode((s) => s.mode);
+  // Ochilish animatsiyasi (har ishga tushganda bir marta)
+  const [intro, setIntro] = useState(true);
+  const endIntro = useCallback(() => setIntro(false), []);
 
   // Tanlangan rejimni tizim komponentlariga ham beramiz (pastki menyu, klaviatura, alertlar).
   useEffect(() => {
@@ -63,7 +67,7 @@ export default function RootLayout() {
           headerTintColor: c.text,
           headerShadowVisible: false,
           headerStyle: { backgroundColor: c.bg },
-          headerTitleStyle: { fontFamily: F.label, fontSize: 12, color: c.text },
+          headerTitleStyle: { fontFamily: F.label, fontSize: 14, color: c.text },
           headerBackButtonDisplayMode: 'minimal',
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
@@ -86,6 +90,7 @@ export default function RootLayout() {
         <Stack.Screen name="tryon-history" options={{ title: t("KIYIB KO'RISH TARIXI") }} />
       </Stack>
       <Toasts />
+      {intro && <Intro onDone={endIntro} />}
     </ThemeProvider>
     </GestureHandlerRootView>
   );

@@ -276,7 +276,7 @@ export default function FilterPage() {
     );
   const smallChip = (active: boolean) =>
     cn(
-      'shrink-0 h-8 px-3.5 rounded-full border text-[12.5px] transition-colors cursor-pointer whitespace-nowrap',
+      'shrink-0 h-9 md:h-8 px-3.5 rounded-full border text-[13px] md:text-[12.5px] transition-colors cursor-pointer whitespace-nowrap',
       active
         ? 'bg-ivory text-night border-ivory'
         : 'border-line-2 text-ivory/60 hover:text-ivory',
@@ -424,7 +424,7 @@ export default function FilterPage() {
   const kidsPanel = audience.who === 'kids' && (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-2">
-        <span className="lbl !text-[9.5px] text-ivory/40">{ta('age')}</span>
+        <span className="lbl !text-[11px] md:!text-[9.5px] text-ivory/40">{ta('age')}</span>
         <div className="flex flex-wrap gap-2">
           {KID_AGES.map((a) => (
             <button
@@ -441,7 +441,7 @@ export default function FilterPage() {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <span className="lbl !text-[9.5px] text-ivory/40">{ta('sex')}</span>
+        <span className="lbl !text-[11px] md:!text-[9.5px] text-ivory/40">{ta('sex')}</span>
         <div className="flex flex-wrap gap-2">
           {SEXES.map((s) => (
             <button
@@ -493,7 +493,7 @@ export default function FilterPage() {
             {big && (
               <span
                 className={cn(
-                  'text-[10.5px]',
+                  'text-[11px] md:text-[10.5px]',
                   on ? 'text-night/60' : 'text-ivory/40',
                 )}
               >
@@ -579,7 +579,7 @@ export default function FilterPage() {
                       {age && (
                         <span
                           className={cn(
-                            'text-[9.5px] leading-tight',
+                            'text-[11px] md:text-[9.5px] leading-tight',
                             on ? 'text-night/55' : 'text-ivory/40',
                           )}
                         >
@@ -735,12 +735,12 @@ export default function FilterPage() {
   );
 
   return (
-    <div className="wrap min-h-screen pt-6 md:pt-10 pb-16">
+    <div className="wrap min-h-screen pt-4 md:pt-10 pb-16">
       {/* Sarlavha */}
       {/* Telefon: ilovadagi sarlavha + qidiruv */}
-      <div className="md:hidden flex flex-col gap-2 mb-4">
+      <div className="md:hidden flex flex-col gap-1.5 mb-3">
         <span className="lbl text-ivory/45">{t('kicker', { n: total })}</span>
-        <h1 className="serif text-[36px] leading-none text-ivory">
+        <h1 className="serif text-[28px] md:text-[36px] leading-none text-ivory">
           {searchParam ? title : t('catalog')}
         </h1>
       </div>
@@ -751,13 +751,13 @@ export default function FilterPage() {
           type="search"
           enterKeyHint="search"
           placeholder={t('searchPlaceholder')}
-          className="flex-1 min-w-0 h-12 rounded-full bg-surface border border-line-2 px-5 text-[15px] text-ivory placeholder:text-ivory/35 outline-none focus:border-ivory/40"
+          className="flex-1 min-w-0 h-12 rounded-full bg-surface border border-line-2 px-4 text-[16px] text-ivory placeholder:text-ivory/35 outline-none focus:border-ivory/40"
         />
         <button
           type="button"
           onClick={() => setFilterOpen(true)}
           className={cn(
-            'h-12 px-[18px] rounded-full border lbl !text-[10.5px] whitespace-nowrap',
+            'h-12 px-4 rounded-full border lbl whitespace-nowrap',
             activeCount > 0
               ? 'bg-ivory border-ivory text-night'
               : 'border-line-2 text-ivory',
@@ -770,7 +770,7 @@ export default function FilterPage() {
       <div className="hidden md:flex flex-col gap-3">
         <p className="lbl text-ivory/40">{t('breadcrumbs')}</p>
         <div className="flex items-end justify-between gap-4 flex-wrap">
-          <h1 className="serif text-[36px] md:text-[56px] leading-[1] text-ivory">
+          <h1 className="serif text-[28px] md:text-[56px] leading-[1] text-ivory">
             {title}
           </h1>
           {!productsLoading && (
@@ -782,7 +782,7 @@ export default function FilterPage() {
       </div>
 
       {/* «Kim uçun» qatori (kompyuterda yon panelda) */}
-      <div className="lg:hidden mt-4 md:mt-6 -mx-4 px-4 md:mx-0 md:px-0 flex gap-2 overflow-x-auto no-scrollbar">
+      <div className="lg:hidden mt-3 md:mt-6 -mx-4 px-4 md:mx-0 md:px-0 flex gap-2 overflow-x-auto no-scrollbar">
         {whoChips(true)}
       </div>
       {kidsPanel && (
@@ -804,7 +804,7 @@ export default function FilterPage() {
                 )
               }
               className={cn(
-                'shrink-0 h-8 px-3.5 rounded-full text-[12.5px] transition-colors cursor-pointer',
+                'shrink-0 h-9 md:h-8 px-3.5 rounded-full text-[13px] md:text-[12.5px] transition-colors cursor-pointer',
                 Number(selectedCategory) === ch.id
                   ? 'bg-ivory/[0.14] text-ivory'
                   : 'text-ivory/50 hover:text-ivory',
@@ -848,7 +848,7 @@ export default function FilterPage() {
               >
                 <div className="mx-auto mt-3 h-1 w-10 rounded-full bg-ivory/20" />
                 <SheetHeader className="px-6 pt-3 pb-2 flex-row items-center justify-between space-y-0">
-                  <SheetTitle className="serif text-[26px] text-ivory font-normal">
+                  <SheetTitle className="serif text-[22px] md:text-[26px] text-ivory font-normal">
                     {t('filters')}
                   </SheetTitle>
                   {activeCount > 0 && (
@@ -948,7 +948,7 @@ export default function FilterPage() {
               ))
             ) : products.length === 0 ? (
               <div className="col-span-full py-24 flex flex-col items-center text-center gap-3 rounded-[26px] border border-dashed border-line-2">
-                <span className="serif text-[28px] text-ivory">AKBW</span>
+                <span className="serif text-[24px] md:text-[28px] text-ivory">AKBW</span>
                 <p className="text-ivory/50 text-sm max-w-[36ch]">
                   {t('noProducts')}
                 </p>

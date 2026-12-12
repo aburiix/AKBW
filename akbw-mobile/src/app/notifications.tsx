@@ -1,10 +1,11 @@
 import { notifyError } from '@/lib/notify';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { Center, Label, Screen } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useT } from '@/lib/i18n';
 import { F, useColors, useStyles, type Palette } from '@/lib/theme';
+import { Loader } from '@/components/Loader';
 
 type Item = { id: number; title: string; message: string; createdAt: string };
 
@@ -28,7 +29,7 @@ export default function Notifications() {
     return (
       <Screen>
         <Center>
-          <ActivityIndicator color={c.text} />
+          <Loader />
         </Center>
       </Screen>
     );

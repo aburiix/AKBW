@@ -117,7 +117,11 @@ export default function ProfilePage() {
         <Row
           icon="◍"
           title={t('help_chat')}
-          onClick={() => router.push('/chat?kind=help')}
+          onClick={() =>
+            window.dispatchEvent(
+              new CustomEvent('akbw:assistant', { detail: { operator: true } }),
+            )
+          }
         />
       )}
       <Row icon="@" title={t('contact')} href="/contact" />
@@ -254,12 +258,12 @@ export default function ProfilePage() {
         <section
           data-theme="dark"
           style={{ backgroundImage: HERO_BG }}
-          className="rounded-[28px] border border-line p-6 flex flex-col items-center gap-3.5 text-center"
+          className="rounded-[28px] border border-line p-5 md:p-6 flex flex-col items-center gap-2.5 md:gap-3.5 text-center"
         >
-          <span className="font-display !normal-case text-[34px] tracking-[0.05em] leading-none text-ivory">
+          <span className="font-display !normal-case text-[28px] md:text-[34px] tracking-[0.05em] leading-none text-ivory">
             AKBW
           </span>
-          <h1 className="serif text-[30px] text-ivory mt-1.5">
+          <h1 className="serif text-[24px] md:text-[30px] text-ivory mt-1.5">
             {t('cabinet')}
           </h1>
           <p className="text-ivory/65 text-sm leading-relaxed">
@@ -268,7 +272,7 @@ export default function ProfilePage() {
           <div className="self-stretch flex flex-col gap-2.5 mt-1.5">
             <Login
               trigger={
-                <button className="pill pill-ivory w-full">
+                <button className="pill pill-ivory pill-cta w-full">
                   {tp('login')}
                 </button>
               }
@@ -316,27 +320,27 @@ export default function ProfilePage() {
               className="object-cover"
             />
           ) : (
-            <span className="serif text-[26px] text-[#EFE8DB]">
+            <span className="serif text-[22px] md:text-[26px] text-[#EFE8DB]">
               {(user?.name?.[0] ?? 'A').toUpperCase()}
             </span>
           )}
         </button>
         <div className="flex-1 min-w-0 flex flex-col gap-1.5">
-          <h1 className="serif text-[22px] leading-[1.15] text-ivory line-clamp-2">
+          <h1 className="serif text-[20px] md:text-[22px] leading-[1.15] text-ivory line-clamp-2">
             {fullName}
           </h1>
-          <span className="lbl !text-[10px] text-ivory/50">
+          <span className="lbl !text-[11px] md:!text-[10px] text-ivory/50">
             {user?.phone ?? ''}
           </span>
           {user?.is_owner && (
-            <span className="w-fit text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300">
+            <span className="w-fit text-[11px] md:text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300">
               ✦ AKBW egasi
             </span>
           )}
         </div>
         <button
           onClick={() => router.push('/profile-edit')}
-          className="h-9 px-3.5 rounded-full border border-line-2 lbl !text-[9.5px] text-ivory hover:bg-surface-2"
+          className="h-10 md:h-9 px-3.5 rounded-full border border-line-2 lbl !text-[11px] md:!text-[9.5px] text-ivory hover:bg-surface-2"
         >
           {t('edit')}
         </button>
@@ -358,7 +362,7 @@ export default function ProfilePage() {
           className="mt-3.5 flex items-center gap-3 p-4 rounded-[20px] border border-star bg-surface"
         >
           <span className="flex-1 flex flex-col gap-1">
-            <span className="lbl !text-[10px] text-star">{t('pay_wait')}</span>
+            <span className="lbl !text-[11px] md:!text-[10px] text-star">{t('pay_wait')}</span>
             <span className="text-sm text-ivory">
               {t('pay_text', { n: toPay })}
             </span>
@@ -381,11 +385,7 @@ export default function ProfilePage() {
           title={t('my_reviews')}
           onClick={() => router.push('/my-reviews')}
         />
-        <Row
-          icon="⌕"
-          title={t('ask_product')}
-          onClick={() => router.push('/chat?kind=ask')}
-        />
+        <Row icon="⌕" title={t('ask_product')} onClick={ai} />
       </Section>
 
       <FamilySection />
@@ -395,11 +395,11 @@ export default function ProfilePage() {
           onClick={invite}
           data-theme="dark"
           style={{ backgroundImage: HERO_BG }}
-          className="w-full mt-6 flex items-center gap-3 p-5 rounded-[24px] border border-line text-left"
+          className="w-full mt-5 md:mt-6 flex items-center gap-3 p-4 md:p-5 rounded-[24px] border border-line text-left"
         >
           <span className="flex-1 flex flex-col gap-1.5">
-            <span className="lbl !text-[10px] text-ivory/60">AKBW Club</span>
-            <span className="serif text-[22px] text-ivory">
+            <span className="lbl !text-[11px] md:!text-[10px] text-ivory/60">AKBW Club</span>
+            <span className="serif text-[20px] md:text-[22px] text-ivory">
               {t('invite_title')}
             </span>
             <span className="text-[13px] text-ivory/70">
@@ -409,7 +409,7 @@ export default function ProfilePage() {
               </b>
             </span>
           </span>
-          <span className="lbl !text-[10px] text-ivory">{t('share')} ↗</span>
+          <span className="lbl !text-[11px] md:!text-[10px] text-ivory">{t('share')} ↗</span>
         </button>
       )}
 
@@ -417,7 +417,7 @@ export default function ProfilePage() {
       {help}
       {legal}
 
-      <div className="mt-6 flex flex-col gap-3">
+      <div className="mt-5 md:mt-6 flex flex-col gap-2.5 md:gap-3">
         <button
           className="pill pill-ghost w-full"
           onClick={() => setSheet('logout')}
@@ -451,15 +451,15 @@ function Stat({
       href={href}
       className="bg-surface border border-line rounded-[20px] py-4 flex flex-col items-center gap-1.5 hover:bg-surface-2 transition-colors"
     >
-      <span className="serif text-[28px] leading-none text-ivory">{value}</span>
-      <span className="lbl !text-[9px] text-ivory/50">{title}</span>
+      <span className="serif text-[24px] md:text-[28px] leading-none text-ivory">{value}</span>
+      <span className="lbl !text-[11px] md:!text-[9px] text-ivory/50">{title}</span>
     </Link>
   );
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-6 flex flex-col gap-2.5">
+    <section className="mt-5 md:mt-6 flex flex-col gap-2 md:gap-2.5">
       <span className="lbl text-ivory/50 px-1">{title}</span>
       <div className="bg-surface border border-line rounded-[22px] overflow-hidden divide-y divide-[var(--c-line)]">
         {children}
@@ -487,10 +487,10 @@ function Row({
 }) {
   const body = (
     <>
-      <span className="size-8 shrink-0 rounded-[10px] bg-surface-2 grid place-items-center text-[15px] text-ivory">
+      <span className="size-9 md:size-8 shrink-0 rounded-[10px] bg-surface-2 grid place-items-center text-[16px] md:text-[15px] text-ivory">
         {icon}
       </span>
-      <span className="flex-1 min-w-0 truncate text-[15px] text-ivory">
+      <span className="flex-1 min-w-0 truncate text-[16px] md:text-[15px] text-ivory">
         {title}
       </span>
       {!!badge && (
@@ -507,7 +507,7 @@ function Row({
     </>
   );
   const cls =
-    'w-full flex items-center gap-3 px-3.5 h-[58px] text-left hover:bg-surface-2 transition-colors';
+    'w-full flex items-center gap-3 px-4 md:px-3.5 h-16 md:h-[58px] text-left hover:bg-surface-2 transition-colors';
   if (href && external)
     return (
       <a
@@ -564,7 +564,7 @@ function Sheet({
       />
       <div className="relative w-full md:max-w-[420px] bg-surface border border-line rounded-t-[28px] md:rounded-[28px] p-5 pb-[calc(20px+env(safe-area-inset-bottom))] md:pb-5 flex flex-col gap-2">
         <div className="flex items-center justify-between mb-2">
-          <h2 className="serif text-[24px] text-ivory">{title}</h2>
+          <h2 className="serif text-[20px] md:text-[24px] text-ivory">{title}</h2>
           <button
             onClick={onClose}
             aria-label="close"

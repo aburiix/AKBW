@@ -8,7 +8,7 @@ import { Button, Chip, Screen } from '@/components/ui';
 import { api, ApiError } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { formatPhone, isPhoneComplete } from '@/lib/format';
-import { label, useColors, useStyles, type Palette } from '@/lib/theme';
+import { DS, chipText, label, useColors, useStyles, type Palette } from '@/lib/theme';
 
 type Step = 'form' | 'code';
 
@@ -301,7 +301,7 @@ function Consent({ value, onChange }: { value: boolean; onChange: (v: boolean) =
       accessibilityState={{ checked: value }}
       style={s.consent}>
       <View style={[s.box, value && { backgroundColor: c.ivory, borderColor: c.ivory }]}>
-        {value && <Text style={{ color: c.onIvory, fontSize: 13, fontWeight: '700' }}>✓</Text>}
+        {value && <Text style={{ color: c.onIvory, fontSize: 14, fontWeight: '700' }}>✓</Text>}
       </View>
       <Text style={s.consentText}>
         {t('Men AKBW')}{' '}
@@ -322,27 +322,27 @@ const mk = (c: Palette) =>
   StyleSheet.create({
     wrap: { padding: 24, paddingTop: 36, gap: 18, alignItems: 'stretch' },
     heading: { ...label(20), color: c.text, textAlign: 'center' },
-    fieldLabel: { ...label(10), color: c.mute, marginBottom: -8, marginLeft: 8 },
+    fieldLabel: { ...chipText(), color: c.mute, marginBottom: -8, marginLeft: 8 },
     dateInput: { flex: 1, textAlign: 'center', paddingHorizontal: 8 },
-    lead: { fontSize: 13, color: c.mute, lineHeight: 19, textAlign: 'center', paddingHorizontal: 12 },
+    lead: { fontSize: 14, color: c.mute, lineHeight: 20, textAlign: 'center', paddingHorizontal: 12 },
     input: {
-      height: 56,
+      height: DS.input,
       borderRadius: 999,
       backgroundColor: c.s1,
       borderWidth: 1,
       borderColor: c.line2,
       paddingHorizontal: 22,
-      fontSize: 18,
+      fontSize: 16,
       color: c.text,
     },
     link: { textAlign: 'center', color: c.mute, fontSize: 14, paddingVertical: 6 },
     error: { color: c.sale, textAlign: 'center', fontSize: 14 },
-    note: { color: c.star, textAlign: 'center', fontSize: 13, lineHeight: 19 },
+    note: { color: c.star, textAlign: 'center', fontSize: 14, lineHeight: 20 },
     switchRow: { flexDirection: 'row', justifyContent: 'center', gap: 6 },
     switchText: { color: c.mute, fontSize: 14 },
     switchLink: { color: c.text, fontSize: 14, fontWeight: '600', textDecorationLine: 'underline' },
     consent: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', paddingHorizontal: 4 },
     box: { width: 22, height: 22, borderRadius: 7, borderWidth: 1.5, borderColor: c.line2, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
-    consentText: { flex: 1, fontSize: 13, lineHeight: 19, color: c.mute },
+    consentText: { flex: 1, fontSize: 14, lineHeight: 20, color: c.mute },
     consentLink: { color: c.text, textDecorationLine: 'underline' },
   });

@@ -54,7 +54,7 @@ export default function AboutPage() {
           <div className="relative z-10 px-6 max-w-3xl">
             <span className="lbl text-ivory/55">{t('akbw_full_name')}</span>
             <motion.h1
-              className="font-display text-[72px] md:text-[150px] leading-[0.9] text-ivory mt-4"
+              className="font-display text-[56px] md:text-[150px] leading-[0.9] text-ivory mt-4"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
@@ -66,7 +66,7 @@ export default function AboutPage() {
               <TextReveal text="AKBW" staggerDelay={0.08} />
             </motion.h1>
             <motion.p
-              className="serif text-[22px] md:text-[30px] leading-snug text-ivory/80 mt-4"
+              className="serif text-[20px] md:text-[30px] leading-snug text-ivory/80 mt-4"
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
@@ -81,7 +81,7 @@ export default function AboutPage() {
           <div className="space-y-5">
             <SlideLeft>
               <span className="lbl text-ivory/40">01 · AKBW</span>
-              <h2 className="serif text-[34px] md:text-[52px] leading-[1.02] text-ivory mt-3">
+              <h2 className="serif text-[28px] md:text-[52px] leading-[1.02] text-ivory mt-3">
                 {t('intro_title')}
               </h2>
             </SlideLeft>
@@ -119,7 +119,7 @@ export default function AboutPage() {
               <span className="lbl text-ivory/40">{t('vision_label')}</span>
             </FadeUp>
             <FadeUp delay={0.1}>
-              <h3 className="serif text-[30px] md:text-[48px] leading-[1.08] text-ivory">
+              <h3 className="serif text-[24px] md:text-[48px] leading-[1.08] text-ivory">
                 {t('vision_title')}
               </h3>
             </FadeUp>
@@ -131,7 +131,7 @@ export default function AboutPage() {
             <FadeUp delay={0.3}>
               <div className="pt-6 flex flex-col items-center gap-1">
                 <span className="h-px w-16 bg-ivory/30 mb-4" />
-                <p className="serif text-[22px] text-ivory">
+                <p className="serif text-[20px] md:text-[22px] text-ivory">
                   {t('founder_name')}
                 </p>
                 <p className="lbl text-ivory/45">{t('founder_role')}</p>
@@ -154,7 +154,7 @@ export default function AboutPage() {
                   </span>
                   <span className="lbl text-ivory/25">0{idx + 1}</span>
                 </div>
-                <h4 className="serif text-[24px] text-ivory mb-2">
+                <h4 className="serif text-[20px] md:text-[24px] text-ivory mb-2">
                   {t(item.title)}
                 </h4>
                 <p className="text-[14.5px] text-ivory/55 leading-relaxed">
@@ -170,7 +170,7 @@ export default function AboutPage() {
           <div className="lg:col-span-5 space-y-5">
             <SlideLeft>
               <span className="lbl text-ivory/40">02 · AKBW</span>
-              <h2 className="serif text-[34px] md:text-[48px] leading-[1.04] text-ivory mt-3">
+              <h2 className="serif text-[28px] md:text-[48px] leading-[1.04] text-ivory mt-3">
                 {t('growth_title')}
               </h2>
             </SlideLeft>
@@ -190,7 +190,7 @@ export default function AboutPage() {
             <FadeUp delay={0.2}>
               <div className="h-full min-h-[260px] rounded-[24px] border border-line bg-surface p-7 flex flex-col">
                 <Sparkles size={26} strokeWidth={1.4} className="text-star" />
-                <h4 className="serif text-[24px] text-ivory mt-auto pt-10 mb-2">
+                <h4 className="serif text-[20px] md:text-[24px] text-ivory mt-auto pt-10 mb-2">
                   {t('values.honesty_title')}
                 </h4>
                 <p className="text-[14.5px] text-ivory/55 leading-relaxed">
@@ -201,7 +201,7 @@ export default function AboutPage() {
             <FadeUp delay={0.35}>
               <div className="h-full min-h-[260px] sm:mt-10 rounded-[24px] p-7 flex flex-col bg-ivory text-night">
                 <Rocket size={26} strokeWidth={1.4} />
-                <h4 className="serif text-[24px] mt-auto pt-10 mb-2">
+                <h4 className="serif text-[20px] md:text-[24px] mt-auto pt-10 mb-2">
                   {t('values.online_exp_title')}
                 </h4>
                 <p className="text-[14.5px] text-night/60 leading-relaxed">
@@ -216,7 +216,7 @@ export default function AboutPage() {
         <section className="mt-14 md:mt-24 mb-16 rounded-[28px] overflow-hidden border border-line px-6 py-16 md:py-24 text-center bg-[radial-gradient(60%_90%_at_50%_0%,rgba(200,152,106,0.22),transparent_70%)]">
           <div className="max-w-3xl mx-auto">
             <FadeUp>
-              <h2 className="serif text-[28px] md:text-[44px] leading-[1.12] text-ivory">
+              <h2 className="serif text-[24px] md:text-[44px] leading-[1.12] text-ivory">
                 {t('bottom_quote')}
               </h2>
             </FadeUp>

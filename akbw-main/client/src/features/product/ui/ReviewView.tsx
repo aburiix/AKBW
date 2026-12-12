@@ -88,7 +88,7 @@ export default function ReviewView({ activeTab, productId }: ReviewViewProps) {
   return (
     <>
       {activeTab === 'reviews' && (
-        <div className="max-w-4xl mx-auto space-y-4 mt-5 px-6">
+        <div className="w-full max-w-4xl mx-auto space-y-4 mt-2 md:mt-5 md:px-6">
           <DeleteConfirmModal
             isOpen={openDeleteReview}
             onClose={() => setOpenDeleteReview(false)}
@@ -98,8 +98,8 @@ export default function ReviewView({ activeTab, productId }: ReviewViewProps) {
           />
 
           {token && (
-            <div className="mb-10 p-8 border border-gray-100 rounded-[32px] bg-[var(--color-akbw-filter-bg)]/40 shadow-sm">
-              <h3 className="text-xl font-bold mb-6">
+            <div className="mb-6 md:mb-10 p-5 md:p-8 border border-gray-100 rounded-[32px] bg-[var(--color-akbw-filter-bg)]/40 shadow-sm">
+              <h3 className="text-lg md:text-xl font-bold mb-4 md:mb-6">
                 {t('rating.leaveReview')}
               </h3>
 
@@ -159,9 +159,9 @@ export default function ReviewView({ activeTab, productId }: ReviewViewProps) {
             </div>
           )}
 
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center justify-between mb-5 md:mb-8">
             <div className="flex items-center gap-2">
-              <h2 className="text-2xl font-bold">{t('rating.reviews')}</h2>
+              <h2 className="text-lg md:text-2xl font-bold">{t('rating.reviews')}</h2>
               <span className="text-gray-400 font-normal">
                 ({reviewsData?.meta.total || 0})
               </span>
@@ -187,11 +187,11 @@ export default function ReviewView({ activeTab, productId }: ReviewViewProps) {
 
           {!reviewsLoading &&
             (!reviewsData?.data || reviewsData.data.length === 0) && (
-              <div className="text-center py-20">
-                <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
-                  <Star size={32} className="text-gray-300" />
+              <div className="text-center py-8 md:py-20">
+                <div className="size-14 md:w-20 md:h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                  <Star size={26} className="text-gray-300" />
                 </div>
-                <h3 className="text-xl font-bold mb-2">
+                <h3 className="text-lg md:text-xl font-bold mb-2">
                   {t('rating.noReviews.title')}
                 </h3>
                 <p className="text-gray-500">{t('rating.noReviews.desc')}</p>
@@ -202,10 +202,10 @@ export default function ReviewView({ activeTab, productId }: ReviewViewProps) {
             reviewsData &&
             reviewsData.data.length > 0 &&
             reviewsData.meta.totalPages > 1 && (
-              <div className="mt-10 flex justify-center">
+              <div className="mt-6 md:mt-10 flex justify-center">
                 <Button
                   variant="outline"
-                  className="rounded-full px-10 py-6 font-bold border-gray-200 hover:bg-black hover:text-white transition-all cursor-pointer"
+                  className="rounded-full px-8 py-5 md:px-10 md:py-6 font-bold border-gray-200 hover:bg-black hover:text-white transition-all cursor-pointer"
                 >
                   {t('rating.loadMore')}
                 </Button>

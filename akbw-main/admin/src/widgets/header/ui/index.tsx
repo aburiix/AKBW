@@ -151,14 +151,14 @@ export default function Header({ onBurger, onCollapse }: Props) {
             ))}
             {badges.support > 0 && (
               <DropdownMenuItem
-                onClick={() => router.push('/support')}
+                onClick={() => router.push('/chats')}
                 className="gap-3 rounded-[10px] px-2 py-2 cursor-pointer"
               >
                 <span className="w-8 h-8 rounded-full grid place-items-center bg-blue-50 text-info shrink-0">
                   <Headphones size={15} />
                 </span>
                 <span className="flex-1 text-[13px]">
-                  {badges.support} ta javobsiz murojaat
+                  {badges.support} ta suhbat operator kutmoqda
                 </span>
               </DropdownMenuItem>
             )}

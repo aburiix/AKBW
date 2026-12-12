@@ -75,7 +75,15 @@
           "cameraPermission": "Kiyib körish va profil rasmi uçun suratga olişga ruxsat bering."
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

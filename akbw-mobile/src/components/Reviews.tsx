@@ -1,14 +1,15 @@
 import { notifyError } from '@/lib/notify';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Button, Label } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useT } from '@/lib/i18n';
-import { F, label, useColors, useStyles, type Palette } from '@/lib/theme';
+import { chipText, F, label, useColors, useStyles, type Palette } from '@/lib/theme';
 import type { Review } from '@/lib/types';
+import { Loader } from '@/components/Loader';
 
 export function Stars({ value, size = 14, onChange }: { value: number; size?: number; onChange?: (v: number) => void }) {
   const c = useColors();
@@ -118,7 +119,7 @@ export function ReviewsBlock({ productId }: { productId: number }) {
       </View>
 
       {items === null ? (
-        <ActivityIndicator color={c.text} style={{ marginVertical: 16 }} />
+        <Loader style={{ marginVertical: 16 }} />
       ) : items.length === 0 ? (
         <Text style={{ color: c.mute, fontSize: 14 }}>{t("Hali sharh yo'q. Birinchi bo'lib fikr qoldiring!")}</Text>
       ) : (
@@ -127,7 +128,7 @@ export function ReviewsBlock({ productId }: { productId: number }) {
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                 <View style={s.ava}>
-                  <Text style={{ color: c.text, fontFamily: F.serif, fontSize: 15 }}>{(r.user?.name?.[0] ?? 'A').toUpperCase()}</Text>
+                  <Text style={{ color: c.text, fontFamily: F.serif, fontSize: 16 }}>{(r.user?.name?.[0] ?? 'A').toUpperCase()}</Text>
                 </View>
                 <View>
                   <Text style={{ color: c.text, fontSize: 14 }}>{r.user?.name ?? t('Mijoz')}</Text>
@@ -139,10 +140,10 @@ export function ReviewsBlock({ productId }: { productId: number }) {
             <Text style={s.comment}>{r.comment}</Text>
             {r.user?.id === me && (
               <View style={{ flexDirection: 'row', gap: 16 }}>
-                <Text onPress={() => setEditing(r)} style={[label(9.5), { color: c.text }]}>
+                <Text onPress={() => setEditing(r)} style={[chipText(), { color: c.text }]}>
                   {t('Tahrirlash')}
                 </Text>
-                <Text onPress={() => remove(r)} style={[label(9.5), { color: c.sale }]}>
+                <Text onPress={() => remove(r)} style={[chipText(), { color: c.sale }]}>
                   {t("O'chirish")}
                 </Text>
               </View>
@@ -237,13 +238,13 @@ const mk = (c: Palette) =>
   StyleSheet.create({
     block: { marginHorizontal: 16, marginTop: 28, gap: 12 },
     head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', gap: 10 },
-    avg: { fontFamily: F.serif, fontSize: 34, color: c.text },
+    avg: { fontFamily: F.serif, fontSize: 28, color: c.text },
     card: { backgroundColor: c.s1, borderRadius: 18, borderWidth: 1, borderColor: c.line, padding: 14, gap: 10 },
     ava: { width: 34, height: 34, borderRadius: 17, backgroundColor: c.s3, alignItems: 'center', justifyContent: 'center' },
     comment: { fontFamily: F.serif, fontSize: 17, lineHeight: 23, color: c.text },
     backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' },
     sheet: { backgroundColor: c.bg, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 20, gap: 16, borderWidth: 1, borderColor: c.line },
-    sheetTitle: { fontFamily: F.serif, fontSize: 26, color: c.text },
+    sheetTitle: { fontFamily: F.serif, fontSize: 24, color: c.text },
     input: {
       minHeight: 120,
       borderRadius: 20,
@@ -251,7 +252,7 @@ const mk = (c: Palette) =>
       borderWidth: 1,
       borderColor: c.line2,
       padding: 16,
-      fontSize: 15,
+      fontSize: 16,
       color: c.text,
       textAlignVertical: 'top',
     },

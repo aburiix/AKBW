@@ -26,16 +26,24 @@ const empty: IWorkerInput = {
   factory_id: 0,
 };
 
-/** Ishchilar: ishchi bot (@smssenderrrrruzbot) faqat shu ro'yxatdagi Telegram ID'larga ishlaydi */
-export default function Workers() {
+/**
+ * Ishchilar: ishchi bot (@smssenderrrrruzbot) faqat shu ro'yxatdagi Telegram ID'larga ishlaydi.
+ * factoryId berilsa — sotuvçi profili içida: faqat şu sotuvçining ishchilari (sotuvçi öz kabinetidan qöşganlari ham).
+ */
+export default function Workers({ factoryId }: { factoryId?: number } = {}) {
   const qc = useQueryClient();
-  const { data: workers = [], isLoading } = useQuery({
+  const embedded = factoryId != null;
+  const { data: allWorkers = [], isLoading } = useQuery({
     queryKey: ['admin-workers'],
     queryFn: getAllWorkers,
   });
+  const workers = embedded
+    ? allWorkers.filter((w) => w.factory_id === factoryId)
+    : allWorkers;
   const { data: factories = [] } = useQuery({
     queryKey: ['admin-factories-short'],
     queryFn: getFactoriesShort,
+    enabled: !embedded,
   });
   const [form, setForm] = useState<IWorkerInput | null>(null);
   const [editId, setEditId] = useState<number | null>(null);
@@ -62,7 +70,7 @@ export default function Workers() {
 
   const startNew = () => {
     setEditId(null);
-    setForm({ ...empty, factory_id: factories[0]?.id ?? 0 });
+    setForm({ ...empty, factory_id: factoryId ?? factories[0]?.id ?? 0 });
   };
   const startEdit = (w: IWorker) => {
     setEditId(w.id);
@@ -87,12 +95,27 @@ export default function Workers() {
       );
 
   return (
-    <div className="space-y-6">
+    <div
+      className={
+        embedded
+          ? 'bg-white rounded-[24px] border border-gray-100 shadow-sm p-6 space-y-4'
+          : 'space-y-6'
+      }
+    >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black uppercase tracking-tight">
-            Ishchilar
-          </h1>
+          {embedded ? (
+            <div className="flex items-center gap-2">
+              <UserCog size={16} className="text-gray-400" />
+              <h2 className="text-[11px] font-black uppercase tracking-widest">
+                Ishchilar ({workers.length})
+              </h2>
+            </div>
+          ) : (
+            <h1 className="text-2xl font-black uppercase tracking-tight">
+              Ishchilar
+            </h1>
+          )}
           <p className="text-sm text-gray-500 mt-1 max-w-2xl">
             Ishchi bot faqat shu ro‘yxatdagi Telegram ID’larga javob beradi va
             ishchiga o‘z zavodining buyurtma va jo‘natmalarini ko‘rsatadi. Yangi
@@ -101,14 +124,14 @@ export default function Workers() {
         </div>
         <Button
           onClick={startNew}
-          disabled={!factories.length}
+          disabled={!embedded && !factories.length}
           className="rounded-xl bg-black hover:bg-black/90 gap-2"
         >
           <Plus size={16} /> Ishchi qo‘shish
         </Button>
       </div>
 
-      {!factories.length && (
+      {!embedded && !factories.length && (
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           Ishchi biror zavodga biriktiriladi. Avval{' '}
           <Link href="factory" className="font-bold underline">
@@ -178,22 +201,24 @@ export default function Workers() {
                 className="rounded-xl"
               />
             </label>
-            <label className="space-y-1.5">
-              <span className="text-xs font-bold text-gray-500">Zavod *</span>
-              <select
-                id="w-factory"
-                value={form.factory_id || ''}
-                onChange={set('factory_id')}
-                required
-                className="h-10 w-full rounded-xl border border-gray-200 bg-white px-3 text-sm"
-              >
-                {factories.map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.name}
-                  </option>
-                ))}
-              </select>
-            </label>
+            {!embedded && (
+              <label className="space-y-1.5">
+                <span className="text-xs font-bold text-gray-500">Zavod *</span>
+                <select
+                  id="w-factory"
+                  value={form.factory_id || ''}
+                  onChange={set('factory_id')}
+                  required
+                  className="h-10 w-full rounded-xl border border-gray-200 bg-white px-3 text-sm"
+                >
+                  {factories.map((f) => (
+                    <option key={f.id} value={f.id}>
+                      {f.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <label className="space-y-1.5 md:col-span-2">
               <span className="text-xs font-bold text-gray-500">Lavozim</span>
               <Input
@@ -230,14 +255,20 @@ export default function Workers() {
         </form>
       )}
 
-      <div className="rounded-[24px] border border-gray-100 bg-white shadow-sm overflow-x-auto">
+      <div
+        className={
+          embedded
+            ? 'overflow-x-auto'
+            : 'rounded-[24px] border border-gray-100 bg-white shadow-sm overflow-x-auto'
+        }
+      >
         <table className="w-full min-w-[720px] text-sm">
           <thead>
             <tr className="text-left text-[11px] uppercase tracking-widest text-gray-400 border-b border-gray-100">
               <th className="p-4">Ishchi</th>
               <th className="p-4">Telefon</th>
               <th className="p-4">Telegram ID</th>
-              <th className="p-4">Zavod</th>
+              {!embedded && <th className="p-4">Zavod</th>}
               <th className="p-4">Lavozim</th>
               <th className="p-4 w-28" />
             </tr>
@@ -270,7 +301,11 @@ export default function Workers() {
                 <td className="p-4 tabular-nums">
                   {w.tg_id || <span className="text-red-500">yo‘q</span>}
                 </td>
-                <td className="p-4">{w.factory?.name ?? `#${w.factory_id}`}</td>
+                {!embedded && (
+                  <td className="p-4">
+                    {w.factory?.name ?? `#${w.factory_id}`}
+                  </td>
+                )}
                 <td className="p-4 text-gray-500">{w.role || '—'}</td>
                 <td className="p-4">
                   <div className="flex justify-end gap-1">

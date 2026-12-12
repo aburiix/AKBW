@@ -8,7 +8,7 @@ import { memberAgeGroup } from '@/lib/family';
 import { ageText, RELATION_LABEL, useFamilyStore, useMembers, type Member } from '@/lib/familyStore';
 import { notifyError } from '@/lib/notify';
 import { useT } from '@/lib/i18n';
-import { label, useColors, useStyles, type Palette } from '@/lib/theme';
+import { DS, label, useColors, useStyles, type Palette } from '@/lib/theme';
 import type { FamilyMemberInput, FamilyRelation } from '@/lib/types';
 
 const RELATIONS: FamilyRelation[] = ['SPOUSE', 'CHILD', 'PARENT', 'OTHER'];
@@ -157,7 +157,7 @@ export default function FamilyMemberScreen() {
 
           <Pressable onPress={() => setFold((v) => !v)} style={s.fold}>
             <View style={{ flex: 1, gap: 3 }}>
-              <Text style={{ color: c.text, fontSize: 15 }}>{t("O'lchamlar")}</Text>
+              <Text style={{ color: c.text, fontSize: 16 }}>{t("O'lchamlar")}</Text>
               <Text style={{ color: c.mute, fontSize: 12 }}>{t('ixtiyoriy · aniqroq tavsiya uchun')}</Text>
             </View>
             <Text style={{ color: c.mute, fontSize: 16 }}>{fold ? '▴' : '▾'}</Text>
@@ -202,12 +202,12 @@ const mk = (c: Palette) =>
   StyleSheet.create({
     field: { gap: 10 },
     wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    hint: { color: c.mute, fontSize: 13, lineHeight: 19, marginLeft: 6 },
+    hint: { color: c.mute, fontSize: 14, lineHeight: 20, marginLeft: 6 },
     center: { flex: 1, flexBasis: 0, minWidth: 0, textAlign: 'center', paddingHorizontal: 8 },
     fold: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: 1, borderTopColor: c.line },
     badge: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: c.star },
     input: {
-      height: 54,
+      height: DS.input,
       borderRadius: 999,
       backgroundColor: c.s1,
       borderWidth: 1,

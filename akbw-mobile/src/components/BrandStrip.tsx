@@ -40,7 +40,7 @@ export function BrandStrip() {
             <Text numberOfLines={1} style={{ color: c.text, fontSize: 12, fontWeight: '600', textAlign: 'center' }}>
               {b.name}
             </Text>
-            <Text style={{ color: c.mute2, fontSize: 10.5, marginTop: -5 }}>{t('{n} mahsulot', { n: b.products })}</Text>
+            <Text style={{ color: c.mute2, fontSize: 11, marginTop: -5 }}>{t('{n} mahsulot', { n: b.products })}</Text>
           </Pressable>
         ))}
       </ScrollView>

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { BrandLogo } from '@/components/BrandLogo';
 import { Chip, PageTitle, Screen } from '@/components/ui';
 import { api } from '@/lib/api';
@@ -8,6 +8,7 @@ import { notifyError } from '@/lib/notify';
 import { useLang, useT } from '@/lib/i18n';
 import { F, useColors, useStyles, type Palette } from '@/lib/theme';
 import type { BrandListItem, BrandSort } from '@/lib/types';
+import { Loader } from '@/components/Loader';
 
 const SORTS: { id: BrandSort; title: string }[] = [
   { id: 'popular', title: 'Ommabop' },
@@ -90,7 +91,7 @@ export default function Brands() {
         )}
         ListEmptyComponent={
           items === null ? (
-            <ActivityIndicator color={c.text} style={{ marginTop: 40 }} />
+            <Loader style={{ marginTop: 40 }} />
           ) : (
             <Text style={{ textAlign: 'center', color: c.mute, marginTop: 40 }}>{t('Brend topilmadi')}</Text>
           )
@@ -111,7 +112,7 @@ const mk = (c: Palette) =>
       backgroundColor: c.s1,
       paddingHorizontal: 18,
       color: c.text,
-      fontSize: 15,
+      fontSize: 16,
     },
     row: {
       marginHorizontal: 16,

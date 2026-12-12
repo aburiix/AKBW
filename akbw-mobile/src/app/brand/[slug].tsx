@@ -1,6 +1,6 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { FlatList, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { BrandLogo } from '@/components/BrandLogo';
 import { ProductCard } from '@/components/ProductCard';
 import { Button, Center, Chip, Label, Screen } from '@/components/ui';
@@ -9,6 +9,7 @@ import { notifyError } from '@/lib/notify';
 import { useLang, useT } from '@/lib/i18n';
 import { F, useColors, useStyles, type Palette } from '@/lib/theme';
 import type { BrandDetails, Product } from '@/lib/types';
+import { Loader } from '@/components/Loader';
 
 type Sort = 'newest' | 'cheap' | 'expensive';
 const SORTS: { id: Sort; title: string; sortBy: string; sortOrder: 'asc' | 'desc' }[] = [
@@ -88,7 +89,7 @@ export default function BrandScreen() {
     return (
       <Screen>
         <Center>
-          <ActivityIndicator color={c.text} />
+          <Loader />
         </Center>
       </Screen>
     );
@@ -140,7 +141,7 @@ export default function BrandScreen() {
         renderItem={({ item }) => <ProductCard product={item} width={cardW} />}
         ListEmptyComponent={
           loading ? (
-            <ActivityIndicator color={c.text} style={{ marginTop: 30 }} />
+            <Loader style={{ marginTop: 30 }} />
           ) : (
             <Text style={{ textAlign: 'center', color: c.mute, marginTop: 30 }}>{t("Hozircha sotuvda mahsulot yo'q")}</Text>
           )
@@ -181,7 +182,7 @@ const mk = (c: Palette) =>
       paddingVertical: 26,
       backgroundImage: 'radial-gradient(120% 140% at 15% 0%, #6e4a2e 0%, #24180f 45%, #120d09 100%)',
     },
-    title: { fontFamily: F.serif, fontSize: 32, lineHeight: 36, color: '#EFE8DB', marginTop: 6 },
+    title: { fontFamily: F.serif, fontSize: 28, lineHeight: 32, color: '#EFE8DB', marginTop: 6 },
     desc: { color: 'rgba(239,232,219,0.65)', fontSize: 14, lineHeight: 21, marginTop: 8 },
     stats: { flexDirection: 'row', gap: 8, marginTop: 20 },
     stat: {

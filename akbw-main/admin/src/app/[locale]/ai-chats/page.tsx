@@ -1,5 +1,7 @@
-import AiChats from '@/features/ai-chats/ui';
+import { redirect } from 'next/navigation';
 
-export default function Page() {
-  return <AiChats />;
+// Bu bölim endi «Chatlar» içida (umumiy chat: AI + operator)
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  redirect(`/${locale}/chats`);
 }

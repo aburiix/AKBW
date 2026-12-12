@@ -11,6 +11,7 @@ import {
   Plus,
   Check,
   ShoppingBag,
+  MessageCircle,
   Sparkles,
   Heart,
 } from 'lucide-react';
@@ -51,6 +52,7 @@ export default function Product({ id, initialProduct }: ProductProps) {
 
   const t = useTranslations('ProductPage');
   const tUi = useTranslations('Ui');
+  const tChat = useTranslations('Assistant');
   const tBrands = useTranslations('Brands');
   const ta = useTranslations('Audience');
   const tf = useTranslations('Family');
@@ -155,8 +157,8 @@ export default function Product({ id, initialProduct }: ProductProps) {
     return (
       <div className="wrap min-h-[70vh] grid place-items-center text-center">
         <div className="flex flex-col items-center gap-3">
-          <span className="font-display text-[44px] text-ivory/15">AKBW</span>
-          <h2 className="serif text-[32px] text-ivory">{tUi('pnf_title')}</h2>
+          <span className="font-display text-[34px] md:text-[44px] text-ivory/15">AKBW</span>
+          <h2 className="serif text-[26px] md:text-[32px] text-ivory">{tUi('pnf_title')}</h2>
           <p className="text-ivory/50">{tUi('pnf_text')}</p>
         </div>
       </div>
@@ -344,11 +346,11 @@ export default function Product({ id, initialProduct }: ProductProps) {
                 {categoryName}
               </span>
             )}
-            <h1 className="serif text-[34px] sm:text-[44px] xl:text-[54px] leading-[1.02] text-ivory">
+            <h1 className="serif text-[28px] sm:text-[44px] xl:text-[54px] leading-[1.15] sm:leading-[1.02] text-ivory">
               {product.name}
             </h1>
 
-            <div className="flex items-center gap-3 mt-4">
+            <div className="flex items-center gap-3 mt-2.5 md:mt-4">
               <div className="flex gap-0.5">
                 {Array.from({ length: 5 }).map((_, idx) => (
                   <Star
@@ -370,10 +372,10 @@ export default function Product({ id, initialProduct }: ProductProps) {
               </span>
             </div>
 
-            <div className="flex items-baseline gap-3 mt-6">
+            <div className="flex items-baseline gap-3 mt-4 md:mt-6">
               <span
                 className={cn(
-                  'text-[28px] sm:text-[32px] tabular-nums',
+                  'text-[24px] sm:text-[32px] tabular-nums',
                   oldPrice ? 'text-sale' : 'text-ivory',
                 )}
               >
@@ -392,7 +394,7 @@ export default function Product({ id, initialProduct }: ProductProps) {
             </div>
 
             {(genderLabel || ageLabel || product.price_tier === 'PREMIUM') && (
-              <div className="flex flex-wrap gap-2 mt-5">
+              <div className="flex flex-wrap gap-2 mt-4 md:mt-5">
                 {genderLabel && (
                   <span className="h-8 px-3.5 rounded-full border border-line-2 bg-surface text-[12.5px] text-ivory/55 flex items-center gap-1.5">
                     {ta('for_label')}:
@@ -416,7 +418,7 @@ export default function Product({ id, initialProduct }: ProductProps) {
             {product.brand && (
               <Link
                 href={`/brands/${product.brand.slug}`}
-                className="mt-5 flex items-center gap-3 rounded-[18px] border border-line bg-surface px-3.5 py-3 hover:border-line-2 transition-colors max-w-xl"
+                className="mt-4 md:mt-5 flex items-center gap-3 rounded-[18px] border border-line bg-surface px-3 py-2.5 md:px-3.5 md:py-3 hover:border-line-2 transition-colors max-w-xl"
               >
                 <BrandLogo
                   name={product.brand.name}
@@ -424,7 +426,7 @@ export default function Product({ id, initialProduct }: ProductProps) {
                   size={44}
                 />
                 <span className="flex-1 min-w-0">
-                  <span className="block lbl !text-[9.5px] text-ivory/45">
+                  <span className="block lbl !text-[11px] md:!text-[9.5px] text-ivory/45">
                     {tBrands('brand_page')}
                   </span>
                   <span className="block text-[15px] text-ivory line-clamp-1">
@@ -438,7 +440,7 @@ export default function Product({ id, initialProduct }: ProductProps) {
                         : tBrands('seller_brand_hint')
                     }
                     className={cn(
-                      'mt-1 inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full',
+                      'mt-1 inline-block text-[11px] md:text-[10px] font-semibold px-2 py-0.5 rounded-full',
                       product.brand.seller_type === 'PERSON'
                         ? 'bg-amber-500/15 text-amber-300'
                         : 'bg-emerald-500/15 text-emerald-300',
@@ -461,10 +463,10 @@ export default function Product({ id, initialProduct }: ProductProps) {
               </p>
             )}
 
-            <div className="mt-7 md:mt-8 md:rounded-[26px] md:border md:border-line md:bg-surface md:p-6 flex flex-col gap-6 md:gap-7">
+            <div className="mt-5 md:mt-8 md:rounded-[26px] md:border md:border-line md:bg-surface md:p-6 flex flex-col gap-5 md:gap-7">
               {product.colors?.length > 0 && (
                 <div>
-                  <div className="flex items-center justify-between mb-3.5">
+                  <div className="flex items-center justify-between mb-2.5 md:mb-3.5">
                     <h3 className="lbl text-ivory/45">{t('selectColor')}</h3>
                     <span className="text-[13px] text-ivory/75">
                       {colorName}
@@ -506,7 +508,7 @@ export default function Product({ id, initialProduct }: ProductProps) {
 
               {product.sizes?.length > 0 && (
                 <div>
-                  <div className="flex items-center justify-between mb-3.5">
+                  <div className="flex items-center justify-between mb-2.5 md:mb-3.5">
                     <h3 className="lbl text-ivory/45">{t('selectSize')}</h3>
                     <span className="text-[13px] text-ivory/75">
                       {sizeName}
@@ -527,7 +529,7 @@ export default function Product({ id, initialProduct }: ProductProps) {
                               : undefined
                           }
                           className={cn(
-                            'rounded-xl border text-[14px] transition-all cursor-pointer flex flex-col items-center justify-center',
+                            'rounded-xl border text-[15px] md:text-[14px] transition-all cursor-pointer flex flex-col items-center justify-center',
                             age ? 'h-14' : 'h-12',
                             selectedSize === size.id
                               ? 'bg-ivory text-night border-ivory'
@@ -541,7 +543,7 @@ export default function Product({ id, initialProduct }: ProductProps) {
                               <span className="leading-tight">{age.cm}</span>
                               <span
                                 className={cn(
-                                  'text-[10px] leading-tight',
+                                  'text-[11px] md:text-[10px] leading-tight',
                                   selectedSize === size.id
                                     ? 'text-night/55'
                                     : 'text-ivory/40',
@@ -633,6 +635,19 @@ export default function Product({ id, initialProduct }: ProductProps) {
                   >
                     <Sparkles size={14} /> {tUi('size_ai')}
                   </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      window.dispatchEvent(
+                        new CustomEvent('akbw:assistant', {
+                          detail: { prompt: tChat('ask_prompt'), ask: true },
+                        }),
+                      )
+                    }
+                    className="mt-3 ml-5 hidden md:inline-flex items-center gap-2 text-[13.5px] text-ivory border-b border-dashed border-line-2 pb-0.5 cursor-pointer hover:border-ivory/60"
+                  >
+                    <MessageCircle size={14} /> {tChat('ask_product')}
+                  </button>
                 </div>
               )}
 
@@ -687,10 +702,10 @@ export default function Product({ id, initialProduct }: ProductProps) {
                 <Sparkles size={16} />
                 {tUi('try_on')}
               </Link>
-              <div className="md:hidden grid grid-cols-2 gap-2.5">
+              <div className="md:hidden grid grid-cols-2 gap-2">
                 <Link
                   href={`/try-on?product=${product.id}`}
-                  className="pill pill-ghost pill-sm !h-[46px] !px-3 !text-[10.5px]"
+                  className="pill pill-ghost !px-3 !text-[11px]"
                 >
                   {tUi('try_on_short')}
                 </Link>
@@ -703,16 +718,30 @@ export default function Product({ id, initialProduct }: ProductProps) {
                       }),
                     )
                   }
-                  className="pill pill-ghost pill-sm !h-[46px] !px-3 !text-[10.5px]"
+                  className="pill pill-ghost !px-3 !text-[11px]"
                 >
                   {tUi('size_ask')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent('akbw:assistant', {
+                        detail: { prompt: tChat('ask_prompt'), ask: true },
+                      }),
+                    )
+                  }
+                  aria-label={tChat('ask_product')}
+                  className="pill pill-ghost !px-3 !text-[11px]"
+                >
+                  <MessageCircle size={15} />
                 </button>
               </div>
 
               {product.description && (
-                <div className="md:hidden rounded-[22px] border border-line bg-surface p-[18px] flex flex-col gap-2.5">
+                <div className="md:hidden rounded-[22px] border border-line bg-surface p-4 flex flex-col gap-2">
                   <span className="lbl text-ivory/45">{t('description')}</span>
-                  <p className="text-ivory/70 leading-relaxed text-[15px]">
+                  <p className="text-ivory/70 leading-relaxed text-[16px]">
                     {product.description}
                   </p>
                 </div>
@@ -722,7 +751,7 @@ export default function Product({ id, initialProduct }: ProductProps) {
         </div>
 
         {/* Telefon: ilovadagidek savollar, keyin sharhlar (tabsiz) */}
-        <div className="md:hidden mt-8 flex flex-col gap-8">
+        <div className="md:hidden mt-7 flex flex-col gap-7">
           <div className="flex flex-col gap-3">
             <span className="lbl text-ivory/45">{t('tabs.faqs')}</span>
             <Suspense fallback={null}>
@@ -775,7 +804,7 @@ export default function Product({ id, initialProduct }: ProductProps) {
         {relatedProducts?.data?.length ? (
           <section className="hidden md:block mt-10 pt-16 border-t border-line">
             <div className="flex items-end justify-between mb-6 md:mb-8">
-              <h2 className="serif text-[30px] md:text-[44px] leading-none text-ivory">
+              <h2 className="serif text-[24px] md:text-[44px] leading-none text-ivory">
                 {t('relatedProductsTitle')}
               </h2>
             </div>
@@ -789,12 +818,12 @@ export default function Product({ id, initialProduct }: ProductProps) {
       </div>
 
       {/* Telefonda pastda doim ko'rinadigan "savatga" paneli */}
-      <div className="md:hidden fixed left-0 right-0 above-tabbar bottom-[calc(80px+env(safe-area-inset-bottom))] z-30 px-3 pb-2">
+      <div className="md:hidden fixed left-0 right-0 above-tabbar bottom-[calc(76px+env(safe-area-inset-bottom))] z-30 px-3 pb-2">
         <button
           type="button"
           onClick={handleAddToCart}
           disabled={soldOut}
-          className="pill pill-ivory w-full cursor-pointer active:scale-[0.98] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)] disabled:opacity-40"
+          className="pill pill-ivory pill-cta w-full cursor-pointer active:scale-[0.98] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.6)] disabled:opacity-40"
         >
           {soldOut
             ? t('soldOut')

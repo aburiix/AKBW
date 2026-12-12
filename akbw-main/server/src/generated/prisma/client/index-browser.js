@@ -178,6 +178,10 @@ exports.Prisma.AdminsScalarFieldEnum = {
   phone: 'phone',
   password: 'password',
   role: 'role',
+  level: 'level',
+  login: 'login',
+  permissions: 'permissions',
+  createdById: 'createdById',
   refreshToken: 'refreshToken',
   is_owner: 'is_owner',
   createdAt: 'createdAt',
@@ -533,6 +537,13 @@ exports.Prisma.AssistantThreadScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   title: 'title',
+  status: 'status',
+  ai_enabled: 'ai_enabled',
+  operator_id: 'operator_id',
+  product_id: 'product_id',
+  source: 'source',
+  last_customer_at: 'last_customer_at',
+  admin_seen_at: 'admin_seen_at',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -542,6 +553,7 @@ exports.Prisma.AssistantMessageScalarFieldEnum = {
   threadId: 'threadId',
   role: 'role',
   api: 'api',
+  admin_id: 'admin_id',
   ui: 'ui',
   createdAt: 'createdAt'
 };
@@ -649,6 +661,12 @@ exports.ProductGender = exports.$Enums.ProductGender = {
   UNISEX: 'UNISEX'
 };
 
+exports.AdminLevel = exports.$Enums.AdminLevel = {
+  DIRECTOR: 'DIRECTOR',
+  MANAGER: 'MANAGER',
+  WORKER: 'WORKER'
+};
+
 exports.FulfillmentType = exports.$Enums.FulfillmentType = {
   SELF: 'SELF',
   FACTORY: 'FACTORY'
@@ -710,6 +728,13 @@ exports.ShipmentState = exports.$Enums.ShipmentState = {
   SENT: 'SENT',
   DELIVERED: 'DELIVERED',
   CANCELLED: 'CANCELLED'
+};
+
+exports.ChatStatus = exports.$Enums.ChatStatus = {
+  AI: 'AI',
+  WAITING: 'WAITING',
+  OPERATOR: 'OPERATOR',
+  CLOSED: 'CLOSED'
 };
 
 exports.Prisma.ModelName = {

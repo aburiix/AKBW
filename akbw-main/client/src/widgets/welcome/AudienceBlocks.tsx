@@ -48,14 +48,14 @@ export default function AudienceBlocks() {
   return (
     <>
       {/* ---------- Kim uçun? ---------- */}
-      <section className="pt-11 md:pt-20">
+      <section className="pt-8 md:pt-20">
         <FadeUp>
           <div className="flex items-end justify-between gap-4 mb-5 md:mb-7">
             <div>
-              <span className="lbl text-ivory/50 block mb-2.5">
+              <span className="lbl text-ivory/50 block mb-1.5 md:mb-2.5">
                 {t('home_who_kicker')}
               </span>
-              <h2 className="serif text-[clamp(28px,3.2vw,44px)] leading-[1.05] text-ivory">
+              <h2 className="serif text-[24px] md:text-[clamp(28px,3.2vw,44px)] leading-[1.05] text-ivory">
                 {t('home_who_title')}
               </h2>
             </div>
@@ -64,23 +64,23 @@ export default function AudienceBlocks() {
             </Link>
           </div>
         </FadeUp>
-        <div className="flex md:grid md:grid-cols-5 gap-3.5 md:gap-6 overflow-x-auto md:overflow-visible no-scrollbar snap-x -mx-4 px-4 md:mx-0 md:px-0">
+        <div className="flex md:grid md:grid-cols-5 gap-3 md:gap-6 overflow-x-auto md:overflow-visible no-scrollbar snap-x -mx-4 px-4 md:mx-0 md:px-0">
           {WHO_CIRCLES.map((w) => (
             <Link
               key={w.key}
               href={w.href}
-              className="group snap-start shrink-0 w-[23%] min-w-[78px] md:w-auto flex flex-col items-center gap-2.5 md:gap-3.5"
+              className="group snap-start shrink-0 w-[20%] min-w-[68px] md:w-auto flex flex-col items-center gap-2 md:gap-3.5"
             >
               <span
                 style={{ backgroundImage: w.bg }}
                 className="block w-full max-w-[150px] aspect-square rounded-full border border-line shadow-[inset_0_-12px_30px_rgba(0,0,0,0.25)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-[1.02]"
               />
               <span className="flex flex-col items-center gap-0.5 text-center">
-                <span className="serif text-[15px] md:text-[20px] leading-none text-ivory">
+                <span className="serif text-[14px] md:text-[20px] leading-none text-ivory">
                   {t(w.key)}
                 </span>
                 {w.sub && (
-                  <span className="text-[10.5px] md:text-[12px] text-ivory/45">
+                  <span className="text-[12px] text-ivory/45">
                     {t(w.sub)}
                   </span>
                 )}
@@ -91,13 +91,13 @@ export default function AudienceBlocks() {
       </section>
 
       {/* ---------- Byudjet böyiça ---------- */}
-      <section className="pt-11 md:pt-20">
+      <section className="pt-8 md:pt-20">
         <FadeUp>
           <div className="mb-5 md:mb-7">
-            <span className="lbl text-ivory/50 block mb-2.5">
+            <span className="lbl text-ivory/50 block mb-1.5 md:mb-2.5">
               {t('home_budget_kicker')}
             </span>
-            <h2 className="serif text-[clamp(28px,3.2vw,44px)] leading-[1.05] text-ivory">
+            <h2 className="serif text-[24px] md:text-[clamp(28px,3.2vw,44px)] leading-[1.05] text-ivory">
               {t('home_budget_title')}
             </h2>
           </div>
@@ -110,7 +110,7 @@ export default function AudienceBlocks() {
                 key={b}
                 href={`/filters?tier=${b}`}
                 className={cn(
-                  'group relative overflow-hidden rounded-[20px] md:rounded-[24px] border p-[18px] md:p-7 flex md:flex-col md:min-h-[210px] items-center md:items-stretch justify-between gap-4 transition-all hover:-translate-y-0.5',
+                  'group relative overflow-hidden rounded-[20px] md:rounded-[24px] border p-4 md:p-7 flex md:flex-col md:min-h-[210px] items-center md:items-stretch justify-between gap-3 md:gap-4 transition-all hover:-translate-y-0.5',
                   premium
                     ? 'border-star/35 bg-[radial-gradient(90%_120%_at_85%_0%,#7a5a33,#2b1f13_60%,#15100a)]'
                     : 'border-line bg-surface hover:border-line-2',
@@ -119,7 +119,7 @@ export default function AudienceBlocks() {
                 <span className="flex flex-col gap-1.5 md:gap-2.5 min-w-0">
                   <span
                     className={cn(
-                      'hidden md:block lbl !text-[10px]',
+                      'hidden md:block lbl !text-[11px] md:!text-[10px]',
                       premium ? 'text-star/80' : 'text-ivory/45',
                     )}
                   >
@@ -127,19 +127,19 @@ export default function AudienceBlocks() {
                   </span>
                   <span
                     className={cn(
-                      'serif text-[22px] md:text-[32px] leading-none',
+                      'serif text-[20px] md:text-[32px] leading-none',
                       premium ? 'text-star' : 'text-ivory',
                     )}
                   >
                     {t(`tier_${b}`)}
                   </span>
-                  <span className="text-[12.5px] md:text-[14px] leading-snug text-ivory/55 md:max-w-[34ch]">
+                  <span className="text-[14px] leading-snug text-ivory/55 md:max-w-[34ch]">
                     {t(`home_budget_text_${b}`)}
                   </span>
                 </span>
                 <span
                   className={cn(
-                    'shrink-0 flex items-center gap-1.5 md:self-end lbl !text-[10px]',
+                    'shrink-0 flex items-center gap-1.5 md:self-end lbl !text-[11px] md:!text-[10px]',
                     premium ? 'text-star' : 'text-ivory/70',
                   )}
                 >

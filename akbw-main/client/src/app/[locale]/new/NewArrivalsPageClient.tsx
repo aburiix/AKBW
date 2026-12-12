@@ -21,7 +21,7 @@ export default function NewArrivalsPageClient() {
         <div className="mb-12 md:mb-16">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-2 h-8 bg-black rounded-full" />
-            <h1 className="font-display text-3xl md:text-4xl font-bold text-black">
+            <h1 className="font-display text-2xl md:text-4xl font-bold text-black">
               {t('title', { fallback: "Yangi Qöşilganlar" })}
             </h1>
             <Sparkles className="w-6 h-6 text-yellow-500 animate-pulse" />
@@ -67,7 +67,7 @@ export default function NewArrivalsPageClient() {
             <>
               <div className="mb-8">
                 <div className="flex items-center justify-between">
-                  <h2 className="font-display text-2xl font-bold text-black">
+                  <h2 className="font-display text-xl md:text-2xl font-bold text-black">
                     {t('latest_arrivals', { fallback: "Sönggi yangiliklar" })}{' '}
                     <span className="text-gray-400">
                       ({newArrivals.length})

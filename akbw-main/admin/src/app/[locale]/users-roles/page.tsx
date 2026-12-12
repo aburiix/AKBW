@@ -1,10 +1,11 @@
-import UsersRoles from '@/features/users-roles/ui';
-import React from 'react';
+import { redirect } from 'next/navigation';
 
-export default function page() {
-  return (
-    <>
-      <UsersRoles />
-    </>
-  );
+// Eski «Rollar» sahifasi «Xodimlar» bilan almashtirildi
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  redirect(`/${locale}/staff`);
 }

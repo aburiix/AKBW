@@ -56,7 +56,7 @@ const mk = (c: Palette) =>
     backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' },
     sheet: { backgroundColor: c.bg, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 18, gap: 10, borderWidth: 1, borderColor: c.line },
     grip: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: c.line2, marginBottom: 6 },
-    title: { fontFamily: F.serif, fontSize: 26, color: c.text, marginBottom: 6 },
+    title: { fontFamily: F.serif, fontSize: 24, color: c.text, marginBottom: 6 },
     row: {
       flexDirection: 'row',
       alignItems: 'center',

@@ -25,7 +25,6 @@ import {
   DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu';
 import AddFactoryModal from './add-factory-modal';
-import SheetsCard from './SheetsCard';
 import { Link, useRouter } from '@/shared/config/i18n/navigation';
 import DeleteConfirmModal from './delete-confirm-modal';
 import {
@@ -64,10 +63,10 @@ const STATUS_BADGE: Record<
 type Tab = 'all' | 'PENDING' | 'ACTIVE' | 'closed';
 
 /** Faoliyat şakli bo'yiça bölimlar (menyu: Sotuvçilar → MChJ / YaTT / ÖÖBQ) */
-export type SellerSection = 'mchj' | 'yatt' | 'oobq';
+export type SellerSection = 'mchj' | 'yatt' | 'oobq' | 'boshqa';
 const SECTION: Record<
   SellerSection,
-  { legal: string; title: string; sub: string }
+  { legal: string | null; title: string; sub: string }
 > = {
   mchj: {
     legal: 'MCHJ',
@@ -79,6 +78,12 @@ const SECTION: Record<
     legal: 'JISMONIY',
     title: 'ÖÖBQ',
     sub: 'Özini özi band qilgan jismoniy şaxslar (pasport bilan)',
+  },
+  // eski röyxat: faoliyat şakli tanlanmagan sotuvçilar (tahrirlab turini belgilaş mumkin)
+  boshqa: {
+    legal: null,
+    title: 'Turi belgilanmagan',
+    sub: 'Faoliyat şakli körsatilmagan sotuvçilar (eski röyxat)',
   },
 };
 
@@ -105,7 +110,8 @@ export default function Factories({ section }: { section?: SellerSection }) {
     );
 
   const factories = (factoriesData?.data || []).filter(
-    (f) => !sec || f.legal_type === sec.legal,
+    (f) =>
+      !sec || (sec.legal === null ? !f.legal_type : f.legal_type === sec.legal),
   );
 
   const pendingCount = factories.filter((f) => f.status === 'PENDING').length;
@@ -218,10 +224,9 @@ export default function Factories({ section }: { section?: SellerSection }) {
         </div>
       </div>
 
-      {!sec && <SheetsCard />}
-
       <AddFactoryModal
         isOpen={open}
+        defaultLegal={sec?.legal as 'MCHJ' | 'YATT' | 'JISMONIY' | null | undefined}
         factory={selectedFactory}
         onClose={() => {
           setOpen(false);

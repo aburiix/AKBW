@@ -186,8 +186,8 @@ export default function Checkout() {
         <Text style={[s.h, { marginTop: 12 }]}>{t('Promokod')}</Text>
         {coupon ? (
           <View style={s.promoRow}>
-            <Text style={{ flex: 1, color: c.ok, fontSize: 15 }}>✓ {coupon.code} — {t('{n}% chegirma qo‘llandi', { n: coupon.discount })}</Text>
-            <Text onPress={() => setCoupon(null)} style={{ color: c.mute, fontSize: 13, padding: 8 }}>
+            <Text style={{ flex: 1, color: c.ok, fontSize: 16 }}>✓ {coupon.code} — {t('{n}% chegirma qo‘llandi', { n: coupon.discount })}</Text>
+            <Text onPress={() => setCoupon(null)} style={{ color: c.mute, fontSize: 14, padding: 8 }}>
               {t('Bekor')}
             </Text>
           </View>
@@ -251,14 +251,14 @@ export default function Checkout() {
 const mk = (c: Palette) =>
   StyleSheet.create({
   h: { ...label(11), color: c.mute2 },
-  note: { fontSize: 13, color: c.mute, lineHeight: 19 },
+  note: { fontSize: 14, color: c.mute, lineHeight: 20 },
   err: { backgroundColor: 'rgba(224,137,111,0.14)', borderRadius: 14, padding: 14 },
   card: { backgroundColor: c.s1, borderRadius: 22, borderWidth: 1, borderColor: c.line, padding: 16, gap: 10 },
   line: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
   lineName: { flex: 1, fontSize: 14, color: c.text },
-  lineVal: { fontSize: 15, color: c.text },
+  lineVal: { fontSize: 16, color: c.text },
   sep: { height: StyleSheet.hairlineWidth, backgroundColor: c.line },
   promoRow: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: c.s1, borderRadius: 999, borderWidth: 1, borderColor: c.line2, paddingLeft: 18, paddingRight: 4, minHeight: 52 },
-    promoInput: { flex: 1, fontSize: 15, color: c.text, height: 48 },
+    promoInput: { flex: 1, fontSize: 16, color: c.text, height: 48 },
   bar: { paddingHorizontal: 16, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.line, backgroundColor: c.bg },
 });

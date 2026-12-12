@@ -168,7 +168,7 @@ export function MemberSheet({
       />
       <div className="relative w-full md:max-w-[460px] max-h-[92dvh] overflow-y-auto bg-surface border border-line rounded-t-[28px] md:rounded-[28px] p-5 pb-[calc(20px+env(safe-area-inset-bottom))] md:pb-5 flex flex-col gap-4">
         <div className="flex items-center justify-between">
-          <h2 className="serif text-[24px] text-ivory">
+          <h2 className="serif text-[20px] md:text-[24px] text-ivory">
             {self ? t('me') : member ? member.name : t('new_member')}
           </h2>
           <button
@@ -368,7 +368,7 @@ function Field({
 }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="lbl !text-[10px] text-ivory/55">{label}</span>
+      <span className="lbl !text-[11px] md:!text-[10px] text-ivory/55">{label}</span>
       {children}
     </label>
   );

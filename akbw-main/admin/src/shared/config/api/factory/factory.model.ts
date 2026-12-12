@@ -90,6 +90,8 @@ export interface ICreateFactory {
   payment_type: PaymentDateForFactories;
   /** AKBW komissiyasi, % (0–50) */
   commission_percent: number;
+  /** Faoliyat şakli — majburiy */
+  legal_type?: 'MCHJ' | 'YATT' | 'JISMONIY' | '';
 }
 
 export interface IFactoryListResponse {

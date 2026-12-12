@@ -24,6 +24,12 @@ const nextConfig: NextConfig = {
   },
   compress: true,
   poweredByHeader: false,
+  // Lokal sinov (telefondan): NEXT_PUBLIC_AKBW_DEV_PROXY=1 bo'lsa /akbw-api → api.akbw.uz
+  allowedDevOrigins: ['192.168.*.*', '*.local'],
+  async rewrites() {
+    if (!process.env.NEXT_PUBLIC_AKBW_DEV_PROXY) return [];
+    return [{ source: '/akbw-api/:path*', destination: 'https://api.akbw.uz/api/:path*' }];
+  },
   output: 'standalone',};
 
 const withNextIntl = createNextIntlPlugin({

@@ -6,6 +6,7 @@ import { Brain, Inbox, Phone, Ruler, Search, Sparkles, User } from 'lucide-react
 import { cn } from '@/shared/lib/utils';
 import { Input } from '@/shared/ui/input';
 import { getAiThread, getAiThreads } from '@/shared/config/api/assistant/assistant.request';
+import AiLimitCard from './AiLimitCard';
 
 const time = (d: string) =>
   new Date(d).toLocaleString('uz-UZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -65,6 +66,7 @@ export default function AiChats() {
               className="pl-10 rounded-xl bg-gray-50 border-none"
             />
           </div>
+          <AiLimitCard />
         </div>
 
         <div className="flex-1 overflow-y-auto no-scrollbar">

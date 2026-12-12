@@ -156,6 +156,9 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
         const tiers = tierFilter((req.query as any).price_tier);
         if (tiers) where.AND.push({ price_tier: { in: tiers } });
 
+        // Admin «AKBW Mahsulotlari»: ?owner=akbw — faqat AKBW'ning özi (brendsiz) mahsulotlari
+        if ((req.query as any).owner === "akbw") where.AND.push({ factory_id: null });
+
         // Brend sahifasi: faqat shu brend (faol bo'lsa) mahsulotlari
         const brandId = Number((req.query as any).brand_id);
         if (Number.isInteger(brandId) && brandId > 0) {

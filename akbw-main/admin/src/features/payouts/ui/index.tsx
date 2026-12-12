@@ -343,7 +343,7 @@ function PayoutSheet({
   );
 }
 
-/** Admin: brendlarga to'lov — AKBW kimga qancha qarz */
+/** Admin: sotuvçilarga tölov — AKBW kimga qancha qarz */
 export default function Payouts() {
   const { data, isLoading } = usePayoutSummary();
   const [q, setQ] = useState('');
@@ -380,7 +380,7 @@ export default function Payouts() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-black uppercase tracking-tight">
-          Brendlarga tölov
+          Sotuvçilarga tölov
         </h1>
         <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">
           AKBW qarzi = yetkazilgan sotuv (narx × soni) − komissiya − tölab

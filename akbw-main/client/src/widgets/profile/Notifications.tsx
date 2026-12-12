@@ -60,7 +60,7 @@ export default function Notifications() {
                     <h4 className="text-[14px] text-ivory truncate group-hover:text-black transition-colors">
                       {notification.title}
                     </h4>
-                    <div className="flex items-center gap-1 text-[10px] font-bold text-gray-400 uppercase tracking-widest whitespace-nowrap">
+                    <div className="flex items-center gap-1 text-[11px] md:text-[10px] font-bold text-gray-400 uppercase tracking-widest whitespace-nowrap">
                       <Clock size={10} />
                       {new Date(notification.createdAt).toLocaleDateString(
                         undefined,
@@ -74,7 +74,7 @@ export default function Notifications() {
                   </p>
 
                   <div className="mt-3 flex items-center gap-2 pt-3 border-t border-line">
-                    <div className="flex items-center gap-1.5 text-[9px] font-black uppercase tracking-widest text-gray-300">
+                    <div className="flex items-center gap-1.5 text-[11px] md:text-[9px] font-black uppercase tracking-widest text-gray-300">
                       <Calendar size={10} />
                       {new Date(notification.createdAt).toLocaleDateString()}
                     </div>
@@ -123,11 +123,11 @@ export default function Notifications() {
                   <div className="space-y-4">
                     <div>
                       <div className="flex items-center gap-2 mb-2">
-                        <div className="flex items-center gap-1 px-2.5 py-1 bg-black text-white rounded-full text-[9px] font-black uppercase tracking-widest">
+                        <div className="flex items-center gap-1 px-2.5 py-1 bg-black text-white rounded-full text-[11px] md:text-[9px] font-black uppercase tracking-widest">
                           <Clock size={10} />
                           {t('notification_label')}
                         </div>
-                        <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
+                        <span className="text-[11px] md:text-[10px] text-gray-400 font-bold uppercase tracking-widest">
                           {new Date(
                             selectedNotification.createdAt,
                           ).toLocaleDateString(undefined, {
@@ -137,7 +137,7 @@ export default function Notifications() {
                           })}
                         </span>
                       </div>
-                      <h2 className="serif text-[28px] text-ivory leading-tight">
+                      <h2 className="serif text-[24px] md:text-[28px] text-ivory leading-tight">
                         {selectedNotification.title}
                       </h2>
                     </div>

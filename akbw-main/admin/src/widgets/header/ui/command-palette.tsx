@@ -6,6 +6,8 @@ import { useRouter } from '@/shared/config/i18n/navigation';
 import { cn } from '@/shared/lib/utils';
 import { useDebounce } from '@/shared/lib/hooks';
 import { NAV_ITEMS } from '@/widgets/layout/model/nav';
+import { useAdminMe } from '@/widgets/header/lib/hooks';
+import { canOpen } from '@/shared/lib/access';
 import { useOrders } from '@/features/orders/lib/hooks';
 import { useProducts } from '@/features/products/lib/hooks';
 import type { IOrder } from '@/shared/config/api/order/order.model';
@@ -33,6 +35,7 @@ export default function CommandPalette({
   onClose: () => void;
 }) {
   const router = useRouter();
+  const { data: me } = useAdminMe();
   const [q, setQ] = useState('');
   const [idx, setIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -57,7 +60,10 @@ export default function CommandPalette({
     const nq = norm(q);
     const pages: Result[] = NAV_ITEMS.filter(
       (i) =>
-        !nq || norm(i.name).includes(nq) || norm(i.keywords || '').includes(nq),
+        (!me?.admin || canOpen(me.admin, i.href)) &&
+        (!nq ||
+          norm(i.name).includes(nq) ||
+          norm(i.keywords || '').includes(nq)),
     ).map((i) => ({
       key: 'p' + i.href,
       group: "Bo'limlar",
@@ -79,7 +85,8 @@ export default function CommandPalette({
       .map((o) => ({
         key: 'o' + o.id,
         group: 'Buyurtmalar',
-        title: `#${o.id} · ${o.user?.name || ''} ${o.user?.lastName || ''}`.trim(),
+        title:
+          `#${o.id} · ${o.user?.name || ''} ${o.user?.lastName || ''}`.trim(),
         sub: `${o.total_price.toLocaleString('ru-RU')} so'm · ${o.state}`,
         icon: ShoppingBag,
         href: `/orders?order=${o.id}`,
@@ -98,7 +105,7 @@ export default function CommandPalette({
         : [];
 
     return [...orders, ...products, ...pages];
-  }, [q, dq, ordersData, productsData]);
+  }, [q, dq, ordersData, productsData, me]);
 
   useEffect(() => setIdx(0), [q]);
 

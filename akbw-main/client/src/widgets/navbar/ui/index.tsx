@@ -34,10 +34,10 @@ const LOCALES = [
 const ANNOUNCEMENTS = ['ann_pay', 'ann_bts', 'ann_bonus', 'ann_brand'] as const;
 
 const iconBtn =
-  'relative size-[42px] grid place-items-center rounded-full hover:bg-white/[0.07] transition-colors';
+  'relative size-11 md:size-[42px] grid place-items-center rounded-full hover:bg-white/[0.07] transition-colors';
 
 const Badge = ({ n }: { n: number }) => (
-  <span className="absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-ivory text-night text-[10px] font-semibold leading-[17px] text-center">
+  <span className="absolute top-0.5 right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-ivory text-night text-[11px] md:text-[10px] font-semibold leading-[17px] text-center">
     {n}
   </span>
 );
@@ -110,7 +110,7 @@ const Navbar = () => {
     <>
       {/* E'lon qatori */}
       <div className="bg-ivory text-night overflow-hidden">
-        <div className="marquee flex w-max py-2 lbl !text-[10.5px]">
+        <div className="marquee flex w-max py-1.5 md:py-2 lbl !text-[11px] md:!text-[10.5px]">
           {[...ANNOUNCEMENTS, ...ANNOUNCEMENTS].map((a, i) => (
             <span key={i} className="flex gap-14 pr-14">
               <span>{tUi(a)}</span>
@@ -124,10 +124,10 @@ const Navbar = () => {
         ref={headerRef}
         className="sticky top-0 z-50 bg-night/80 backdrop-blur-xl border-b border-line"
       >
-        <div className="wrap relative flex items-center gap-5 lg:gap-3 xl:gap-4 h-[60px] lg:h-[72px]">
+        <div className="wrap relative flex items-center gap-5 lg:gap-3 xl:gap-4 h-14 md:h-[60px] lg:h-[72px]">
           <Link
             href="/"
-            className="font-display !normal-case text-[26px] lg:text-[28px] tracking-[0.05em] text-ivory shrink-0 mr-auto lg:mr-0 max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2"
+            className="font-display !normal-case text-[22px] md:text-[26px] lg:text-[28px] tracking-[0.05em] text-ivory shrink-0 mr-auto lg:mr-0 max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2"
           >
             AKBW
           </Link>
@@ -164,7 +164,7 @@ const Navbar = () => {
             >
               <span className="flex flex-col items-center gap-0.5 leading-none">
                 <Sparkles size={18} strokeWidth={1.5} />
-                <span className="text-[9px] font-semibold tracking-[0.08em]">
+                <span className="text-[11px] md:text-[9px] font-semibold tracking-[0.08em]">
                   AI
                 </span>
               </span>
@@ -269,7 +269,7 @@ const Navbar = () => {
                   <div key={p.id}>
                     <Link
                       href={`/filters?category=${p.id}`}
-                      className="serif text-[22px] text-ivory hover:opacity-80"
+                      className="serif text-[20px] md:text-[22px] text-ivory hover:opacity-80"
                     >
                       {p.name}
                     </Link>
@@ -309,7 +309,7 @@ const Navbar = () => {
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent to-night/80" />
                 <div className="absolute left-4 bottom-3.5">
                   <span className="lbl text-ivory/70">{t('see_all')}</span>
-                  <b className="serif text-2xl text-ivory font-normal mt-1 flex items-center gap-2">
+                  <b className="serif text-xl md:text-2xl text-ivory font-normal mt-1 flex items-center gap-2">
                     {t('categories')} <ArrowRight size={18} />
                   </b>
                 </div>

@@ -90,13 +90,37 @@ export const F = {
   label: 'Futura', // KATTA HARFLI yorliqlar va tugmalar
 } as const;
 
-/** Saytdagi .lbl — Futura, 11px, harf oralig'i 0.2em, katta harf. */
-export const label = (size = 11) => ({
-  fontFamily: F.label,
-  fontSize: size,
-  letterSpacing: size * 0.2,
-  textTransform: 'uppercase' as const,
-});
+/**
+ * «AKBW Mobile UI Design System» (AKBW/Xujjat/AKBW_Mobile_UI_Design_System_AI_Topshiriq.docx) tokenlari.
+ * Hamma ekran shu qiymatlardan foydalanadi; yangi joyda raqam yozmasdan DS / T dan oling.
+ */
+export const DS = {
+  // tipografiya (pt)
+  display: 32, h1: 28, h2: 24, h3: 20, bodyLg: 17, body: 16, small: 14, caption: 12, micro: 11, button: 12,
+  // spacing (8-pt grid)
+  s1: 4, s2: 8, s3: 12, s4: 16, s5: 20, s6: 24, s8: 32, s10: 40,
+  // komponent o'lchamlari
+  btnPrimary: 52, btn: 48, btnCompact: 40, input: 48, row: 64, rowIcon: 36, touch: 44, tabIcon: 22,
+  // radius
+  rSm: 8, rMd: 12, rLg: 16, rPill: 999,
+} as const;
+
+/** Kichik ko'rinadigan bosiladigan element uchun — bosish hududi kamida 44×44 */
+export const hit = (visible: number) => {
+  const d = Math.max(0, Math.ceil((DS.touch - visible) / 2));
+  return { top: d, bottom: d, left: d, right: d };
+};
+
+/** Saytdagi .lbl — Futura, harf oralig'i 0.2em, katta harf. Hujjat bo'yicha eng kichigi 11 pt (faqat o'lcham). */
+export const label = (size = 11) => {
+  const fs = Math.max(size, DS.micro);
+  return { fontFamily: F.label, fontSize: fs, letterSpacing: fs * 0.2, textTransform: 'uppercase' as const };
+};
+
+/** Tugma yozuvi — uslub avvalgidek (Futura, KATTA HARF), faqat o'lcham: 12 pt */
+export const btnText = (_size?: number) => label(12);
+/** Ixcham tugma / chip yozuvi — uslub avvalgidek, o'lcham 11 pt */
+export const chipText = (_size?: number) => label(11);
 
 export type ThemeMode = 'system' | 'dark' | 'light';
 

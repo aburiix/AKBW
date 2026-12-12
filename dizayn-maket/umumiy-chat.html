@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0d0b">
+<title>AKBW — umumiy chat (maket)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Kenao"; src: url("../akbw-design/client/public/fonts/Kenao.otf"); font-display: swap; }
+@font-face { font-family: "Didot"; src: url("../akbw-design/client/public/fonts/DidotBold.otf"); font-display: swap; }
+@font-face { font-family: "Futura"; src: url("../akbw-design/client/public/fonts/futuralight.ttf"); font-display: swap; }
+:root {
+  --bg: #0e0d0b; --s1: #161512; --s2: #1d1b18; --s3: #26231f;
+  --line: rgba(246,240,230,.1); --line2: rgba(246,240,230,.2);
+  --text: #f6f0e6; --mute: rgba(246,240,230,.6); --mute2: rgba(246,240,230,.38);
+  --ivory: #efe8db; --ink: #13110f; --bronze: #8a6243; --ok: #a9c49a; --sale: #e0896f; --warn: #e6c27a;
+  --serif: "Didot", Georgia, serif; --label: "Futura", "Inter", sans-serif; --sans: "Inter", -apple-system, sans-serif; --logo: "Kenao", serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--text); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; min-height: 100dvh; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(80% 50% at 50% -10%, rgba(138,98,67,.3), transparent 70%); }
+button, input, textarea { font: inherit; color: inherit; } button { background: none; border: 0; cursor: pointer; }
+img { display: block; }
+.lbl { font: 400 11px/1.2 var(--label); letter-spacing: .2em; text-transform: uppercase; }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 999px; font: 400 10.5px/1 var(--label); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; transition: .2s; }
+.pill.iv { background: var(--ivory); color: var(--ink); } .pill.gh { border: 1px solid var(--line2); } .pill.gh:hover { background: rgba(255,255,255,.06); }
+
+/* ---------- Maket sarlavhasi va ko'rinish tanlash ---------- */
+.top { max-width: 1320px; margin: 0 auto; padding: 28px clamp(16px,3.4vw,40px) 10px; }
+.top .logo { font: 400 28px/1 var(--logo); letter-spacing: .05em; }
+.top h1 { font: 400 clamp(28px,3.4vw,44px)/1.05 var(--serif); margin: 14px 0 8px; }
+.top p { color: var(--mute); max-width: 760px; }
+.tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line2); margin-top: 18px; flex-wrap: wrap; }
+.tabs button { height: 38px; padding: 0 16px; border-radius: 999px; font: 400 10.5px/1 var(--label); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+.tabs button.on { background: var(--ivory); color: var(--ink); }
+.stage { max-width: 1320px; margin: 0 auto; padding: 18px clamp(16px,3.4vw,40px) 80px; }
+.how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+.how div { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: var(--s1); font-size: 13px; color: var(--mute); }
+.how b { display: block; color: var(--text); font-weight: 600; margin-bottom: 4px; }
+.how .n { font: 400 22px/1 var(--serif); color: var(--bronze); margin-bottom: 8px; display: block; }
+
+/* ---------- Chat oynasi (mijoz) ---------- */
+.cust { display: grid; grid-template-columns: 1fr 410px; gap: 28px; align-items: start; }
+.prod { border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--s1); display: grid; grid-template-columns: 1fr 1fr; }
+.prod img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/5; }
+.prod .in { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.prod h2 { font: 400 34px/1.05 var(--serif); }
+.prod .pr { font-size: 22px; font-weight: 600; }
+.prod .brand { color: var(--mute); font-size: 13px; }
+.prod .ask { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+.chat { height: 720px; display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: rgba(20,18,16,.96); border: 1px solid var(--line2); box-shadow: 0 30px 80px -20px rgba(0,0,0,.85); }
+.ch-h { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(138,98,67,.18), transparent); }
+.av { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 16px; }
+.av.ai { background: radial-gradient(circle at 35% 30%, #f6e2c8, #8a6243 60%, #3a2414); color: #fff; }
+.av.op { background: var(--ivory); color: var(--ink); font-weight: 600; }
+.ch-h b { display: block; font-weight: 600; font-size: 14.5px; }
+.ch-h small { display: flex; align-items: center; gap: 6px; color: var(--mute); font-size: 12px; }
+.ch-h small i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.ch-h .x { margin-left: auto; display: flex; gap: 2px; }
+.ch-h .x button { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--mute); }
+.ch-h .x button:hover { background: rgba(255,255,255,.07); color: var(--text); }
+.feed { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+.m { max-width: 86%; padding: 10px 13px; border-radius: 18px; font-size: 14px; line-height: 1.5; white-space: pre-line; animation: in .25s ease; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } }
+.m.me { align-self: flex-end; background: var(--ivory); color: var(--ink); border-bottom-right-radius: 6px; }
+.m.ai { align-self: flex-start; background: var(--s2); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.m.op { align-self: flex-start; background: #2b2219; border: 1px solid rgba(138,98,67,.55); border-bottom-left-radius: 6px; }
+.who { font-size: 11px; color: var(--mute2); margin: 4px 4px -6px; display: flex; align-items: center; gap: 6px; }
+.who.r { align-self: flex-end; }
+.who .t { font: 400 9.5px/1 var(--label); letter-spacing: .16em; text-transform: uppercase; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line2); }
+.who .t.opr { border-color: rgba(138,98,67,.6); color: #d8b48f; }
+.sys { align-self: center; font-size: 12px; color: var(--mute); padding: 6px 12px; border-radius: 999px; border: 1px dashed var(--line2); text-align: center; }
+.sys.ok { color: var(--ok); border-color: rgba(169,196,154,.4); }
+.typing { display: flex; gap: 4px; padding: 14px; } .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--mute); animation: d 1s infinite; } .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes d { 50% { opacity: .2; } }
+.card { align-self: flex-start; display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 16px; background: var(--s1); border: 1px solid var(--line2); max-width: 86%; }
+.card img { width: 54px; height: 66px; object-fit: cover; border-radius: 10px; }
+.card .lbl { color: var(--mute2); font-size: 9.5px; } .card b { display: block; font-weight: 600; font-size: 13.5px; } .card span { font-size: 13px; color: var(--mute); }
+.card.r { align-self: flex-end; }
+.chips { display: flex; gap: 6px; padding: 0 12px 10px; flex-wrap: wrap; }
+.chip { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line2); font-size: 12.5px; color: var(--text); }
+.chip:hover { background: rgba(255,255,255,.06); }
+.chip.op { border-color: rgba(138,98,67,.7); color: #e6c4a1; }
+.inp { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+.inp input { flex: 1; height: 44px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; padding: 0 16px; outline: none; }
+.inp .send { width: 44px; height: 44px; border-radius: 50%; background: var(--ivory); color: var(--ink); display: grid; place-items: center; }
+.foot { text-align: center; font-size: 11px; color: var(--mute2); padding: 0 0 10px; }
+.note { margin-top: 14px; font-size: 13px; color: var(--mute); border-left: 2px solid var(--bronze); padding-left: 12px; }
+
+/* ---------- Telefon ko'rinişi ---------- */
+.phones { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
+.phone { width: 360px; height: 740px; border-radius: 44px; border: 10px solid #000; background: var(--bg); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 30px 80px -20px rgba(0,0,0,.9); }
+.phone .sb { height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 13px; font-weight: 600; }
+.phone .chat { height: auto; flex: 1; border-radius: 0; border: 0; box-shadow: none; }
+.phone .tabbar { display: flex; justify-content: space-around; padding: 10px 0 22px; border-top: 1px solid var(--line); font-size: 10.5px; color: var(--mute2); }
+.phone .tabbar span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.phone .tabbar span.on { color: var(--text); }
+.phone .tabbar i { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid currentColor; display: block; }
+.cap { text-align: center; color: var(--mute); font-size: 13px; margin-top: 12px; }
+
+/* ---------- Admin: Chatlar ---------- */
+.adm { display: grid; grid-template-columns: 220px 340px 1fr; height: 760px; border: 1px solid var(--line2); border-radius: 24px; overflow: hidden; background: var(--s1); }
+.side { border-right: 1px solid var(--line); padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; background: #121110; }
+.side .logo { font: 400 24px/1 var(--logo); margin: 0 6px 18px; }
+.side .g { font: 400 9.5px/1 var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--mute2); margin: 14px 8px 6px; }
+.side a { display: flex; align-items: center; justify-content: space-between; padding: 9px 10px; border-radius: 10px; font-size: 13.5px; color: var(--mute); }
+.side a.on { background: var(--s3); color: var(--text); }
+.side a em { font-style: normal; font-size: 11px; min-width: 20px; height: 20px; border-radius: 999px; background: var(--sale); color: var(--ink); display: grid; place-items: center; padding: 0 6px; font-weight: 600; }
+.list { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
+.list .hd { padding: 18px 16px 10px; }
+.list .hd h3 { font: 400 26px/1 var(--serif); }
+.flt { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 16px 12px; border-bottom: 1px solid var(--line); }
+.flt button { height: 30px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line2); font-size: 12px; color: var(--mute); display: inline-flex; gap: 6px; align-items: center; }
+.flt button.on { background: var(--ivory); color: var(--ink); border-color: var(--ivory); }
+.flt button em { font-style: normal; font-weight: 600; }
+.srch { margin: 10px 16px; height: 38px; border-radius: 12px; border: 1px solid var(--line2); background: transparent; padding: 0 12px; outline: none; }
+.rows { overflow-y: auto; flex: 1; }
+.row { display: flex; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.row:hover { background: rgba(255,255,255,.03); } .row.on { background: var(--s3); }
+.row .av { width: 38px; height: 38px; background: var(--s3); color: var(--text); font-size: 14px; font-weight: 600; }
+.row .c { min-width: 0; flex: 1; }
+.row .t1 { display: flex; justify-content: space-between; gap: 8px; } .row .t1 b { font-weight: 600; font-size: 14px; } .row .t1 span { font-size: 11px; color: var(--mute2); }
+.row .t2 { font-size: 12.5px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tags { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+.tag { font: 400 9px/1 var(--label); letter-spacing: .14em; text-transform: uppercase; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line2); color: var(--mute); }
+.tag.wait { border-color: rgba(224,137,111,.6); color: var(--sale); }
+.tag.ai { border-color: rgba(138,98,67,.6); color: #d8b48f; }
+.tag.prd { border-color: rgba(230,194,122,.5); color: var(--warn); }
+.tag.done { color: var(--ok); border-color: rgba(169,196,154,.4); }
+.conv { display: flex; flex-direction: column; min-width: 0; }
+.conv .ch-h { background: none; }
+.conv .feed { background: var(--bg); }
+.conv .m.op { background: var(--ivory); color: var(--ink); align-self: flex-end; border: 0; border-bottom-right-radius: 6px; border-bottom-left-radius: 18px; }
+.conv .m.me { align-self: flex-start; background: var(--s2); color: var(--text); border: 1px solid var(--line); border-bottom-left-radius: 6px; border-bottom-right-radius: 18px; }
+.conv .m.ai { opacity: .85; }
+.ctrl { display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--line); flex-wrap: wrap; font-size: 12.5px; color: var(--mute); }
+.sw { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.sw i { width: 34px; height: 20px; border-radius: 999px; background: var(--s3); border: 1px solid var(--line2); position: relative; transition: .2s; }
+.sw i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--mute); transition: .2s; }
+.sw.on i { background: var(--bronze); } .sw.on i::after { left: 16px; background: #fff; }
+.ctrl .sp { flex: 1; }
+.quick { display: flex; gap: 6px; padding: 0 14px 8px; flex-wrap: wrap; }
+.who.adm-r { align-self: flex-end; }
+.info { border-left: 1px solid var(--line); }
+
+@media (max-width: 1100px) {
+  .cust { grid-template-columns: 1fr; } .prod { grid-template-columns: 1fr; }
+  .adm { grid-template-columns: 1fr; height: auto; } .side { display: none; } .list { height: 420px; } .conv { height: 640px; }
+  .how { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="logo">AKBW</div>
+  <h1>Bitta umumiy chat</h1>
+  <p>«Yordam», «Mahsulot sörovi» va «AI suhbatlar» bitta chatga birlaşadi: mijoz qayerdan yozmasin (sayt, ilova, mahsulot sahifasi) — bitta suhbat. Avval AI javob beradi, kerak bölsa AKBW operatori qöşiladi. Admin hammasini bitta «Chatlar» bölimida köradi.</p>
+  <div class="tabs" id="views">
+    <button class="on" data-v="site">Mijoz · sayt</button>
+    <button data-v="phone">Mijoz · telefon (ilova / mobil sayt)</button>
+    <button data-v="admin">Admin · Chatlar</button>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="how">
+    <div><span class="n">1</span><b>Mijoz yozadi</b>Sayt, ilova yoki mahsulot sahifasidagi «Savol berish» — hammasi bitta chatga tuşadi.</div>
+    <div><span class="n">2</span><b>AI javob beradi</b>Ölçam, yetkaziş, buyurtma holati, mahsulot tavsiyasi — darhol.</div>
+    <div><span class="n">3</span><b>Operator qöşiladi</b>AI bilmasa yoki mijoz «Operator» desa — admin panelda «Operator kutmoqda» bölib çiqadi.</div>
+    <div><span class="n">4</span><b>Bitta tarix</b>AI ham, operator ham bir suhbatda. Mijoz hammasini bir joyda köradi.</div>
+  </div>
+
+  <!-- ===== Mijoz: sayt ===== -->
+  <section id="v-site">
+    <div class="cust">
+      <div>
+        <div class="prod">
+          <img src="../akbw-design/client/public/assets/oldmoney.jpg" alt="">
+          <div class="in">
+            <span class="lbl" style="color:var(--mute2)">Samarqand Silk</span>
+            <h2>Old money palto</h2>
+            <div class="pr">590 000 söm</div>
+            <div class="brand">Ölçamlar: S · M · L · XL</div>
+            <div class="ask">
+              <button class="pill iv" id="askBtn">Bu mahsulot haqida savol berish</button>
+              <button class="pill gh">Savatga</button>
+            </div>
+          </div>
+        </div>
+        <p class="note">Mahsulot sahifasidagi «Savol berish» alohida chat oçmaydi — mahsulot kartoçkasi umumiy chatga qöşiladi va AI aynan şu mahsulot haqida javob beradi.</p>
+      </div>
+      <div class="chat" id="chatSite"></div>
+    </div>
+  </section>
+
+  <!-- ===== Mijoz: telefon ===== -->
+  <section id="v-phone" hidden>
+    <div class="phones">
+      <div>
+        <div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="chat" id="chatPhoneA"></div>
+          <div class="tabbar"><span><i></i>Asosiy</span><span><i></i>Katalog</span><span class="on"><i></i>Chat</span><span><i></i>Savat</span><span><i></i>Profil</span></div></div>
+        <div class="cap">AI javob bermoqda</div>
+      </div>
+      <div>
+        <div class="phone"><div class="sb"><span>9:43</span><span>●●● ▮</span></div><div class="chat" id="chatPhoneB"></div>
+          <div class="tabbar"><span><i></i>Asosiy</span><span><i></i>Katalog</span><span class="on"><i></i>Chat</span><span><i></i>Savat</span><span><i></i>Profil</span></div></div>
+        <div class="cap">Operator ulangan</div>
+      </div>
+    </div>
+    <p class="note" style="max-width:760px;margin:22px auto 0">Ilovadagi «AI» va «Chat» ekranlari bitta «Chat» tabiga birlaşadi. Mobil sayt ham xuddi şunday (ilova bilan 1:1).</p>
+  </section>
+
+  <!-- ===== Admin ===== -->
+  <section id="v-admin" hidden>
+    <div class="adm">
+      <aside class="side">
+        <div class="logo">AKBW</div>
+        <div class="g">Umumiy</div>
+        <a>Statistika</a><a>Mahsulotlar</a><a>Barça buyurtmalar</a><a>Mijozlar</a><a>Sotuvçilar</a>
+        <div class="g">Mijozlar bilan işlaş</div>
+        <a class="on">Chatlar <em>3</em></a><a>Bildiriş­nomalar</a>
+        <div class="g">Tizim</div>
+        <a>Kategoriyalar</a><a>Fasllar</a>
+      </aside>
+      <div class="list">
+        <div class="hd"><span class="lbl" style="color:var(--mute2)">Mijozlar bilan işlaş</span><h3 style="margin-top:8px">Chatlar</h3></div>
+        <div class="flt" id="flt">
+          <button class="on" data-f="all">Hammasi <em>7</em></button>
+          <button data-f="wait">Operator kutmoqda <em style="color:var(--sale)">3</em></button>
+          <button data-f="ai">AI javob bermoqda <em>2</em></button>
+          <button data-f="prd">Mahsulot savoli <em>2</em></button>
+          <button data-f="done">Yopilgan</button>
+        </div>
+        <input class="srch" placeholder="Ism, telefon yoki xabar böyiça qidiriş">
+        <div class="rows" id="rows"></div>
+      </div>
+      <div class="conv">
+        <div class="ch-h">
+          <div class="av op" style="background:var(--s3);color:var(--text)">J</div>
+          <div><b>Jasur Karimov</b><small>+998 90 123 45 67 · 3 ta buyurtma · ilova</small></div>
+          <div class="x"><button class="pill gh" style="height:34px">Profil</button><button class="pill gh" style="height:34px" id="closeChat">Yopiş</button></div>
+        </div>
+        <div class="feed" id="admFeed"></div>
+        <div class="quick">
+          <button class="chip">Buyurtma #142 ni körsatiş</button>
+          <button class="chip">Yetkaziş 3–5 kun</button>
+          <button class="chip">Qaytariş şartlari</button>
+        </div>
+        <div class="ctrl">
+          <span class="sw" id="aiSw"><i></i> AI javob bersin</span>
+          <span class="sp"></span>
+          <span>Siz yozganingizda AI avtomatik töxtaydi</span>
+        </div>
+        <form class="inp" id="admForm"><input id="admQ" placeholder="Mijozga javob yozing…" autocomplete="off"><button class="send" title="Yuboriş"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+      </div>
+    </div>
+    <p class="note">Menyuda «Yordam», «AI suhbatlar» va «Mahsulot sörovi» örniga bitta <b>Chatlar</b>. Qizil raqam — operator kutayotgan suhbatlar. AI yozgan xabarlar ham körinadi (xira), operator istalgan payt qöşila oladi.</p>
+  </section>
+</main>
+
+<script>
+const A = "../akbw-design/client/public/assets/";
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const IC = {
+  op: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  x: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  send: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+};
+
+/* ---- Bitta chat komponenti (sayt va telefon) ---- */
+function Chat(root, { compact } = {}) {
+  root.innerHTML = `
+    <div class="ch-h">
+      <div class="av ai">✦</div>
+      <div><b class="nm">AKBW chat</b><small><i></i><span class="st">AI yordamçi · darhol javob</span></small></div>
+      <div class="x"><button title="Operator bilan gaplaşiş" class="opb">${IC.op}</button>${compact ? '' : `<button title="Yopiş">${IC.x}</button>`}</div>
+    </div>
+    <div class="feed"></div>
+    <div class="chips"></div>
+    <form class="inp"><input placeholder="Yozing…" autocomplete="off"><button class="send">${IC.send}</button></form>
+    <div class="foot">AI xato qilişi mumkin · istalgan payt operatorni çaqiring</div>`;
+  const feed = root.querySelector(".feed"), chips = root.querySelector(".chips");
+  const scroll = () => feed.scrollTop = feed.scrollHeight;
+  const add = (cls, html) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; feed.appendChild(d); scroll(); return d; };
+  const api = {
+    feed,
+    who(t, tag, r) { add("who" + (r ? " r" : ""), `${tag ? `<span class="t ${tag === 'Operator' ? 'opr' : ''}">${tag}</span>` : ''}${t}`); },
+    me(t) { add("m me", t); },
+    async ai(t, ms = 650) { const ty = add("m ai typing", "<i></i><i></i><i></i>"); await wait(ms); ty.remove(); add("m ai", t); },
+    op(t) { add("m op", t); },
+    sys(t, ok) { add("sys" + (ok ? " ok" : ""), t); },
+    card(img, n, p, r) { add("card" + (r ? " r" : ""), `<img src="${img}" alt=""><div><span class="lbl">Mahsulot</span><b>${n}</b><span>${p}</span></div>`); },
+    chips(list) { chips.innerHTML = ""; list.forEach(([t, fn, op]) => { const b = document.createElement("button"); b.className = "chip" + (op ? " op" : ""); b.textContent = t; b.onclick = () => { chips.innerHTML = ""; fn(); }; chips.appendChild(b); }); },
+    setOperator(name) {
+      const av = root.querySelector(".ch-h .av"); av.className = "av op"; av.textContent = name[0];
+      root.querySelector(".nm").textContent = name + " · AKBW";
+      root.querySelector(".st").textContent = "Operator · onlayn";
+    },
+  };
+  root.querySelector(".inp").onsubmit = e => { e.preventDefault(); const i = root.querySelector(".inp input"); if (!i.value.trim()) return; api.me(i.value.trim()); i.value = ""; api.ai("Tuşunarli 👍 (maket: haqiqiy saytda bu yerda AI javob beradi)"); };
+  return api;
+}
+
+/* ---- Sayt ssenariysi ---- */
+let site;
+async function siteDemo() {
+  site = Chat(document.getElementById("chatSite"));
+  site.opb = document.querySelector("#chatSite .opb");
+  await site.ai("Assalomu alaykum, <b>Jasur</b>! 👋\nMen AKBW yordamçisiman. Ölçam, yetkaziş, buyurtma — nima kerak bölsa yozing. Odam bilan gaplaşmoqçi bölsangiz, tepadagi 👤 tugmasini bosing.", 400);
+  site.chips([
+    ["📦 Buyurtmam qayerda?", orderFlow],
+    ["📏 Ölçamimni top", sizeFlow],
+    ["👤 Operator bilan gaplaşiş", () => opFlow(site), true],
+  ]);
+  site.opb.onclick = () => { site.chips([]); opFlow(site); };
+}
+async function orderFlow() {
+  site.me("Buyurtmam qayerda?");
+  await site.ai("Buyurtma <b>#142</b> — «Yolda» 🚚\nToşkentga 13-dekabr kutilmoqda. BTS trek: <b>UZ48213</b>.");
+  site.chips([["Rahmat!", async () => { site.me("Rahmat!"); await site.ai("Arzimaydi! Yana savol bölsa — şu yerdaman 🙂"); }], ["👤 Operator bilan gaplaşiş", () => opFlow(site), true]]);
+}
+async function sizeFlow() {
+  site.me("Ölçamimni top");
+  await site.ai("Böyingiz va vazningizni yozing — masalan: <i>178 sm, 74 kg</i>");
+  site.chips([["178 sm, 74 kg", async () => { site.me("178 sm, 74 kg"); await site.ai("Sizga <b>M</b> mos. Erkinroq yoqsa — <b>L</b>."); }]]);
+}
+async function askProduct() {
+  site.card(A + "oldmoney.jpg", "Old money palto", "590 000 söm · Samarqand Silk", true);
+  site.me("Bu paltoning ichi isitilganmi? Qişga böladimi?");
+  await site.ai("Bu paltoda yupqa astar bor, lekin issiq qatlam yöq. Toşkent qişiga (0…+5°) issiq sviter bilan yetadi, ayozga emas.\n\nAniqroq ma'lumot kerak bölsa — operatorga ulayinmi? Sotuvçidan söraydi.", 900);
+  site.chips([["Ha, operatorga ulang", () => opFlow(site), true], ["Kerak emas, rahmat", async () => { site.me("Kerak emas, rahmat"); await site.ai("Xöp! Boşqa savol bölsa — yozing."); }]]);
+}
+async function opFlow(c) {
+  c.me("Operator bilan gaplaşmoqçiman");
+  await c.ai("Albatta. Operatorni çaqirdim — odatda 5 daqiqa ičida javob beradi. Kutib turganingizda men ham yordam bera olaman.", 500);
+  c.sys("⏳ Operator kutilmoqda · navbatda 1-siz");
+  await wait(1600);
+  c.sys("Madina (AKBW operatori) suhbatga qöşildi", true);
+  c.setOperator("Madina");
+  c.who("Madina", "Operator");
+  c.op("Assalomu alaykum, Jasur! Madina, AKBW. Savolingizni körib çiqdim — sotuvçidan aniqlab, 10 daqiqada yozaman 🙌");
+}
+document.getElementById("askBtn").onclick = () => { site.chips([]); askProduct(); };
+
+/* ---- Telefon ---- */
+async function phoneDemo() {
+  const a = Chat(document.getElementById("chatPhoneA"), { compact: true });
+  a.feed.innerHTML = "";
+  await a.ai("Salom, Dilnoza! 👋 Bugun nima izlayapsiz?", 200);
+  a.me("Qizimga (8 yoş) qişki kurtka kerak");
+  await a.ai("Mana 8 yoşga mos qişki kurtkalar 👇", 300);
+  a.card(A + "oversize.jpg", "Bolalar kurtkasi «Lola»", "389 000 söm");
+  a.card(A + "sport-style.jpg", "Sport kurtka Kids", "349 000 söm");
+  a.chips([["Ölçam qanday?", () => {}], ["👤 Operator", () => {}, true]]);
+
+  const b = Chat(document.getElementById("chatPhoneB"), { compact: true });
+  b.feed.innerHTML = "";
+  b.me("Kurtka kiçik keldi, almaştirsa böladimi?");
+  await b.ai("Ha, 14 kun ičida almaştiriş mumkin. Buyurtmangizni operatorga ötkazaman — u kuryer vaqtini kelişadi.", 200);
+  b.sys("Dilşod (AKBW operatori) suhbatga qöşildi", true);
+  b.setOperator("Dilşod");
+  b.who("Dilşod", "Operator");
+  b.op("Salom! Buyurtma #138. Ertaga 14:00–18:00 kuryer kelib, L ölçamini olib keladi. Mos keladimi?");
+  b.me("Ha, rahmat!");
+}
+
+/* ---- Admin ---- */
+const ROWS = [
+  { n: "Jasur Karimov", t: "Bu paltoning ichi isitilganmi?", tm: "1 daq", tags: [["wait", "Operator kutmoqda"], ["prd", "Mahsulot"]], f: ["wait", "prd"] },
+  { n: "Malika", t: "Kuryer qaçon keladi?", tm: "4 daq", tags: [["wait", "Operator kutmoqda"]], f: ["wait"] },
+  { n: "+998 93 *** 12 45", t: "Tölov ötmadi, pul yeçildi", tm: "9 daq", tags: [["wait", "Operator kutmoqda"]], f: ["wait"] },
+  { n: "Dilnoza R.", t: "AI: Mana 8 yoşga mos qişki kurtkalar", tm: "12 daq", tags: [["ai", "AI javob bermoqda"]], f: ["ai"] },
+  { n: "Aziz", t: "AI: Sizga M ölçam mos", tm: "25 daq", tags: [["ai", "AI javob bermoqda"]], f: ["ai"] },
+  { n: "Sardor", t: "Bu krossovka original mi?", tm: "1 soat", tags: [["prd", "Mahsulot"], ["done", "Yopilgan"]], f: ["prd", "done"] },
+  { n: "Nodira", t: "Rahmat, yetib keldi!", tm: "kecha", tags: [["done", "Yopilgan"]], f: ["done"] },
+];
+function rows(f = "all") {
+  const el = document.getElementById("rows"); el.innerHTML = "";
+  ROWS.filter(r => f === "all" || r.f.includes(f)).forEach((r, i) => {
+    const d = document.createElement("div"); d.className = "row" + (i === 0 && f !== "done" ? " on" : "");
+    d.innerHTML = `<div class="av">${r.n[0] === "+" ? "#" : r.n[0]}</div><div class="c"><div class="t1"><b>${r.n}</b><span>${r.tm}</span></div><div class="t2">${r.t}</div><div class="tags">${r.tags.map(([c, t]) => `<span class="tag ${c}">${t}</span>`).join("")}</div></div>`;
+    d.onclick = () => { el.querySelectorAll(".row").forEach(x => x.classList.remove("on")); d.classList.add("on"); };
+    el.appendChild(d);
+  });
+}
+document.querySelectorAll("#flt button").forEach(b => b.onclick = () => { document.querySelectorAll("#flt button").forEach(x => x.classList.remove("on")); b.classList.add("on"); rows(b.dataset.f); });
+function admDemo() {
+  const f = document.getElementById("admFeed"); f.innerHTML = "";
+  const add = (cls, html) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; f.appendChild(d); f.scrollTop = f.scrollHeight; return d; };
+  add("sys", "Bugun 14:02 · ilova orqali");
+  add("who", "Jasur");
+  add("card", `<img src="${A}oldmoney.jpg" alt=""><div><span class="lbl">Mahsulot · Samarqand Silk</span><b>Old money palto</b><span>590 000 söm</span></div>`);
+  add("m me", "Bu paltoning ichi isitilganmi? Qişga böladimi?");
+  add("who adm-r", '<span class="t">AI</span>AKBW yordamçi');
+  add("m ai", "Bu paltoda yupqa astar bor, lekin issiq qatlam yöq. Toşkent qişiga issiq sviter bilan yetadi, ayozga emas.");
+  f.lastChild.style.alignSelf = "flex-end";
+  add("who", "Jasur"); add("m me", "Ha, operatorga ulang");
+  add("sys", "⏳ Mijoz operatorni çaqirdi · 1 daqiqa oldin");
+  document.getElementById("admForm").onsubmit = e => {
+    e.preventDefault(); const i = document.getElementById("admQ"); if (!i.value.trim()) return;
+    if (!f.querySelector(".sys.ok")) add("sys ok", "Siz suhbatga qöşildingiz · AI töxtatildi");
+    add("who adm-r", '<span class="t opr">Operator</span>Siz'); add("m op", i.value.trim()); i.value = "";
+    document.getElementById("aiSw").classList.remove("on");
+    const r = document.querySelector(".row.on .tags"); if (r) r.innerHTML = '<span class="tag">Operator javob berdi</span><span class="tag prd">Mahsulot</span>';
+  };
+}
+const sw = document.getElementById("aiSw"); sw.classList.add("on"); sw.onclick = () => sw.classList.toggle("on");
+document.getElementById("closeChat").onclick = () => { const f = document.getElementById("admFeed"); const d = document.createElement("div"); d.className = "sys ok"; d.textContent = "Suhbat yopildi · mijoz yana yozsa, qayta oçiladi"; f.appendChild(d); f.scrollTop = f.scrollHeight; };
+
+/* ---- Körinişni almaştiriş ---- */
+const done = {};
+function show(v) {
+  document.querySelectorAll("#views button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  ["site", "phone", "admin"].forEach(k => document.getElementById("v-" + k).hidden = k !== v);
+  if (done[v]) return; done[v] = 1;
+  if (v === "site") siteDemo(); if (v === "phone") phoneDemo(); if (v === "admin") { rows(); admDemo(); }
+}
+document.querySelectorAll("#views button").forEach(b => b.onclick = () => show(b.dataset.v));
+show(new URLSearchParams(location.search).get("v") || "site");
+</script>
+</body>
+</html>

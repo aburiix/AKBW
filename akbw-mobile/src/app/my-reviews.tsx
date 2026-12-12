@@ -1,13 +1,14 @@
 import { notifyError } from '@/lib/notify';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text } from 'react-native';
 import { Stars } from '@/components/Reviews';
 import { Center, Screen } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useT } from '@/lib/i18n';
 import { F, useColors, useStyles, type Palette } from '@/lib/theme';
 import type { User } from '@/lib/types';
+import { Loader } from '@/components/Loader';
 
 /** Profil → Mening sharhlarim (saytdagi "Sharhlar" tabi). */
 export default function MyReviews() {
@@ -30,7 +31,7 @@ export default function MyReviews() {
     return (
       <Screen>
         <Center>
-          <ActivityIndicator color={c.text} />
+          <Loader />
         </Center>
       </Screen>
     );

@@ -246,7 +246,7 @@ export default function Cart() {
               {t('kicker', { n: itemCount })}
             </span>
           )}
-          <h1 className="serif text-[36px] leading-none text-ivory">
+          <h1 className="serif text-[28px] md:text-[36px] leading-none text-ivory">
             {step === 'checkout' ? t('checkout_title') : t('cart_title')}
           </h1>
         </div>
@@ -283,7 +283,7 @@ export default function Cart() {
           <div
             className={cn(
               step === 'cart' && 'max-md:hidden',
-              'max-md:!p-5',
+              'max-md:!p-4',
               'w-full',
               'lg:w-[420px]',
               'shrink-0',
@@ -292,12 +292,12 @@ export default function Cart() {
               'border-line',
               'rounded-[28px]',
               'p-6 md:p-8',
-              'space-y-7',
+              'space-y-5 md:space-y-7',
               'lg:sticky',
               'lg:top-28',
             )}
           >
-            <h2 className="serif text-[28px] leading-none text-ivory">
+            <h2 className="serif text-[24px] md:text-[28px] leading-none text-ivory">
               {t('order_summary')}
             </h2>
 
@@ -332,7 +332,7 @@ export default function Cart() {
                           setRegion(e.target.value);
                           setDistrict('');
                         }}
-                        className="w-full h-12 rounded-2xl border border-line-2 bg-ivory/[0.04] px-4 text-[14px] text-ivory appearance-none cursor-pointer outline-none focus-visible:border-ivory/60 focus-visible:ring-4 focus-visible:ring-ivory/10 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full h-11 md:h-12 rounded-2xl border border-line-2 bg-ivory/[0.04] px-4 text-[14px] text-ivory appearance-none cursor-pointer outline-none focus-visible:border-ivory/60 focus-visible:ring-4 focus-visible:ring-ivory/10 disabled:opacity-50 disabled:cursor-not-allowed"
                         disabled={isRegionsLoading}
                       >
                         <option value="">
@@ -359,7 +359,7 @@ export default function Cart() {
                         value={district}
                         disabled={!region || isCitiesLoading}
                         onChange={(e) => setDistrict(e.target.value)}
-                        className="w-full h-12 rounded-2xl border border-line-2 bg-ivory/[0.04] px-4 text-[14px] text-ivory appearance-none cursor-pointer outline-none focus-visible:border-ivory/60 focus-visible:ring-4 focus-visible:ring-ivory/10 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full h-11 md:h-12 rounded-2xl border border-line-2 bg-ivory/[0.04] px-4 text-[14px] text-ivory appearance-none cursor-pointer outline-none focus-visible:border-ivory/60 focus-visible:ring-4 focus-visible:ring-ivory/10 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <option value="">
                           {isCitiesLoading
@@ -419,7 +419,7 @@ export default function Cart() {
 
               <div className={cn('flex', 'justify-between', 'items-center')}>
                 <span className="lbl text-ivory/45 px-1">{t('subtotal')}</span>
-                <span className="text-[16px] text-ivory tabular-nums">
+                <span className="text-[15px] md:text-[16px] text-ivory tabular-nums">
                   {subtotal.toLocaleString()} söm
                 </span>
               </div>
@@ -428,7 +428,7 @@ export default function Cart() {
                   {t('discount')}{' '}
                   {appliedDiscount > 0 ? `(-${appliedDiscount}%)` : ''}
                 </span>
-                <span className="text-[16px] text-sale tabular-nums">
+                <span className="text-[15px] md:text-[16px] text-sale tabular-nums">
                   -{discount.toLocaleString()} söm
                 </span>
               </div>
@@ -436,14 +436,14 @@ export default function Cart() {
                 <span className="lbl text-ivory/45 px-1">
                   {t('delivery_fee')}
                 </span>
-                <span className="text-[16px] text-ivory tabular-nums">
+                <span className="text-[15px] md:text-[16px] text-ivory tabular-nums">
                   {deliveryFee.toLocaleString()} söm
                 </span>
               </div>
 
               <div className="flex justify-between items-end pt-4 border-t border-line">
                 <span className="lbl text-ivory/70">{t('total')}</span>
-                <span className="serif text-[34px] leading-none text-ivory tabular-nums">
+                <span className="serif text-[28px] md:text-[34px] leading-none text-ivory tabular-nums">
                   {total.toLocaleString()} söm
                 </span>
               </div>
@@ -467,7 +467,7 @@ export default function Cart() {
                     value={promoCode}
                     onChange={(e) => setPromoCode(e.target.value)}
                     placeholder={t('promo_placeholder')}
-                    className="pl-12 rounded-full h-[52px] text-sm"
+                    className="pl-12 rounded-full h-12 md:h-[52px] text-sm"
                   />
                 </div>
                 <Button
@@ -477,7 +477,7 @@ export default function Cart() {
                       : handleApplyPromoCode
                   }
                   variant="outline"
-                  className="h-[52px] px-6"
+                  className="h-12 md:h-[52px] px-5 md:px-6"
                 >
                   {appliedDiscount > 0 ? t('remove_promo_btn') : t('apply_btn')}
                 </Button>
@@ -487,7 +487,7 @@ export default function Cart() {
             <Button
               onClick={handleCheckout}
               disabled={cartItems.length === 0}
-              className="w-full !h-14 gap-3 mt-2"
+              className="w-full !h-[52px] md:!h-14 gap-3 mt-2"
             >
               {t('checkout_btn')}
               <ArrowRight size={18} />
@@ -497,18 +497,18 @@ export default function Cart() {
 
         {/* Telefon: pastdagi Jami + Buyurtma berish (ilovadagidek) */}
         {step === 'cart' && cartItems.length > 0 && (
-          <div className="md:hidden fixed inset-x-0 above-tabbar bottom-[calc(80px+env(safe-area-inset-bottom))] z-30 px-3.5 pb-2">
-            <div className="glass !bg-[var(--c-tabbar)] rounded-[26px] border border-line p-3.5 flex flex-col gap-3 shadow-[0_20px_40px_-12px_rgba(0,0,0,0.5)]">
+          <div className="md:hidden fixed inset-x-0 above-tabbar bottom-[calc(76px+env(safe-area-inset-bottom))] z-30 px-3.5 pb-2">
+            <div className="glass !bg-[var(--c-tabbar)] rounded-[26px] border border-line p-3 flex flex-col gap-2.5 shadow-[0_20px_40px_-12px_rgba(0,0,0,0.5)]">
               <div className="flex items-center justify-between px-1.5">
                 <span className="lbl text-ivory/50">{t('total')}</span>
-                <span className="text-[20px] text-ivory tabular-nums">
+                <span className="text-[18px] md:text-[20px] text-ivory tabular-nums">
                   {total.toLocaleString()} söm
                 </span>
               </div>
               <button
                 type="button"
                 onClick={goCheckout}
-                className="pill pill-ivory w-full"
+                className="pill pill-ivory pill-cta w-full"
               >
                 {t('checkout_title')}
               </button>
@@ -523,7 +523,7 @@ export default function Cart() {
           {token && (
             <Link
               href="/orders"
-              className="flex items-center justify-between h-[58px] px-4 rounded-[20px] bg-surface border border-line text-[15px] text-ivory"
+              className="flex items-center justify-between h-16 px-4 rounded-[20px] bg-surface border border-line text-[16px] text-ivory"
             >
               {t('my_orders')}{' '}
               <ArrowRight size={17} className="text-ivory/50" />

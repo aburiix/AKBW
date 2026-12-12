@@ -15,14 +15,14 @@ export default function BrandStrip() {
   if (!isLoading && brands.length === 0) return null;
 
   return (
-    <section className="pt-11 md:pt-24">
+    <section className="pt-8 md:pt-24">
       <FadeUp>
         <div className="flex items-end justify-between gap-4 mb-5 md:mb-6">
           <div>
-            <span className="lbl text-ivory/50 block mb-2.5">
+            <span className="lbl text-ivory/50 block mb-1.5 md:mb-2.5">
               {t('kicker')}
             </span>
-            <h2 className="serif text-[clamp(28px,3.2vw,44px)] leading-[1.05] text-ivory">
+            <h2 className="serif text-[24px] md:text-[clamp(28px,3.2vw,44px)] leading-[1.05] text-ivory">
               {t('title')}
             </h2>
           </div>

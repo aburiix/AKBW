@@ -16,6 +16,7 @@ import {
   PaymentDateForFactories,
 } from '@/shared/config/api/factory/factory.model';
 import { Select } from '@/shared/ui/select';
+import { toast } from 'sonner';
 import {
   useCreateFactory,
   useUpdateFactory,
@@ -28,12 +29,21 @@ interface AddFactoryModalProps {
   isOpen: boolean;
   onClose: () => void;
   factory?: IFactory | null;
+  /** Bölimdan oçilganda (MChJ / YaTT / ÖÖBQ) — tur oldindan tanlanadi */
+  defaultLegal?: 'MCHJ' | 'YATT' | 'JISMONIY' | null;
 }
+
+const LEGAL_OPTIONS: ['MCHJ' | 'YATT' | 'JISMONIY', string][] = [
+  ['MCHJ', 'MChJ'],
+  ['YATT', 'YaTT'],
+  ['JISMONIY', 'ÖÖBQ'],
+];
 
 export default function AddFactoryModal({
   isOpen,
   onClose,
   factory,
+  defaultLegal,
 }: AddFactoryModalProps) {
   const [formData, setFormData] = useState<ICreateFactory>({
     name: '',
@@ -46,6 +56,7 @@ export default function AddFactoryModal({
     password: '',
     payment_type: PaymentDateForFactories.MONTH,
     commission_percent: 5,
+    legal_type: '',
   });
 
   const [region, setRegion] = useState('');
@@ -70,6 +81,7 @@ export default function AddFactoryModal({
         payment_type: factory.payment_type,
         commission_percent: factory.commission_percent ?? 5,
         password: '',
+        legal_type: factory.legal_type ?? '',
       });
       setRegion(factory.bts_region_code);
       setDistrict(factory.bts_city_code);
@@ -85,11 +97,12 @@ export default function AddFactoryModal({
         password: '',
         payment_type: PaymentDateForFactories.MONTH,
         commission_percent: 5,
+        legal_type: defaultLegal ?? '',
       });
       setRegion('');
       setDistrict('');
     }
-  }, [factory, isOpen]);
+  }, [factory, isOpen, defaultLegal]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
@@ -102,6 +115,10 @@ export default function AddFactoryModal({
   };
 
   const handleSave = async () => {
+    if (!formData.legal_type) {
+      toast.error('Faoliyat şaklini tanlang: MChJ, YaTT yoki ÖÖBQ');
+      return;
+    }
     try {
       if (factory) {
         // Only send password if it's not empty (to avoid empty password error)
@@ -148,6 +165,27 @@ export default function AddFactoryModal({
               <h3 className="text-[10px] font-black uppercase tracking-widest text-black/20 pb-2 border-b border-gray-50 flex items-center justify-between">
                 Asosiy ma'lumotlar & Kirish ma'lumotlari
               </h3>
+              <div className="space-y-2">
+                <label className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1">
+                  Faoliyat şakli <span className="text-red-500">*</span>
+                </label>
+                <div className="grid grid-cols-3 gap-2">
+                  {LEGAL_OPTIONS.map(([key, label]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setFormData((prev) => ({ ...prev, legal_type: key }))}
+                      className={`h-12 rounded-2xl border text-sm font-black transition ${
+                        formData.legal_type === key
+                          ? 'bg-black text-white border-black'
+                          : 'border-gray-200 text-gray-600 hover:border-gray-400'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-[10px] uppercase tracking-widest font-black text-gray-400 ml-1">

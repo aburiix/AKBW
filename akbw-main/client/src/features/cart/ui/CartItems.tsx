@@ -28,9 +28,9 @@ export default function CartItems() {
         cartItems.map((item) => (
           <div
             key={item.id}
-            className="flex gap-4 md:gap-5 p-3 md:p-4 rounded-[24px] border border-line bg-surface"
+            className="flex gap-3 md:gap-5 p-3 md:p-4 rounded-[24px] border border-line bg-surface"
           >
-            <div className="relative w-[92px] md:w-[120px] aspect-[3/4] rounded-2xl overflow-hidden bg-surface-2 shrink-0">
+            <div className="relative w-[80px] md:w-[120px] aspect-[3/4] rounded-2xl overflow-hidden bg-surface-2 shrink-0">
               <Image
                 src={item.product_images?.[0] || '/assets/product.png'}
                 alt={item.name}
@@ -43,7 +43,7 @@ export default function CartItems() {
             <div className="flex-1 min-w-0 flex flex-col justify-between py-1">
               <div className="flex justify-between items-start gap-3">
                 <div className="min-w-0">
-                  <h3 className="serif text-[20px] md:text-[24px] leading-tight text-ivory truncate">
+                  <h3 className="serif text-[18px] md:text-[24px] leading-tight text-ivory truncate">
                     {item.name}
                   </h3>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -66,7 +66,7 @@ export default function CartItems() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2.5 mt-3">
+              <div className="flex flex-col gap-2 md:gap-2.5 mt-2 md:mt-3">
                 <span className="text-[16px] md:text-[20px] text-ivory tabular-nums whitespace-nowrap">
                   {Math.round(
                     item.price * (1 - (item.discount || 0) / 100),
@@ -102,7 +102,7 @@ export default function CartItems() {
                   <button
                     type="button"
                     onClick={() => handleRemoveItem(item.id, item.name)}
-                    className="h-10 w-[112px] shrink-0 px-0 rounded-full border border-sale text-sale lbl !text-[9.5px] !tracking-[0.1em] whitespace-nowrap hover:bg-sale/10 transition-colors cursor-pointer"
+                    className="h-10 w-[112px] shrink-0 px-0 rounded-full border border-sale text-sale lbl !text-[11px] md:!text-[9.5px] !tracking-[0.1em] whitespace-nowrap hover:bg-sale/10 transition-colors cursor-pointer"
                   >
                     {t('cancel_item')}
                   </button>
@@ -112,11 +112,11 @@ export default function CartItems() {
           </div>
         ))
       ) : (
-        <div className="py-20 px-6 flex flex-col items-center text-center rounded-[28px] border border-dashed border-line-2">
-          <span className="grid place-items-center size-16 rounded-full glass mb-5">
+        <div className="py-12 md:py-20 px-5 md:px-6 flex flex-col items-center text-center rounded-[28px] border border-dashed border-line-2">
+          <span className="grid place-items-center size-14 md:size-16 rounded-full glass mb-4 md:mb-5">
             <ShoppingBag size={22} className="text-ivory/70" />
           </span>
-          <p className="serif text-[26px] text-ivory">{t('empty_cart_text')}</p>
+          <p className="serif text-[22px] md:text-[26px] text-ivory">{t('empty_cart_text')}</p>
           <Link href="/filters" className="mt-6 pill pill-ivory">
             {t('view_products_btn')}
           </Link>

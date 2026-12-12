@@ -130,7 +130,7 @@ export const OrderProgress = ({ shipments }: OrderProgressProps) => {
                       ? shipment.factory?.name || 'Zavod'
                       : 'AKBW'}
                   </p>
-                  <p className="lbl !text-[10px] text-ivory/40">
+                  <p className="lbl !text-[11px] md:!text-[10px] text-ivory/40">
                     Yuk #{shipment.id}
                   </p>
                 </div>
@@ -200,7 +200,7 @@ export const OrderProgress = ({ shipments }: OrderProgressProps) => {
                       {/* Step label */}
                       <motion.div
                         className={cn(
-                          'mt-2 text-[10px] font-medium text-center',
+                          'mt-2 text-[11px] md:text-[10px] font-medium text-center',
                           isCompleted
                             ? 'text-ok'
                             : isCurrent

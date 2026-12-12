@@ -1,12 +1,13 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
-import { F, label, useColors, useStyles, type Palette } from '@/lib/theme';
+import { DS, F, btnText, chipText, hit, label, useColors, useStyles, type Palette } from '@/lib/theme';
 
 /** Sahifa foni: v5 to'q/och fon + tepada iliq bronza nur. */
 export function Screen({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
   const c = useColors();
   return (
-    <View style={[{ flex: 1, backgroundColor: c.bg }, style]}>
-      <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundImage: c.glow }]} />
+    // Nur fon — alohida qatlam emas, şu View'ning özida: iOS pastki menyusida tabni qayta bosganda
+    // tizim sahifaning BIRINÇI içki elementidan ro'yxatni qidirib tepaga çiqaradi (scroll-to-top)
+    <View style={[{ flex: 1, backgroundColor: c.bg, backgroundImage: c.glow }, style]}>
       {children}
     </View>
   );
@@ -44,10 +45,12 @@ export function Button({ title, variant = 'ivory', size = 'md', loading, disable
   return (
     <Pressable
       accessibilityRole="button"
+      hitSlop={size === 'sm' ? hit(DS.btnCompact) : undefined}
       disabled={disabled || loading}
       style={({ pressed }) => [
         s.btn,
-        size === 'sm' && { height: 40, paddingHorizontal: 16 },
+        !solid && size === 'md' && { height: DS.btn },
+        size === 'sm' && { height: DS.btnCompact, paddingHorizontal: 16 },
         solid && { backgroundColor: c.ivory },
         variant === 'ghost' && { borderWidth: 1, borderColor: c.line2 },
         variant === 'onImage' && { borderWidth: 1, borderColor: 'rgba(239,232,219,0.4)' },
@@ -56,7 +59,7 @@ export function Button({ title, variant = 'ivory', size = 'md', loading, disable
         style,
       ]}
       {...rest}>
-      {loading ? <ActivityIndicator color={fg} /> : <Text style={[label(11.5), { color: fg }]}>{title}</Text>}
+      {loading ? <ActivityIndicator color={fg} /> : <Text style={[btnText(), { color: fg }]}>{title}</Text>}
     </Pressable>
   );
 }
@@ -88,8 +91,8 @@ export function Chip({
         disabled && { opacity: 0.35 },
         pressed && { opacity: 0.7 },
       ]}>
-      <Text style={[label(10.5), { color: active ? c.onIvory : c.text }, disabled && { textDecorationLine: 'line-through' }]}>{text}</Text>
-      {!!sub && <Text style={{ fontSize: 9.5, color: active ? c.onIvory : c.mute2, opacity: active ? 0.6 : 1 }}>{sub}</Text>}
+      <Text style={[chipText(), { color: active ? c.onIvory : c.text }, disabled && { textDecorationLine: 'line-through' }]}>{text}</Text>
+      {!!sub && <Text style={{ fontSize: DS.micro, color: active ? c.onIvory : c.mute2, opacity: active ? 0.6 : 1 }}>{sub}</Text>}
     </Pressable>
   );
 }
@@ -111,7 +114,7 @@ export function SectionTitle({ kicker, children, right }: { kicker?: string; chi
 export function PageTitle({ kicker, children }: { kicker?: string; children: string }) {
   const s = useStyles(mk);
   return (
-    <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16, gap: 8 }}>
+    <View style={{ paddingHorizontal: DS.s4, paddingTop: DS.s3, paddingBottom: DS.s4, gap: DS.s2 }}>
       {!!kicker && <Label>{kicker}</Label>}
       <Text style={s.pageTitle}>{children}</Text>
     </View>
@@ -130,11 +133,11 @@ export function Card({ children, style }: { children: React.ReactNode; style?: S
 
 const mk = (c: Palette) =>
   StyleSheet.create({
-    btn: { height: 50, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, flexDirection: 'row', gap: 10 },
-    chip: { paddingHorizontal: 16, height: 36, borderRadius: 999, borderWidth: 1, borderColor: c.line2, justifyContent: 'center' },
-    chipTall: { height: 46, borderRadius: 16, paddingHorizontal: 14, alignItems: 'center', gap: 2 },
-    section: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', paddingHorizontal: 16, marginBottom: 16, gap: 12 },
-    sectionText: { fontFamily: F.serif, fontSize: 28, lineHeight: 30, color: c.text },
-    pageTitle: { fontFamily: F.serif, fontSize: 34, lineHeight: 36, color: c.text },
+    btn: { height: DS.btnPrimary, borderRadius: DS.rPill, alignItems: 'center', justifyContent: 'center', paddingHorizontal: DS.s6, flexDirection: 'row', gap: DS.s2 },
+    chip: { paddingHorizontal: DS.s4, height: DS.btnCompact, borderRadius: DS.rPill, borderWidth: 1, borderColor: c.line2, justifyContent: 'center' },
+    chipTall: { height: DS.btnPrimary, borderRadius: DS.rLg, paddingHorizontal: 14, alignItems: 'center', gap: 2 },
+    section: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', paddingHorizontal: DS.s4, marginBottom: DS.s4, gap: DS.s3 },
+    sectionText: { fontFamily: F.serif, fontSize: DS.h2, lineHeight: 30, color: c.text },
+    pageTitle: { fontFamily: F.serif, fontSize: DS.h1, lineHeight: 34, color: c.text },
     card: { backgroundColor: c.s1, borderRadius: 20, borderWidth: 1, borderColor: c.line },
   });

@@ -14,7 +14,7 @@ import { useAuth } from '@/lib/auth';
 import { cartCount, useCart } from '@/lib/cart';
 import { useFavorites } from '@/lib/favorites';
 import { LANGS, useLang, useT } from '@/lib/i18n';
-import { F, label, useColors, useStyles, useTabBarSpace, useThemeMode, type Palette, type ThemeMode } from '@/lib/theme';
+import { DS, btnText, chipText, F, label, useColors, useStyles, useTabBarSpace, useThemeMode, type Palette, type ThemeMode } from '@/lib/theme';
 import type { Order, User } from '@/lib/types';
 
 const MODES: { id: ThemeMode; title: string }[] = [
@@ -111,7 +111,7 @@ export default function Profile() {
   const help = (
     <Section title={t('Yordam')}>
       <Row icon="✦" title={t('AKBW AI yordamchi')} onPress={() => router.navigate('/ai')} />
-      {!!token && <Row icon="◍" title={t('Yordam chati')} onPress={() => router.push({ pathname: '/chat', params: { kind: 'help' } })} />}
+      {!!token && <Row icon="◍" title={t('Yordam chati')} onPress={() => router.navigate({ pathname: '/ai', params: { operator: '1' } })} />}
       <Row icon="@" title={t("Biz bilan bog'lanish")} onPress={() => router.push('/contact')} />
       <Row icon="☏" title={t("Qo'ng'iroq qilish")} value={BRAND.phoneLabel} onPress={() => Linking.openURL(`tel:${BRAND.phone}`)} />
       <Row icon="➤" title="Telegram" value="@akbwuz" onPress={() => Linking.openURL(BRAND.telegram)} />
@@ -157,12 +157,12 @@ export default function Profile() {
             <Text style={s.heroTitle}>{t('Shaxsiy kabinet')}</Text>
             <Text style={s.heroText}>{t("Buyurtmalar, saqlangan ma'lumotlar, kiyib ko'rish va AKBW AI uchun profilingizga kiring.")}</Text>
             <Pressable onPress={() => router.push('/login')} style={({ pressed }) => [s.heroBtn, pressed && { opacity: 0.8 }]}>
-              <Text style={[label(11), { color: '#13110F' }]}>{t('Kirish')}</Text>
+              <Text style={[btnText(), { color: '#13110F' }]}>{t('Kirish')}</Text>
             </Pressable>
             <Pressable
               onPress={() => router.push({ pathname: '/login', params: { mode: 'register' } })}
               style={({ pressed }) => [s.heroBtnGhost, pressed && { opacity: 0.7 }]}>
-              <Text style={[label(11), { color: '#EFE8DB' }]}>{t("Ro'yxatdan o'tish")}</Text>
+              <Text style={[btnText(), { color: '#EFE8DB' }]}>{t("Ro'yxatdan o'tish")}</Text>
             </Pressable>
           </View>
 
@@ -205,7 +205,7 @@ export default function Profile() {
             hitSlop={8}
             style={({ pressed }) => [s.editBtn, pressed && { opacity: 0.7 }]}
             accessibilityLabel={t('Tahrirlash')}>
-            <Text style={[label(9.5), { color: c.text }]}>{t('Tahrirlash')}</Text>
+            <Text style={[chipText(), { color: c.text }]}>{t('Tahrirlash')}</Text>
           </Pressable>
         </View>
 
@@ -230,7 +230,7 @@ export default function Profile() {
           <Row icon="♡" title={t('Sevimlilar')} onPress={() => router.push('/favorites')} />
           <Row icon="◈" title={t("Kiyib ko'rish tarixi")} onPress={() => router.push('/tryon-history')} />
           <Row icon="★" title={t('Mening sharhlarim')} onPress={() => router.push('/my-reviews')} />
-          <Row icon="⌕" title={t("Mahsulot so'rash")} onPress={() => router.push({ pathname: '/chat', params: { kind: 'ask' } })} last />
+          <Row icon="⌕" title={t("Mahsulot so'rash")} onPress={() => router.navigate('/ai')} last />
         </Section>
 
         <FamilySection />
@@ -240,11 +240,11 @@ export default function Profile() {
             <View style={{ flex: 1, gap: 6 }}>
               <Text style={[label(10), { color: 'rgba(239,232,219,0.6)' }]}>AKBW Club</Text>
               <Text style={s.inviteTitle}>{t("Do'stlarni taklif qiling")}</Text>
-              <Text style={{ color: 'rgba(239,232,219,0.7)', fontSize: 13 }}>
+              <Text style={{ color: 'rgba(239,232,219,0.7)', fontSize: 14 }}>
                 {t('Taklif kodingiz')}: <Text style={{ color: '#EFE8DB', fontWeight: '600', fontSize: 11 }} selectable>{user.referralCode}</Text>
               </Text>
             </View>
-            <Text style={[label(10), { color: '#EFE8DB' }]}>{t('Ulashish')} ↗</Text>
+            <Text style={[chipText(), { color: '#EFE8DB' }]}>{t('Ulashish')} ↗</Text>
           </Pressable>
         )}
 
@@ -267,7 +267,7 @@ export default function Profile() {
             onPress={deleteAccount}
             disabled={deleting}
             style={({ pressed }) => [s.dangerBtn, (pressed || deleting) && { opacity: 0.6 }]}>
-            <Text style={[label(11.5), { color: c.sale }]}>{t("Akkauntni o'chirish")}</Text>
+            <Text style={[btnText(), { color: c.sale }]}>{t("Akkauntni o'chirish")}</Text>
           </Pressable>
         </View>
         {footer}
@@ -317,7 +317,7 @@ function Row({
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [s.row, last && { borderBottomWidth: 0 }, pressed && { backgroundColor: c.s2 }]}>
       <View style={s.icon}>
-        <Text style={{ color: c.text, fontSize: 15 }}>{icon}</Text>
+        <Text style={{ color: c.text, fontSize: 16 }}>{icon}</Text>
       </View>
       <Text style={s.rowText} numberOfLines={1}>
         {title}
@@ -340,10 +340,10 @@ function Row({
 const mk = (c: Palette) =>
   StyleSheet.create({
     hero: { marginHorizontal: 16, borderRadius: 28, overflow: 'hidden', borderWidth: 1, borderColor: c.line, padding: 24, gap: 14, alignItems: 'center' },
-    heroTitle: { fontFamily: F.serif, fontSize: 30, color: '#EFE8DB', marginTop: 6 },
+    heroTitle: { fontFamily: F.serif, fontSize: 32, color: '#EFE8DB', marginTop: 6 },
     heroText: { textAlign: 'center', color: 'rgba(239,232,219,0.65)', fontSize: 14, lineHeight: 21 },
-    heroBtn: { alignSelf: 'stretch', height: 50, borderRadius: 999, backgroundColor: '#EFE8DB', alignItems: 'center', justifyContent: 'center', marginTop: 6 },
-    heroBtnGhost: { alignSelf: 'stretch', height: 50, borderRadius: 999, borderWidth: 1, borderColor: 'rgba(239,232,219,0.35)', alignItems: 'center', justifyContent: 'center' },
+    heroBtn: { alignSelf: 'stretch', height: DS.btnPrimary, borderRadius: 999, backgroundColor: '#EFE8DB', alignItems: 'center', justifyContent: 'center', marginTop: 6 },
+    heroBtnGhost: { alignSelf: 'stretch', height: DS.btn, borderRadius: 999, borderWidth: 1, borderColor: 'rgba(239,232,219,0.35)', alignItems: 'center', justifyContent: 'center' },
     head: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 16, paddingVertical: 12 },
     avatar: {
       width: 64,
@@ -356,12 +356,12 @@ const mk = (c: Palette) =>
       borderColor: c.line2,
       overflow: 'hidden',
     },
-    avatarText: { color: '#EFE8DB', fontSize: 26, fontFamily: F.serif },
+    avatarText: { color: '#EFE8DB', fontSize: 24, fontFamily: F.serif },
     name: { fontFamily: F.serif, fontSize: 22, lineHeight: 26, color: c.text },
-    editBtn: { height: 36, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: c.line2, justifyContent: 'center' },
+    editBtn: { height: DS.btnCompact, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: c.line2, justifyContent: 'center' },
     stats: { flexDirection: 'row', gap: 8, marginHorizontal: 16, marginTop: 16 },
     stat: { flex: 1, backgroundColor: c.s1, borderRadius: 20, borderWidth: 1, borderColor: c.line, paddingVertical: 16, alignItems: 'center', gap: 6 },
-    statValue: { fontFamily: F.serif, fontSize: 28, color: c.text },
+    statValue: { fontFamily: F.serif, fontSize: 24, color: c.text },
     alert: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -375,13 +375,13 @@ const mk = (c: Palette) =>
       backgroundColor: c.s1,
     },
     list: { backgroundColor: c.s1, borderRadius: 22, borderWidth: 1, borderColor: c.line, overflow: 'hidden' },
-    row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, height: 58, borderBottomWidth: 1, borderBottomColor: c.line },
+    row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: DS.s4, height: DS.row, borderBottomWidth: 1, borderBottomColor: c.line },
     icon: { width: 32, height: 32, borderRadius: 10, backgroundColor: c.s2, alignItems: 'center', justifyContent: 'center' },
-    rowText: { flex: 1, fontSize: 15, color: c.text },
-    rowValue: { fontSize: 13, color: c.mute, maxWidth: 160 },
+    rowText: { flex: 1, fontSize: 16, color: c.text },
+    rowValue: { fontSize: 14, color: c.mute, maxWidth: 160 },
     badge: { minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 6, backgroundColor: c.ivory, alignItems: 'center', justifyContent: 'center' },
     invite: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 16, marginTop: 26, padding: 20, borderRadius: 24, borderWidth: 1, borderColor: c.line, overflow: 'hidden' },
     inviteTitle: { fontFamily: F.serif, fontSize: 22, color: '#EFE8DB' },
-    dangerBtn: { height: 50, marginTop: 12, borderRadius: 999, borderWidth: 1, borderColor: c.sale, alignItems: 'center', justifyContent: 'center' },
+    dangerBtn: { height: DS.btn, marginTop: 12, borderRadius: 999, borderWidth: 1, borderColor: c.sale, alignItems: 'center', justifyContent: 'center' },
     version: { textAlign: 'center', color: c.mute2, fontSize: 11, marginTop: 26, letterSpacing: 1 },
   });

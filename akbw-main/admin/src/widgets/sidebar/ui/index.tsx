@@ -6,7 +6,8 @@ import { cn } from '@/shared/lib/utils';
 import { LogOut } from 'lucide-react';
 import { useAdminAuthStore } from '@/shared/store/auth.store';
 import { useAdminMe } from '@/widgets/header/lib/hooks';
-import { NAV_GROUPS, findNavItem } from '@/widgets/layout/model/nav';
+import { findNavItem, visibleGroups } from '@/widgets/layout/model/nav';
+import { LEVEL_LABEL, type Level } from '@/shared/lib/access';
 import { useBadges } from '@/widgets/layout/model/use-badges';
 import BrandMark from '@/shared/ui/brand-mark';
 
@@ -50,14 +51,16 @@ export default function Sidebar({ collapsed, mobileOpen, onNavigate }: Props) {
         )}
       >
         {collapsed ? (
-          <span className="hidden md:inline font-logo text-[20px] leading-none tracking-wide">AKBW</span>
+          <span className="hidden md:inline font-logo text-[20px] leading-none tracking-wide">
+            AKBW
+          </span>
         ) : null}
         <BrandMark part="Admin" className={cn(collapsed && 'md:hidden')} />
       </Link>
 
       {/* Navigatsiya */}
       <nav className="flex-1 overflow-y-auto no-scrollbar px-3 pb-3">
-        {NAV_GROUPS.map((group) => (
+        {visibleGroups(me?.admin).map((group) => (
           <div
             key={group.title}
             className={cn(
@@ -133,7 +136,11 @@ export default function Sidebar({ collapsed, mobileOpen, onNavigate }: Props) {
           <div className={cn('min-w-0', collapsed && 'md:hidden')}>
             <b className="block text-[13px] font-semibold truncate">{name}</b>
             <small className="text-mute2 text-[11.5px]">
-              {me?.admin?.phone || ''}
+              {me?.admin?.is_owner
+                ? 'Loyiha egasi'
+                : LEVEL_LABEL[me?.admin?.level as Level] ||
+                  me?.admin?.phone ||
+                  ''}
             </small>
           </div>
         </div>

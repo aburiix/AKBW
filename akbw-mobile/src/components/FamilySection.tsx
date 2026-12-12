@@ -7,7 +7,7 @@ import { TIER_LABEL, TIER_SUB, TIERS } from '@/lib/audience';
 import { avatarBg, memberSummary, useFamilyStore, useMembers, type Member } from '@/lib/familyStore';
 import { notifyError } from '@/lib/notify';
 import { useT } from '@/lib/i18n';
-import { F, useColors, useStyles, type Palette } from '@/lib/theme';
+import { DS, F, useColors, useStyles, type Palette } from '@/lib/theme';
 
 const LIMIT = 10;
 
@@ -31,11 +31,11 @@ export function FamilySection() {
                 <Text style={s.avatarText}>{(m.name[0] ?? '?').toUpperCase()}</Text>
               </View>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={{ color: c.text, fontSize: 15 }} numberOfLines={1}>
+                <Text style={{ color: c.text, fontSize: 16 }} numberOfLines={1}>
                   {m.is_self ? `${t('Men')} · ${m.name}` : m.name}
-                  {!!m.measured_by && <Text style={{ color: c.star, fontSize: 10, fontWeight: '600' }}>{'  '}✦ AKBW</Text>}
+                  {!!m.measured_by && <Text style={{ color: c.star, fontSize: 11, fontWeight: '600' }}>{'  '}✦ AKBW</Text>}
                 </Text>
-                <Text style={{ color: c.mute, fontSize: 12.5 }} numberOfLines={1}>
+                <Text style={{ color: c.mute, fontSize: 12 }} numberOfLines={1}>
                   {memberSummary(m, t)}
                 </Text>
               </View>
@@ -43,11 +43,11 @@ export function FamilySection() {
             </Pressable>
           ))}
           {others.length < LIMIT && (
-            <Pressable onPress={() => open('new')} style={({ pressed }) => [s.row, { borderBottomWidth: 0, minHeight: 58 }, pressed && { backgroundColor: c.s2 }]}>
+            <Pressable onPress={() => open('new')} style={({ pressed }) => [s.row, { borderBottomWidth: 0, minHeight: DS.row }, pressed && { backgroundColor: c.s2 }]}>
               <View style={[s.avatar, s.add]}>
                 <Text style={{ color: c.text, fontSize: 18 }}>＋</Text>
               </View>
-              <Text style={{ flex: 1, color: c.text, fontSize: 15 }}>{t("Oila a'zosini qo'shish")}</Text>
+              <Text style={{ flex: 1, color: c.text, fontSize: 16 }}>{t("Oila a'zosini qo'shish")}</Text>
             </Pressable>
           )}
         </View>
@@ -94,8 +94,8 @@ function BudgetPicker({ value }: { value: string[] }) {
               accessibilityState={{ selected: on }}
               style={({ pressed }) => [s.tier, on && { borderColor: premium ? c.star : c.ivory, backgroundColor: c.s2 }, pressed && { opacity: 0.8 }]}>
               {on && <Text style={[s.check, { color: premium ? c.star : c.text }]}>✓</Text>}
-              <Text style={{ fontSize: 14.5, fontWeight: '500', color: premium ? c.star : c.text }}>{t(TIER_LABEL[tier])}</Text>
-              <Text style={{ fontSize: 11.5, color: c.mute }}>{t(TIER_SUB[tier])}</Text>
+              <Text style={{ fontSize: 14, fontWeight: '500', color: premium ? c.star : c.text }}>{t(TIER_LABEL[tier])}</Text>
+              <Text style={{ fontSize: 12, color: c.mute }}>{t(TIER_SUB[tier])}</Text>
             </Pressable>
           );
         })}
@@ -115,5 +115,5 @@ const mk = (c: Palette) =>
     add: { borderWidth: 1, borderStyle: 'dashed', borderColor: c.line2 },
     hint: { color: c.mute2, fontSize: 12, paddingHorizontal: 4 },
     tier: { flex: 1, borderRadius: 18, borderWidth: 1, borderColor: c.line, backgroundColor: c.s1, paddingHorizontal: 12, paddingTop: 20, paddingBottom: 14, gap: 4 },
-    check: { position: 'absolute', top: 8, right: 10, fontSize: 13, fontWeight: '600' },
+    check: { position: 'absolute', top: 8, right: 10, fontSize: 14, fontWeight: '600' },
   });

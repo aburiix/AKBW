@@ -24,7 +24,7 @@ export default function OrdersPage() {
   return (
     <div className="wrap min-h-[70vh] pt-6 md:pt-10 pb-16 [&_#orders]:mt-0 [&_#orders]:pt-0 [&_#orders]:border-0 [&_#orders>h2]:hidden">
       <span className="lbl text-ivory/45 block mb-2">AKBW</span>
-      <h1 className="serif text-[36px] md:text-[56px] leading-none text-ivory mb-6 md:mb-10">
+      <h1 className="serif text-[28px] md:text-[56px] leading-none text-ivory mb-6 md:mb-10">
         {t('my_orders')}
       </h1>
       {!token ? (

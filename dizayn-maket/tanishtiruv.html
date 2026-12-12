@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKBW — Bosh sahifa: tanishtiruv paneli (maket)</title>
+<style>
+@font-face { font-family: "Didot"; src: url("../akbw-design/client/public/fonts/DidotBold.otf"); font-display: swap; }
+@font-face { font-family: "Futura"; src: url("../akbw-design/client/public/fonts/futuralight.ttf"); font-display: swap; }
+@font-face { font-family: "Kenao"; src: url("../akbw-design/client/public/fonts/Kenao.otf"); font-display: swap; }
+:root {
+  --bg: #0e0d0b; --line: rgba(239,232,219,.10); --line2: rgba(239,232,219,.22);
+  --ink: #efe8db; --mute: rgba(239,232,219,.6); --dim: rgba(239,232,219,.38);
+  --gold: #c8986a; --serif: "Didot", Georgia, serif; --label: "Futura", -apple-system, sans-serif;
+  --sans: -apple-system, system-ui, Inter, "Segoe UI", sans-serif;
+  --hero: radial-gradient(70% 70% at 70% 30%, #6e4a2e, #24180f 60%, #120d09);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #070605; color: var(--ink); font: 400 15px/1.5 var(--sans); padding: 40px 24px 80px; }
+.doc { max-width: 1500px; margin: 0 auto; }
+.doc > h1 { font: 700 34px/1.1 var(--serif); }
+.doc > p { color: var(--mute); margin: 8px 0 10px; max-width: 820px; }
+.step { margin: 48px 0 18px; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+.step b { font: 600 11px var(--label); letter-spacing: .2em; color: var(--gold); text-transform: uppercase; }
+.step h2 { font: 700 24px var(--serif); }
+.row { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+.frame-label { font: 600 10px var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+.why { max-width: 330px; color: var(--mute); font-size: 13px; }
+.why h4 { font: 600 10px var(--label); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 18px 0 6px; }
+.why h4:first-child { margin-top: 0; }
+.why li { margin: 0 0 6px 16px; }
+
+.lbl { font: 600 11px var(--label); letter-spacing: .22em; text-transform: uppercase; }
+.serif { font-family: var(--serif); font-weight: 700; }
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 26px; border-radius: 999px; font: 600 14px var(--sans); background: var(--ink); color: #13110f; border: 0; }
+
+/* Desktop */
+.desk { width: 1040px; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; padding: 20px; }
+.hero { border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: var(--hero); }
+.desk .hero { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 600px; }
+.text { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 52px; }
+.text h1 { font-size: 50px; line-height: 1.02; }
+.text p { color: var(--mute); max-width: 470px; font-size: 16px; line-height: 1.6; }
+.points { list-style: none; display: grid; gap: 10px; margin: 4px 0 6px; }
+.points li { display: flex; gap: 12px; align-items: center; font-size: 14.5px; color: rgba(239,232,219,.85); }
+.points i { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line2); display: grid; place-items: center; font-style: normal; font-size: 13px; color: var(--gold); flex: none; }
+.media { position: relative; overflow: hidden; }
+.media .logo3d { position: absolute; top: 9%; left: 0; right: 0; aspect-ratio: 812 / 680;
+  /* logo butunlay körinadi (kesilmaydi); fon çap va pastga yumşoq eriydi — çiziq yöq */
+  background: url("../akbw-mobile/assets/img/hero-glass-logo.jpg") center / cover;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%), linear-gradient(to bottom, transparent, #000 14%, #000 50%, transparent 92%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 10%), linear-gradient(to bottom, transparent, #000 14%, #000 50%, transparent 92%);
+  mask-composite: intersect; }
+.mob .media .logo3d { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 50%, transparent 92%); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 50%, transparent 92%); }
+.media img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 85%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); }
+
+/* Mobil */
+.mob { width: 375px; background: var(--bg); border: 1px solid var(--line); border-radius: 36px; overflow: hidden; padding: 14px 16px 20px; }
+.mob .top { height: 44px; display: flex; align-items: center; font: 400 24px "Kenao", var(--serif); letter-spacing: .04em; padding: 0 4px 6px; }
+.mob .media { height: 380px; }
+.mob .media img { height: 86%; }
+.mob .text { padding: 4px 22px 24px; gap: 13px; }
+.mob .text h1 { font-size: 30px; }
+.mob .text p { font-size: 14px; line-height: 1.55; }
+.mob .points li { font-size: 13.5px; }
+.mob .points i { width: 26px; height: 26px; font-size: 12px; }
+.mob .pill { width: 100%; justify-content: center; }
+.mark { outline: 2px dashed var(--gold); outline-offset: 4px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1>Bosh sahifa — tanishtiruv paneli</h1>
+  <p>Birinçi panel endi «AKBW nima?» savoliga javob beradi: juftlik rasmi va ortidagi AKBW logosi qoladi, matn almashadi, tugma bitta — «Mahsulotlarga ötiş». Sayt va ilovada bir xil (mobil sayt = ilova).</p>
+
+  <div class="step"><b>1</b><h2>Kompyuter (sayt)</h2></div>
+  <div class="row">
+    <div>
+      <div class="frame-label">akbw.uz — 1040px</div>
+      <div class="desk">
+        <section class="hero">
+          <div class="text">
+            <span class="lbl" style="color:var(--mute)">AKBW haqida</span>
+            <h1 class="serif">Kiyim-keçak uçun bitta platforma</h1>
+            <p>AKBW — Özbekistondagi kiyim-keçak marketpleysi. Bu yerda turli brendlar va dökonlar öz kiyimlarini sotadi: siz ularni bir joyda körib, solishtirib, bitta savat orqali buyurtma qilasiz.</p>
+            <ul class="points">
+              <li><i>✦</i>Turli brendlar — bir joyda</li>
+              <li><i>◎</i>Yoşingiz va didingizga mos tavsiyalar</li>
+              <li><i>▣</i>Bitta savat, bitta buyurtma</li>
+            </ul>
+            <div><span class="pill">Mahsulotlarga ötiş →</span></div>
+          </div>
+          <div class="media"><div class="logo3d"></div><img src="../akbw-main/client/public/assets/welcome-right.png" alt=""></div>
+        </section>
+      </div>
+    </div>
+    <div class="why">
+      <h4>Nima özgaradi</h4>
+      <ul>
+        <li>«Bizning Brendimiz — Uslub va Işonç» → «Kiyim-keçak uçun bitta platforma» (AKBW özi brend emas, marketpleys).</li>
+        <li>Qisqa tushuntiriş + 3 ta asosiy afzallik.</li>
+        <li>Ikki tugma o'rniga bitta: «Mahsulotlarga ötiş» → katalog.</li>
+        <li>«Yangilari» tugmasi olib tashlanadi (yangi mahsulotlar qatori pastda baribir bor).</li>
+      </ul>
+      <h4>Qolganlari</h4>
+      <ul>
+        <li>Juftlik rasmi, 3D shisha logo, bronza fon — qoladi.</li>
+        <li><b style="color:var(--gold)">AKBW logosi töliq va tiniq</b>: kesilmaydi, juftlik ortida turadi (juftlik oldinda, logo orqada), yon tomonlari kesilmaydi.</li>
+        <li><b style="color:var(--gold)">Matn va juftlik orasidagi çiziq yöq</b>: logo foni matn tomonga sekin eriydi — butun panel bitta fonda.</li>
+        <li>Rus va ingliz tilidagi tarjimalar ham qöşiladi.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step"><b>2</b><h2>Telefon (ilova va mobil sayt)</h2></div>
+  <div class="row">
+    <div>
+      <div class="frame-label">Ilova — 375px</div>
+      <div class="mob">
+        <div class="top">AKBW</div>
+        <section class="hero">
+          <div class="media"><div class="logo3d"></div><img src="../akbw-main/client/public/assets/welcome-right.png" alt=""></div>
+          <div class="text">
+            <span class="lbl" style="color:var(--mute)">AKBW haqida</span>
+            <h1 class="serif">Kiyim-keçak uçun bitta platforma</h1>
+            <p>AKBW — Özbekistondagi kiyim-keçak marketpleysi. Bu yerda turli brendlar va dökonlar öz kiyimlarini sotadi: siz ularni bir joyda körib, solishtirib, bitta savat orqali buyurtma qilasiz.</p>
+            <ul class="points">
+              <li><i>✦</i>Turli brendlar — bir joyda</li>
+              <li><i>◎</i>Yoşingiz va didingizga mos tavsiyalar</li>
+              <li><i>▣</i>Bitta savat, bitta buyurtma</li>
+            </ul>
+            <span class="pill">Mahsulotlarga ötiş →</span>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="why">
+      <h4>Telefonda</h4>
+      <ul>
+        <li>Rasm tepada, matn pastda (hozirgidek); orasida çiziq yöq — rasm foni matnga sekin ötadi.</li>
+        <li>Tugma butun eniga — barmoq bilan bosiş oson.</li>
+      </ul>
+      <h4>Matnni özgartirish</h4>
+      <ul>
+        <li>Sarlavha, tushuntiriş va 3 ta band — xohlaganingizça tahrir qilinadi, yozib yuboring.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

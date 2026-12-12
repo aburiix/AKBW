@@ -4,13 +4,14 @@ import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button, Center, Chip, Label, Screen } from '@/components/ui';
 import { api, httpsUrl } from '@/lib/api';
 import { toNewLatin, useLang, useT } from '@/lib/i18n';
 import { PickerField } from '@/components/Picker';
 import { REGION_NAMES, UZ_REGIONS } from '@/lib/uzRegions';
-import { F, label, useColors, useStyles, type Palette } from '@/lib/theme';
+import { DS, chipText, F, label, useColors, useStyles, type Palette } from '@/lib/theme';
+import { Loader } from '@/components/Loader';
 
 export default function ProfileEdit() {
   const t = useT();
@@ -122,7 +123,7 @@ export default function ProfileEdit() {
     return (
       <Screen>
         <Center>
-          <ActivityIndicator color={c.text} />
+          <Loader />
         </Center>
       </Screen>
     );
@@ -141,7 +142,7 @@ export default function ProfileEdit() {
                 <Text style={s.avatarLetter}>{(name[0] ?? 'A').toUpperCase()}</Text>
               )}
             </View>
-            <Text style={[label(10), { color: c.text }]}>{avatar || localPhoto ? t("Rasmni o'zgartirish") : t("Rasm qo'yish")}</Text>
+            <Text style={[chipText(), { color: c.text }]}>{avatar || localPhoto ? t("Rasmni o'zgartirish") : t("Rasm qo'yish")}</Text>
           </Pressable>
 
           <View style={s.field}>
@@ -226,10 +227,10 @@ const mk = (c: Palette) =>
       borderColor: c.line2,
     },
     dateInput: { flex: 1, textAlign: 'center', paddingHorizontal: 8 },
-    error: { color: c.sale, fontSize: 13, marginLeft: 8 },
+    error: { color: c.sale, fontSize: 14, marginLeft: 8 },
     avatarLetter: { color: '#EFE8DB', fontSize: 44, fontFamily: F.serif },
     input: {
-      height: 54,
+      height: DS.input,
       borderRadius: 999,
       backgroundColor: c.s1,
       borderWidth: 1,

@@ -127,7 +127,7 @@ function Checkout({
 
   const header = (title: string, desc: string, center = false) => (
     <div className={cn('space-y-2', center && 'text-center')}>
-      <ModalTitle className="serif text-[30px] md:text-[36px] leading-[1.05] text-ivory font-normal tracking-normal">
+      <ModalTitle className="serif text-[24px] md:text-[36px] leading-[1.05] text-ivory font-normal tracking-normal">
         {title}
       </ModalTitle>
       <ModalDescription className="text-[13.5px] leading-relaxed text-ivory/55">
@@ -140,7 +140,7 @@ function Checkout({
     <Modal open={isCheckoutOpen} onOpenChange={setIsCheckoutOpen}>
       <ModalContent className="max-w-[560px] p-0 no-scrollbar">
         {modalMode === 'checkout' ? (
-          <div className="p-6 md:p-9 flex flex-col gap-7">
+          <div className="p-5 md:p-9 flex flex-col gap-5 md:gap-7">
             <div className="pr-10">
               <span className="lbl text-ivory/40">
                 AKBW · {t('payment_method')}
@@ -205,13 +205,13 @@ function Checkout({
               </div>
             </div>
 
-            <div className="rounded-[24px] border border-line-2 bg-[radial-gradient(90%_120%_at_100%_0%,rgba(200,152,106,0.18),transparent_60%)] p-5 md:p-6">
+            <div className="rounded-[24px] border border-line-2 bg-[radial-gradient(90%_120%_at_100%_0%,rgba(200,152,106,0.18),transparent_60%)] p-4 md:p-6">
               <div className="flex items-end justify-between gap-4 flex-wrap">
                 <div className="flex flex-col">
                   <span className="lbl text-ivory/45 mb-1.5">
                     {t('total_to_pay')}
                   </span>
-                  <span className="text-[28px] md:text-[32px] text-ivory tabular-nums leading-none">
+                  <span className="text-[24px] md:text-[32px] text-ivory tabular-nums leading-none">
                     {Number(selectedOrder?.total_price).toLocaleString()} söm
                   </span>
                 </div>
@@ -228,14 +228,14 @@ function Checkout({
             </div>
           </div>
         ) : modalMode === 'shipments' ? (
-          <div className="p-6 md:p-9 flex flex-col gap-7">
+          <div className="p-5 md:p-9 flex flex-col gap-5 md:gap-7">
             {header(
               t('shipments_progress_title'),
               t('shipments_progress_desc'),
               true,
             )}
             {(selectedOrder?.shipments?.length ?? 0) > 0 && (
-              <div className="rounded-[24px] border border-line bg-surface p-5 md:p-6">
+              <div className="rounded-[24px] border border-line bg-surface p-4 md:p-6">
                 <OrderProgress shipments={selectedOrder?.shipments || []} />
               </div>
             )}
@@ -244,7 +244,7 @@ function Checkout({
             </Button>
           </div>
         ) : (
-          <div className="p-6 md:p-9 flex flex-col gap-7">
+          <div className="p-5 md:p-9 flex flex-col gap-5 md:gap-7">
             <div className="flex flex-col items-center">
               <span className="relative grid place-items-center size-16 rounded-full border border-ok/40 bg-ok/10 text-ok mb-5">
                 <span className="absolute inset-0 rounded-full border border-ok/30 animate-ping [animation-iteration-count:2]" />
@@ -258,7 +258,7 @@ function Checkout({
             </div>
             {thumbs('sm')}
             {(selectedOrder?.shipments?.length ?? 0) > 0 && (
-              <div className="rounded-[24px] border border-line bg-surface p-5 md:p-6">
+              <div className="rounded-[24px] border border-line bg-surface p-4 md:p-6">
                 <OrderProgress shipments={selectedOrder?.shipments || []} />
               </div>
             )}

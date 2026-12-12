@@ -11,11 +11,14 @@ import {
 } from '@/features/products/lib/hooks';
 import { FadeUp } from '@/shared/ui/animations';
 import { useTopReviews } from '@/features/reviews/lib/hooks';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { useQuery } from '@tanstack/react-query';
+import { getHomeIntroRequest } from '@/shared/config/api/site-content/homeIntro.request';
 import BrandStrip from '@/widgets/brand/BrandStrip';
 import AudienceBlocks from './AudienceBlocks';
 import PersonalBlocks from './PersonalBlocks';
 import { ProductRow } from './ProductRow';
+import MixedFeed from './MixedFeed';
 
 const GlassLogo3D = dynamic(() => import('@/shared/ui/glass-logo-3d'), {
   ssr: false,
@@ -48,6 +51,13 @@ const SEASONS = [
   },
 ] as const;
 
+/** Tanishtiruv panelidagi 3 ta asosiy afzallik */
+const INTRO_POINTS = [
+  { key: 'intro_p1', icon: '✦' },
+  { key: 'intro_p2', icon: '◎' },
+  { key: 'intro_p3', icon: '▣' },
+] as const;
+
 /** Brend uslub rasmlari — karusel to'liq bo'lishi uchun (ilovadagidek) */
 const BRAND_STYLES = [
   { title: 'Old money', image: '/assets/oldmoney.jpg' },
@@ -73,9 +83,11 @@ function SectionHead({
       <div className="flex items-end justify-between gap-4 mb-5 md:mb-6">
         <div>
           {eyebrow && (
-            <span className="lbl text-ivory/50 block mb-2.5">{eyebrow}</span>
+            <span className="lbl text-ivory/50 block mb-1.5 md:mb-2.5">
+              {eyebrow}
+            </span>
           )}
-          <h2 className="serif text-[clamp(28px,3.2vw,44px)] leading-[1.05] text-ivory">
+          <h2 className="serif text-[24px] md:text-[clamp(28px,3.2vw,44px)] leading-[1.05] text-ivory">
             {title}
           </h2>
         </div>
@@ -94,6 +106,14 @@ export default function Welcome() {
   const { data: recommendedData, isLoading } = useRecommendedProducts();
   const { data: stylesData } = useStyles();
   const t = useTranslations();
+  const locale = useLocale();
+  // Admin'da özgartirilgan matn; bo'sh bölsa — standart tarjima
+  const { data: introData } = useQuery({
+    queryKey: ['home-intro'],
+    queryFn: getHomeIntroRequest,
+    staleTime: 60_000,
+  });
+  const intro = introData?.[locale as 'uz' | 'ru' | 'en'];
 
   const newest = (recommendedData?.newest || []).slice(0, 8);
   const mostSold = (recommendedData?.mostSold || []).slice(0, 8);
@@ -117,45 +137,53 @@ export default function Welcome() {
 
   return (
     <div className="wrap overflow-x-clip">
-      {/* ---------- Banner (rasm ustida — doim tungi ranglar) ---------- */}
+      {/* ---------- Tanishtiruv paneli: AKBW nima? (rasm ustida — doim tungi ranglar) ---------- */}
       <section
         data-theme="dark"
-        className="relative mt-4 md:mt-5 rounded-[28px] overflow-hidden border border-line grid lg:grid-cols-[1.1fr_1fr] min-h-[clamp(460px,64vh,680px)] bg-[radial-gradient(70%_70%_at_70%_30%,#6e4a2e,#24180f_60%,#120d09)] text-ivory"
+        className="relative mt-4 md:mt-5 rounded-[28px] overflow-hidden border border-line grid lg:grid-cols-[1.1fr_1fr] md:min-h-[clamp(520px,70vh,720px)] bg-[radial-gradient(70%_70%_at_70%_30%,#6e4a2e,#24180f_60%,#120d09)] text-ivory"
       >
-        <div className="relative z-10 order-2 lg:order-1 p-6 md:p-10 lg:p-14 flex flex-col justify-end gap-4 md:gap-5">
+        <div className="relative z-10 order-2 lg:order-1 px-5 pb-6 pt-1 md:p-10 lg:p-14 flex flex-col justify-center gap-3.5 md:gap-5">
           <span className="lbl text-ivory/60">
-            AKBW · {t('HomePage.newest')}
+            {intro?.kicker || t('HomePage.intro_kicker')}
           </span>
-          <h1 className="serif text-[clamp(34px,4.6vw,64px)] leading-none text-ivory">
-            {t('HomePage.hero_title')}
+          <h1 className="serif text-[30px] md:text-[clamp(34px,4.2vw,58px)] leading-[1.02] text-ivory">
+            {intro?.title || t('HomePage.intro_title')}
           </h1>
-          <p className="text-ivory/60 max-w-[460px] md:text-base">
-            {t('HomePage.hero_subtitle')}
+          <p className="text-ivory/60 max-w-[480px] text-sm md:text-base leading-relaxed">
+            {intro?.text || t('HomePage.intro_text')}
           </p>
-          <div className="flex gap-2.5">
+          <ul className="grid gap-2.5 my-0.5">
+            {INTRO_POINTS.map((p, i) => (
+              <li
+                key={p.key}
+                className="flex items-center gap-3 text-[13.5px] md:text-[15px] text-ivory/85"
+              >
+                <span className="grid place-items-center size-[26px] md:size-[30px] shrink-0 rounded-full border border-ivory/20 text-[12px] text-[#c8986a]">
+                  {p.icon}
+                </span>
+                {intro?.points?.[i] || t(`HomePage.${p.key}`)}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-1">
             <Link
               href="/filters"
-              className="pill pill-ivory max-md:!h-[46px] max-md:!px-5"
+              className="pill pill-ivory max-md:w-full max-md:justify-center"
             >
-              {t('HomePage.products_btn')} <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/new"
-              className="pill pill-ghost max-md:!h-[46px] max-md:!px-5"
-            >
-              {t('HomePage.newest_btn')}
+              {t('HomePage.intro_btn')} <ArrowRight size={16} />
             </Link>
           </div>
         </div>
-        <div className="relative order-1 lg:order-2 h-[340px] md:h-[420px] lg:h-auto">
-          <GlassLogo3D className="absolute inset-0" />
+        <div className="relative order-1 lg:order-2 h-[380px] md:h-[480px] lg:h-auto">
+          {/* Logo juftlik ortida, töliq; foni panelga yumşoq eriydi — çegara çizig'i yöq */}
+          <GlassLogo3D className="hero-logo-fade absolute inset-0" />
           <Image
-            src="/assets/welcome-right.png"
+            src={introData?.image || '/assets/welcome-right.png'}
             alt=""
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="z-10 object-contain object-bottom pt-[6%] drop-shadow-[0_30px_40px_rgba(0,0,0,0.5)]"
+            className="z-10 object-contain object-bottom pt-[14%] drop-shadow-[0_30px_40px_rgba(0,0,0,0.5)]"
           />
         </div>
       </section>
@@ -176,10 +204,10 @@ export default function Welcome() {
               {f.icon}
             </span>
             <span className="flex flex-col gap-1">
-              <span className="lbl !text-[8.5px] md:!text-[11px] text-ivory/60">
+              <span className="lbl !text-[11px] text-ivory/60">
                 {t('HomePage.season')}
               </span>
-              <span className="serif text-[19px] md:text-[30px] leading-none text-ivory">
+              <span className="serif text-[16px] md:text-[30px] leading-none text-ivory">
                 {t(`HomePage.season_${f.key}`)}
               </span>
             </span>
@@ -195,7 +223,7 @@ export default function Welcome() {
       <BrandStrip />
 
       {/* ---------- Yangi qo'shilganlar ---------- */}
-      <section className="pt-11 md:pt-24">
+      <section className="pt-8 md:pt-24">
         <SectionHead
           eyebrow={t('HomePage.kicker_new')}
           title={t('HomePage.newest')}
@@ -207,7 +235,7 @@ export default function Welcome() {
 
       {/* ---------- Ko'p sotilganlar ---------- */}
       {(isLoading || mostSold.length > 0) && (
-        <section className="pt-11 md:pt-24">
+        <section className="pt-8 md:pt-24">
           <SectionHead
             eyebrow={t('HomePage.kicker_top')}
             title={t('HomePage.top_sold')}
@@ -219,7 +247,7 @@ export default function Welcome() {
       )}
 
       {/* ---------- Uslublar — 3D aylanma karusel ---------- */}
-      <section className="pt-12 md:pt-24">
+      <section className="pt-8 md:pt-24">
         <SectionHead
           eyebrow={t('HomePage.kicker_styles')}
           title={t('HomePage.styles_title')}
@@ -232,7 +260,7 @@ export default function Welcome() {
 
       {/* ---------- Mamnun mijozlar ---------- */}
       {reviews.length > 0 && (
-        <section className="pt-11 md:pt-24">
+        <section className="pt-8 md:pt-24">
           <SectionHead
             eyebrow={t('HomePage.reviews_kicker')}
             title={t('HomePage.reviews_title')}
@@ -257,7 +285,7 @@ export default function Welcome() {
                     />
                   ))}
                 </div>
-                <p className="serif text-[19px] leading-[1.35] line-clamp-4 text-ivory">
+                <p className="serif text-[17px] md:text-[19px] leading-[1.35] line-clamp-4 text-ivory">
                   “{review.comment}”
                 </p>
                 <div className="flex items-center gap-2 text-[13px] text-ivory/60">
@@ -286,7 +314,7 @@ export default function Welcome() {
             <span className="lbl text-ivory/50">
               {t('HomePage.brand_kicker')}
             </span>
-            <h2 className="serif text-[26px] md:text-[clamp(28px,3vw,42px)] leading-[1.1] text-ivory">
+            <h2 className="serif text-[24px] md:text-[clamp(28px,3vw,42px)] leading-[1.1] text-ivory">
               Aburiix Kraft Brand Wear
             </h2>
             <p className="text-ivory/60 text-sm md:text-base leading-relaxed">
@@ -308,6 +336,9 @@ export default function Welcome() {
           </div>
         </section>
       </FadeUp>
+
+      {/* ---------- Barça mahsulotlar — aralash lenta (ilovadagidek); footer'ga yetish uçun «Yana körsatiş» ---------- */}
+      <MixedFeed />
     </div>
   );
 }

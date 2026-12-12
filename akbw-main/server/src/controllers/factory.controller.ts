@@ -30,7 +30,8 @@ export const createFactory = async (req: Request, res: Response, next: NextFunct
             bank_account: bank_account = "",
             bank_mfo: bank_mfo = "",
             bank_inn: bank_inn = "",
-            commission_percent
+            commission_percent,
+            legal_type
         } = req.body;
 
         const existingFactory = await prisma.factories.findUnique({
@@ -59,7 +60,8 @@ export const createFactory = async (req: Request, res: Response, next: NextFunct
                 bank_inn,
                 payment_type,
                 // undefined bo'lsa bazadagi standart (5%) qo'yiladi
-                commission_percent
+                commission_percent,
+                legal_type
             }
         });
 
@@ -93,6 +95,8 @@ export const getAllFactories = async (req: Request, res: Response, next: NextFun
             // yangi arizalar (PENDING) ro'yxat boshida
             orderBy: [{ status: 'asc' }, { createdAt: 'desc' }],
             omit: { password: true, passport: false },
+            // Umumiy köriniş uçun: nechta mahsulot / ishchi
+            include: { _count: { select: { products: true, workers: true } } },
         });
         // pasport ro'yxatda faqat niqoblangan (AA*****67); to'liq — Excel eksportda
         const data = factories.map(({ passport, ...f }) => ({ ...f, passport_masked: maskPassport(decryptPii(passport)) }));
@@ -155,7 +159,8 @@ export const updateFactory = async (req: Request, res: Response, next: NextFunct
             bank_account,
             bank_mfo,
             bank_inn,
-            commission_percent
+            commission_percent,
+            legal_type
          } = req.body;
 
         const data: any = {
@@ -171,7 +176,8 @@ export const updateFactory = async (req: Request, res: Response, next: NextFunct
             bank_account,
             bank_mfo,
             bank_inn,
-            commission_percent
+            commission_percent,
+            legal_type
         };
 
         if (password) {
@@ -311,7 +317,7 @@ export const getFactoryProfile = async (req: Request, res: Response, next: NextF
                 where: { factory_id: id },
                 orderBy: { createdAt: "desc" },
                 select: {
-                    id: true, price: true, discount: true, status: true, product_images: true, createdAt: true,
+                    id: true, price: true, discount: true, status: true, reject_reason: true, product_images: true, createdAt: true, updatedAt: true,
                     translations: { select: { name: true, lang: true } },
                     stock: { select: { quantity: true } },
                     orderItems: { select: { quantity: true } },
@@ -345,6 +351,46 @@ export const getFactoryProfile = async (req: Request, res: Response, next: NextF
             select: { orderId: true },
         });
 
+        // Faoliyat: barça buyurtma qatorlari (sana, soni, narx, buyurtma holati) — oylik grafik va bekor qilinganlar uçun
+        const allItems = await prisma.orderItem.findMany({
+            where: { product: { factory_id: id } },
+            orderBy: { createdAt: "desc" },
+            select: {
+                orderId: true, quantity: true, price: true, createdAt: true,
+                order: { select: { state: true } },
+                product: { select: { translations: { select: { name: true, lang: true } } } },
+            },
+        });
+        const live = allItems.filter((i) => i.order.state !== "CANCELLED");
+        const cancelledItems = allItems.filter((i) => i.order.state === "CANCELLED");
+        const stockOf = (p: (typeof products)[number]) => p.stock.reduce((a, x) => a + x.quantity, 0);
+        // Sotuvda = çop etilgan va (qoldiq kuzatilmaydi yoki qoldiq bor)
+        const onSale = products.filter((p) => p.status === "PUBLISHED" && (p.stock.length === 0 || stockOf(p) > 0));
+        const outOfStock = products.filter((p) => p.status === "PUBLISHED" && p.stock.length > 0 && stockOf(p) === 0);
+        const returned = products.filter((p) => p.status === "DRAFT" && p.reject_reason);
+        const waiting = products.filter((p) => p.status === "DRAFT" && !p.reject_reason);
+
+        // Oxirgi 12 oy: har oyda sotilgan dona va savdo (bekor qilinganlarsiz), Toşkent vaqti
+        const monthKey = (d: Date) => new Date(d.getTime() + 5 * 3600e3).toISOString().slice(0, 7);
+        const now = new Date();
+        const months: { month: string; items: number; revenue: number; orders: number }[] = [];
+        for (let k = 11; k >= 0; k--) {
+            const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - k, 15));
+            months.push({ month: d.toISOString().slice(0, 7), items: 0, revenue: 0, orders: 0 });
+        }
+        const seen = new Map<string, Set<number>>();
+        for (const i of live) {
+            const m = months.find((x) => x.month === monthKey(i.createdAt));
+            if (!m) continue;
+            m.items += i.quantity;
+            m.revenue += i.price * i.quantity;
+            if (!seen.has(m.month)) seen.set(m.month, new Set());
+            seen.get(m.month)!.add(i.orderId);
+        }
+        for (const m of months) m.orders = seen.get(m.month)?.size ?? 0;
+
+        const productDates = products.map((p) => p.createdAt.getTime());
+
         const { passport, tg_link_code, commission_rates, _count, ...rest } = f;
         return res.json({
             ok: true,
@@ -363,7 +409,30 @@ export const getFactoryProfile = async (req: Request, res: Response, next: NextF
                 orders: orders.length,
                 items_sold: agg._sum.quantity ?? 0,
                 last_order_at: items[0]?.createdAt ?? null,
+                on_sale: onSale.length,
+                waiting: waiting.length,
+                returned: returned.length,
+                out_of_stock: outOfStock.length,
+                revenue: live.reduce((a, i) => a + i.price * i.quantity, 0),
+                cancelled_orders: new Set(cancelledItems.map((i) => i.orderId)).size,
+                cancelled_items: cancelledItems.reduce((a, i) => a + i.quantity, 0),
             },
+            activity: {
+                registered_at: f.createdAt,
+                contract_signed_at: f.contract_signed_at ?? null,
+                first_product_at: productDates.length ? new Date(Math.min(...productDates)) : null,
+                last_product_at: productDates.length ? new Date(Math.max(...productDates)) : null,
+                first_order_at: allItems.at(-1)?.createdAt ?? null,
+                last_order_at: allItems[0]?.createdAt ?? null,
+                months,
+            },
+            cancelled: cancelledItems.slice(0, 20).map((i) => ({
+                orderId: i.orderId,
+                createdAt: i.createdAt,
+                product: nameOf(i.product.translations),
+                quantity: i.quantity,
+                price: i.price,
+            })),
             balance,
             payouts,
             products: products.map((p) => ({
@@ -373,7 +442,10 @@ export const getFactoryProfile = async (req: Request, res: Response, next: NextF
                 price: p.price,
                 discount: p.discount,
                 status: p.status,
+                reject_reason: p.reject_reason,
                 createdAt: p.createdAt,
+                updatedAt: p.updatedAt,
+                stock_tracked: p.stock.length > 0,
                 stock: p.stock.reduce((a, x) => a + x.quantity, 0),
                 sold: p.orderItems.reduce((a, x) => a + x.quantity, 0),
             })),

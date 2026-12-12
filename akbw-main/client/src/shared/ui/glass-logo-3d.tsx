@@ -135,9 +135,10 @@ export default function GlassLogo3D({ className }: { className?: string }) {
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         const tanH = Math.tan(THREE.MathUtils.degToRad(15));
-        camera.position.z = Math.max(12, W / (0.82 * 2 * tanH * camera.aspect));
+        // Logo kenglikning ~78% i: aylanganda ham çetlari kesilmaydi; juftlik boşi balandligida (ortida)
+        camera.position.z = Math.max(12, W / (0.78 * 2 * tanH * camera.aspect));
         camera.updateProjectionMatrix();
-        logo.position.y = 2 * tanH * camera.position.z * 0.26;
+        logo.position.y = 2 * tanH * camera.position.z * 0.24;
         const bh = 2 * tanH * (camera.position.z + 8);
         bg.scale.set(
           bh * Math.max(camera.aspect, 1),

@@ -5,12 +5,13 @@ import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Button, Center } from '@/components/ui';
 import { api, ApiError } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { F, useColors, useStyles, type Palette } from '@/lib/theme';
 import type { Product, TryOnMe } from '@/lib/types';
+import { Loader } from '@/components/Loader';
 
 /** Rasmni 1280 px gacha kichraytirib JPEG qiladi (server 8 MB va jpeg/png/webp qabul qiladi). */
 async function prepare(uri: string, width: number) {
@@ -114,7 +115,7 @@ export default function TryOn() {
       <Button title={busy ? t('AI ishlayapti…') : t("Kiyib ko'rish")} onPress={run} disabled={!photo || !product || busy} />
       {busy && (
         <View style={{ alignItems: 'center', gap: 8 }}>
-          <ActivityIndicator color={c.text} />
+          <Loader />
           <Text style={s.left}>{t("Bu 10–40 soniya davom etadi")}</Text>
         </View>
       )}
@@ -130,9 +131,9 @@ export default function TryOn() {
 
 const mk = (c: Palette) =>
   StyleSheet.create({
-  title: { fontFamily: F.serif, fontSize: 30, color: c.text },
-  lead: { fontSize: 15, color: c.mute, lineHeight: 22 },
-  left: { fontSize: 13, color: c.mute },
+  title: { fontFamily: F.serif, fontSize: 28, color: c.text },
+  lead: { fontSize: 16, color: c.mute, lineHeight: 23 },
+  left: { fontSize: 14, color: c.mute },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 16, marginVertical: 6 },
   thumb: { width: 120, height: 160, borderRadius: 14, backgroundColor: c.s2, overflow: 'hidden' },
 });

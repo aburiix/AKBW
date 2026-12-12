@@ -8,7 +8,7 @@ import { cn } from '@/shared/lib/utils';
 import { useTranslations } from 'next-intl';
 
 const item =
-  'relative h-[52px] rounded-[26px] flex flex-col items-center justify-center gap-[3px] text-[10px] leading-none font-medium tracking-[0.02em] uppercase whitespace-nowrap font-[family-name:var(--font-inter)] transition-colors';
+  'relative h-[46px] rounded-[23px] flex flex-col items-center justify-center gap-[3px] text-[10px] leading-none font-medium tracking-[0.02em] uppercase whitespace-nowrap font-[family-name:var(--font-inter)] transition-colors';
 
 /** Telefon uchun pastki menyu (md dan kichik ekranlarda) */
 export default function MobileTabbar() {
@@ -63,9 +63,15 @@ export default function MobileTabbar() {
     return (
       <Link
         href={href}
+        // Şu sahifaning özida turib tabni qayta bossa — tepaga çiqadi (ilovadagidek)
+        onClick={(e) => {
+          if (pathname !== href) return;
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         className={cn(item, on ? 'text-ivory bg-surface-2' : 'text-ivory/85')}
       >
-        <Icon size={22} strokeWidth={1.5} />
+        <Icon size={20} strokeWidth={1.5} />
         {label}
         {extra}
       </Link>
@@ -73,8 +79,8 @@ export default function MobileTabbar() {
   };
 
   return (
-    <nav className="tabbar md:hidden fixed z-[60] inset-x-0 bottom-0 px-3.5 pb-[calc(10px+env(safe-area-inset-bottom))] pointer-events-none">
-      <div className="glass !bg-[var(--c-tabbar)] pointer-events-auto h-16 rounded-[32px] border border-line grid grid-cols-5 items-center px-1.5 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)]">
+    <nav className="tabbar md:hidden fixed z-[60] inset-x-0 bottom-0 px-3 pb-[calc(8px+env(safe-area-inset-bottom))] pointer-events-none">
+      <div className="glass !bg-[var(--c-tabbar)] pointer-events-auto h-14 rounded-[28px] border border-line grid grid-cols-5 items-center px-1.5 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)]">
         {tab('/', t('tab_home'), Home)}
         {tab('/filters', t('tab_catalog'), LayoutGrid)}
         <button
@@ -84,7 +90,7 @@ export default function MobileTabbar() {
           className={cn(item, 'text-ivory/85 hover:text-ivory cursor-pointer')}
           aria-label="AKBW AI"
         >
-          <Sparkles size={22} strokeWidth={1.5} />
+          <Sparkles size={20} strokeWidth={1.5} />
           AI
         </button>
         {tab(

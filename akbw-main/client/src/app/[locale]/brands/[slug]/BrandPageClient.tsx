@@ -96,10 +96,10 @@ export default function BrandPageClient({
         <div className="flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
           <BrandLogo name={brand.name} logo={brand.logo} size={88} />
           <div className="flex-1 min-w-0">
-            <span className="inline-flex items-center gap-1.5 lbl !text-[10px] text-star">
+            <span className="inline-flex items-center gap-1.5 lbl !text-[11px] md:!text-[10px] text-star">
               <BadgeCheck size={14} /> {t('partner')}
             </span>
-            <h1 className="serif text-[clamp(30px,4vw,54px)] leading-[1.05] text-ivory mt-1.5">
+            <h1 className="serif text-[28px] md:text-[clamp(30px,4vw,54px)] leading-[1.05] text-ivory mt-1.5">
               {brand.name}
             </h1>
             {brand.description && (
@@ -209,7 +209,7 @@ export default function BrandPageClient({
 function Stat({ value, label }: { value: React.ReactNode; label: string }) {
   return (
     <div className="rounded-[16px] bg-black/25 border border-white/10 px-3 py-3 text-center">
-      <div className="serif text-[20px] md:text-[24px] text-ivory">{value}</div>
+      <div className="serif text-[18px] md:text-[24px] text-ivory">{value}</div>
       <div className="text-[11px] text-ivory/50 mt-0.5 line-clamp-1">
         {label}
       </div>

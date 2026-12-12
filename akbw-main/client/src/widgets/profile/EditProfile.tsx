@@ -19,7 +19,7 @@ import {
  */
 const LBL = 'lbl text-ivory/40';
 const input =
-  'w-full h-[54px] rounded-full bg-surface border border-line-2 px-[22px] text-[16px] text-ivory placeholder:text-ivory/40 outline-none focus:border-ivory/40';
+  'w-full h-12 md:h-[54px] rounded-full bg-surface border border-line-2 px-5 md:px-[22px] text-[16px] text-ivory placeholder:text-ivory/40 outline-none focus:border-ivory/40';
 
 export default function EditProfile({
   handleBackMenu,
@@ -225,7 +225,7 @@ export default function EditProfile({
         type="button"
         disabled={!canSave || update.isPending}
         onClick={save}
-        className="lbl !text-[11.5px] h-[50px] w-full rounded-full bg-ivory text-night mt-2 disabled:opacity-40"
+        className="lbl !text-[12px] md:!text-[11.5px] h-[52px] md:h-[50px] w-full rounded-full bg-ivory text-night mt-2 disabled:opacity-40"
       >
         {update.isPending ? '…' : tp('save_btn')}
       </button>

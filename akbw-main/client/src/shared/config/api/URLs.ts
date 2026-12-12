@@ -1,4 +1,10 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.akbw.uz/api';
+// Lokal sinov (telefondan, bir Wi-Fi'da): NEXT_PUBLIC_AKBW_DEV_PROXY=1 bo'lsa brauzer so'rovlari
+// dev server orqali (/akbw-api → api.akbw.uz) ketadi — CORS'ga LAN manzil qo'shish shart emas.
+// Production'da bu o'zgaruvchi yo'q — to'g'ridan-to'g'ri NEXT_PUBLIC_API_URL.
+const BASE_URL =
+  typeof window !== 'undefined' && process.env.NEXT_PUBLIC_AKBW_DEV_PROXY
+    ? `${window.location.origin}/akbw-api`
+    : process.env.NEXT_PUBLIC_API_URL || 'https://api.akbw.uz/api';
 
 const ENDP_POSTS = '/posts/';
 const ENDP_SEND_SMS = '/sms/send';

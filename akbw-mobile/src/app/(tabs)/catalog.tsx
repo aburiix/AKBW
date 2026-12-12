@@ -2,7 +2,7 @@ import { notifyError } from '@/lib/notify';
 import { useLocalSearchParams } from 'expo-router';
 import { useLang, useT } from '@/lib/i18n';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { countFilters, EMPTY_FILTERS, FilterSheet, filterParams, TierSwitch, withWho, type Filters } from '@/components/FilterSheet';
 import { KID_AGES, KID_AGE_LABEL, memberAudience, SEXES, SEX_LABEL, TIERS, WHO, WHO_LABEL, type KidAge, type Sex, type Tier, type Who } from '@/lib/audience';
@@ -11,8 +11,9 @@ import { avatarBg, useMembers, type Member } from '@/lib/familyStore';
 import { ProductCard } from '@/components/ProductCard';
 import { Chip, PageTitle, Screen } from '@/components/ui';
 import { api } from '@/lib/api';
-import { label, useColors, useStyles, useTabBarSpace, type Palette } from '@/lib/theme';
+import { DS, btnText, chipText, label, useColors, useStyles, useTabBarSpace, type Palette } from '@/lib/theme';
 import type { Category, Product } from '@/lib/types';
+import { Loader } from '@/components/Loader';
 
 const LIMIT = 20;
 
@@ -145,7 +146,7 @@ export default function Catalog() {
           onPress={() => setFilterOpen(true)}
           accessibilityLabel="Filtr"
           style={({ pressed }) => [s.filterBtn, nFilters > 0 && { backgroundColor: c.ivory, borderColor: c.ivory }, pressed && { opacity: 0.7 }]}>
-          <Text style={[label(10.5), { color: nFilters ? c.onIvory : c.text }]}>{nFilters ? t('Filtr · {n}', { n: nFilters }) : t('Filtr')}</Text>
+          <Text style={[btnText(), { color: nFilters ? c.onIvory : c.text }]}>{nFilters ? t('Filtr · {n}', { n: nFilters }) : t('Filtr')}</Text>
         </Pressable>
       </View>
       {/* Kim uchun: Hammasi / Ayollar / Erkaklar / Bolalar / Chaqaloqlar */}
@@ -161,7 +162,7 @@ export default function Catalog() {
                 <View style={[s.memberDot, { backgroundImage: avatarBg(i) }]}>
                   <Text style={{ fontSize: 12, color: '#1b1714' }}>{(m.name[0] ?? '?').toUpperCase()}</Text>
                 </View>
-                <Text style={{ fontSize: 13, color: on ? c.onIvory : c.text }}>{m.name}</Text>
+                <Text style={{ fontSize: 14, color: on ? c.onIvory : c.text }}>{m.name}</Text>
               </Pressable>
             );
           })}
@@ -219,13 +220,13 @@ export default function Catalog() {
               <Text style={s.empty}>{error ?? t('Hech narsa topilmadi')}</Text>
               {nFilters > 0 && (
                 <Pressable onPress={() => setFilters(EMPTY_FILTERS)}>
-                  <Text style={[label(10.5), { color: c.text }]}>{t("Filtrni tozalash")}</Text>
+                  <Text style={[chipText(), { color: c.text }]}>{t("Filtrni tozalash")}</Text>
                 </Pressable>
               )}
             </View>
           )
         }
-        ListFooterComponent={loading ? <ActivityIndicator style={{ marginVertical: 24 }} color={c.text} /> : undefined}
+        ListFooterComponent={loading ? <Loader style={{ marginVertical: 24 }} /> : undefined}
       />
       <FilterSheet
         visible={filterOpen}
@@ -255,11 +256,11 @@ const mk = (c: Palette) =>
       borderWidth: 1,
       borderColor: c.line2,
       paddingHorizontal: 20,
-      fontSize: 15,
+      fontSize: 16,
       color: c.text,
     },
     chips: { paddingHorizontal: 16, paddingVertical: 14, gap: 8 },
-    memberChip: { flexDirection: 'row', alignItems: 'center', gap: 7, height: 36, paddingLeft: 4, paddingRight: 14, borderRadius: 999, borderWidth: 1, borderColor: c.line2 },
+    memberChip: { flexDirection: 'row', alignItems: 'center', gap: 7, height: DS.btnCompact, paddingLeft: 4, paddingRight: 14, borderRadius: 999, borderWidth: 1, borderColor: c.line2 },
     memberDot: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
     sep: { width: 1, marginVertical: 6, backgroundColor: c.line2 },
     kids: { marginHorizontal: 16, marginTop: -4, marginBottom: 10, padding: 14, gap: 10, borderRadius: 20, borderWidth: 1, borderColor: c.line, backgroundColor: c.s1 },

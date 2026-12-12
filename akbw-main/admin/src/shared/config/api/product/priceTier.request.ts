@@ -4,7 +4,7 @@ export type PriceTier = 'BUDGET' | 'MID' | 'PREMIUM';
 
 export const PRICE_TIER_LABEL: Record<PriceTier, string> = {
   BUDGET: 'Arzon',
-  MID: 'O‘rta',
+  MID: 'Standart',
   PREMIUM: 'Premium',
 };
 

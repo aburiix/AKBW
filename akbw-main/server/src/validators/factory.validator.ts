@@ -2,6 +2,8 @@ import Joi from "joi";
 
 const factoryCreateValidator = Joi.object({
     name: Joi.string().required(),
+    // Faoliyat şakli majburiy (MChJ / YaTT / ÖÖBQ)
+    legal_type: Joi.string().valid("MCHJ", "YATT", "JISMONIY").required().messages({ "any.required": "Faoliyat şaklini tanlang: MChJ, YaTT yoki ÖÖBQ" }),
     payment_type: Joi.string().valid('MONTH', 'THREEMONTH', 'SIXMONTH', 'YEAR').default('MONTH'),
     commission_percent: Joi.number().min(0).max(50).default(5),
     phone: Joi.string().required(),
@@ -19,6 +21,8 @@ const factoryCreateValidator = Joi.object({
 
 const factoryUpdateValidator = Joi.object({
     name: Joi.string().optional(),
+    // turini özgartiriş mumkin, ammo bo'şatib bölmaydi
+    legal_type: Joi.string().valid("MCHJ", "YATT", "JISMONIY").optional(),
     payment_type: Joi.string().valid('MONTH', 'THREEMONTH', 'SIXMONTH', 'YEAR').optional(),
     // AKBW komissiyasi, % (shartnoma 1-ilovasi)
     commission_percent: Joi.number().min(0).max(50).optional(),

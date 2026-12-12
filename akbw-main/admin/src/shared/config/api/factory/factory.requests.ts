@@ -91,7 +91,31 @@ export interface FactoryProfile {
     orders: number;
     items_sold: number;
     last_order_at: string | null;
+    // yangi server (2026-12-11) — eski serverda bölmasligi mumkin
+    on_sale?: number;
+    waiting?: number;
+    returned?: number;
+    out_of_stock?: number;
+    revenue?: number;
+    cancelled_orders?: number;
+    cancelled_items?: number;
   };
+  activity?: {
+    registered_at: string;
+    contract_signed_at: string | null;
+    first_product_at: string | null;
+    last_product_at: string | null;
+    first_order_at: string | null;
+    last_order_at: string | null;
+    months: { month: string; items: number; revenue: number; orders: number }[];
+  };
+  cancelled?: {
+    orderId: number;
+    createdAt: string;
+    product: string;
+    quantity: number;
+    price: number;
+  }[];
   balance: {
     earned: number;
     commission: number;
@@ -113,7 +137,10 @@ export interface FactoryProfile {
     price: number;
     discount: number;
     status: string;
+    reject_reason?: string | null;
     createdAt: string;
+    updatedAt?: string;
+    stock_tracked?: boolean;
     stock: number;
     sold: number;
   }[];

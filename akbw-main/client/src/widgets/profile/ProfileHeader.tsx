@@ -73,7 +73,7 @@ export default function ProfileHeader({
         )}
       </div>
       <div className="flex-1 text-left md:text-center min-w-0">
-        <h3 className="serif text-[26px] md:text-[30px] leading-tight text-ivory truncate">
+        <h3 className="serif text-[22px] md:text-[30px] leading-tight text-ivory truncate">
           {name} {lastName}
         </h3>
         <p className="lbl text-ivory/45 mt-1.5">

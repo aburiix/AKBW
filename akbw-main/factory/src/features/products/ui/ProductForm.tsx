@@ -233,7 +233,7 @@ function Chip({
   );
 }
 
-/** Narx ostida: mahsulot qaysi toifaga tuşadi (Arzon / Örta / Premium) va şu kategoriya chegaralari */
+/** Narx ostida: mahsulot qaysi toifaga tuşadi (Arzon / Standart / Premium) va şu kategoriya chegaralari */
 function TierHint({
   price,
   t,
@@ -257,7 +257,7 @@ function TierHint({
           : t.category
             ? `«${t.category}» da: `
             : ''}
-        Arzon — {n(t.mid)} sömgaça · Örta — {n(t.premium)} sömgaça · Premium —
+        Arzon — {n(t.mid)} sömgaça · Standart — {n(t.premium)} sömgaça · Premium —
         undan qimmat. Mijozlar şu toifalar böyiça saralaydi.
       </span>
     </div>

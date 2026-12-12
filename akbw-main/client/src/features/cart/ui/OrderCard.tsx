@@ -62,7 +62,7 @@ function OrderCard({
                 #{order.id.toString().slice(-6)}
               </span>
             </p>
-            <p className="serif text-[28px] leading-none text-ivory tabular-nums mt-2">
+            <p className="serif text-[24px] md:text-[28px] leading-none text-ivory tabular-nums mt-2">
               {order.total_price.toLocaleString()} söm
             </p>
             <p className="text-[12px] text-ivory/40 mt-1.5">

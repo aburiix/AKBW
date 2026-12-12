@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { useLang, useT } from '@/lib/i18n';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, FlatList, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BrandLogo } from '@/components/BrandLogo';
 import { ReviewsBlock, Stars } from '@/components/Reviews';
@@ -12,11 +12,12 @@ import { useCart } from '@/lib/cart';
 import { useFavorites } from '@/lib/favorites';
 import { finalPrice, formatPrice } from '@/lib/format';
 import { SITE_TEXT } from '@/lib/siteText';
-import { F, useColors, useStyles, type Palette } from '@/lib/theme';
+import { DS, F, useColors, useStyles, type Palette } from '@/lib/theme';
 import type { Product } from '@/lib/types';
 import { AGE_LABEL, genderLabelOf, heightAge, sortSizes } from '@/lib/audience';
 import { fitSize, productFitsMember } from '@/lib/family';
 import { useMembers } from '@/lib/familyStore';
+import { Loader } from '@/components/Loader';
 
 export default function ProductScreen() {
   const t = useT();
@@ -74,7 +75,7 @@ export default function ProductScreen() {
     return (
       <Screen>
         <Center>
-          <ActivityIndicator color={c.text} />
+          <Loader />
         </Center>
       </Screen>
     );
@@ -163,7 +164,7 @@ export default function ProductScreen() {
           <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
             <Text style={s.price}>{formatPrice(price)}</Text>
             {p.discount > 0 && <Text style={s.old}>{formatPrice(p.price)}</Text>}
-            {p.discount > 0 && <Text style={{ color: c.sale, fontSize: 13 }}>-{p.discount}%</Text>}
+            {p.discount > 0 && <Text style={{ color: c.sale, fontSize: 14 }}>-{p.discount}%</Text>}
           </View>
           {/* Kim uchun / yoshi / premium */}
           {(!!genderLabel || ages.length > 0 || p.price_tier === 'PREMIUM') && (
@@ -190,14 +191,14 @@ export default function ProductScreen() {
             <BrandLogo name={p.brand.name} logo={p.brand.logo} size={44} />
             <View style={{ flex: 1, gap: 2 }}>
               <Label size={9.5}>{t('Brend sahifasi')}</Label>
-              <Text style={{ color: c.text, fontSize: 15 }} numberOfLines={1}>
+              <Text style={{ color: c.text, fontSize: 16 }} numberOfLines={1}>
                 {p.brand.name}
               </Text>
               {/* Shaffoflik: kim sotayotgani */}
               <Text
                 style={{
                   alignSelf: 'flex-start',
-                  fontSize: 10,
+                  fontSize: 11,
                   fontWeight: '600',
                   paddingHorizontal: 8,
                   paddingVertical: 2,
@@ -231,7 +232,7 @@ export default function ProductScreen() {
             {fits.length > 0 && (
               <View style={s.fitBox}>
                 {!!forFit?.fit && (
-                  <Text style={{ color: c.text, fontSize: 13, lineHeight: 19 }}>
+                  <Text style={{ color: c.text, fontSize: 14, lineHeight: 20 }}>
                     {t("{name} uchun mos o'lcham — {size}.", {
                       name: forFit.m.is_self ? t('Men') : forFit.m.name,
                       size: heightAge(forFit.fit.size.name)?.cm ?? forFit.fit.size.name,
@@ -279,15 +280,22 @@ export default function ProductScreen() {
             title={t("Kiyib ko'rish")}
             variant="ghost"
             size="sm"
-            style={{ flex: 1, height: 46 }}
+            style={{ flex: 1, height: DS.btn }}
             onPress={() => router.push({ pathname: '/tryon', params: { productId: String(p.id) } })}
           />
           <Button
             title={t("O'lchamni so'rash")}
             variant="ghost"
             size="sm"
-            style={{ flex: 1, height: 46 }}
+            style={{ flex: 1, height: DS.btn }}
             onPress={() => router.navigate({ pathname: '/ai', params: { productId: String(p.id) } })}
+          />
+          <Button
+            title={t('Savol berish')}
+            variant="ghost"
+            size="sm"
+            style={{ flex: 1, height: DS.btn }}
+            onPress={() => router.navigate({ pathname: '/ai', params: { productId: String(p.id), ask: String(Date.now()) } })}
           />
         </View>
 
@@ -333,7 +341,7 @@ function Faq() {
       {FAQ.map((f, i) => (
         <Pressable key={i} onPress={() => setOpen(open === i ? null : i)} style={s.faq}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
-            <Text style={{ flex: 1, color: c.text, fontSize: 15 }}>{f.q}</Text>
+            <Text style={{ flex: 1, color: c.text, fontSize: 16 }}>{f.q}</Text>
             <Text style={{ color: c.mute, fontSize: 18 }}>{open === i ? '−' : '+'}</Text>
           </View>
           {open === i && <Text style={{ color: c.mute, fontSize: 14, lineHeight: 21, marginTop: 8 }}>{f.a}</Text>}
@@ -347,7 +355,7 @@ const mk = (c: Palette) =>
   StyleSheet.create({
     fitBox: { marginTop: 12, gap: 10, padding: 12, borderRadius: 16, borderWidth: 1, borderColor: c.line, backgroundColor: c.s1 },
     tag: {
-      fontSize: 12.5,
+      fontSize: 12,
       color: c.mute,
       paddingHorizontal: 12,
       paddingVertical: 6,
@@ -373,14 +381,14 @@ const mk = (c: Palette) =>
     dots: { position: 'absolute', bottom: 14, alignSelf: 'center', flexDirection: 'row', gap: 6 },
     dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(239,232,219,0.45)' },
     dotOn: { backgroundColor: '#EFE8DB', width: 18 },
-    name: { fontFamily: F.serif, fontSize: 30, color: c.text, lineHeight: 33 },
-    price: { fontSize: 19, color: c.text },
+    name: { fontFamily: F.serif, fontSize: 28, color: c.text, lineHeight: 31 },
+    price: { fontSize: 20, color: c.text },
     old: { fontSize: 14, color: c.mute2, textDecorationLine: 'line-through' },
     block: { marginHorizontal: 16, marginTop: 20, gap: 12 },
     wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     faq: { backgroundColor: c.s1, borderRadius: 18, borderWidth: 1, borderColor: c.line, padding: 16 },
     descCard: { backgroundColor: c.s1, borderRadius: 20, borderWidth: 1, borderColor: c.line, padding: 18 },
-    desc: { fontSize: 15, lineHeight: 23, color: c.mute },
+    desc: { fontSize: 16, lineHeight: 25, color: c.mute },
     bar: {
       position: 'absolute',
       left: 0,

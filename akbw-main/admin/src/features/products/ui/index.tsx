@@ -35,7 +35,13 @@ import { cn } from '@/shared/lib/utils';
 import { useLocale } from 'next-intl';
 import { useDebounce } from '@/shared/lib/hooks';
 
-import { useProducts, useDeleteProduct, useBulkDeleteProducts, useChannelStatus, usePostToChannel } from '../lib/hooks';
+import {
+  useProducts,
+  useDeleteProduct,
+  useBulkDeleteProducts,
+  useChannelStatus,
+  usePostToChannel,
+} from '../lib/hooks';
 import ImportSettingsModal from './import-settings-modal';
 import LinkImportModal from './link-import-modal';
 import ApproveModal from './approve-modal';
@@ -46,7 +52,8 @@ import Loading from '@/widgets/loading/ui';
 
 type ISortOrder = 'asc' | 'desc';
 
-export default function Products() {
+/** owner='akbw' — «AKBW Mahsulotlari» bölimi: faqat AKBW'ning özi olib kelgan mahsulotlar */
+export default function Products({ owner }: { owner?: 'akbw' } = {}) {
   const locale = useLocale();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -60,7 +67,9 @@ export default function Products() {
   const [limit, setLimit] = useState<number>(10);
   const [page, setPage] = useState<number>(1);
   // Hammasi / Sotuvda / Qoralamalar (importdan kelgan, hali tekshirilmagan)
-  const [statusFilter, setStatusFilter] = useState<'ALL' | 'PUBLISHED' | 'DRAFT' | 'REJECTED'>('ALL');
+  const [statusFilter, setStatusFilter] = useState<
+    'ALL' | 'PUBLISHED' | 'DRAFT' | 'REJECTED'
+  >('ALL');
   const [importSettingsOpen, setImportSettingsOpen] = useState(false);
 
   // Debounce search query to prevent too many requests
@@ -74,6 +83,7 @@ export default function Products() {
     sortBy,
     sortOrder,
     status: statusFilter,
+    owner,
   });
 
   const { data: categories = [] } = useCategories();
@@ -87,7 +97,14 @@ export default function Products() {
   const bulkDelete = useBulkDeleteProducts();
   useEffect(() => {
     setSelected(new Set());
-  }, [page, statusFilter, debouncedSearchQuery, selectedCategoryId, sortBy, sortOrder]);
+  }, [
+    page,
+    statusFilter,
+    debouncedSearchQuery,
+    selectedCategoryId,
+    sortBy,
+    sortOrder,
+  ]);
   const toggleOne = (id: number) =>
     setSelected((prev) => {
       const next = new Set(prev);
@@ -170,44 +187,49 @@ export default function Products() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-black uppercase tracking-tight">
-            Mahsulotlar
+            {owner === 'akbw' ? 'AKBW mahsulotlari' : 'Mahsulotlar'}
           </h1>
           <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">
-            Barcha mahsulotlarni boshqarish
+            {owner === 'akbw'
+              ? 'AKBW özi olib kelgan mahsulotlar (brendlarniki emas)'
+              : 'Barcha mahsulotlarni boshqarish'}
           </p>
         </div>
         <div className="flex items-center gap-3">
-        <Button
-          variant="outline"
-          onClick={() => setImportSettingsOpen(true)}
-          className="rounded-2xl border-gray-100 px-5 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 cursor-pointer"
-        >
-          <Settings2 size={16} />
-          Import
-        </Button>
-        <Button
-          variant="outline"
-          onClick={() => setLinkOpen(true)}
-          className="rounded-2xl border-gray-100 px-5 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 cursor-pointer"
-        >
-          <Link2 size={16} />
-          Link orqali qo‘shish
-        </Button>
-        <Button
-          onClick={() => {
-            setEditingProduct(null);
-            setViewOnly(false);
-            setOpen(true);
-          }}
-          className="rounded-2xl bg-black text-white px-6 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 shadow-xl shadow-black/10 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-        >
-          <Plus size={18} />
-          Mahsulot qo‘shish
-        </Button>
+          <Button
+            variant="outline"
+            onClick={() => setImportSettingsOpen(true)}
+            className="rounded-2xl border-gray-100 px-5 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 cursor-pointer"
+          >
+            <Settings2 size={16} />
+            Import
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => setLinkOpen(true)}
+            className="rounded-2xl border-gray-100 px-5 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 cursor-pointer"
+          >
+            <Link2 size={16} />
+            Link orqali qo‘shish
+          </Button>
+          <Button
+            onClick={() => {
+              setEditingProduct(null);
+              setViewOnly(false);
+              setOpen(true);
+            }}
+            className="rounded-2xl bg-black text-white px-6 py-6 h-auto font-black uppercase tracking-widest text-xs flex items-center gap-2 shadow-xl shadow-black/10 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <Plus size={18} />
+            Mahsulot qo‘shish
+          </Button>
         </div>
       </div>
 
-      <ImportSettingsModal isOpen={importSettingsOpen} onClose={() => setImportSettingsOpen(false)} />
+      <ImportSettingsModal
+        isOpen={importSettingsOpen}
+        onClose={() => setImportSettingsOpen(false)}
+      />
       <LinkImportModal
         isOpen={linkOpen}
         onClose={() => setLinkOpen(false)}
@@ -221,12 +243,14 @@ export default function Products() {
 
       {/* Holat bo'yicha: «Kutishda» — kengaytma/ommaviy importdan kelgan, hali saytda ko'rinmaydi */}
       <div className="flex gap-2">
-        {([
-          ['ALL', 'Hammasi'],
-          ['PUBLISHED', 'Sotuvda'],
-          ['DRAFT', 'Kutishda'],
-          ['REJECTED', 'Rad etilgan'],
-        ] as const).map(([key, label]) => (
+        {(
+          [
+            ['ALL', 'Hammasi'],
+            ['PUBLISHED', 'Sotuvda'],
+            ['DRAFT', 'Kutishda'],
+            ['REJECTED', 'Rad etilgan'],
+          ] as const
+        ).map(([key, label]) => (
           <button
             key={key}
             onClick={() => {
@@ -235,7 +259,9 @@ export default function Products() {
             }}
             className={cn(
               'rounded-full px-5 py-2.5 text-[10px] font-black uppercase tracking-widest transition-colors cursor-pointer',
-              statusFilter === key ? 'bg-black text-white' : 'bg-white border border-gray-100 text-gray-500 hover:text-black',
+              statusFilter === key
+                ? 'bg-black text-white'
+                : 'bg-white border border-gray-100 text-gray-500 hover:text-black',
             )}
           >
             {label}
@@ -336,7 +362,9 @@ export default function Products() {
 
       {selected.size > 0 && (
         <div className="sticky top-4 z-20 flex flex-wrap items-center gap-3 rounded-[24px] bg-black text-white px-6 py-4 shadow-xl">
-          <span className="text-xs font-black uppercase tracking-widest">{selected.size} ta tanlandi</span>
+          <span className="text-xs font-black uppercase tracking-widest">
+            {selected.size} ta tanlandi
+          </span>
           <div className="flex-1" />
           <Button
             variant="ghost"
@@ -351,7 +379,9 @@ export default function Products() {
             className="rounded-2xl h-10 px-5 bg-red-500 hover:bg-red-600 text-white font-black uppercase tracking-widest text-[10px] flex items-center gap-2 cursor-pointer"
           >
             <Trash2 size={14} />
-            {bulkDelete.isPending ? 'O‘chirilmoqda…' : 'Belgilanganlarni o‘chirish'}
+            {bulkDelete.isPending
+              ? 'O‘chirilmoqda…'
+              : 'Belgilanganlarni o‘chirish'}
           </Button>
         </div>
       )}
@@ -366,15 +396,26 @@ export default function Products() {
                     type="checkbox"
                     aria-label="Sahifadagi hammasini belgilash"
                     className="h-4 w-4 accent-black cursor-pointer align-middle"
-                    checked={products.length > 0 && products.every((p: IProduct) => selected.has(p.id))}
+                    checked={
+                      products.length > 0 &&
+                      products.every((p: IProduct) => selected.has(p.id))
+                    }
                     ref={(el) => {
                       if (el) {
-                        const some = products.some((p: IProduct) => selected.has(p.id));
-                        el.indeterminate = some && !products.every((p: IProduct) => selected.has(p.id));
+                        const some = products.some((p: IProduct) =>
+                          selected.has(p.id),
+                        );
+                        el.indeterminate =
+                          some &&
+                          !products.every((p: IProduct) => selected.has(p.id));
                       }
                     }}
                     onChange={(e) =>
-                      setSelected(e.target.checked ? new Set(products.map((p: IProduct) => p.id)) : new Set())
+                      setSelected(
+                        e.target.checked
+                          ? new Set(products.map((p: IProduct) => p.id))
+                          : new Set(),
+                      )
                     }
                   />
                 </th>
@@ -392,7 +433,9 @@ export default function Products() {
                         setSortBy('price');
                         setSortOrder('asc');
                       } else {
-                        setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+                        setSortOrder((prev) =>
+                          prev === 'asc' ? 'desc' : 'asc',
+                        );
                       }
                       setPage(1);
                     }}
@@ -435,7 +478,9 @@ export default function Products() {
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-4">
                       <div className="w-14 h-14 rounded-2xl bg-gray-100 overflow-hidden relative border border-gray-50">
-                        <img loading="lazy" decoding="async"
+                        <img
+                          loading="lazy"
+                          decoding="async"
                           src={product.product_images?.[0] || ''}
                           alt={product.name}
                           className="object-cover w-full h-full transform transition-transform duration-500 group-hover:scale-110"
@@ -447,7 +492,12 @@ export default function Products() {
                         </p>
                         <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
                           ID: #{product.id}
-                          {product.factory ? <span className="text-black"> · {product.factory.name}</span> : null}
+                          {product.factory ? (
+                            <span className="text-black">
+                              {' '}
+                              · {product.factory.name}
+                            </span>
+                          ) : null}
                         </p>
                       </div>
                     </div>
@@ -465,7 +515,8 @@ export default function Products() {
                     </div>
                   </td>
                   <td className="px-6 py-4 font-black text-sm">
-                    {Math.round(product.price || 0).toLocaleString('ru-RU')} so'm
+                    {Math.round(product.price || 0).toLocaleString('ru-RU')}{' '}
+                    so'm
                   </td>
                   <td className="px-6 py-4">
                     <div
@@ -481,19 +532,33 @@ export default function Products() {
                       <span
                         className={cn(
                           'w-1.5 h-1.5 rounded-full',
-                          product.reject_reason ? 'bg-red-500' : product.status === 'DRAFT' ? 'bg-amber-500' : 'bg-green-500',
+                          product.reject_reason
+                            ? 'bg-red-500'
+                            : product.status === 'DRAFT'
+                              ? 'bg-amber-500'
+                              : 'bg-green-500',
                         )}
                       />
-                      {product.reject_reason ? 'Rad etilgan' : product.status === 'DRAFT' ? 'Kutishda' : 'Sotuvda'}
+                      {product.reject_reason
+                        ? 'Rad etilgan'
+                        : product.status === 'DRAFT'
+                          ? 'Kutishda'
+                          : 'Sotuvda'}
                     </div>
                     {product.reject_reason ? (
-                      <p className="mt-1 max-w-[220px] text-[10px] text-red-400 font-bold line-clamp-2" title={product.reject_reason}>
+                      <p
+                        className="mt-1 max-w-[220px] text-[10px] text-red-400 font-bold line-clamp-2"
+                        title={product.reject_reason}
+                      >
                         {product.reject_reason}
                       </p>
                     ) : null}
                     {product.source_price ? (
                       <p className="mt-1 text-[10px] text-gray-400 font-bold">
-                        Asl: {product.source_price} {product.source_currency === 'CNY' ? '¥' : product.source_currency}
+                        Asl: {product.source_price}{' '}
+                        {product.source_currency === 'CNY'
+                          ? '¥'
+                          : product.source_currency}
                       </p>
                     ) : null}
                   </td>
@@ -539,7 +604,9 @@ export default function Products() {
                             className="rounded-xl gap-3 px-3 py-2 cursor-pointer text-green-600"
                           >
                             <CheckCircle2 size={16} />
-                            <span className="text-xs font-bold uppercase tracking-wider">Tasdiqlash</span>
+                            <span className="text-xs font-bold uppercase tracking-wider">
+                              Tasdiqlash
+                            </span>
                           </DropdownMenuItem>
                         )}
                         {product.factory_id && !product.reject_reason && (
@@ -548,30 +615,43 @@ export default function Products() {
                             className="rounded-xl gap-3 px-3 py-2 cursor-pointer text-red-500"
                           >
                             <XCircle size={16} />
-                            <span className="text-xs font-bold uppercase tracking-wider">Rad etish</span>
+                            <span className="text-xs font-bold uppercase tracking-wider">
+                              Rad etish
+                            </span>
                           </DropdownMenuItem>
                         )}
                         {product.actual_product_link && (
                           <DropdownMenuItem
-                            onClick={() => window.open(product.actual_product_link, '_blank', 'noopener,noreferrer')}
+                            onClick={() =>
+                              window.open(
+                                product.actual_product_link,
+                                '_blank',
+                                'noopener,noreferrer',
+                              )
+                            }
                             className="rounded-xl gap-3 px-3 py-2 cursor-pointer"
                           >
                             <ExternalLink size={16} className="text-gray-400" />
-                            <span className="text-xs font-bold uppercase tracking-wider">Asl sahifa</span>
-                          </DropdownMenuItem>
-                        )}
-                        {channelStatus?.enabled && product.status !== 'DRAFT' && (
-                          <DropdownMenuItem
-                            onClick={() => postToChannel.mutate(product.id)}
-                            disabled={postToChannel.isPending}
-                            className="rounded-xl gap-3 px-3 py-2 cursor-pointer"
-                          >
-                            <Send size={16} className="text-gray-400" />
                             <span className="text-xs font-bold uppercase tracking-wider">
-                              {product.channel_message_id ? 'Kanalda yangilash' : 'Kanalga yuborish'}
+                              Asl sahifa
                             </span>
                           </DropdownMenuItem>
                         )}
+                        {channelStatus?.enabled &&
+                          product.status !== 'DRAFT' && (
+                            <DropdownMenuItem
+                              onClick={() => postToChannel.mutate(product.id)}
+                              disabled={postToChannel.isPending}
+                              className="rounded-xl gap-3 px-3 py-2 cursor-pointer"
+                            >
+                              <Send size={16} className="text-gray-400" />
+                              <span className="text-xs font-bold uppercase tracking-wider">
+                                {product.channel_message_id
+                                  ? 'Kanalda yangilash'
+                                  : 'Kanalga yuborish'}
+                              </span>
+                            </DropdownMenuItem>
+                          )}
                         <DropdownMenuSeparator className="bg-gray-50" />
                         <DropdownMenuItem
                           onClick={() => handleDelete(product)}

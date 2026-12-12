@@ -21,7 +21,7 @@ export class AssistantError extends Error {
 
 /** AKBW AI javobini oqim (SSE) ko'rinishida o'qiydi: har hodisa onEvent(nomi, ma'lumot). */
 export async function streamChat(
-  body: { message: string; threadId?: string | null; productId?: number | null },
+  body: { message: string; threadId?: string | null; productId?: number | null; ask?: boolean; newThread?: boolean },
   onEvent: (event: string, data: any) => void,
   signal?: AbortSignal,
 ) {
@@ -34,7 +34,7 @@ export async function streamChat(
         'Accept-Language': useLang.getState().lang,
         Authorization: `Bearer ${useAuth.getState().token ?? ''}`,
       },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...body, source: 'app' }),
       signal,
     });
 

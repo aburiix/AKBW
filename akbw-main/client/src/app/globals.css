@@ -139,6 +139,20 @@
 }
 
 :root {
+  /* ── AKBW Mobile UI Design System (hujjat: AKBW/Xujjat/AKBW_Mobile_UI_Design_System_AI_Topshiriq.docx) ──
+     Faqat telefonda (md dan kichik) qo'llanadi; desktop qiymatlari komponentlarda md: bilan. */
+  --ds-display: 32px;     /* hero */
+  --ds-h1: 28px;          /* sahifa sarlavhasi */
+  --ds-h2: 24px;          /* bo'lim sarlavhasi */
+  --ds-h3: 20px;          /* karta sarlavhasi */
+  --ds-body: 16px;
+  --ds-small: 14px;
+  --ds-caption: 12px;
+  --ds-micro: 11px;
+  --ds-btn-primary: 52px; /* asosiy CTA */
+  --ds-btn: 48px;         /* oddiy / ikkilamchi tugma */
+  --ds-btn-compact: 40px; /* ixcham tugma (touch area kattaroq — .ds-hit) */
+  --ds-touch: 44px;       /* eng kichik bosiladigan hudud */
   --radius: 8px;
   --akbw-background: var(--c-surface-2);
 }
@@ -280,9 +294,9 @@
 
   /* Mobil pastki menyu uchun joy */
   @media (max-width: 767px) {
-    body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+    body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
     /* iPhone Google ilovasi: menyu uning suzuvchi paneli ustiga (≈77pt) ko'tarilgan */
-    html.ios-gsa body { padding-bottom: calc(86px + 77px); }
+    html.ios-gsa body { padding-bottom: calc(80px + 77px); }
   }
 }
 
@@ -335,6 +349,13 @@
   .pill-ghost { border: 1px solid var(--c-line-2); color: var(--c-ivory); }
   .pill-ghost:hover { background: var(--c-muted-bg); }
   .pill-sm { height: 40px; padding: 0 16px; }
+  /* Telefon (md dan kichik): «AKBW Mobile UI Design System» hujjati tokenlari (:root --ds-*) */
+  @media (max-width: 767px) {
+    .pill { height: var(--ds-btn); padding: 0 20px; font-size: 12px; }
+    .pill-sm { height: var(--ds-btn-compact); padding: 0 16px; }
+    .pill-cta { height: var(--ds-btn-primary); }
+    .lbl { font-size: 11px; }
+  }
   .marquee { animation: akbw-marquee 34s linear infinite; }
   @keyframes akbw-marquee { to { transform: translateX(-50%); } }
 }
@@ -429,9 +450,38 @@ html.ios-gsa .tabbar { bottom: 77px; }
    aylanadi: Google paneli qimirlamaydi, menyu doim joyida. */
 html.ios-gsa { height: 100%; overflow: hidden; }
 html.ios-gsa body { height: 100%; overflow-y: auto; overscroll-behavior-y: none; }
-html.ios-gsa .above-tabbar { bottom: calc(80px + 77px); }
+html.ios-gsa .above-tabbar { bottom: calc(76px + 77px); }
 
 
 /* Kiyib ko'rish: AI ishlayotganda skaner chizig'i */
 .tryon-scan { animation: tryon-scan 2.2s cubic-bezier(.45,0,.55,1) infinite; }
 @keyframes tryon-scan { from { top: -30%; } to { top: 100%; } }
+
+/* Telefon: iOS Safari 16px dan kichik maydonga bosilganda sahifani kattalashtiradi — maydonlar 16px */
+@media (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* ── Design System yordamchi klasslari (faqat telefon) ── */
+@media (max-width: 767px) {
+  /* Kichik ko'rinadigan tugma — bosiladigan hudud kamida 44×44 (element relative/absolute bo'lishi kerak) */
+  .ds-hit::before { content: ''; position: absolute; inset: 50% auto auto 50%; width: max(100%, var(--ds-touch)); height: max(100%, var(--ds-touch)); transform: translate(-50%, -50%); }
+}
+
+/* Bosh sahifa tanishtiruv paneli: 3D logo foni panelga yumşoq eriydi (matn bilan orasida çiziq yöq) */
+.hero-logo-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 55%, transparent 96%);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 55%, transparent 96%);
+}
+@media (min-width: 1024px) {
+  .hero-logo-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%), linear-gradient(to bottom, transparent, #000 10%, #000 62%, transparent 98%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 14%), linear-gradient(to bottom, transparent, #000 10%, #000 62%, transparent 98%);
+    mask-composite: intersect;
+  }
+}

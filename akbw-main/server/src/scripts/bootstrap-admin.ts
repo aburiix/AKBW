@@ -44,6 +44,7 @@ export default async function bootstrap() {
                 phone,
                 password: await bcrypt.hash(password, 10),
                 role: "SuperAdmin",
+                level: "DIRECTOR", // birinchi admin — Direktor (xodimlarni qöşa oladi)
                 access: {
                     connect: accessRoles.map(name => ({ name }))
                 }

@@ -125,7 +125,7 @@ export default function TermsAndConditions() {
               <FileText size={26} strokeWidth={1.5} className="text-ivory" />
             </span>
           </div>
-          <h1 className="serif text-[40px] md:text-[68px] leading-[1] text-ivory text-center mb-5">
+          <h1 className="serif text-[32px] md:text-[68px] leading-[1] text-ivory text-center mb-5">
             {t('hero.title')}
           </h1>
           <p className="text-center text-ivory/55 text-[16px] md:text-[18px] max-w-2xl mx-auto">
@@ -163,7 +163,7 @@ export default function TermsAndConditions() {
                     <Icon size={20} strokeWidth={1.5} className="text-ivory" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h2 className="serif text-[24px] md:text-[28px] leading-tight text-ivory mb-3">
+                    <h2 className="serif text-[20px] md:text-[28px] leading-tight text-ivory mb-3">
                       {section.title}
                     </h2>
 
@@ -281,7 +281,7 @@ export default function TermsAndConditions() {
         <div className="mt-3 rounded-[24px] bg-ivory text-night p-6 md:p-8">
           <div className="flex items-center gap-3 mb-6">
             <Mail size={32} />
-            <h2 className="serif text-[30px] md:text-[36px] leading-none">
+            <h2 className="serif text-[24px] md:text-[36px] leading-none">
               {t('contact.title')}
             </h2>
           </div>

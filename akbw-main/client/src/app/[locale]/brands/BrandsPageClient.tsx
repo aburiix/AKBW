@@ -34,7 +34,7 @@ export default function BrandsPageClient() {
   return (
     <div className="wrap pt-6 md:pt-12 pb-28 md:pb-24">
       <span className="lbl text-ivory/50 block mb-2.5">{t('kicker')}</span>
-      <h1 className="serif text-[clamp(32px,4vw,56px)] leading-[1.05] text-ivory">
+      <h1 className="serif text-[28px] md:text-[clamp(32px,4vw,56px)] leading-[1.05] text-ivory">
         {t('title')}
       </h1>
       <p className="text-ivory/55 mt-2 max-w-xl">{t('subtitle')}</p>
@@ -59,7 +59,7 @@ export default function BrandsPageClient() {
               type="button"
               onClick={() => setSort(s)}
               className={cn(
-                'h-10 px-4 rounded-full lbl !text-[10px] border transition-colors cursor-pointer',
+                'h-10 px-4 rounded-full lbl !text-[11px] md:!text-[10px] border transition-colors cursor-pointer',
                 sort === s
                   ? 'bg-ivory text-night border-ivory'
                   : 'border-line text-ivory/60 hover:text-ivory',

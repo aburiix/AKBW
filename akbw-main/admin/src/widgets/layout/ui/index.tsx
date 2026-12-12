@@ -7,6 +7,9 @@ import { Link, usePathname } from '@/shared/config/i18n/navigation';
 import { Menu } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
 import { BOTTOM_NAV, NAV_ITEMS } from '@/widgets/layout/model/nav';
+import { useAdminMe } from '@/widgets/header/lib/hooks';
+import { canOpen } from '@/shared/lib/access';
+import NoAccess from '@/widgets/layout/ui/NoAccess';
 
 const COLLAPSE_KEY = 'akbw-admin-sidebar-mini';
 
@@ -36,7 +39,13 @@ export default function AdminLayout({
       return !v;
     });
 
-  const bottom = BOTTOM_NAV.map((h) => NAV_ITEMS.find((i) => i.href === h)!);
+  const { data: me } = useAdminMe();
+  const admin = me?.admin;
+  const bottom = BOTTOM_NAV.map(
+    (h) => NAV_ITEMS.find((i) => i.href === h)!,
+  ).filter((i) => !admin || canOpen(admin, i.href));
+  // Ruxsat yöq sahifa: so'rovlar baribir serverda rad etiladi, bu yerda tushunarli oyna körsatamiz
+  const blocked = Boolean(admin) && !canOpen(admin, pathname);
 
   return (
     <div className="min-h-dvh bg-bg text-ink flex">
@@ -64,7 +73,7 @@ export default function AdminLayout({
           key={pathname}
           className="akbw-main akbw-page-in flex-1 w-full max-w-[1480px] p-4 pb-28 md:p-7 md:pb-10"
         >
-          {children}
+          {blocked ? <NoAccess /> : children}
         </main>
       </div>
 

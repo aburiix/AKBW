@@ -9,7 +9,7 @@ import { memberAgeGroup, memberParams } from '@/lib/family';
 import { avatarBg, memberShort, useFamilyStore, useMembers, type Member } from '@/lib/familyStore';
 import { useAuth } from '@/lib/auth';
 import { useLang, useT } from '@/lib/i18n';
-import { F, useColors, useStyles, type Palette } from '@/lib/theme';
+import { DS, F, useColors, useStyles, type Palette } from '@/lib/theme';
 import type { Product } from '@/lib/types';
 
 /** A'zo uchun mahsulotlar: jins + yosh guruhi + byudjet; byudjetda topilmasa — byudjetsiz */
@@ -81,7 +81,7 @@ function FamilyCta() {
       </View>
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={s.ctaTitle}>{t("Oilangizni qo'shing")}</Text>
-        <Text style={{ color: c.mute, fontSize: 12.5 }}>{t("Har biriga mos o'lcham va kiyimni o'zimiz tanlaymiz")}</Text>
+        <Text style={{ color: c.mute, fontSize: 12 }}>{t("Har biriga mos o'lcham va kiyimni o'zimiz tanlaymiz")}</Text>
       </View>
       <View style={s.ctaBtn}>
         <Text style={{ color: c.onIvory, fontSize: 12, fontWeight: '600' }}>＋ {t("Qo'shish")}</Text>
@@ -165,8 +165,8 @@ const mk = (c: Palette) =>
     cta: { marginHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14, padding: 18, borderRadius: 22, borderWidth: 1, borderColor: c.line, backgroundColor: c.s1 },
     ctaDot: { width: 38, height: 38, borderRadius: 19, borderWidth: 2 },
     ctaTitle: { fontFamily: F.serif, fontSize: 20, color: c.text },
-    ctaBtn: { height: 36, paddingHorizontal: 14, borderRadius: 999, backgroundColor: c.ivory, justifyContent: 'center' },
-    member: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 50, paddingLeft: 6, paddingRight: 16, borderRadius: 999, borderWidth: 1, borderColor: c.line2 },
+    ctaBtn: { height: DS.btnCompact, paddingHorizontal: 14, borderRadius: 999, backgroundColor: c.ivory, justifyContent: 'center' },
+    member: { flexDirection: 'row', alignItems: 'center', gap: 10, height: DS.btn, paddingLeft: 6, paddingRight: 16, borderRadius: 999, borderWidth: 1, borderColor: c.line2 },
     memberAvatar: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
-    memberLetter: { fontFamily: F.serif, fontSize: 15, color: '#1b1714' },
+    memberLetter: { fontFamily: F.serif, fontSize: 16, color: '#1b1714' },
   });

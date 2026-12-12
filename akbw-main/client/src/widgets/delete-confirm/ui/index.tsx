@@ -39,7 +39,7 @@ export default function DeleteConfirmModal({
                 <ModalTitle className="text-lg font-black uppercase tracking-tight text-red-600">
                   {title}
                 </ModalTitle>
-                <ModalDescription className="text-[10px] text-red-400 font-bold uppercase tracking-widest mt-0.5">
+                <ModalDescription className="text-[11px] md:text-[10px] text-red-400 font-bold uppercase tracking-widest mt-0.5">
                   O‘chirishni tasdiqlang
                 </ModalDescription>
               </div>
@@ -65,13 +65,13 @@ export default function DeleteConfirmModal({
             <Button
               variant="ghost"
               onClick={onClose}
-              className="flex-1 rounded-xl h-14 font-black uppercase tracking-widest text-[10px] cursor-pointer"
+              className="flex-1 rounded-xl h-14 font-black uppercase tracking-widest text-[11px] md:text-[10px] cursor-pointer"
             >
               Bekor qilish
             </Button>
             <Button
               onClick={onConfirm}
-              className="flex-1 rounded-2xl h-14 bg-red-500 hover:bg-red-600 text-white font-black uppercase tracking-widest text-[10px] shadow-lg shadow-red-200 transition-all hover:scale-[1.02] active:scale-98 cursor-pointer"
+              className="flex-1 rounded-2xl h-14 bg-red-500 hover:bg-red-600 text-white font-black uppercase tracking-widest text-[11px] md:text-[10px] shadow-lg shadow-red-200 transition-all hover:scale-[1.02] active:scale-98 cursor-pointer"
             >
               Tasdiqlash
             </Button>

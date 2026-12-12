@@ -70,8 +70,8 @@ function Head({
     <FadeUp>
       <div className="flex items-end justify-between gap-4 mb-4 md:mb-6">
         <div>
-          <span className="lbl text-ivory/50 block mb-2.5">{kicker}</span>
-          <h2 className="serif text-[clamp(28px,3.2vw,44px)] leading-[1.05] text-ivory">
+          <span className="lbl text-ivory/50 block mb-1.5 md:mb-2.5">{kicker}</span>
+          <h2 className="serif text-[24px] md:text-[clamp(28px,3.2vw,44px)] leading-[1.05] text-ivory">
             {title}
           </h2>
         </div>
@@ -89,17 +89,17 @@ function Head({
 function FamilyCta() {
   const t = useTranslations('Family');
   return (
-    <section className="pt-11 md:pt-20">
+    <section className="pt-8 md:pt-20">
       <Link
         href="/profile"
-        className="flex items-center gap-4 rounded-[22px] md:rounded-[26px] border border-line bg-surface p-[18px] md:p-7 hover:border-line-2 transition-colors"
+        className="flex items-center gap-3 md:gap-4 rounded-[22px] md:rounded-[26px] border border-line bg-surface p-4 md:p-7 hover:border-line-2 transition-colors"
       >
-        <span className="flex -space-x-3 shrink-0">
+        <span className="flex -space-x-2.5 md:-space-x-3 shrink-0">
           {[0, 2, 3].map((i) => (
             <span
               key={i}
               style={{ backgroundImage: avatarBg(i) }}
-              className="size-10 md:size-12 rounded-full border-2 border-[var(--c-surface)]"
+              className="size-8 md:size-12 rounded-full border-2 border-[var(--c-surface)]"
             />
           ))}
         </span>
@@ -107,7 +107,7 @@ function FamilyCta() {
           <span className="serif text-[20px] md:text-[26px] leading-tight text-ivory">
             {t('cta_title')}
           </span>
-          <span className="text-[12.5px] md:text-[14px] text-ivory/55">
+          <span className="text-[14px] text-ivory/55">
             {t('cta_text')}
           </span>
         </span>
@@ -139,7 +139,7 @@ export default function PersonalBlocks() {
   return (
     <>
       {self && (mine.loading || mine.items.length > 0) && (
-        <section className="pt-11 md:pt-20">
+        <section className="pt-8 md:pt-20">
           <Head
             kicker={t('hello', { name: userName })}
             title={t('for_you')}
@@ -151,7 +151,7 @@ export default function PersonalBlocks() {
       )}
 
       {others.length > 0 ? (
-        <section className="pt-11 md:pt-20">
+        <section className="pt-8 md:pt-20">
           <Head
             kicker={t('family_kicker')}
             title={t('family_title')}

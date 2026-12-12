@@ -586,7 +586,7 @@ function Profile({ children, page }: ProfileProps) {
         </div>
 
         {!(activeTab === 'menu' && activeSubSection) && (
-          <ModalDescription className="mt-5 text-[10.5px] text-center leading-relaxed text-ivory/35">
+          <ModalDescription className="mt-5 text-[11px] md:text-[10.5px] text-center leading-relaxed text-ivory/35">
             {t('security_note')}
           </ModalDescription>
         )}

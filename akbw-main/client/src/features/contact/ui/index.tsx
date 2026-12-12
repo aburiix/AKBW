@@ -73,7 +73,7 @@ export default function ContactPage() {
         <div className="max-w-3xl">
           <span className="lbl text-ivory/40">AKBW · {t('title')}</span>
           <motion.h1
-            className="serif text-[44px] md:text-[80px] leading-[0.98] text-ivory mt-4"
+            className="serif text-[34px] md:text-[80px] leading-[0.98] text-ivory mt-4"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
@@ -111,7 +111,7 @@ export default function ContactPage() {
                   )}
                 </div>
                 <p className="lbl text-ivory/45 mt-10">{t(method.title)}</p>
-                <p className="serif text-[22px] md:text-[24px] text-ivory mt-2 break-words">
+                <p className="serif text-[20px] md:text-[24px] text-ivory mt-2 break-words">
                   {t(method.value)}
                 </p>
                 <p className="text-[13px] text-ivory/45 mt-2">
@@ -140,7 +140,7 @@ export default function ContactPage() {
             {/* Ijtimoiy tarmoqlar */}
             <FadeUp>
               <div className="rounded-[24px] border border-line bg-surface p-6 md:p-8">
-                <h2 className="serif text-[28px] md:text-[34px] text-ivory leading-tight">
+                <h2 className="serif text-[24px] md:text-[34px] text-ivory leading-tight">
                   {t('socials_title')}
                 </h2>
                 <p className="text-[14.5px] text-ivory/55 mt-3">
@@ -175,7 +175,7 @@ export default function ContactPage() {
                   <span className="lbl">{t('working_hours_title')}</span>
                 </div>
                 <p className="text-night/60 mt-6">{t('working_days')}</p>
-                <p className="serif text-[34px] md:text-[40px] leading-none mt-1">
+                <p className="serif text-[28px] md:text-[40px] leading-none mt-1">
                   {t('working_time')}
                 </p>
                 <p className="text-[13px] text-night/50 mt-4">{t('weekend')}</p>
@@ -186,7 +186,7 @@ export default function ContactPage() {
           {/* Savollar */}
           <FadeUp delay={0.1}>
             <div className="rounded-[24px] border border-line bg-surface p-6 md:p-8">
-              <h2 className="serif text-[28px] md:text-[34px] text-ivory leading-tight mb-4">
+              <h2 className="serif text-[24px] md:text-[34px] text-ivory leading-tight mb-4">
                 {t('faq_title')}
               </h2>
               <div className="divide-y divide-line">

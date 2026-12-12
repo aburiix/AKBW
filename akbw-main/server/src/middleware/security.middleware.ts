@@ -36,7 +36,8 @@ export const loginLimiterByAccount = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
   skipSuccessfulRequests: true,
-  keyGenerator: (req) => `acc:${digits(req.body?.phone) || req.body?.login || "x"}`,
+  // telefon raqami yoki login (aziz.karimov) — har biri öz hisobi
+  keyGenerator: (req) => `acc:${digits(req.body?.phone) || String(req.body?.phone || req.body?.login || "x").trim().toLowerCase()}`,
   handler: tooMany(15),
 });
 

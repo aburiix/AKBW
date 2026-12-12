@@ -1,5 +1,5 @@
 /**
- * Narx toifasi: Arzon (BUDGET) / O'rta (MID) / Premium (PREMIUM). Toza funksiyalar — testlar: test/priceTier.test.ts.
+ * Narx toifasi: Arzon (BUDGET) / Standart (MID) / Premium (PREMIUM). Toza funksiyalar — testlar: test/priceTier.test.ts.
  * Chegaralar kategoriyada (so'm): narx < mid — Arzon; mid ≤ narx < premium — O'rta; premium ≤ narx — Premium.
  * Narx — chegirmasiz (aksiyadagi premium kiyim premiumligicha qoladi).
  * Mavjud mahsulotlar migratsiyada (20261210200000_price_tier) xuddi shu qoida bilan hisoblangan.
@@ -54,7 +54,7 @@ export function productThresholds(
 
 /**
  * Admin yangi chegaralarni saqlashdan oldin: har bir kategoriyaning amaldagi chegarasi to'g'rimi
- * (O'rta < Premium). Qaytaradi: xato matni yoki null.
+ * (Standart < Premium). Qaytaradi: xato matni yoki null.
  */
 export function validateTiers(rows: CategoryTierRow[], nameOf: (id: number) => string): string | null {
     const byId = new Map(rows.map((r) => [r.id, r]));
@@ -66,7 +66,7 @@ export function validateTiers(rows: CategoryTierRow[], nameOf: (id: number) => s
         }
         const e = effectiveThresholds(r.id, byId);
         if (e.mid >= e.premium) {
-            return `«${nameOf(r.id)}»: «Örta» chegarasi (${e.mid.toLocaleString("ru-RU")}) «Premium» dan (${e.premium.toLocaleString("ru-RU")}) kichik bölsin`;
+            return `«${nameOf(r.id)}»: «Standart» chegarasi (${e.mid.toLocaleString("ru-RU")}) «Premium» dan (${e.premium.toLocaleString("ru-RU")}) kichik bölsin`;
         }
     }
     return null;

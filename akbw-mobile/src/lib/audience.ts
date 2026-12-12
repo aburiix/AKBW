@@ -161,7 +161,7 @@ export const KID_AGE_LABEL: Record<KidAge, string> = {
 export const SEX_LABEL: Record<Sex, string> = { girl: 'Qiz', boy: "O'g'il" };
 export const TIER_LABEL: Record<Tier, string> = {
   budget: 'Hamyonbop',
-  mid: "O'rta",
+  mid: 'Standart',
   premium: 'Premium',
 };
 export const TIER_SUB: Record<Tier, string> = {

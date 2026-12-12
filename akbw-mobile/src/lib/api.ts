@@ -6,6 +6,9 @@ import type {
   BrandListItem,
   BrandSort,
   AssistantUi,
+  ChatRow,
+  ChatStatus,
+  ChatThreadInfo,
   BtsBranch,
   BtsList,
   BtsPlace,
@@ -130,6 +133,14 @@ export const api = {
   },
   product: (id: string | number) => request<Product>(`/product/${id}`),
   recommended: () => request<{ newest: Product[]; mostSold: Product[] }>('/product/recommended/all'),
+  // bosh sahifa «AKBW haqida» paneli — admin'da özgartirilgan matn (bo'sh maydon — standart)
+  homeIntro: () =>
+    request<{
+      ok: boolean;
+      data: Partial<Record<'uz' | 'ru' | 'en', { kicker: string; title: string; text: string; points: string[] }>> & {
+        image?: string; // juftlik örnidagi fonsiz PNG ('' — standart)
+      };
+    }>('/site-content/home-intro'),
   categories: () => request<Category[]>('/product/categories'),
   sizes: () => request<{ id: number; name: string }[]>('/product/sizes'),
   colors: () => request<{ id: number; name: string }[]>('/product/colors'),
@@ -232,8 +243,15 @@ export const api = {
 
   // AKBW AI
   assistantMe: () => request<AssistantMe>('/assistant/me'),
-  assistantThread: (id: string) =>
-    request<{ messages: { id: number; role: 'user' | 'assistant'; ui: AssistantUi }[] }>(`/assistant/threads/${id}`),
+  assistantThread: (id: string, after?: number) =>
+    request<{ thread: ChatThreadInfo; messages: ChatRow[] }>(`/assistant/threads/${id}${after ? `?after=${after}` : ''}`),
+  // umumiy chat (AI + operator)
+  chatCurrent: () => request<{ enabled: boolean; thread: ChatThreadInfo | null; messages: ChatRow[] }>('/assistant/current'),
+  chatOperator: (threadId?: string | null) =>
+    request<{ ok: boolean; threadId: string; status: ChatStatus }>('/assistant/operator', {
+      method: 'POST',
+      body: { threadId: threadId ?? undefined, source: 'app' },
+    }),
   deleteThread: (id: string) => request<{ ok: boolean }>(`/assistant/threads/${id}`, { method: 'DELETE' }),
 
   // kiyib ko'rish

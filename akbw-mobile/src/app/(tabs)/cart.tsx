@@ -7,7 +7,7 @@ import { Button, Center, Label, PageTitle, Screen } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { cartCount, useCart, type CartItem } from '@/lib/cart';
 import { finalPrice, formatPrice } from '@/lib/format';
-import { label, useColors, useStyles, useTabBarSpace, type Palette } from '@/lib/theme';
+import { DS, chipText, label, useColors, useStyles, useTabBarSpace, type Palette } from '@/lib/theme';
 
 export default function Cart() {
   const t = useT();
@@ -24,7 +24,7 @@ export default function Cart() {
       <Screen style={{ paddingTop: insets.top }}>
         <PageTitle kicker={t('AKBW · Savat')}>{t('Savat')}</PageTitle>
         <Center>
-          <Text style={{ color: c.mute, fontSize: 15 }}>{t("Savat hozircha bo'sh")}</Text>
+          <Text style={{ color: c.mute, fontSize: 16 }}>{t("Savat hozircha bo'sh")}</Text>
           <Button title={t("Katalogga o'tish")} variant="ghost" onPress={() => router.navigate('/catalog')} />
         </Center>
       </Screen>
@@ -88,7 +88,7 @@ function Row({ item, onQty, onRemove }: { item: CartItem; onQty: (q: number) => 
             </Pressable>
           </View>
           <Pressable onPress={onRemove} style={({ pressed }) => [s.cancel, pressed && { opacity: 0.6 }]}>
-            <Text style={[label(8.5), { color: c.sale, letterSpacing: 1.2 }]}>{t('Bekor qilish')}</Text>
+            <Text style={[chipText(), { color: c.sale, letterSpacing: 1.2 }]}>{t('Bekor qilish')}</Text>
           </Pressable>
         </View>
       </View>
@@ -101,10 +101,10 @@ const mk = (c: Palette) =>
     row: { flexDirection: 'row', gap: 14, backgroundColor: c.s1, borderRadius: 20, borderWidth: 1, borderColor: c.line, padding: 10 },
     img: { width: 92, height: 122, borderRadius: 14, backgroundColor: c.s2 },
     name: { fontSize: 14, color: c.text },
-    price: { fontSize: 15, color: c.text },
+    price: { fontSize: 16, color: c.text },
     qtyRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
-    cancel: { height: 34, width: 108, borderRadius: 999, borderWidth: 1, borderColor: c.sale, alignItems: 'center', justifyContent: 'center' },
-    qty: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', width: 108, borderWidth: 1, borderColor: c.line2, borderRadius: 999, height: 34 },
+    cancel: { height: DS.btnCompact, width: 112, borderRadius: 999, borderWidth: 1, borderColor: c.sale, alignItems: 'center', justifyContent: 'center' },
+    qty: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', width: 112, borderWidth: 1, borderColor: c.line2, borderRadius: 999, height: DS.btnCompact },
     qtyBtn: { width: 34, alignItems: 'center' },
     qtyTxt: { fontSize: 18, color: c.text },
     qtyNum: { minWidth: 22, textAlign: 'center', color: c.text },

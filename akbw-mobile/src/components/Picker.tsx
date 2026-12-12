@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useT } from '@/lib/i18n';
 import { FlatList, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { F, label, useColors, useStyles, type Palette } from '@/lib/theme';
+import { DS, F, label, useColors, useStyles, type Palette } from '@/lib/theme';
 
 type Item = { code: string; name: string; sub?: string };
 
@@ -79,23 +79,23 @@ const mk = (c: Palette) =>
   StyleSheet.create({
   field: { backgroundColor: c.s1, borderRadius: 20, borderWidth: 1, borderColor: c.line, paddingHorizontal: 16, paddingVertical: 12, gap: 2 },
   label: { ...label(10), color: c.mute2 },
-  value: { fontSize: 15, color: c.text },
+  value: { fontSize: 16, color: c.text },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, marginBottom: 12 },
-  headTitle: { fontFamily: F.serif, fontSize: 26, color: c.text },
-  close: { fontSize: 15, color: c.mute },
+  headTitle: { fontFamily: F.serif, fontSize: 24, color: c.text },
+  close: { fontSize: 16, color: c.mute },
   search: {
     marginHorizontal: 16,
     marginBottom: 8,
-    height: 44,
-    borderRadius: 22,
+    height: DS.input,
+    borderRadius: 24,
     backgroundColor: c.s1,
     borderWidth: 1,
     borderColor: c.line,
     paddingHorizontal: 18,
-    fontSize: 15,
+    fontSize: 16,
     color: c.text,
   },
   row: { paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.line },
-  rowText: { fontSize: 15, color: c.text },
+  rowText: { fontSize: 16, color: c.text },
   rowSub: { fontSize: 12, color: c.mute, marginTop: 2 },
 });

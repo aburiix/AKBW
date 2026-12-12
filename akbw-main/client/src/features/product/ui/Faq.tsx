@@ -11,7 +11,7 @@ export default function Faq({ activeTab }: { activeTab: string }) {
   if (activeTab !== 'faqs') return null;
 
   return (
-    <div className="max-w-4xl flex flex-col gap-2.5">
+    <div className="max-w-4xl flex flex-col gap-2 md:gap-2.5">
       {[0, 1, 2].map((i) => {
         const open = openIndex === i;
         return (
@@ -19,10 +19,10 @@ export default function Faq({ activeTab }: { activeTab: string }) {
             type="button"
             key={i}
             onClick={() => setOpenIndex(open ? null : i)}
-            className="text-left p-4 md:p-5 bg-surface border border-line rounded-[18px] hover:bg-surface-2 transition-colors cursor-pointer"
+            className="text-left px-4 py-3.5 md:p-5 bg-surface border border-line rounded-[18px] hover:bg-surface-2 transition-colors cursor-pointer"
           >
             <span className="flex items-center justify-between gap-3">
-              <span className="text-[15px] md:text-[16px] text-ivory">
+              <span className="text-[16px] text-ivory">
                 {t(`faqs.${i}.q`)}
               </span>
               {open ? (
@@ -32,7 +32,7 @@ export default function Faq({ activeTab }: { activeTab: string }) {
               )}
             </span>
             {open && (
-              <span className="block mt-2.5 text-[14px] leading-relaxed text-ivory/60">
+              <span className="block mt-2 md:mt-2.5 text-[14px] leading-relaxed text-ivory/60">
                 {t(`faqs.${i}.a`)}
               </span>
             )}

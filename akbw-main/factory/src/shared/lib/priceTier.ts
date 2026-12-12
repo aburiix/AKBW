@@ -1,12 +1,12 @@
 /**
- * Narx toifasi (Arzon / Örta / Premium) — server bilan bir xil qoida: server/src/utils/priceTier.util.ts.
+ * Narx toifasi (Arzon / Standart / Premium) — server bilan bir xil qoida: server/src/utils/priceTier.util.ts.
  * Kabinetda faqat ko'rsatish uçun; haqiqiy toifani server saqlaşda hisoblaydi.
  */
 export type PriceTier = 'BUDGET' | 'MID' | 'PREMIUM';
 
 export const PRICE_TIER_LABEL: Record<PriceTier, string> = {
   BUDGET: 'Arzon',
-  MID: 'Örta',
+  MID: 'Standart',
   PREMIUM: 'Premium',
 };
 

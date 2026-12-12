@@ -18,10 +18,36 @@ export interface IAssistantSize {
   product_id: number | null;
   product_name?: string;
 }
+export interface IChatProductCard {
+  id: number;
+  name: string;
+  price: number;
+  image: string;
+  brand?: string;
+}
 export interface IAssistantUi {
   text: string;
   cards?: IAssistantProduct[];
   size?: IAssistantSize | null;
+  /** operator xabari — xodim ismi */
+  admin?: string;
+  /** «Savol berish» — mahsulot kartoçkasi */
+  product?: IChatProductCard;
+}
+export type ChatRole = 'user' | 'assistant' | 'operator' | 'system';
+export type ChatStatus = 'AI' | 'WAITING' | 'OPERATOR' | 'CLOSED';
+export interface IChatThreadInfo {
+  id: string;
+  title: string;
+  status: ChatStatus;
+  ai_enabled: boolean;
+  operator: string | null;
+}
+export interface IChatRow {
+  id: number;
+  role: ChatRole;
+  ui: IAssistantUi;
+  createdAt: string;
 }
 export interface IAssistantMe {
   ok: boolean;
@@ -37,9 +63,29 @@ export const getAssistantMeRequest = async (): Promise<IAssistantMe> =>
 
 export const getAssistantThreadRequest = async (
   id: string,
-): Promise<{
-  messages: { id: number; role: 'user' | 'assistant'; ui: IAssistantUi }[];
-}> => (await httpClient.get(`/assistant/threads/${id}`)).data;
+  after?: number,
+): Promise<{ thread: IChatThreadInfo; messages: IChatRow[] }> =>
+  (
+    await httpClient.get(`/assistant/threads/${id}`, {
+      params: after ? { after } : undefined,
+    })
+  ).data;
+
+/** Umumiy chat: joriy suhbat (bölmasa thread: null) */
+export const getCurrentChatRequest = async (): Promise<{
+  enabled: boolean;
+  thread: IChatThreadInfo | null;
+  messages: IChatRow[];
+}> => (await httpClient.get('/assistant/current')).data;
+
+/** «Operator bilan gaplaşiş» */
+export const requestOperatorRequest = async (threadId?: string | null) =>
+  (
+    await httpClient.post('/assistant/operator', {
+      threadId: threadId ?? undefined,
+      source: 'site',
+    })
+  ).data as { ok: boolean; threadId: string; status: ChatStatus };
 
 export const deleteAssistantThreadRequest = async (id: string) =>
   (await httpClient.delete(`/assistant/threads/${id}`)).data;
@@ -63,6 +109,10 @@ export async function streamAssistantChat(
     message: string;
     threadId?: string | null;
     productId?: number | null;
+    /** «Bu mahsulot haqida savol berish» — kartoçka chatda körinadi */
+    ask?: boolean;
+    /** «Yangi suhbat» bosilgan */
+    newThread?: boolean;
   },
   onEvent: (event: string, data: any) => void,
   signal?: AbortSignal,
@@ -75,7 +125,7 @@ export async function streamAssistantChat(
         'Accept-Language': getLocaleFromPathname(),
         Authorization: `Bearer ${useUserStore.getState().token ?? ''}`,
       },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...body, source: 'site' }),
       signal,
     });
 

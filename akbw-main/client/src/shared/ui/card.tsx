@@ -47,7 +47,7 @@ export const CardTitle = React.forwardRef<HTMLParagraphElement, CardTitleProps>(
     <h3
       ref={ref}
       className={cn(
-        'text-2xl font-semibold leading-none tracking-tight',
+        'text-xl md:text-2xl font-semibold leading-none tracking-tight',
         className,
       )}
       {...props}

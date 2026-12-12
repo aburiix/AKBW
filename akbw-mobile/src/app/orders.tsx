@@ -3,12 +3,13 @@ import { useT } from '@/lib/i18n';
 import { useFocusEffect } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Modal, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Modal, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { Button, Center } from '@/components/ui';
 import { api, trName } from '@/lib/api';
 import { formatPrice } from '@/lib/format';
 import { F, label, useColors, useStyles, type Palette } from '@/lib/theme';
 import type { Order, OrderState } from '@/lib/types';
+import { Loader } from '@/components/Loader';
 
 const statusOf = (c: Palette): Record<OrderState, { label: string; color: string }> => ({
   REVIEW: { label: 'Tekshirilmoqda', color: c.mute },
@@ -73,7 +74,7 @@ export default function Orders() {
   if (!orders && !error)
     return (
       <Center>
-        <ActivityIndicator color={c.text} />
+        <Loader />
       </Center>
     );
 
@@ -123,7 +124,7 @@ export default function Orders() {
               ))}
               <View style={s.foot}>
                 <Text style={s.total}>{formatPrice(o.total_price)}</Text>
-                {o.state === 'PENDING' && <Button title={t("To'lash")} onPress={() => setPaying(o)} style={{ height: 42 }} />}
+                {o.state === 'PENDING' && <Button title={t("To'lash")} onPress={() => setPaying(o)} size="sm" />}
               </View>
               {o.state === 'REVIEW' && <Text style={s.hint}>{t("Menejer tasdiqlagach, shu yerda to'lov tugmasi chiqadi.")}</Text>}
             </View>
@@ -163,6 +164,6 @@ const mk = (c: Palette) =>
   hint: { fontSize: 12, color: c.mute },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: c.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 40, gap: 10 },
-  sheetTitle: { fontFamily: F.serif, fontSize: 26, color: c.text, textAlign: 'center' },
-  sheetSum: { fontSize: 15, color: c.mute, textAlign: 'center', marginBottom: 6 },
+  sheetTitle: { fontFamily: F.serif, fontSize: 24, color: c.text, textAlign: 'center' },
+  sheetSum: { fontSize: 16, color: c.mute, textAlign: 'center', marginBottom: 6 },
 });

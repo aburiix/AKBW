@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import { prisma } from "../db/client.js";
+import { checkStaffAccess } from "../utils/staffAccess.js";
 
 export const checkAdmins = async (
   req: Request,
@@ -66,18 +67,27 @@ export const checkAdmins = async (
       },
       include: {
         access: true,
+        // Ishçi huquqi uni qöşgan Menejer huquqi bilan çeklanadi
+        createdBy: { select: { is_owner: true, level: true, permissions: true } },
       },
     });
 
     if (!admin) {
-      return res.status(404).json({
-        error: "Not Found",
+      // Xodim öçirilgan — 401: admin panel sessiyani yopadi va login sahifasiga qaytaradi
+      return res.status(401).json({
+        error: "Unauthorized",
         message: "Admin not found",
         ok: false,
       });
     }
 
     (req as any).admin = admin;
+
+    // Daraja va bölim ruxsatlari (Direktor / Menejer / Ishchi) — xarita: utils/staffAccess.ts
+    const denied = checkStaffAccess(admin, req.baseUrl, req.path, req.method);
+    if (denied) {
+      return res.status(403).json({ error: "Forbidden", code: "NO_ACCESS", message: denied, ok: false });
+    }
     next();
   } catch (error: any) {
     console.error("checkAdmins middleware error:", error);

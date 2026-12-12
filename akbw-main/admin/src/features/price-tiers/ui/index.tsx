@@ -106,7 +106,7 @@ export default function PriceTiers() {
   const submit = () => {
     if (invalid.length)
       return toast.error(
-        `«${invalid[0]!.name}»: «O‘rta» chegarasi «Premium» dan kichik bo‘lsin`,
+        `«${invalid[0]!.name}»: «Standart» chegarasi «Premium» dan kichik bo‘lsin`,
       );
     save.mutate(
       changed.map((c) => ({
@@ -141,7 +141,7 @@ export default function PriceTiers() {
             {c.name}
           </p>
           <p className="text-[11px] text-gray-400 mt-0.5">
-            Arzon — {fmt(e.mid)} so‘mgacha · O‘rta — {fmt(e.mid)}–
+            Arzon — {fmt(e.mid)} so‘mgacha · Standart — {fmt(e.mid)}–
             {fmt(e.premium)} · Premium — {fmt(e.premium)} dan
           </p>
         </td>
@@ -185,7 +185,7 @@ export default function PriceTiers() {
             Narx toifalari
           </h1>
           <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">
-            Arzon · O‘rta · Premium — har kategoriya uchun chegara
+            Arzon · Standart · Premium — har kategoriya uchun chegara
           </p>
         </div>
       </div>
@@ -216,7 +216,7 @@ export default function PriceTiers() {
                   Kategoriya
                 </th>
                 <th className="px-3 py-4 text-left text-[10px] uppercase tracking-[0.2em] font-black text-gray-400">
-                  O‘rta, so‘mdan
+                  Standart, so‘mdan
                 </th>
                 <th className="px-3 py-4 text-left text-[10px] uppercase tracking-[0.2em] font-black text-gray-400">
                   Premium, so‘mdan
@@ -245,7 +245,7 @@ export default function PriceTiers() {
       <div className="sticky bottom-4 z-30 rounded-2xl border border-gray-100 bg-white/95 backdrop-blur shadow-2xl shadow-black/20 px-5 py-3 flex items-center justify-between gap-4">
         <p className="text-xs text-gray-500">
           {invalid.length
-            ? `Xato: «${invalid[0]!.name}» — O‘rta chegarasi Premium dan kichik bo‘lsin`
+            ? `Xato: «${invalid[0]!.name}» — Standart chegarasi Premium dan kichik bo‘lsin`
             : changed.length
               ? `O‘zgargan: ${changed.length} ta kategoriya`
               : 'O‘zgarish yo‘q'}

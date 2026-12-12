@@ -57,7 +57,7 @@ export default React.memo(function Product({ product }: ProductProps) {
   return (
     <Link
       href={`/product/${product.id}`}
-      className="group relative flex flex-col gap-2.5 cursor-pointer"
+      className="group relative flex flex-col gap-2 md:gap-2.5 cursor-pointer"
     >
       <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-surface-2">
         <Image
@@ -86,7 +86,7 @@ export default React.memo(function Product({ product }: ProductProps) {
         {(product.price_tier === 'PREMIUM' || product.discount > 0) && (
           <span className="absolute z-10 left-2.5 top-2.5 flex flex-col items-start gap-1">
             {product.price_tier === 'PREMIUM' && (
-              <span className="h-6 px-2.5 rounded-full bg-night/60 backdrop-blur-md border border-star/45 text-star lbl !text-[9px] !tracking-[0.16em] leading-6">
+              <span className="h-6 px-2.5 rounded-full bg-night/60 backdrop-blur-md border border-star/45 text-star lbl !text-[11px] md:!text-[9px] !tracking-[0.16em] leading-6">
                 {tAudience('premium_badge')}
               </span>
             )}
@@ -102,7 +102,7 @@ export default React.memo(function Product({ product }: ProductProps) {
           onClick={handleToggleWishlist}
           aria-label="Sevimlilar"
           className={cn(
-            'absolute z-10 top-2 right-2 size-9 rounded-full grid place-items-center backdrop-blur-md transition-colors duration-300',
+            'ds-hit absolute z-10 top-2 right-2 size-9 rounded-full grid place-items-center backdrop-blur-md transition-colors duration-300',
             isFavorite
               ? 'bg-night/60 text-sale'
               : 'bg-night/45 text-ivory hover:text-sale',
@@ -118,7 +118,7 @@ export default React.memo(function Product({ product }: ProductProps) {
 
       <div className="flex flex-col gap-1 px-0.5">
         {product.categories?.[0]?.name && (
-          <span className="lbl !text-[9.5px] text-ivory/40">
+          <span className="lbl !text-[11px] md:!text-[9.5px] text-ivory/40">
             {product.categories[0].name}
           </span>
         )}
@@ -126,7 +126,7 @@ export default React.memo(function Product({ product }: ProductProps) {
           <div className="min-w-0">
             <h3 className="text-sm text-ivory line-clamp-1">{product.name}</h3>
             {product.brand && (
-              <span className="block text-[11px] text-star/90 line-clamp-1 mt-0.5">
+              <span className="block text-[12px] md:text-[11px] text-star/90 line-clamp-1 mt-0.5">
                 {product.brand.name}
                 {product.brand.seller_type === 'PERSON' ? (
                   <span className="text-ivory/45"> · {t('seller_person')}</span>
@@ -138,7 +138,7 @@ export default React.memo(function Product({ product }: ProductProps) {
           </div>
           <div
             className={cn(
-              'text-[15px] font-semibold whitespace-nowrap md:text-right',
+              'text-[16px] md:text-[15px] font-semibold whitespace-nowrap md:text-right',
               product.discount > 0 && 'text-sale',
             )}
           >
@@ -155,7 +155,7 @@ export default React.memo(function Product({ product }: ProductProps) {
           {product.rating > 0 ? (
             <span>{Number(product.rating).toFixed(1)}</span>
           ) : (
-            <span className="lbl !text-[9.5px] text-ivory/40">
+            <span className="lbl !text-[11px] md:!text-[9.5px] text-ivory/40">
               {t('no_rating')}
             </span>
           )}

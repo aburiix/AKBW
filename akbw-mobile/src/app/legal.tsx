@@ -110,14 +110,14 @@ export default function Legal() {
 const mk = (c: Palette) =>
   StyleSheet.create({
     hero: { borderRadius: 28, borderWidth: 1, borderColor: c.line, padding: 24, gap: 10, overflow: 'hidden' },
-    heroTitle: { fontFamily: F.serif, fontSize: 30, lineHeight: 34, color: '#EFE8DB' },
+    heroTitle: { fontFamily: F.serif, fontSize: 32, lineHeight: 36, color: '#EFE8DB' },
     heroSub: { fontSize: 14, lineHeight: 21, color: 'rgba(239,232,219,0.7)' },
     card: { backgroundColor: c.s1, borderRadius: 22, borderWidth: 1, borderColor: c.line, padding: 18, gap: 10 },
-    h: { fontFamily: F.serif, fontSize: 21, lineHeight: 26, color: c.text },
-    p: { fontSize: 14.5, lineHeight: 22, color: c.mute },
+    h: { fontFamily: F.serif, fontSize: 20, lineHeight: 25, color: c.text },
+    p: { fontSize: 14, lineHeight: 21, color: c.mute },
     warning: { color: c.text, backgroundColor: c.s2, borderRadius: 14, padding: 12, overflow: 'hidden' },
     stage: { backgroundColor: c.s2, borderRadius: 16, padding: 14, gap: 8 },
     stageTitle: { fontSize: 14, fontWeight: '600', color: c.text },
-    link: { fontSize: 14.5, lineHeight: 22, color: c.text, textDecorationLine: 'underline' },
+    link: { fontSize: 14, lineHeight: 21, color: c.text, textDecorationLine: 'underline' },
     foot: { textAlign: 'center', fontSize: 11, color: c.mute2, letterSpacing: 0.5, marginTop: 6 },
   });

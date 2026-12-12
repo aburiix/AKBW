@@ -20,7 +20,7 @@ export default function FavoritesPage() {
       <span className="lbl text-ivory/45 block mb-2">
         AKBW · {t('productCount', { count: list.length })}
       </span>
-      <h1 className="serif text-[36px] md:text-[56px] leading-none text-ivory mb-6 md:mb-10">
+      <h1 className="serif text-[28px] md:text-[56px] leading-none text-ivory mb-6 md:mb-10">
         {t('title')}
       </h1>
 
@@ -36,7 +36,7 @@ export default function FavoritesPage() {
             <span className="size-14 rounded-full bg-surface-2 grid place-items-center text-ivory/60">
               <Heart size={22} />
             </span>
-            <h2 className="serif text-[24px] text-ivory">{t('emptyTitle')}</h2>
+            <h2 className="serif text-[20px] md:text-[24px] text-ivory">{t('emptyTitle')}</h2>
             <p className="text-ivory/55 text-sm max-w-[34ch]">
               {t('emptyDescription')}
             </p>

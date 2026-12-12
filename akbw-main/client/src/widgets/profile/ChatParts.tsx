@@ -28,11 +28,11 @@ export function ChatHeader({
         <ArrowLeft size={17} />
       </button>
       <div className="relative grid place-items-center size-10 shrink-0 rounded-full glass">
-        <span className="font-display text-[10px] text-ivory">AKBW</span>
+        <span className="font-display text-[11px] md:text-[10px] text-ivory">AKBW</span>
         <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full bg-ok border-2 border-surface-2" />
       </div>
       <div className="min-w-0">
-        <p className="serif text-[20px] leading-tight text-ivory truncate">
+        <p className="serif text-[18px] md:text-[20px] leading-tight text-ivory truncate">
           {title}
         </p>
         <p className="text-[12px] text-ivory/45 truncate">{subtitle}</p>
@@ -98,7 +98,7 @@ export function ChatMessages({
                   )}
                   <p
                     className={cn(
-                      'text-[10.5px] mt-1 text-right tabular-nums',
+                      'text-[11px] md:text-[10.5px] mt-1 text-right tabular-nums',
                       mine ? 'text-night/45' : 'text-ivory/35',
                     )}
                   >

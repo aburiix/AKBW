@@ -32,7 +32,7 @@ export default function TryOnHistory() {
   return (
     <div className="wrap min-h-[70vh] pt-6 md:pt-10 pb-16">
       <span className="lbl text-ivory/45 block mb-2">AKBW · AI</span>
-      <h1 className="serif text-[36px] md:text-[56px] leading-none text-ivory mb-6 md:mb-10">
+      <h1 className="serif text-[28px] md:text-[56px] leading-none text-ivory mb-6 md:mb-10">
         {t('title')}
       </h1>
       {!token ? (
@@ -72,7 +72,7 @@ export default function TryOnHistory() {
                 />
               </Link>
               <div className="flex items-center justify-between">
-                <span className="lbl !text-[9px] text-ivory/45">
+                <span className="lbl !text-[11px] md:!text-[9px] text-ivory/45">
                   {new Date(it.createdAt).toLocaleDateString()}
                 </span>
                 <button

@@ -113,6 +113,8 @@ export interface IProductFilters {
   sortOrder?: 'asc' | 'desc';
   /** ALL — hammasi (qoralamalar ham), DRAFT — faqat qoralamalar */
   status?: 'ALL' | 'DRAFT' | 'PUBLISHED' | 'REJECTED';
+  /** akbw — faqat AKBW'ning özi (brendsiz) mahsulotlari */
+  owner?: 'akbw';
 }
 
 /** Import sozlamalari (narx formulasi va AI) */

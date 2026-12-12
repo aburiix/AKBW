@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maket — tortib yangilash (AKBW intro uslubida)</title>
+<style>
+@font-face{font-family:Kenao;src:url(Kenao.otf)}
+@font-face{font-family:Futura;src:url(futuralight.ttf)}
+@font-face{font-family:Golos;src:url(GolosText-Regular.ttf)}
+@font-face{font-family:Golos;src:url(GolosText-SemiBold.ttf);font-weight:600}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#1b1916;color:#f6f0e6;font-family:Golos,system-ui,sans-serif;
+  display:flex;gap:48px;align-items:center;justify-content:center;flex-wrap:wrap;padding:32px}
+
+/* ——— izoh ——— */
+.note{max-width:340px}
+.note h1{font-family:Kenao;font-weight:400;font-size:34px;margin:0 0 6px;letter-spacing:1px}
+.note .lbl{font-family:Futura;letter-spacing:.2em;font-size:11px;color:#e6c58a;text-transform:uppercase}
+.note ol{padding-left:18px;line-height:1.55;font-size:14px;color:rgba(246,240,230,.78)}
+.note li{margin-bottom:8px}
+.note b{color:#f6f0e6}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btns button{font-family:Futura;letter-spacing:.16em;text-transform:uppercase;font-size:11px;cursor:pointer;
+  border-radius:12px;padding:12px 16px;border:1px solid rgba(246,240,230,.2);background:transparent;color:#f6f0e6}
+.btns button.main{background:#efe8db;color:#13110f;border-color:#efe8db}
+
+/* ——— telefon ——— */
+.phone{width:375px;height:780px;border-radius:46px;border:10px solid #050504;background:#0e0d0b;position:relative;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);user-select:none;touch-action:none}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:13px;font-weight:600;position:relative;z-index:5;background:#0e0d0b}
+.topbar{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:relative;z-index:5;background:#0e0d0b;border-bottom:1px solid rgba(246,240,230,.08)}
+.topbar .logo{font-family:Kenao;font-size:26px;letter-spacing:1px}
+.topbar .ic{width:34px;height:34px;border-radius:50%;border:1px solid rgba(246,240,230,.16)}
+
+/* tortilganda oçiladigan joy — intro foni */
+.ptr{position:absolute;left:0;right:0;top:96px;height:0;overflow:hidden;z-index:1;
+  background:radial-gradient(80% 90% at 50% 60%,#3A2717,#1A120B 62%,#0E0A07)}
+.glow{position:absolute;border-radius:50%;pointer-events:none;transition:transform 1.2s ease,opacity .6s}
+.g1{width:300px;height:300px;left:-90px;top:-120px;background:radial-gradient(circle,rgba(196,140,84,.5),transparent 68%)}
+.g2{width:260px;height:260px;right:-80px;top:-40px;background:radial-gradient(circle,rgba(142,92,52,.55),transparent 68%)}
+.mark{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:stretch}
+.letters{display:flex;justify-content:center}
+.letters span{font-family:Kenao;font-size:40px;line-height:1.1;letter-spacing:1.2px;color:#F3EBDD;display:inline-block;
+  opacity:0;transform:translateY(12px);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1)}
+.letters span:last-child{letter-spacing:0}
+.letters span.on{opacity:1;transform:none}
+.line{height:1.5px;background:#9C8573;margin-top:-3px;transform:scaleX(0);transform-origin:center;transition:transform .25s ease}
+.hint{position:absolute;left:0;right:0;top:12px;text-align:center;font-family:Futura;font-size:9.5px;letter-spacing:.24em;color:rgba(243,235,221,.55);transition:opacity .2s}
+
+/* yuklanmoqda: harflar navbat bilan «nafas oladi», çiziq u yoqdan-bu yoqqa yuguradi */
+.loading .letters span{animation:breathe 1.2s ease-in-out infinite}
+.loading .letters span:nth-child(2){animation-delay:.15s}
+.loading .letters span:nth-child(3){animation-delay:.3s}
+.loading .letters span:nth-child(4){animation-delay:.45s}
+@keyframes breathe{0%,100%{opacity:1;transform:none}50%{opacity:.35;transform:translateY(-3px)}}
+.loading .line{transform:scaleX(1);background:linear-gradient(90deg,transparent,#e6c58a,transparent) 0 0/40% 100% no-repeat,#5c4a3c;animation:run 1.1s linear infinite}
+@keyframes run{from{background-position:-40% 0,0 0}to{background-position:140% 0,0 0}}
+.loading .glow.g1{transform:translate(60px,40px) scale(1.15)}
+.loading .glow.g2{transform:translate(-50px,-30px) scale(1.1)}
+.done .line{transform:scaleX(1);background:#e6c58a}
+
+/* sahifa */
+.content{position:absolute;left:0;right:0;top:96px;bottom:0;background:#0e0d0b;z-index:2;padding:16px 16px 90px;
+  will-change:transform}
+.content.spring{transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+.hero{height:150px;border-radius:18px;background:linear-gradient(135deg,#2b241d,#191612);border:1px solid rgba(246,240,230,.08);
+  padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .t{font-family:Kenao;font-size:24px}
+.hero .s{font-size:12px;color:rgba(246,240,230,.6)}
+.sec{font-family:Futura;letter-spacing:.2em;font-size:10px;color:rgba(246,240,230,.6);margin:18px 2px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card .img{aspect-ratio:3/4;border-radius:14px;background:#1d1a16;border:1px solid rgba(246,240,230,.06)}
+.card:nth-child(2) .img{background:#231f1a}.card:nth-child(3) .img{background:#1a1815}
+.card .n{font-size:12px;margin-top:7px;color:rgba(246,240,230,.85)}
+.card .p{font-size:12px;font-weight:600;margin-top:2px}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:72px;background:rgba(14,13,11,.96);border-top:1px solid rgba(246,240,230,.08);z-index:6;
+  display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px;font-size:10px;color:rgba(246,240,230,.5)}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:5px}
+.tabs i{width:20px;height:20px;border-radius:6px;border:1.5px solid currentColor}
+.tabs .on{color:#f6f0e6}
+.toast{position:absolute;left:50%;top:108px;transform:translate(-50%,-10px);opacity:0;z-index:7;background:#efe8db;color:#13110f;
+  font-size:11px;padding:7px 12px;border-radius:20px;transition:.3s;font-weight:600}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.tick{position:absolute;right:14px;bottom:14px;z-index:8;font-family:Futura;font-size:9px;letter-spacing:.18em;color:#e6c58a;opacity:0;transition:opacity .15s}
+.tick.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="note">
+  <span class="lbl">Maket · ilova</span>
+  <h1>Tortib yangilash</h1>
+  <ol>
+    <li><b>Tortasiz</b> — tepada intro foni (iliq nurlar) oçiladi, <b>A·K·B·W</b> harflari tortgan sari birin-ketin çiqadi. Har harfda yengil «tik» titraş.</li>
+    <li><b>Oxirigaça tortilsa</b> — harflar tagida çiziq yoyiladi, «QÖYIB YUBORING» yoziladi, yumşoq zarba.</li>
+    <li><b>Qöyib yuborasiz</b> — yangilanayotganda harflar navbat bilan «nafas oladi», çiziq bö'ylab oltin nur yuguradi.</li>
+    <li><b>Tayyor</b> — çiziq oltin bölib yonadi, sahifa ohista joyiga qaytadi. Ovoz yöq.</li>
+    <li>Kam tortib qöyib yuborilsa — hech narsa yangilanmaydi, sahifa joyiga qaytadi.</li>
+  </ol>
+  <p style="font-size:13px;color:rgba(246,240,230,.6)">Telefon ekranini sichqonça (yoki barmoq) bilan pastga torting.</p>
+  <div class="btns">
+    <button class="main" id="demo">Özi körsatsin</button>
+  </div>
+</div>
+
+<div class="phone" id="phone">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="topbar"><span class="logo">AKBW</span><span class="ic"></span></div>
+
+  <div class="ptr" id="ptr">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="hint" id="hint">PASTGA TORTING</div>
+    <div class="mark">
+      <div class="letters" id="letters"><span>A</span><span>K</span><span>B</span><span>W</span></div>
+      <div class="line" id="line"></div>
+    </div>
+  </div>
+
+  <div class="content" id="content">
+    <div class="hero"><div class="t">Yangi kolleksiya</div><div class="s">Qiş 2026 · 40 dan ortiq brend</div></div>
+    <div class="sec">SIZ UÇUN</div>
+    <div class="grid">
+      <div class="card"><div class="img"></div><div class="n">Jun palto</div><div class="p">890 000 söm</div></div>
+      <div class="card"><div class="img"></div><div class="n">Trikotaj sviter</div><div class="p">320 000 söm</div></div>
+      <div class="card"><div class="img"></div><div class="n">Klassik şim</div><div class="p">410 000 söm</div></div>
+      <div class="card"><div class="img"></div><div class="n">Çarm kamar</div><div class="p">150 000 söm</div></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Yangilandi</div>
+  <div class="tick" id="tick">· TIK ·</div>
+  <div class="tabs"><div class="on"><i></i>Bosh</div><div><i></i>Katalog</div><div><i></i>Savat</div><div><i></i>Sevimli</div><div><i></i>Profil</div></div>
+</div>
+
+<script>
+const MAX = 150;        // tortiş çegarasi (px) — şunda yangilanadi
+const HOLD = 110;       // yuklanayotganda oçiq turadigan balandlik
+const phone = document.getElementById('phone');
+const ptr = document.getElementById('ptr');
+const content = document.getElementById('content');
+const letters = [...document.querySelectorAll('#letters span')];
+const line = document.getElementById('line');
+const hint = document.getElementById('hint');
+const toast = document.getElementById('toast');
+const tickEl = document.getElementById('tick');
+
+let startY = null, dist = 0, busy = false, shown = 0, armed = false;
+
+function tick(label){ tickEl.textContent = label; tickEl.classList.add('show'); clearTimeout(tick.t); tick.t = setTimeout(()=>tickEl.classList.remove('show'), 260); if (navigator.vibrate) navigator.vibrate(8); }
+
+function render(d){
+  // qarşiliq: barmoq uzoqlaşgan sari sekinroq ergaşadi
+  const h = Math.max(0, d);
+  content.style.transform = `translateY(${h}px)`;
+  ptr.style.height = h + 'px';
+  const p = Math.min(h / MAX, 1);
+  const n = Math.min(4, Math.floor(p * 4.0001 + (p >= 1 ? 0 : 0)));
+  letters.forEach((el, i) => el.classList.toggle('on', i < Math.floor(p * 4 + 0.0001) || p >= 1));
+  const now = p >= 1 ? 4 : Math.floor(p * 4);
+  if (now > shown) tick('· TIK ·');
+  shown = now;
+  line.style.transform = `scaleX(${Math.max(0, (p - 0.75) / 0.25)})`;
+  if (p >= 1 && !armed){ armed = true; tick('· ZARBA ·'); }
+  if (p < 1) armed = false;
+  hint.textContent = p >= 1 ? 'QÖYIB YUBORING' : 'PASTGA TORTING';
+  hint.style.opacity = h > 30 ? 1 : 0;
+}
+
+function release(){
+  content.classList.add('spring');
+  if (dist >= MAX){
+    busy = true;
+    hint.textContent = 'YANGILANMOQDA';
+    ptr.classList.add('loading');
+    content.style.transform = `translateY(${HOLD}px)`; ptr.style.height = HOLD + 'px'; ptr.style.transition = 'height .45s cubic-bezier(.2,.9,.25,1)';
+    setTimeout(() => {           // ma'lumot keldi
+      ptr.classList.remove('loading'); ptr.classList.add('done'); hint.textContent = 'TAYYOR';
+      setTimeout(() => {
+        content.style.transform = 'translateY(0)'; ptr.style.height = '0px';
+        toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'), 1400);
+        setTimeout(() => { ptr.classList.remove('done'); ptr.style.transition = ''; letters.forEach(l=>l.classList.remove('on')); line.style.transform='scaleX(0)'; shown = 0; armed = false; busy = false; content.classList.remove('spring'); }, 480);
+      }, 450);
+    }, 1900);
+  } else {
+    ptr.style.transition = 'height .45s cubic-bezier(.2,.9,.25,1)';
+    render(0);
+    setTimeout(()=>{ ptr.style.transition=''; content.classList.remove('spring'); }, 460);
+  }
+  dist = 0;
+}
+
+const y = e => (e.touches ? e.touches[0].clientY : e.clientY);
+phone.addEventListener('pointerdown', e => { if (busy) return; startY = e.clientY; content.classList.remove('spring'); phone.setPointerCapture(e.pointerId); });
+phone.addEventListener('pointermove', e => {
+  if (startY === null || busy) return;
+  const raw = Math.max(0, e.clientY - startY);
+  dist = raw < MAX ? raw * 0.75 : MAX * 0.75 + (raw - MAX) * 0.35; // rezina kabi
+  dist = Math.min(dist * 1.33, 210);
+  render(dist);
+});
+['pointerup','pointercancel'].forEach(ev => phone.addEventListener(ev, () => { if (startY === null) return; startY = null; release(); }));
+
+// «Özi körsatsin» — sekin tortib, qöyib yuboradi
+document.getElementById('demo').onclick = () => {
+  if (busy) return;
+  let d = 0;
+  content.classList.remove('spring');
+  const step = () => { d += 3; dist = d; render(d); if (d < MAX + 12) requestAnimationFrame(step); else setTimeout(release, 350); };
+  requestAnimationFrame(step);
+};
+</script>
+</body>
+</html>

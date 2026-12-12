@@ -26,7 +26,7 @@ import {
   type Who,
 } from '@/lib/audience';
 import { formatPrice } from '@/lib/format';
-import { F, label, useColors, useStyles, type Palette } from '@/lib/theme';
+import { DS, chipText, F, label, useColors, useStyles, type Palette } from '@/lib/theme';
 import type { Category, Named } from '@/lib/types';
 
 export type Filters = {
@@ -184,11 +184,11 @@ export function FilterSheet({
       <View style={{ flex: 1, backgroundColor: c.bg }}>
         <View style={s.head}>
           <Pressable hitSlop={10} onPress={() => setDraft(EMPTY_FILTERS)}>
-            <Text style={[label(10.5), { color: c.mute }]}>{t("Tozalash")}</Text>
+            <Text style={[chipText(), { color: c.mute }]}>{t("Tozalash")}</Text>
           </Pressable>
           <Text style={s.title}>{t("Filtr")}</Text>
           <Pressable hitSlop={10} onPress={onClose}>
-            <Text style={[label(10.5), { color: c.text }]}>{t("Yopish")}</Text>
+            <Text style={[chipText(), { color: c.text }]}>{t("Yopish")}</Text>
           </Pressable>
         </View>
 
@@ -346,7 +346,7 @@ export function FilterSheet({
               ))}
             </View>
             {!!(draft.min || draft.max) && (
-              <Text style={{ color: c.mute, fontSize: 13 }}>
+              <Text style={{ color: c.mute, fontSize: 14 }}>
                 {draft.min ? formatPrice(Number(draft.min)) : '0'} — {draft.max ? formatPrice(Number(draft.max)) : t('cheksiz')}
               </Text>
             )}
@@ -392,11 +392,11 @@ export function TierSwitch({ value, onChange, big }: { value: Tier | null; onCha
               style={
                 big
                   ? { fontFamily: F.serif, fontSize: 16, color: on ? c.onIvory : premium ? c.star : c.text }
-                  : { fontSize: 12.5, color: on ? c.onIvory : premium ? c.star : c.text }
+                  : { fontSize: 12, color: on ? c.onIvory : premium ? c.star : c.text }
               }>
               {t(TIER_LABEL[tier])}
             </Text>
-            {big && <Text style={{ fontSize: 10.5, color: on ? c.onIvory : c.mute2, opacity: on ? 0.6 : 1 }}>{t(TIER_SUB[tier])}</Text>}
+            {big && <Text style={{ fontSize: 11, color: on ? c.onIvory : c.mute2, opacity: on ? 0.6 : 1 }}>{t(TIER_SUB[tier])}</Text>}
           </Pressable>
         );
       })}
@@ -416,18 +416,18 @@ const mk = (c: Palette) =>
       borderBottomWidth: 1,
       borderBottomColor: c.line,
     },
-    title: { fontFamily: F.serif, fontSize: 26, color: c.text },
+    title: { fontFamily: F.serif, fontSize: 24, color: c.text },
     block: { gap: 12 },
     wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     input: {
       flex: 1,
-      height: 50,
+      height: DS.btnPrimary,
       borderRadius: 999,
       backgroundColor: c.s1,
       borderWidth: 1,
       borderColor: c.line2,
       paddingHorizontal: 20,
-      fontSize: 15,
+      fontSize: 16,
       color: c.text,
     },
     bar: { paddingHorizontal: 16, paddingTop: 12, gap: 8, borderTopWidth: 1, borderTopColor: c.line, backgroundColor: c.bg },
