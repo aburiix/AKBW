@@ -6,6 +6,7 @@ import { prisma } from "../db/client.js";
 import type { ICreateOrderRequest } from "../types/delivery.types.js";
 import { createShipmentsAfterPayment } from "./order.controller.js";
 import axios from "axios";
+import { notifyShipmentState } from "../services/customerTg.service.js";
 
 const VALID_TRANSITIONS: Record<ShipmentState, ShipmentState[]> = {
     [ShipmentState.PENDING]: [ShipmentState.READY_FOR_BTS],
@@ -527,6 +528,9 @@ export const updateShipmentStatus = async (req: Request, res: Response, next: Ne
                 ...(senderRegionCode && { sender_region_code: senderRegionCode }),
             },
         });
+
+        // holat özgargan bo'lsa — mijozga Telegram xabari (yölga çiqdi / yetib keldi / bekor)
+        if (state && state !== shipment.state) void notifyShipmentState(updatedShipment.id, String(state));
 
         return res.status(200).json({
             ok: true,

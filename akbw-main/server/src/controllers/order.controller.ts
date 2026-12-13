@@ -1,4 +1,5 @@
 import { syncCustomerByOrder, syncCustomerToSheet } from "../services/sheetsSync.service.js";
+import { notifyOrderState } from "../services/customerTg.service.js";
 import { stockRows } from "../services/stock.service.js";
 import { checkOrder } from "../utils/stock.util.js";
 import { escapeHtml } from "../utils/html.util.js";
@@ -141,6 +142,8 @@ async function createShipmentsAfterPayment(orderId: number) {
       console.log(`Shipments already exist for order ${orderId}, skipping creation`);
       return;
     }
+    // birinçi marta to'langanda — mijozga Telegram xabari (bog'langan bo'lsa)
+    void notifyOrderState(orderId, "PAID");
 
     // Group order items by factory/self
     const grouped = new Map<string, any>();
@@ -578,6 +581,7 @@ export const updateOrderStatus = async (
       data: { state },
     });
     syncCustomerToSheet(order.user_id);
+    if (state === OrderState.CANCELLED) void notifyOrderState(order.id, "CANCELLED");
 
     if (state === OrderState.PAID) {
       await createShipmentsAfterPayment(order.id);

@@ -5605,6 +5605,7 @@ export namespace Prisma {
     availableBonus: number | null
     totalEarnedBonus: number | null
     totalUsedBonus: number | null
+    telegramId: string | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -5626,6 +5627,7 @@ export namespace Prisma {
     availableBonus: number | null
     totalEarnedBonus: number | null
     totalUsedBonus: number | null
+    telegramId: string | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -5648,6 +5650,7 @@ export namespace Prisma {
     totalEarnedBonus: number
     totalUsedBonus: number
     budget_tiers: number
+    telegramId: number
     _all: number
   }
 
@@ -5683,6 +5686,7 @@ export namespace Prisma {
     availableBonus?: true
     totalEarnedBonus?: true
     totalUsedBonus?: true
+    telegramId?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -5704,6 +5708,7 @@ export namespace Prisma {
     availableBonus?: true
     totalEarnedBonus?: true
     totalUsedBonus?: true
+    telegramId?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -5726,6 +5731,7 @@ export namespace Prisma {
     totalEarnedBonus?: true
     totalUsedBonus?: true
     budget_tiers?: true
+    telegramId?: true
     _all?: true
   }
 
@@ -5835,6 +5841,7 @@ export namespace Prisma {
     totalEarnedBonus: number
     totalUsedBonus: number
     budget_tiers: $Enums.PriceTier[]
+    telegramId: string | null
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -5876,6 +5883,7 @@ export namespace Prisma {
     totalEarnedBonus?: boolean
     totalUsedBonus?: boolean
     budget_tiers?: boolean
+    telegramId?: boolean
     helpChatMessages?: boolean | User$helpChatMessagesArgs<ExtArgs>
     askForChatMessages?: boolean | User$askForChatMessagesArgs<ExtArgs>
     reviews?: boolean | User$reviewsArgs<ExtArgs>
@@ -5913,6 +5921,7 @@ export namespace Prisma {
     totalEarnedBonus?: boolean
     totalUsedBonus?: boolean
     budget_tiers?: boolean
+    telegramId?: boolean
     referrer?: boolean | User$referrerArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5936,6 +5945,7 @@ export namespace Prisma {
     totalEarnedBonus?: boolean
     totalUsedBonus?: boolean
     budget_tiers?: boolean
+    telegramId?: boolean
     referrer?: boolean | User$referrerArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5959,9 +5969,10 @@ export namespace Prisma {
     totalEarnedBonus?: boolean
     totalUsedBonus?: boolean
     budget_tiers?: boolean
+    telegramId?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "phone" | "refreshToken" | "name" | "lastName" | "gender" | "birthDate" | "region" | "district" | "email" | "profile_picture" | "createdAt" | "updatedAt" | "referralCode" | "referredBy" | "availableBonus" | "totalEarnedBonus" | "totalUsedBonus" | "budget_tiers", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "phone" | "refreshToken" | "name" | "lastName" | "gender" | "birthDate" | "region" | "district" | "email" | "profile_picture" | "createdAt" | "updatedAt" | "referralCode" | "referredBy" | "availableBonus" | "totalEarnedBonus" | "totalUsedBonus" | "budget_tiers" | "telegramId", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     helpChatMessages?: boolean | User$helpChatMessagesArgs<ExtArgs>
     askForChatMessages?: boolean | User$askForChatMessagesArgs<ExtArgs>
@@ -6030,6 +6041,10 @@ export namespace Prisma {
        * Byudjet: qaysi narx toifalari qulay (bo'sh — hammasi)
        */
       budget_tiers: $Enums.PriceTier[]
+      /**
+       * Telegram foydalanuvchi ID (do'kon boti Mini App'idan kirganda bog'lanadi) — avtomatik kirish va buyurtma xabarlari uchun
+       */
+      telegramId: string | null
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -6486,6 +6501,7 @@ export namespace Prisma {
     readonly totalEarnedBonus: FieldRef<"User", 'Int'>
     readonly totalUsedBonus: FieldRef<"User", 'Int'>
     readonly budget_tiers: FieldRef<"User", 'PriceTier[]'>
+    readonly telegramId: FieldRef<"User", 'String'>
   }
     
 
@@ -54602,7 +54618,8 @@ export namespace Prisma {
     availableBonus: 'availableBonus',
     totalEarnedBonus: 'totalEarnedBonus',
     totalUsedBonus: 'totalUsedBonus',
-    budget_tiers: 'budget_tiers'
+    budget_tiers: 'budget_tiers',
+    telegramId: 'telegramId'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -55579,6 +55596,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFilter<"User"> | number
     totalUsedBonus?: IntFilter<"User"> | number
     budget_tiers?: EnumPriceTierNullableListFilter<"User">
+    telegramId?: StringNullableFilter<"User"> | string | null
     helpChatMessages?: HelpChatMessagesListRelationFilter
     askForChatMessages?: AskForChatMessagesListRelationFilter
     reviews?: ReviewsListRelationFilter
@@ -55615,6 +55633,7 @@ export namespace Prisma {
     totalEarnedBonus?: SortOrder
     totalUsedBonus?: SortOrder
     budget_tiers?: SortOrder
+    telegramId?: SortOrderInput | SortOrder
     helpChatMessages?: HelpChatMessagesOrderByRelationAggregateInput
     askForChatMessages?: AskForChatMessagesOrderByRelationAggregateInput
     reviews?: ReviewsOrderByRelationAggregateInput
@@ -55636,6 +55655,7 @@ export namespace Prisma {
     phone?: string
     refreshToken?: string
     referralCode?: string
+    telegramId?: string
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
@@ -55668,7 +55688,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadListRelationFilter
     assistantMemories?: AssistantMemoryListRelationFilter
     familyMembers?: FamilyMemberListRelationFilter
-  }, "id" | "phone" | "refreshToken" | "referralCode">
+  }, "id" | "phone" | "refreshToken" | "referralCode" | "telegramId">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
@@ -55690,6 +55710,7 @@ export namespace Prisma {
     totalEarnedBonus?: SortOrder
     totalUsedBonus?: SortOrder
     budget_tiers?: SortOrder
+    telegramId?: SortOrderInput | SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -55720,6 +55741,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntWithAggregatesFilter<"User"> | number
     totalUsedBonus?: IntWithAggregatesFilter<"User"> | number
     budget_tiers?: EnumPriceTierNullableListFilter<"User">
+    telegramId?: StringNullableWithAggregatesFilter<"User"> | string | null
   }
 
   export type FamilyMemberWhereInput = {
@@ -58907,6 +58929,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -58943,6 +58966,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -58977,6 +59001,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -59013,6 +59038,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -59048,6 +59074,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
   }
 
   export type UserUpdateManyMutationInput = {
@@ -59069,6 +59096,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -59091,6 +59119,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type FamilyMemberCreateInput = {
@@ -62629,6 +62658,7 @@ export namespace Prisma {
     totalEarnedBonus?: SortOrder
     totalUsedBonus?: SortOrder
     budget_tiers?: SortOrder
+    telegramId?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
@@ -62656,6 +62686,7 @@ export namespace Prisma {
     availableBonus?: SortOrder
     totalEarnedBonus?: SortOrder
     totalUsedBonus?: SortOrder
+    telegramId?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -62677,6 +62708,7 @@ export namespace Prisma {
     availableBonus?: SortOrder
     totalEarnedBonus?: SortOrder
     totalUsedBonus?: SortOrder
+    telegramId?: SortOrder
   }
 
   export type UserSumOrderByAggregateInput = {
@@ -69290,6 +69322,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -69325,6 +69358,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -69363,6 +69397,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -69397,6 +69432,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -69824,6 +69860,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -69859,6 +69896,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -69912,6 +69950,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFilter<"User"> | number
     totalUsedBonus?: IntFilter<"User"> | number
     budget_tiers?: EnumPriceTierNullableListFilter<"User">
+    telegramId?: StringNullableFilter<"User"> | string | null
   }
 
   export type AdressesUpsertWithWhereUniqueWithoutUserInput = {
@@ -70090,6 +70129,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -70125,6 +70165,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -70174,6 +70215,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -70209,6 +70251,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -72585,6 +72628,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     orders?: OrdersCreateNestedManyWithoutUserInput
@@ -72620,6 +72664,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     orders?: OrdersUncheckedCreateNestedManyWithoutUserInput
@@ -72735,6 +72780,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     orders?: OrdersUpdateManyWithoutUserNestedInput
@@ -72770,6 +72816,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     orders?: OrdersUncheckedUpdateManyWithoutUserNestedInput
@@ -72926,6 +72973,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -72961,6 +73009,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -73172,6 +73221,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -73207,6 +73257,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -73773,6 +73824,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -73808,6 +73860,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -73884,6 +73937,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -73919,6 +73973,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -73988,6 +74043,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
     orders?: OrdersCreateNestedManyWithoutUserInput
@@ -74023,6 +74079,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
     orders?: OrdersUncheckedCreateNestedManyWithoutUserInput
@@ -74148,6 +74205,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
     orders?: OrdersUpdateManyWithoutUserNestedInput
@@ -74183,6 +74241,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrdersUncheckedUpdateManyWithoutUserNestedInput
@@ -74301,6 +74360,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -74336,6 +74396,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -74401,6 +74462,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -74436,6 +74498,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -74489,6 +74552,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
     orders?: OrdersCreateNestedManyWithoutUserInput
@@ -74524,6 +74588,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
     orders?: OrdersUncheckedCreateNestedManyWithoutUserInput
@@ -74649,6 +74714,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
     orders?: OrdersUpdateManyWithoutUserNestedInput
@@ -74684,6 +74750,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrdersUncheckedUpdateManyWithoutUserNestedInput
@@ -74773,6 +74840,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -74808,6 +74876,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -74887,6 +74956,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -74922,6 +74992,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -75792,6 +75863,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -75827,6 +75899,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -75911,6 +75984,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -75946,6 +76020,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -76324,6 +76399,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -76359,6 +76435,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -76408,6 +76485,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -76443,6 +76521,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -76476,6 +76555,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -76511,6 +76591,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -76637,6 +76718,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -76672,6 +76754,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -76959,6 +77042,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -76994,6 +77078,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -77043,6 +77128,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -77078,6 +77164,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -77704,6 +77791,7 @@ export namespace Prisma {
     totalEarnedBonus?: number
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
   }
 
   export type AdressesCreateManyUserInput = {
@@ -77986,6 +78074,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -78020,6 +78109,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -78054,6 +78144,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFieldUpdateOperationsInput | number
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type AdressesUpdateWithoutUserInput = {

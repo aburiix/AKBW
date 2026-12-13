@@ -61,6 +61,8 @@
     "feed_kicker": "AKBW · Всё",
     "feed_title": "Все товары",
     "feed_more": "Показать ещё",
+    "refreshing": "Обновление",
+    "refreshed": "Обновлено",
     "feed_end": "Вы посмотрели все товары"
   },
   "Footer": {
@@ -960,6 +962,10 @@
     "close": "Закрыть",
     "nothing": "Ничего не найдено",
     "get_code": "Получить код",
+    "tg_login": "Войти по номеру из Telegram",
+    "tg_or": "или по SMS-коду",
+    "tg_phone_ok": "Номер подтверждён через Telegram — заполните данные",
+    "tg_register": "Зарегистрироваться",
     "has_account": "Уже есть аккаунт?",
     "no_account": "Нет аккаунта?",
     "login": "Войти",

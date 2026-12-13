@@ -5,7 +5,13 @@ import { createPortal } from 'react-dom';
 import { useLocale, useTranslations } from 'next-intl';
 import { X, Fingerprint } from 'lucide-react';
 import { sendSms, verifySms } from '@/shared/config/api/sms/sms.request';
-import { login, register } from '@/shared/config/api/auth/auth.request';
+import {
+  login,
+  register,
+  telegramContactRequest,
+  telegramLinkRequest,
+} from '@/shared/config/api/auth/auth.request';
+import { getTelegram } from '@/shared/lib/telegram';
 import { ownerLoginSite } from '@/shared/config/api/owner/owner.request';
 import { useUserStore } from '@/shared/store/user.store';
 import { cn } from '@/shared/lib/utils';
@@ -157,6 +163,41 @@ function AuthForm({
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [timer, setTimer] = useState(0);
+  // Telegram Mini App ichida: raqam Telegram orqali tasdiqlansa — SMS kerak emas
+  const [inTg, setInTg] = useState(false);
+  const [tgProof, setTgProof] = useState<string | null>(null);
+  useEffect(() => {
+    setInTg(!!getTelegram()?.requestContact);
+  }, []);
+
+  /** Kirgaç (har qanday yöl bilan) — Telegram akkauntiga bog'laymiz: buyurtma xabarlari botga keladi */
+  const finish = async (token: string, refreshToken?: string) => {
+    setToken(token, refreshToken);
+    const tg = getTelegram();
+    if (tg) await telegramLinkRequest(tg.initData).catch(() => {});
+    onDone();
+  };
+
+  const tgContact = () => {
+    const tg = getTelegram();
+    if (!tg?.requestContact) return;
+    setError(null);
+    tg.requestContact((ok, res) => {
+      if (!ok || !res?.response) return;
+      run(async () => {
+        const r = await telegramContactRequest(tg.initData, res.response!);
+        const d = r?.data;
+        if (d?.ok && d.token) return finish(d.token, d.refreshToken);
+        if (d?.register && d.verifyToken) {
+          // yangi mijoz: raqam tayyor, faqat ism, tug'ilgan sana va manzilni töldiradi
+          setReg(true);
+          setPhone(formatPhone(d.phone));
+          setTgProof(d.verifyToken);
+          setNote(t('tg_phone_ok'));
+        }
+      });
+    });
+  };
 
   useEffect(() => {
     const ref = new URLSearchParams(window.location.search).get('ref');
@@ -170,6 +211,7 @@ function AuthForm({
 
   const switchMode = (toReg: boolean) => {
     setReg(toReg);
+    setTgProof(null);
     setStep('form');
     setError(null);
     setNote(null);
@@ -217,6 +259,23 @@ function AuthForm({
 
   const sendCode = () =>
     run(async () => {
+      if (tgProof) {
+        // raqam Telegram orqali tasdiqlangan — darhol röyxatdan ötkazamiz
+        const r = await register({
+          phone,
+          name: name.trim(),
+          lastName: lastName.trim(),
+          gender,
+          birthDate,
+          region,
+          district,
+          email: email.trim() || undefined,
+          referralCode: referral.trim() || undefined,
+          verifyToken: tgProof,
+        });
+        if (!r?.data?.token) throw new Error();
+        return finish(r.data.token, r.data.refreshToken);
+      }
       setNote(null);
       if (reg) {
         const r = await sendSms({ phone });
@@ -261,8 +320,7 @@ function AuthForm({
             })
           : await login({ phone, verifyToken });
       if (!r?.data?.token) throw new Error();
-      setToken(r.data.token, r.data.refreshToken);
-      onDone();
+      await finish(r.data.token, r.data.refreshToken);
     });
 
   return (
@@ -280,6 +338,23 @@ function AuthForm({
 
       {step === 'form' && (
         <>
+          {/* Telegram ichida: bir bosişda kiriş — raqam Telegram'dan olinadi, SMS kod kerak emas */}
+          {inTg && !tgProof && (
+            <>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={tgContact}
+                className={cn(btnBase, 'bg-[#2AABEE]')}
+                style={{ color: '#fff' }}
+              >
+                {busy ? '…' : t('tg_login')}
+              </button>
+              <p className="text-center text-[13px] text-ivory/50 -my-1">
+                {t('tg_or')}
+              </p>
+            </>
+          )}
           {!!note && (
             <p className="text-star text-center text-[13px]">{note}</p>
           )}
@@ -348,6 +423,7 @@ function AuthForm({
             inputMode="tel"
             autoComplete="tel"
             value={phone}
+            readOnly={!!tgProof}
             onChange={(e) => setPhone(formatPhone(e.target.value))}
           />
           {reg && (
@@ -402,7 +478,7 @@ function AuthForm({
             onClick={sendCode}
             className={cn(btnBase, 'bg-ivory text-night')}
           >
-            {busy ? '…' : t('get_code')}
+            {busy ? '…' : tgProof ? t('tg_register') : t('get_code')}
           </button>
           {!!error && (
             <p className="text-sale text-center text-[14px]">{error}</p>
@@ -601,7 +677,9 @@ export function PickerField({
         onClick={() => setOpen(true)}
         className="w-full text-left bg-surface rounded-[20px] border border-line px-4 py-3 flex flex-col gap-0.5 disabled:opacity-45"
       >
-        <span className={`${LBL} text-[11px] md:text-[10px] tracking-[0.2em] text-ivory/40`}>
+        <span
+          className={`${LBL} text-[11px] md:text-[10px] tracking-[0.2em] text-ivory/40`}
+        >
           {label}
         </span>
         <span
@@ -613,7 +691,9 @@ export function PickerField({
       {open && (
         <div className="fixed inset-0 z-[210] bg-night flex flex-col pt-[calc(env(safe-area-inset-top)+16px)] md:pt-4">
           <div className="flex justify-between items-center px-4 mb-3">
-            <h3 className="serif text-[22px] md:text-[26px] text-ivory">{label}</h3>
+            <h3 className="serif text-[22px] md:text-[26px] text-ivory">
+              {label}
+            </h3>
             <button
               onClick={() => setOpen(false)}
               className="text-[15px] text-ivory/60"

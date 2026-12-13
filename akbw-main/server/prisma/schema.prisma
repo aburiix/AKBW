@@ -43,6 +43,8 @@ model User {
   familyMembers      FamilyMember[]
   /// Byudjet: qaysi narx toifalari qulay (bo'sh — hammasi)
   budget_tiers       PriceTier[]          @default([])
+  /// Telegram foydalanuvchi ID (do'kon boti Mini App'idan kirganda bog'lanadi) — avtomatik kirish va buyurtma xabarlari uchun
+  telegramId         String?              @unique
 }
 
 /// Oila a'zosi: kim (jins, tug'ilgan oy/yil) va o'lchamlari. VIP menejer o'lchasa — measured_by/measured_at.

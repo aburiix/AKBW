@@ -65,6 +65,8 @@ declare const messages: {
     "feed_kicker": "AKBW · Hammasi",
     "feed_title": "Barça mahsulotlar",
     "feed_more": "Yana körsatiş",
+    "refreshing": "Yangilanmoqda",
+    "refreshed": "Yangilandi",
     "feed_end": "Hamma mahsulotlarni kördingiz"
   },
   "Footer": {
@@ -999,6 +1001,10 @@ declare const messages: {
     "close": "Yopiş",
     "nothing": "Heç narsa topilmadi",
     "get_code": "Kod oliş",
+    "tg_login": "Telegram raqamim bilan kiriş",
+    "tg_or": "yoki SMS kod bilan",
+    "tg_phone_ok": "Raqam Telegram orqali tasdiqlandi — ma'lumotlaringizni töldiring",
+    "tg_register": "Röyxatdan ötiş",
     "has_account": "Akkauntingiz bormi?",
     "no_account": "Akkauntingiz yöqmi?",
     "login": "Kiriş",

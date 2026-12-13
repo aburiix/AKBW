@@ -139,7 +139,8 @@ exports.Prisma.UserScalarFieldEnum = {
   availableBonus: 'availableBonus',
   totalEarnedBonus: 'totalEarnedBonus',
   totalUsedBonus: 'totalUsedBonus',
-  budget_tiers: 'budget_tiers'
+  budget_tiers: 'budget_tiers',
+  telegramId: 'telegramId'
 };
 
 exports.Prisma.FamilyMemberScalarFieldEnum = {

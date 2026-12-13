@@ -4,6 +4,11 @@ import { useEffect } from 'react';
 import { useTheme } from 'next-themes';
 import { usePathname, useRouter } from '@/shared/config/i18n/navigation';
 import { getTelegram, haptic } from '@/shared/lib/telegram';
+import { useUserStore } from '@/shared/store/user.store';
+import {
+  telegramLinkRequest,
+  telegramLoginRequest,
+} from '@/shared/config/api/auth/auth.request';
 
 /** Sahifa fonining haqiqiy rangi (tungi/kunduzgi mavzuga qarab) */
 const pageBg = () =>
@@ -40,6 +45,24 @@ export default function TelegramProvider() {
       if (el && !(el as HTMLButtonElement).disabled) haptic('light');
     };
     document.addEventListener('pointerdown', onDown, { passive: true });
+
+    // Avtomatik kiriş (ilovadagidek bir marta kirgan mijoz qayta kod kiritmaydi):
+    // Telegram akkaunti bog'langan bo'lsa — darhol kiramiz; allaqaçon kirgan bo'lsa — bog'lab qöyamiz (xabarlar uçun)
+    const { token, setToken } = useUserStore.getState();
+    if (!token) {
+      telegramLoginRequest(tg.initData)
+        .then((r) => {
+          if (r?.data?.ok && r.data.token) {
+            setToken(r.data.token, r.data.refreshToken);
+            window.location.reload();
+          }
+        })
+        .catch(() => {});
+    } else if (!sessionStorage.getItem('tg-linked')) {
+      telegramLinkRequest(tg.initData)
+        .then(() => sessionStorage.setItem('tg-linked', '1'))
+        .catch(() => {});
+    }
     return () => document.removeEventListener('pointerdown', onDown);
   }, []);
 

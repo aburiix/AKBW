@@ -36,6 +36,10 @@ export interface TgWebApp {
     notificationOccurred: (t: 'error' | 'success' | 'warning') => void;
     selectionChanged: () => void;
   };
+  /** Bot API 6.9+: foydalanuvchi telefon raqamini ulaşadi (imzolangan javob — serverda tekşiriladi) */
+  requestContact?: (
+    cb: (ok: boolean, res?: { response?: string; status?: string }) => void,
+  ) => void;
   onEvent: (e: string, cb: () => void) => void;
   offEvent: (e: string, cb: () => void) => void;
 }

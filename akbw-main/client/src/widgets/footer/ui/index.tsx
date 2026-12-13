@@ -67,7 +67,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="mt-16 md:mt-28 border-t border-line pt-12 pb-8 text-ivory">
+    <footer className="site-footer mt-16 md:mt-28 border-t border-line pt-12 pb-8 text-ivory">
       <div className="wrap">
         <div className="grid grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-8 lg:gap-10">
           <div className="col-span-2 lg:col-span-1">

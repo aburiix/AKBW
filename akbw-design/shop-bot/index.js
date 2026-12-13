@@ -46,6 +46,9 @@ bot.start((ctx) =>
   ctx.reply(T[lang(ctx)].hi(esc(ctx.from?.first_name || "")), { parse_mode: "HTML", ...shopKeyboard(ctx) }),
 );
 bot.command("shop", (ctx) => ctx.reply(T[lang(ctx)].help, shopKeyboard(ctx)));
+// Mini App'da «Telegram raqamim bilan kiriş» bosilganda Telegram raqamni chatga ham yuboradi — qisqa javob
+const OK = { uz: "✅ Raqamingiz qabul qilindi. Dökonga qayting 👇", ru: "✅ Номер получен. Вернитесь в магазин 👇", en: "✅ Number received. Back to the shop 👇" };
+bot.on("contact", (ctx) => ctx.reply(OK[lang(ctx)], shopKeyboard(ctx)));
 bot.on("message", (ctx) => ctx.reply(T[lang(ctx)].help, shopKeyboard(ctx)));
 
 // Chat pastidagi doimiy "Do'kon" menyu tugmasi (hamma uchun)

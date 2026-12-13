@@ -8,12 +8,14 @@ import { memberAgeGroup } from '@/shared/lib/family';
 import { useMembers } from '@/features/family/lib/hooks';
 import type { Member } from '@/features/family/lib/view';
 import Product from '../product';
+import { isTelegram } from '@/shared/lib/telegram';
 
 /** Katalogdan bir sahifada nechta mahsulot olinadi (bir yuklashda 2 sahifa — ilovadagidek) */
 const PAGE = 10;
 /**
  * Saytda pastda footer (AKBW haqida, qoidalar…) bor — lenta cheksiz bo'lsa unga yetib bo'lmaydi.
- * Shuning uçun avval ROWS qator körinadi, «Yana ko'rsatish» bosilsa — yana ROWS qator (ilovada esa cheksiz).
+ * Shuning uçun avval ROWS qator körinadi, «Yana ko'rsatish» bosilsa — yana ROWS qator.
+ * Ilovada va Telegram Mini App'da (u yerda footer yo'q) — cheksiz: pastga yetganda o'zi qo'şiladi.
  * Qator: telefonda 2 ta, kompyuterda 4 ta mahsulot.
  */
 const ROWS = 4;
@@ -68,6 +70,11 @@ export default function MixedFeed() {
     upd();
     mq.addEventListener('change', upd);
     return () => mq.removeEventListener('change', upd);
+  }, []);
+  // Telegram ichida — ilovadagidek cheksiz lenta
+  const [endless, setEndless] = useState(false);
+  useEffect(() => {
+    setEndless(isTelegram());
   }, []);
   const order = useRef<number[]>([]);
   const idx = useRef(0);
@@ -138,6 +145,12 @@ export default function MixedFeed() {
   useEffect(() => {
     load(true);
   }, [load]);
+  // Telegram'da pastga tortib yangilanganda — lenta qaytadan aralaştiriladi
+  useEffect(() => {
+    const on = () => load(true);
+    window.addEventListener('akbw:refresh', on);
+    return () => window.removeEventListener('akbw:refresh', on);
+  }, [load]);
 
   // körsatiladigan qatorlarga mahsulot yetmasa — keyingi qismni yuklaymiz
   const need = rows * cols;
@@ -146,6 +159,21 @@ export default function MixedFeed() {
   }, [feed.length, need, more, loading, load]);
   const visible = feed.slice(0, need);
   const hasMore = feed.length > need || more;
+
+  // cheksiz rejim: ro'yxat oxiriga yaqinlaşganda yana ROWS qator
+  const sentinel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!endless || !el || !hasMore) return;
+    const io = new IntersectionObserver(
+      (e) => {
+        if (e.some((x) => x.isIntersecting)) setRows((r) => r + ROWS);
+      },
+      { rootMargin: '800px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [endless, hasMore, visible.length]);
 
   if (!feed.length) return null;
 
@@ -162,8 +190,10 @@ export default function MixedFeed() {
           <Product key={p.id} product={p} />
         ))}
       </div>
-      <div className="flex justify-center pt-6 md:pt-10">
-        {hasMore ? (
+      <div ref={sentinel} className="flex justify-center pt-6 md:pt-10">
+        {hasMore && endless ? (
+          <span className="w-6 h-6 rounded-full border-2 border-line border-t-ivory animate-spin" />
+        ) : hasMore ? (
           <button
             onClick={() => setRows((r) => r + ROWS)}
             disabled={loading && feed.length < need}

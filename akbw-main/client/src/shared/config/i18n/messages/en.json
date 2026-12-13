@@ -61,6 +61,8 @@
     "feed_kicker": "AKBW · Everything",
     "feed_title": "All products",
     "feed_more": "Show more",
+    "refreshing": "Refreshing",
+    "refreshed": "Updated",
     "feed_end": "You've seen all products"
   },
   "Footer": {
@@ -957,6 +959,10 @@
     "close": "Close",
     "nothing": "Nothing found",
     "get_code": "Get code",
+    "tg_login": "Sign in with my Telegram number",
+    "tg_or": "or with an SMS code",
+    "tg_phone_ok": "Number confirmed via Telegram — fill in your details",
+    "tg_register": "Sign up",
     "has_account": "Already have an account?",
     "no_account": "Don't have an account?",
     "login": "Sign in",

@@ -1,3 +1,4 @@
+import { notifyOrderState } from "./customerTg.service.js";
 import {
     OrderState,
     TransactionState
@@ -242,6 +243,7 @@ class PaynetService {
                 where: { id: Number(transaction.order_id) },
                 data: { state: OrderState.CANCELLED }
             });
+            void notifyOrderState(Number(transaction.order_id), "CANCELLED");
         }
 
         const result = {
