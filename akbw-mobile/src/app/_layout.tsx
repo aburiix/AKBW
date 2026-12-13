@@ -13,6 +13,7 @@ import { installGlobalErrorHandlers } from '@/lib/notify';
 import { Toasts } from '@/components/Toasts';
 import { Intro } from '@/components/Intro';
 import { PushSetup } from '@/components/PushSetup';
+import { PushPrompt } from '@/components/PushPrompt';
 
 SplashScreen.preventAutoHideAsync();
 // Har qanday kutilmagan xato foydalanuvchiga xabar bilan ko'rsatiladi
@@ -92,6 +93,7 @@ export default function RootLayout() {
       </Stack>
       <Toasts />
       <PushSetup />
+      <PushPrompt />
       {intro && <Intro onDone={endIntro} />}
     </ThemeProvider>
     </GestureHandlerRootView>

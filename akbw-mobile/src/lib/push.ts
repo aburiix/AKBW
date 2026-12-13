@@ -1,8 +1,11 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import { API_URL } from '@/lib/api';
 
 /**
@@ -79,3 +82,52 @@ export async function registerPush(authToken: string | null, lang: string, ask: 
 }
 
 export const currentPushToken = () => lastToken;
+
+// ——— Ruxsatni mazmunli paytda so'raş ———
+// iOS tizim oynasini faqat BIR marta körsatadi: rad etilsa — faqat sozlamalardan. Shuning uçun avval AKBW'ning öz oynasi
+// (PushPrompt) çiqadi; mijoz «Ha» desa — keyin tizim oynasi. «Keyinroq» desa — 7 kun so'ralmaydi, jami 3 martadan köp emas.
+
+export type AskReason = 'order' | 'family';
+const AGAIN_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_ASKS = 3;
+
+export const usePushAsk = create<{
+  reason: AskReason | null;
+  dismissedAt: number | null;
+  dismissals: number;
+  open: (r: AskReason) => void;
+  close: (later: boolean) => void;
+}>()(
+  persist(
+    (set) => ({
+      reason: null,
+      dismissedAt: null,
+      dismissals: 0,
+      open: (reason) => set({ reason }),
+      close: (later) =>
+        set((s) => (later ? { reason: null, dismissedAt: Date.now(), dismissals: s.dismissals + 1 } : { reason: null })),
+    }),
+    {
+      name: 'akbw.push-ask',
+      storage: createJSONStorage(() => AsyncStorage),
+      partialize: (s) => ({ dismissedAt: s.dismissedAt, dismissals: s.dismissals }),
+    },
+  ),
+);
+
+/**
+ * Mazmunli payt keldi (buyurtma berildi / oila profili töldirildi) — kerak bo'lsa AKBW oynasini oçadi.
+ * Ruxsat allaqaçon berilgan yoki butunlay rad etilgan bo'lsa — oyna çiqmaydi.
+ */
+export async function askPush(reason: AskReason) {
+  if (Platform.OS === 'web') return;
+  try {
+    const { status, canAskAgain } = await Notifications.getPermissionsAsync();
+    if (status === 'granted' || !canAskAgain) return;
+    const { dismissedAt, dismissals, open } = usePushAsk.getState();
+    if (dismissals >= MAX_ASKS || (dismissedAt && Date.now() - dismissedAt < AGAIN_MS)) return;
+    open(reason);
+  } catch {
+    /* jim */
+  }
+}

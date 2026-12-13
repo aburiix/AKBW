@@ -1,4 +1,5 @@
 import { describeError, notifyError } from '@/lib/notify';
+import { askPush } from '@/lib/push';
 import { router } from 'expo-router';
 import { useT } from '@/lib/i18n';
 import { useEffect, useState } from 'react';
@@ -128,7 +129,16 @@ export default function Checkout() {
       Alert.alert(
         t('Buyurtma qabul qilindi'),
         t("Menejer buyurtmani tekshiradi. Tasdiqlangach, «Buyurtmalarim» bo'limida to'lov qilasiz."),
-        [{ text: t('Buyurtmalarim'), onPress: () => router.replace('/orders') }],
+        [
+          {
+            text: t('Buyurtmalarim'),
+            onPress: () => {
+              router.replace('/orders');
+              // buyurtma holatini xabar qilaylikmi? (ruxsat hali so'ralmagan bo'lsa)
+              setTimeout(() => void askPush('order'), 700);
+            },
+          },
+        ],
       );
     } catch (e: any) {
       Alert.alert(t('Buyurtma yuborilmadi'), e.message);

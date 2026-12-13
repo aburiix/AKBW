@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
+import { askPush } from '@/lib/push';
 import { useEffect, useMemo, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button, Chip, Label, Screen } from '@/components/ui';
@@ -75,6 +76,8 @@ export default function FamilyMemberScreen() {
       else await api.createMember(self ? { ...data, is_self: true } : data);
       await load();
       router.back();
+      // oila profili bor — mos yangi kiyimlar haqida xabar beraylikmi?
+      setTimeout(() => void askPush('family'), 600);
     } catch (e) {
       notifyError(e);
     } finally {

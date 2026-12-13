@@ -1,6 +1,6 @@
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useAuth } from '@/lib/auth';
 import { useLang } from '@/lib/i18n';
 import { registerPush } from '@/lib/push';
@@ -13,20 +13,17 @@ function openFrom(resp: Notifications.NotificationResponse | null | undefined) {
 
 /**
  * Push sozlaş (ildiz layout'da bir marta):
- * — ilk oçilişdan biroz keyin ruxsat so'raydi (intro tugagaç), keyin har safar jim yangilaydi;
+ * — ruxsat berilgan bo'lsa — token jim yangilanadi (so'raş — PushPrompt orqali, mazmunli paytda);
  * — mijoz kirsa / çiqsa yoki til özgarsa — token serverda qayta bog'lanadi;
  * — bosilgan bildirishnoma tegişli sahifani oçadi (ilova yopiq bo'lsa ham).
  */
 export function PushSetup() {
   const token = useAuth((s) => s.token);
   const lang = useLang((s) => s.lang);
-  const asked = useRef(false);
-
+  // ruxsat bu yerda SO'RALMAYDI (faqat allaqaçon berilgan bo'lsa — jim yangilanadi);
+  // so'raş — mazmunli paytda: askPush('order' | 'family') → PushPrompt
   useEffect(() => {
-    const ask = !asked.current;
-    asked.current = true;
-    const id = setTimeout(() => void registerPush(token, lang, ask), ask ? 4000 : 0);
-    return () => clearTimeout(id);
+    void registerPush(token, lang, false);
   }, [token, lang]);
 
   useEffect(() => {

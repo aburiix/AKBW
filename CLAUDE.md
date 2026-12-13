@@ -64,7 +64,7 @@ Joylashuv: `~/Documents/CLOUDE/AKBW PROJECTS/code` (eski `~/Desktop/work pro/AKB
 - API: kabinet `POST /factory/products` da `gender` + `age_groups` majburiy; admin ixtiyoriy. Ommaviy `GET /api/product?gender=FEMALE` (uniseks ham chiqadi) `&age_group=KID,TEEN`; javobda `gender`, `age_groups`.
 - UI: kabinet formasida «Kim uçun» (kategoriyadan taxmin, sotuvchi o'zgartiradi), o'lchamlar guruhlab (harfli / raqamli / bolalar bo'yi); admin mahsulot oynasida «Kim uchun».
 - Bolalar o'lchamlari: `deploy/seed/kids-sizes.mjs` (50–170 sm, 6 sm qadam + poyabzal 16–24; takror ishlatsa xavfsiz, `--dry`). Deploydan keyin bir marta.
-- Hal qilinmagan: «Bolalar» bo'limida kategoriyalar hozir Qizlar / Öğil bolalar / Çaqaloqlar — turga (köylak, şim…) o'tkazish foydalanuvchi qarori kerak.
+- «Bolalar» bo'limi (2026-12-13, foydalanuvchi qarori): Çaqaloqlar/Qizlar/Öğil bolalar o'rniga **kiyim turi** böyiça 12 ta kategoriya (Bodi va kombinezonlar, Futbolka va toplar, Köylaklar, … Ichki kiyim); qiz/öğil va yoş — filtr (gender/age_groups). Migratsiya `20261213190000_kids_categories_by_type` (eski mahsulotlar nomiga qarab ötkaziladi, eski kategoriyalar öçiriladi). Taxmin: «Bolalar → X» → UNISEX, 2–12 yoş; «Bodi va kombinezonlar» → çaqaloq.
 - Deploy: server (migratsiya) + factory + admin, keyin kids-sizes.mjs.
 
 ## Narx toifasi: Arzon / O'rta / Premium (2026-12-10, ✅ deploy qilingan 2026-12-11)

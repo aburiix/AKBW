@@ -33,12 +33,16 @@ export function ageYears(birth: Date, now = new Date()): number {
 }
 
 /** Kategoriya nomlari (uz, yangi alifbo) — katalogdagi bo'lim va bolalar kategoriyalari */
-const TAG_BY_NAME: Record<string, "WOMAN" | "MAN" | "GIRL" | "BOY" | "BABY"> = {
+// «Bolalar» bo'limi kiyim turi böyiça (2026-12-13): jinsi nomdan bilinmaydi → UNISEX, yoş 2–12; «Bodi va kombinezonlar» — çaqaloq.
+// Qizlar / Öğil bolalar / Çaqaloqlar — eski kategoriyalar (endi yöq, eski ma'lumot uçun qoldi).
+const TAG_BY_NAME: Record<string, "WOMAN" | "MAN" | "GIRL" | "BOY" | "BABY" | "KID"> = {
     ayollar: "WOMAN",
     erkaklar: "MAN",
     qizlar: "GIRL",
     "öğil bolalar": "BOY",
     çaqaloqlar: "BABY",
+    bolalar: "KID",
+    "bodi va kombinezonlar": "BABY",
 };
 
 export type CategoryRef = { name: string; parentName?: string | null };
@@ -63,7 +67,7 @@ export function inferAudience(cats: CategoryRef[]): { gender: Gender | null; age
     const gender: Gender = f && m ? "UNISEX" : f ? "FEMALE" : m ? "MALE" : "UNISEX";
     const ages = new Set<AgeGroup>();
     if (tags.has("BABY")) ages.add("BABY");
-    if (tags.has("GIRL") || tags.has("BOY")) {
+    if (tags.has("GIRL") || tags.has("BOY") || tags.has("KID")) {
         ages.add("TODDLER");
         ages.add("KID");
     }

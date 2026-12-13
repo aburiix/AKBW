@@ -14,6 +14,10 @@ test("bolalar: qizlar / o'g'il bolalar / chaqaloqlar", () => {
     assert.deepEqual(inferAudience([{ name: "Qizlar", parentName: "Bolalar" }]), { gender: "FEMALE", age_groups: ["TODDLER", "KID"] });
     assert.deepEqual(inferAudience([{ name: "Öğil bolalar", parentName: "Bolalar" }]), { gender: "MALE", age_groups: ["TODDLER", "KID"] });
     assert.deepEqual(inferAudience([{ name: "Çaqaloqlar", parentName: "Bolalar" }]), { gender: "UNISEX", age_groups: ["BABY"] });
+    // yangi: Bolalar → kiyim turi
+    assert.deepEqual(inferAudience([{ name: "Köylaklar", parentName: "Bolalar" }]), { gender: "UNISEX", age_groups: ["TODDLER", "KID"] });
+    assert.deepEqual(inferAudience([{ name: "Bodi va kombinezonlar", parentName: "Bolalar" }]), { gender: "UNISEX", age_groups: ["BABY"] });
+    assert.deepEqual(inferAudience([{ name: "Köylaklar", parentName: "Ayollar" }]), { gender: "FEMALE", age_groups: ["ADULT"] });
 });
 
 test("ikkala bo'limda → UNISEX; aniqlab bo'lmasa → null", () => {

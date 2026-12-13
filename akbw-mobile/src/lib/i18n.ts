@@ -97,6 +97,18 @@ const D: Dict = {
   'Barcha mahsulotlar': { ru: 'Все товары', en: 'All products' },
   "Hamma mahsulotlarni ko'rdingiz": { ru: 'Вы посмотрели все товары', en: "You've seen all products" },
   Yangilanmoqda: { ru: 'Обновление', en: 'Refreshing' },
+  "Buyurtmangiz yo'lga chiqqanda xabar beraylikmi?": { ru: 'Сообщить, когда заказ будет в пути?', en: 'Let you know when your order ships?' },
+  "To'lov, jo'natish va yetkazib berish haqida darhol bilib turasiz — telefon qulflangan bo'lsa ham.": {
+    ru: 'Оплата, отправка и доставка — узнаете сразу, даже если телефон заблокирован.',
+    en: "Payment, shipping and delivery — you'll know right away, even when your phone is locked.",
+  },
+  'Sizga mos yangi kiyimlar chiqqanda xabar beraylikmi?': { ru: 'Сообщать о новой одежде, которая вам подходит?', en: 'Tell you about new clothes that fit you?' },
+  "Siz va oilangizga mos kiyimlar qo'shilganda birinchilardan bo'lib bilasiz. Kuniga ko'pi bilan bitta xabar.": {
+    ru: 'Первыми узнаете о вещах для вас и вашей семьи. Не больше одного сообщения в день.',
+    en: "Be first to see clothes for you and your family. At most one message a day.",
+  },
+  'Ha, xabar bering': { ru: 'Да, сообщайте', en: 'Yes, notify me' },
+  Keyinroq: { ru: 'Позже', en: 'Later' },
   Yangilandi: { ru: 'Обновлено', en: 'Updated' },
   "AKBW · Yangi qo'shilganlar": { ru: 'AKBW · Новинки', en: 'AKBW · New arrivals' },
   'Bizning Brendimiz — Uslub va Ishonch': { ru: 'Наш бренд — стиль и доверие', en: 'Our Brand — Style and Trust' },

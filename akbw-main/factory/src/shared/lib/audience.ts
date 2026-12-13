@@ -22,12 +22,17 @@ export const AGE_OPTIONS: { value: AgeGroup; label: string; hint: string }[] = [
 
 export const AGE_ORDER = AGE_OPTIONS.map((a) => a.value);
 
-const TAG_BY_NAME: Record<string, 'WOMAN' | 'MAN' | 'GIRL' | 'BOY' | 'BABY'> = {
+const TAG_BY_NAME: Record<
+  string,
+  'WOMAN' | 'MAN' | 'GIRL' | 'BOY' | 'BABY' | 'KID'
+> = {
   ayollar: 'WOMAN',
   erkaklar: 'MAN',
   qizlar: 'GIRL',
   'öğil bolalar': 'BOY',
   çaqaloqlar: 'BABY',
+  bolalar: 'KID',
+  'bodi va kombinezonlar': 'BABY',
 };
 
 /** Tanlangan kategoriyalardan taxmin (sotuvchi keyin özgartira oladi) */
@@ -50,7 +55,7 @@ export function inferAudience(
     f && m ? 'UNISEX' : f ? 'FEMALE' : m ? 'MALE' : 'UNISEX';
   const ages = new Set<AgeGroup>();
   if (tags.has('BABY')) ages.add('BABY');
-  if (tags.has('GIRL') || tags.has('BOY')) {
+  if (tags.has('GIRL') || tags.has('BOY') || tags.has('KID')) {
     ages.add('TODDLER');
     ages.add('KID');
   }
