@@ -44,3 +44,14 @@ test("qoldiq kiritish tekshiruvi: o'lcham × rang mosligi", () => {
     assert.ok(validateStockInput([{ sizeId: 1, colorId: null, quantity: 1 }, { sizeId: 1, colorId: null, quantity: 2 }], [1], []));
     assert.equal(validateStockInput([{ sizeId: null, colorId: null, quantity: 4 }], [], []), null);
 });
+
+test("band: oxirgi dona boşqa mijozning to'lovida band — ikkinçisiga «tugagan»", () => {
+    const rows = new Map<number, StockRow[]>([[1, [{ productId: 1, sizeId: null, colorId: null, quantity: 1, sold: 0, reserved: 1 }]]]);
+    assert.deepEqual(checkOrder([{ productId: 1, quantity: 1 }], rows, () => "Futbolka"), ["«Futbolka» tugagan"]);
+    // band yöq (to'lov bekor / 15 daqiqa ötdi) — yana sotiladi
+    rows.get(1)![0].reserved = 0;
+    assert.deepEqual(checkOrder([{ productId: 1, quantity: 1 }], rows, () => "Futbolka"), []);
+    // 3 ta: 1 sotilgan, 1 band → 1 ta qolgan
+    const r3 = new Map<number, StockRow[]>([[1, [{ productId: 1, sizeId: null, colorId: null, quantity: 3, sold: 1, reserved: 1 }]]]);
+    assert.deepEqual(checkOrder([{ productId: 1, quantity: 2 }], r3, () => "Şim"), ["«Şim»: faqat 1 dona qolgan"]);
+});

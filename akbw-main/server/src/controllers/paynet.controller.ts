@@ -1,6 +1,7 @@
 import type { PaynetRpcResponse } from "../types/payment.types.js";
 import type { Request, Response, NextFunction } from "express";
 import { paynetService } from "../services/paynet.service.js";
+import { stockBlock } from "./payment.controller.js";
 
 export const paynetWebhook = async (req: Request, res: Response, next: NextFunction) => {
     console.log("got payment requst: ", req.body);
@@ -71,6 +72,8 @@ export const getPaynetLink = async (req: Request, res: Response, next: NextFunct
         if (!orderId || !amount) {
             return res.status(400).json({ message: "orderId and amount are required", ok: false });
         }
+
+        if (await stockBlock(res, Number(orderId))) return;
 
         const link = await paynetService.generatePaynetLink(Number(orderId), Number(amount));
         return res.json({ link, ok: true });

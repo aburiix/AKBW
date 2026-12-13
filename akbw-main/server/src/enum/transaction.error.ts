@@ -26,6 +26,15 @@ export const PaymeError = {
             en: "We couldn't find your account",
         },
     },
+    OutOfStock: {
+        name: 'OutOfStock',
+        code: -31051,
+        message: {
+            uz: 'Buyurtmadagi mahsulot tugagan.',
+            ru: 'Товар из заказа закончился.',
+            en: 'An item in the order is out of stock.',
+        },
+    },
     ProductNotFound: {
         name: 'ProductNotFound',
         code: -31050,

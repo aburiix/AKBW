@@ -1,4 +1,13 @@
 import clickService from "../services/click.service.js";
+import { orderStockErrors } from "../services/stock.service.js";
+
+/** To'lov havolasidan oldin: buyurtmadagi narsa tugagan bo'lsa — mijozga darhol aytiladi (409) */
+export async function stockBlock(res: Response, orderId: number) {
+    const errors = await orderStockErrors(orderId);
+    if (!errors.length) return false;
+    res.status(409).json({ ok: false, message: errors.join(". "), errors });
+    return true;
+}
 import uzumService from "../services/uzum.service.js";
 import {
     OrderState
@@ -73,6 +82,8 @@ export const getPaymeLink = async (req: Request, res: Response, next: NextFuncti
         if (!orderId || !amount) {
             return res.status(400).json({ message: "Order ID and amount are required", ok: false });
         }
+
+        if (await stockBlock(res, Number(orderId))) return;
 
         const link = await paymeService.generatePaymeLink(Number(orderId), Number(amount), userId);
         return res.json({ link, ok: true });
@@ -167,6 +178,8 @@ export const clickCheckout = async (req: Request, res: Response, next: NextFunct
         if (!user_) {
             return res.status(404).json({ message: "User not found", ok: false });
         };
+
+        if (await stockBlock(res, Number(order_id))) return;
 
         const checkout_url
             =

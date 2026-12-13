@@ -11,6 +11,9 @@ import { prisma } from "../db/client.js";
 import dotenv from "dotenv";
 import { toPaynetTimestamp, toUZTString } from "../utils/time.util.js";
 import { createShipmentsAfterPayment } from "../controllers/order.controller.js";
+import { holdStock, orderStockErrors, StockError } from "./stock.service.js";
+
+const OUT_OF_STOCK = { code: 302, message: "Товар закончился / Mahsulot tugagan" };
 
 dotenv.config();
 
@@ -44,6 +47,8 @@ class PaynetService {
         if (order.state === OrderState.PAID) {
             throw { code: 302, message: "Клиент не найден" };
         };
+
+        if ((await orderStockErrors(order.id)).length) throw OUT_OF_STOCK;
 
         console.log("response for GetInformation: ", {
             additional: {
@@ -145,8 +150,11 @@ class PaynetService {
         const now = new Date();
         const performTime = BigInt(now.getTime());
 
-        const [transaction] = await prisma.$transaction([
-            prisma.transactions.create({
+        // Paynet'da to'lov bir qadamda: qoldiq qulf ostida tekşiriladi, yetmasa pul yeçilmaydi
+        let transaction;
+        try {
+            transaction = await holdStock(order.id, async (tx) => {
+                const t = await tx.transactions.create({
                 data: {
                     payment_provider_id: String(transactionId),
                     order_id: order.id,
@@ -158,12 +166,14 @@ class PaynetService {
                     perform_time: performTime,
                     transaction: String(transactionId)
                 }
-            }),
-            prisma.orders.update({
-                where: { id: order.id },
-                data: { state: OrderState.PAID }
-            })
-        ]);
+                });
+                await tx.orders.update({ where: { id: order.id }, data: { state: OrderState.PAID } });
+                return t;
+            });
+        } catch (e) {
+            if (e instanceof StockError) throw OUT_OF_STOCK;
+            throw e;
+        }
 
         // Create shipments after successful payment
         await createShipmentsAfterPayment(order.id);

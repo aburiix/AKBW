@@ -4,13 +4,14 @@
  * Qoldiq qatori bo'lmagan mahsulot — qoldiq kuzatilmaydi (cheksiz; import / eski mahsulotlar).
  */
 
-export type StockRow = { productId: number; sizeId: number | null; colorId: number | null; quantity: number; sold: number };
+/** sold — to'langan; reserved — to'lovi boşlangan (band, HOLD_MIN daqiqa), hali to'lanmagan */
+export type StockRow = { productId: number; sizeId: number | null; colorId: number | null; quantity: number; sold: number; reserved?: number };
 export type Variant = { sizeId: number | null; colorId: number | null };
 export type StockView = Variant & { quantity: number; sold: number; available: number };
 
 export const variantKey = (v: { sizeId?: number | null; colorId?: number | null }) => `${v.sizeId ?? "-"}:${v.colorId ?? "-"}`;
 
-export const availableOf = (r: { quantity: number; sold: number }) => Math.max(0, r.quantity - r.sold);
+export const availableOf = (r: { quantity: number; sold: number; reserved?: number }) => Math.max(0, r.quantity - r.sold - (r.reserved ?? 0));
 
 /** Buyurtma qatori qaysi qoldiq qatoriga tegishli: qatorda null bo'lgan o'lchov — har qanday qiymat mos */
 export function matches(row: Variant, item: { sizeId?: number | null; colorId?: number | null }) {

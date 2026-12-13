@@ -18,6 +18,7 @@ import {
 } from "../db/client.js";
 import dotenv from "dotenv";
 import { createShipmentsAfterPayment } from "../controllers/order.controller.js";
+import { holdStock, StockError } from "./stock.service.js";
 
 dotenv.config();
 
@@ -173,17 +174,29 @@ class ClickService {
 
             const time = new Date().getTime();
 
-            const trans = await prisma.transactions.create({
-                data: {
-                    payment_provider_id: String(click_trans_id),
-                    user_id: user.id,
-                    order_id: order.id,
-                    amount: Number(order.total_price),
-                    provider: "click",
-                    prapere_id: time,
-                    transaction: merchant_trans_id,
+            // band: qoldiq qulf ostida tekşiriladi, tranzaksiya (band) şu ondayoq yoziladi
+            let trans;
+            try {
+                trans = await holdStock(order.id, (tx) => tx.transactions.create({
+                    data: {
+                        payment_provider_id: String(click_trans_id),
+                        user_id: user.id,
+                        order_id: order.id,
+                        amount: Number(order.total_price),
+                        provider: "click",
+                        prapere_id: time,
+                        transaction: merchant_trans_id,
+                    }
+                }));
+            } catch (e) {
+                if (e instanceof StockError) {
+                    return {
+                        error: ClickError.BadRequest,
+                        error_note: "Out of stock: " + e.message,
+                    }
                 }
-            });
+                throw e;
+            }
 
             console.log("transaction created: ", trans);
 

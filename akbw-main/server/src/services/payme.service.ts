@@ -1,6 +1,7 @@
 import { createShipmentsAfterPayment } from "../controllers/order.controller.js";
 import { OrderState } from "../generated/prisma/client/index.js";
 import TransactionError from "../errors/transaction.errors.js";
+import { holdStock, orderStockErrors, StockError } from "./stock.service.js";
 import {
     PaymeError,
     TransactionState
@@ -41,6 +42,11 @@ class PaymeService {
 
         if (amountInCent !== product.total_price) {
             throw new TransactionError(PaymeError.InvalidAmount, id);
+        };
+
+        // qoldiq (boşqalarning bandi bilan) — tugagan bo'lsa to'lov boşlanmaydi
+        if ((await orderStockErrors(product.id)).length) {
+            throw new TransactionError(PaymeError.OutOfStock, id, PaymeData.order_id);
         };
     };
 
@@ -124,18 +130,25 @@ class PaymeService {
             throw new TransactionError(PaymeError.ProductNotFound, id)
         };
 
-        const newTransaction = await prisma.transactions.create({
-            data: {
-                payment_provider_id: params.id,
-                user_id: String(account.user_id),
-                order_id: Number(account.order_id),
-                state: String(TransactionState.Pending),
-                create_time: new Date(time),
-                transaction: params.id,
-                amount: amount,
-                provider: "payme",
-            }
-        });
+        // band: qoldiq qulf ostida qayta tekşiriladi va tranzaksiya şu ondayoq yoziladi
+        let newTransaction;
+        try {
+            newTransaction = await holdStock(order.id, (tx) => tx.transactions.create({
+                data: {
+                    payment_provider_id: params.id,
+                    user_id: String(account.user_id),
+                    order_id: Number(account.order_id),
+                    state: String(TransactionState.Pending),
+                    create_time: new Date(time),
+                    transaction: params.id,
+                    amount: amount,
+                    provider: "payme",
+                }
+            }));
+        } catch (e) {
+            if (e instanceof StockError) throw new TransactionError(PaymeError.OutOfStock, id, PaymeData.order_id);
+            throw e;
+        }
 
         return {
             transaction: newTransaction.id.toString(),
