@@ -9,14 +9,13 @@ import { haptic, isTelegram } from '@/shared/lib/telegram';
 /** Shuncha px dan köp tortib qöyib yuborilsa — yangilanadi */
 const PULL = 70;
 /** Yangilanayotganda oçiq turadigan böş joy (logo + yozuv) */
-const GAP = 78;
+const GAP = 44;
 const MIN_MS = 900;
 const DONE_MS = 900;
-const LETTERS = ['A', 'K', 'B', 'W'];
 
 /**
  * Telegram Mini App: pastga tortib yangilaş — ilovadagidek.
- * Sahifa tepasida böş joy oçiladi, unda AKBW logosi: harflar oltin to'lqin bölib yonadi, ostida «Yangilanmoqda»;
+ * Sahifa tepasida böş joy oçiladi, unda «Yangilanmoqda»; tepadagi AKBW logosi (navbar) harflari oltin to'lqin bölib yonadi;
  * tugagaç «✓ Yangilandi» va joy silliq yopiladi. Ma'lumotlar qayta so'raladi (sahifa qayta yuklanmaydi).
  * Oddiy brauzerda hech narsa qilmaydi (u yerda brauzerning öz yangilaşi bor).
  */
@@ -94,9 +93,18 @@ export default function PullRefresh() {
     };
   }, [on, qc, router]);
 
+  // holat — <html data-pull>: tepadagi logo (navbar) şunga qarab oltin rangda yonadi / to'lqin bölib yuradi
+  const ready = pull >= PULL;
+  const mode = phase !== 'idle' ? phase : ready ? 'ready' : '';
+  useEffect(() => {
+    if (!on) return;
+    const el = document.documentElement;
+    if (mode) el.dataset.pull = mode;
+    else delete el.dataset.pull;
+  }, [on, mode]);
+
   if (!on) return null;
   const dragging = phase === 'idle' && pull > 0;
-  const ready = pull >= PULL;
   return (
     <div
       aria-hidden={phase === 'idle'}
@@ -106,36 +114,15 @@ export default function PullRefresh() {
         transition: dragging ? 'none' : 'height 280ms cubic-bezier(.2,.8,.2,1)',
       }}
     >
-      <div
-        className="flex flex-col items-center"
+      {/* logo — tepadagi bitta (navbar), bu yerda faqat kiçik yozuv */}
+      <span
+        className={`lbl text-[10px] tracking-[0.24em] transition-opacity ${phase === 'done' ? 'text-mute' : 'text-[#C9A46A]'}`}
         style={{
-          opacity: Math.min(1, pull / PULL),
-          transform: `scale(${0.85 + Math.min(1, pull / PULL) * 0.15})`,
+          opacity: phase === 'idle' ? Math.min(1, pull / PULL) * 0.6 : 1,
         }}
       >
-        <div
-          className={`flex font-display !normal-case text-[22px] tracking-[0.12em] ${phase === 'done' ? 'akbw-pop' : ''}`}
-        >
-          {LETTERS.map((ch, i) => (
-            <span
-              key={ch}
-              className={phase === 'loading' ? 'akbw-wave' : ''}
-              style={{
-                animationDelay: `${i * 0.2}s`,
-                color: phase === 'idle' && ready ? '#C9A46A' : undefined,
-              }}
-            >
-              {ch}
-            </span>
-          ))}
-        </div>
-        <span
-          className={`lbl text-[10px] tracking-[0.24em] mt-0.5 transition-opacity ${phase === 'done' ? 'text-mute' : 'text-[#C9A46A]'}`}
-          style={{ opacity: phase === 'idle' ? 0 : 1 }}
-        >
-          {phase === 'done' ? `✓ ${t('refreshed')}` : t('refreshing')}
-        </span>
-      </div>
+        {phase === 'done' ? `✓ ${t('refreshed')}` : t('refreshing')}
+      </span>
     </div>
   );
 }

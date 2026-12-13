@@ -26,7 +26,7 @@ const Login = dynamic(() => import('@/widgets/login'), { ssr: false });
 const Register = dynamic(() => import('@/widgets/register'), { ssr: false });
 
 const LOCALES = [
-  { code: 'uz', label: "Özbekça" },
+  { code: 'uz', label: 'Özbekça' },
   { code: 'ru', label: 'Русский' },
   { code: 'en', label: 'English' },
 ];
@@ -109,7 +109,7 @@ const Navbar = () => {
   return (
     <>
       {/* E'lon qatori */}
-      <div className="bg-ivory text-night overflow-hidden">
+      <div className="announce-bar bg-ivory text-night overflow-hidden">
         <div className="marquee flex w-max py-1.5 md:py-2 lbl !text-[11px] md:!text-[10.5px]">
           {[...ANNOUNCEMENTS, ...ANNOUNCEMENTS].map((a, i) => (
             <span key={i} className="flex gap-14 pr-14">
@@ -127,9 +127,15 @@ const Navbar = () => {
         <div className="wrap relative flex items-center gap-5 lg:gap-3 xl:gap-4 h-14 md:h-[60px] lg:h-[72px]">
           <Link
             href="/"
-            className="font-display !normal-case text-[22px] md:text-[26px] lg:text-[28px] tracking-[0.05em] text-ivory shrink-0 mr-auto lg:mr-0 max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2"
+            aria-label="AKBW"
+            className="nav-logo font-display !normal-case text-[22px] md:text-[26px] lg:text-[28px] tracking-[0.05em] text-ivory shrink-0 mr-auto lg:mr-0 max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2"
           >
-            AKBW
+            {/* harflar alohida — Telegram'da tortib yangilanganda to'lqin bölib yonadi (ilovadagi logo kabi) */}
+            {['A', 'K', 'B', 'W'].map((ch, i) => (
+              <span key={ch} style={{ animationDelay: `${i * 0.2}s` }}>
+                {ch}
+              </span>
+            ))}
           </Link>
 
           <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0">
@@ -153,7 +159,6 @@ const Navbar = () => {
             {navLink('/brands', tBrands('nav'))}
           </nav>
 
-
           <div className="flex items-center gap-0.5 ml-auto shrink-0">
             <button
               onClick={() =>
@@ -169,11 +174,7 @@ const Navbar = () => {
                 </span>
               </span>
             </button>
-            <Link
-              href="/search"
-              aria-label="Qidiruv"
-              className={iconBtn}
-            >
+            <Link href="/search" aria-label="Qidiruv" className={iconBtn}>
               <Search size={20} strokeWidth={1.5} />
             </Link>
 
