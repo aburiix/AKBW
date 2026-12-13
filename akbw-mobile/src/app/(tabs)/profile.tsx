@@ -8,6 +8,7 @@ import { OptionSheet } from '@/components/OptionSheet';
 import { FamilySection } from '@/components/FamilySection';
 import { useFamilyStore } from '@/lib/familyStore';
 import { Button, Label, Screen, Wordmark } from '@/components/ui';
+import { PullIndicator, usePullRefresh } from '@/components/PullRefresh';
 import { Image } from 'expo-image';
 import { api, BRAND, httpsUrl } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -67,24 +68,34 @@ export default function Profile() {
       ],
     );
 
-  useFocusEffect(
-    useCallback(() => {
-      loadFamily();
-      if (!token) {
-        setUser(null);
-        setOrders(null);
-        return;
-      }
+  const reload = useCallback(async () => {
+    const fam = loadFamily();
+    if (!token) {
+      setUser(null);
+      setOrders(null);
+      await fam;
+      return;
+    }
+    await Promise.all([
+      fam,
       api
         .me()
         .then((r) => setUser(r.data))
-        .catch(notifyError);
+        .catch(notifyError),
       api
         .orders()
         .then((r) => setOrders(r.data ?? []))
-        .catch(notifyError);
-    }, [token, loadFamily]),
+        .catch(notifyError),
+    ]);
+  }, [token, loadFamily]);
+
+  useFocusEffect(
+    useCallback(() => {
+      reload();
+    }, [reload]),
   );
+  // pastga tortib yangilaş — tepada AKBW logosi animatsiyasi
+  const pull = usePullRefresh(reload);
 
   const invite = () =>
     user?.referralCode &&
@@ -151,7 +162,8 @@ export default function Profile() {
   if (!token)
     return (
       <Screen>
-        <ScrollView contentContainerStyle={{ paddingTop: insets.top + 20, paddingBottom: tabSpace + 24 }}>
+        <PullIndicator pull={pull} top={insets.top} />
+        <ScrollView contentContainerStyle={{ paddingTop: insets.top + 20, paddingBottom: tabSpace + 24 }} {...pull.scrollProps}>
           <View style={[s.hero, { backgroundImage: c.heroBg }]}>
             <Wordmark size={34} color="#EFE8DB" />
             <Text style={s.heroTitle}>{t('Shaxsiy kabinet')}</Text>
@@ -185,7 +197,8 @@ export default function Profile() {
 
   return (
     <Screen>
-      <ScrollView contentContainerStyle={{ paddingTop: insets.top + 12, paddingBottom: tabSpace + 24 }}>
+      <PullIndicator pull={pull} top={insets.top} />
+      <ScrollView contentContainerStyle={{ paddingTop: insets.top + 12, paddingBottom: tabSpace + 24 }} {...pull.scrollProps}>
         <View style={s.head}>
           <Pressable onPress={() => router.push('/profile-edit')} style={s.avatar}>
             {user?.profile_picture ? (

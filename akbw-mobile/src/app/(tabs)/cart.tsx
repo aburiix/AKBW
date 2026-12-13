@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Center, Label, PageTitle, Screen } from '@/components/ui';
+import { PullIndicator, usePullRefresh } from '@/components/PullRefresh';
 import { useAuth } from '@/lib/auth';
 import { cartCount, useCart, type CartItem } from '@/lib/cart';
 import { finalPrice, formatPrice } from '@/lib/format';
@@ -18,6 +19,8 @@ export default function Cart() {
   const { items, setQty, remove } = useCart();
   const token = useAuth((st) => st.token);
   const total = items.reduce((sum, i) => sum + finalPrice(i.price, i.discount) * i.quantity, 0);
+  // pastga tortib yangilaş: narx / çegirma / rasm serverdan qayta olinadi
+  const pull = usePullRefresh(() => useCart.getState().refresh());
 
   if (items.length === 0)
     return (
@@ -44,12 +47,16 @@ export default function Cart() {
   return (
     <Screen style={{ paddingTop: insets.top }}>
       <PageTitle kicker={t('AKBW · {n} ta mahsulot', { n: cartCount(items) })}>{t('Savat')}</PageTitle>
-      <FlatList
-        data={items}
-        keyExtractor={(i) => i.key}
-        contentContainerStyle={{ paddingHorizontal: 16, gap: 10, paddingBottom: 24 }}
-        renderItem={({ item }) => <Row item={item} onQty={(q) => setQty(item.key, q)} onRemove={() => remove(item.key)} />}
-      />
+      <View style={{ flex: 1 }}>
+        <PullIndicator pull={pull} />
+        <FlatList
+          data={items}
+          keyExtractor={(i) => i.key}
+          contentContainerStyle={{ paddingHorizontal: 16, gap: 10, paddingBottom: 24 }}
+          renderItem={({ item }) => <Row item={item} onQty={(q) => setQty(item.key, q)} onRemove={() => remove(item.key)} />}
+          {...pull.scrollProps}
+        />
+      </View>
       <View style={[s.footer, { paddingBottom: tabSpace }]}>
         <View style={s.totalRow}>
           <Label>{t('Jami')}</Label>

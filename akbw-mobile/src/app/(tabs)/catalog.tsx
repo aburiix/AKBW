@@ -14,6 +14,7 @@ import { api } from '@/lib/api';
 import { DS, btnText, chipText, label, useColors, useStyles, useTabBarSpace, type Palette } from '@/lib/theme';
 import type { Category, Product } from '@/lib/types';
 import { Loader } from '@/components/Loader';
+import { PullIndicator, usePullRefresh } from '@/components/PullRefresh';
 
 const LIMIT = 20;
 
@@ -124,6 +125,9 @@ export default function Catalog() {
     load(1);
   }, [load]);
 
+  // pastga tortib yangilaş — oçilgan böş joyda AKBW logosi animatsiyasi
+  const pull = usePullRefresh(() => load(1));
+
   const gap = 10;
   const cardW = (width - 32 - gap) / 2;
 
@@ -202,32 +206,37 @@ export default function Catalog() {
       <View style={{ marginHorizontal: 16, marginBottom: 6 }}>
         <TierSwitch value={filters.tier} onChange={(tier) => setFilters((f) => ({ ...f, tier }))} />
       </View>
-      <FlatList
-        data={items}
-        keyExtractor={(p) => String(p.id)}
-        numColumns={2}
-        columnWrapperStyle={{ gap, paddingHorizontal: 16 }}
-        contentContainerStyle={{ gap: 26, paddingTop: 8, paddingBottom: tabSpace + 24 }}
-        renderItem={({ item }) => <ProductCard product={item} width={cardW} />}
-        onEndReachedThreshold={0.4}
-        onEndReached={() => {
-          if (!loading && page < totalPages) load(page + 1);
-        }}
-        keyboardDismissMode="on-drag"
-        ListEmptyComponent={
-          loading ? undefined : (
-            <View style={{ alignItems: 'center', gap: 12, marginTop: 60 }}>
-              <Text style={s.empty}>{error ?? t('Hech narsa topilmadi')}</Text>
-              {nFilters > 0 && (
-                <Pressable onPress={() => setFilters(EMPTY_FILTERS)}>
-                  <Text style={[chipText(), { color: c.text }]}>{t("Filtrni tozalash")}</Text>
-                </Pressable>
-              )}
-            </View>
-          )
-        }
-        ListFooterComponent={loading ? <Loader style={{ marginVertical: 24 }} /> : undefined}
-      />
+      {/* tortilganda tepada oçiladigan böş joyda — AKBW logosi (ro'yxat ostida turadi) */}
+      <View style={{ flex: 1 }}>
+        <PullIndicator pull={pull} />
+        <FlatList
+          data={items}
+          keyExtractor={(p) => String(p.id)}
+          numColumns={2}
+          columnWrapperStyle={{ gap, paddingHorizontal: 16 }}
+          contentContainerStyle={{ gap: 26, paddingTop: 8, paddingBottom: tabSpace + 24 }}
+          renderItem={({ item }) => <ProductCard product={item} width={cardW} />}
+          onEndReachedThreshold={0.4}
+          onEndReached={() => {
+            if (!loading && page < totalPages) load(page + 1);
+          }}
+          keyboardDismissMode="on-drag"
+          {...pull.scrollProps}
+          ListEmptyComponent={
+            loading ? undefined : (
+              <View style={{ alignItems: 'center', gap: 12, marginTop: 60 }}>
+                <Text style={s.empty}>{error ?? t('Hech narsa topilmadi')}</Text>
+                {nFilters > 0 && (
+                  <Pressable onPress={() => setFilters(EMPTY_FILTERS)}>
+                    <Text style={[chipText(), { color: c.text }]}>{t("Filtrni tozalash")}</Text>
+                  </Pressable>
+                )}
+              </View>
+            )
+          }
+          ListFooterComponent={loading ? <Loader style={{ marginVertical: 24 }} /> : undefined}
+        />
+      </View>
       <FilterSheet
         visible={filterOpen}
         value={filters}

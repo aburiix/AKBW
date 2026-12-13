@@ -3,10 +3,11 @@ import { Image } from 'expo-image';
 import { useLang, useT } from '@/lib/i18n';
 import { router, useNavigation } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BrandStrip } from '@/components/BrandStrip';
 import { PersonalBlocks } from '@/components/PersonalBlocks';
+import { PullIndicator, usePullRefresh } from '@/components/PullRefresh';
 import { RefreshLogo } from '@/components/RefreshLogo';
 import { memberAgeGroup } from '@/lib/family';
 import { useMembers, type Member } from '@/lib/familyStore';
@@ -103,7 +104,6 @@ export default function Home() {
   const [styles, setStyles] = useState<StyleItem[]>([]);
   const [top, setTop] = useState<Review[]>([]);
   const [intro, setIntro] = useState<Awaited<ReturnType<typeof api.homeIntro>>['data']>({});
-  const [refreshing, setRefreshing] = useState(false);
   // Pastdagi cheksiz lenta: barça mahsulotlar 2 ustunda, oxirigaça
   const [feed, setFeed] = useState<Product[]>([]);
   const [feedMore, setFeedMore] = useState(true);
@@ -219,12 +219,8 @@ export default function Home() {
     if (feedMore && !feedBusy.current) loadFeed(false);
   };
 
-  const onRefresh = async () => {
-    setRefreshing(true);
-    // juda tez tugasa ham animatsiya körinib ulgursin
-    await Promise.all([load(), loadFeed(true), new Promise((r) => setTimeout(r, 900))]);
-    setRefreshing(false);
-  };
+  // pastga tortib yangilaş — oçilgan böş joyda AKBW logosi animatsiyasi (Katalog va boşqalar bilan bir xil)
+  const pull = usePullRefresh(() => Promise.all([load(), loadFeed(true)]), listRef);
 
   const cardW = Math.min(190, width * 0.44);
   const feedW = (width - 32 - 10) / 2;
@@ -239,10 +235,10 @@ export default function Home() {
 
   return (
     <Screen>
+      <PullIndicator pull={pull} top={insets.top} />
       {/* Butun sahifa — virtual ro'yxat: yuqoridagi bölimlar sarlavha (header), pastdagi lenta esa
           faqat ekranga yaqin kartalarni çizadi — mahsulot ming bölsa ham xotira to'lmaydi */}
       <FlatList
-        ref={listRef}
         data={feed}
         keyExtractor={(p) => String(p.id)}
         numColumns={2}
@@ -256,12 +252,7 @@ export default function Home() {
         maxToRenderPerBatch={8}
         windowSize={7}
         removeClippedSubviews
-        // iOS: tizim RefreshControl'i bu sahifada işga tuşmayapti (native tabs + FlatList) — tortişni özimiz aniqlaymiz:
-        // barmoq qöyib yuborilganda sahifa 70pt dan köp pastga tortilgan bölsa — yangilaymiz, tepadagi AKBW logosi animatsiya qiladi
-        onScrollEndDrag={Platform.OS === 'ios' ? (e) => {
-          if (e.nativeEvent.contentOffset.y + e.nativeEvent.contentInset.top < -70 && !refreshing) onRefresh();
-        } : undefined}
-        refreshControl={Platform.OS === 'android' ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={c.text} /> : undefined}
+        {...pull.scrollProps}
         ListFooterComponent={
           feed.length > 0 ? (
             feedMore ? (
@@ -276,8 +267,7 @@ export default function Home() {
         ListHeaderComponent={
           <>
             <View style={s.header}>
-              {/* yangilanayotganda logo harflari to'lqin bölib oltin rangda yonadi */}
-              <RefreshLogo active={refreshing} size={24} />
+              <RefreshLogo active={false} size={24} />
             </View>
 
             {/* Tanishtiruv paneli — AKBW nima? (saytdagi bilan bir xil) */}

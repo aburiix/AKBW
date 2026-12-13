@@ -13,9 +13,10 @@ import Product from '../product';
 const PAGE = 10;
 /**
  * Saytda pastda footer (AKBW haqida, qoidalar…) bor — lenta cheksiz bo'lsa unga yetib bo'lmaydi.
- * Shuning uçun aylantirganda faqat dastlabki AUTO marta o'zi yuklanadi, keyin — «Yana ko'rsatish» tugmasi.
+ * Shuning uçun avval ROWS qator körinadi, «Yana ko'rsatish» bosilsa — yana ROWS qator (ilovada esa cheksiz).
+ * Qator: telefonda 2 ta, kompyuterda 4 ta mahsulot.
  */
-const AUTO = 3;
+const ROWS = 4;
 
 /** Fisher–Yates aralashtirish (yangi massiv) */
 function shuffle<T>(arr: T[]): T[] {
@@ -58,7 +59,16 @@ export default function MixedFeed() {
   const [feed, setFeed] = useState<IProduct[]>([]);
   const [more, setMore] = useState(true);
   const [loading, setLoading] = useState(false);
-  const [batches, setBatches] = useState(0);
+  // nechta qator körsatilgan va bir qatorda nechta mahsulot (ekran kengligiga qarab)
+  const [rows, setRows] = useState(ROWS);
+  const [cols, setCols] = useState(2);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const upd = () => setCols(mq.matches ? 4 : 2);
+    upd();
+    mq.addEventListener('change', upd);
+    return () => mq.removeEventListener('change', upd);
+  }, []);
   const order = useRef<number[]>([]);
   const idx = useRef(0);
   const cache = useRef(new Map<number, IProduct[]>());
@@ -83,6 +93,7 @@ export default function MixedFeed() {
           order.current = shuffle(Array.from({ length: n }, (_, i) => i + 1));
           cache.current = new Map([[1, first.data ?? []]]);
           idx.current = 0;
+          setRows(ROWS);
         }
         const pages = order.current.slice(idx.current, idx.current + 2);
         const lists = await Promise.all(
@@ -109,7 +120,6 @@ export default function MixedFeed() {
             ...batch.filter((x) => !seen.has(x.id) && !!seen.add(x.id)),
           ];
         });
-        setBatches((b) => (reset ? 1 : b + 1));
         setMore(idx.current < order.current.length);
       } catch {
         // tarmoq xatosi — keyingi urinişda qayta so'raladi
@@ -129,21 +139,13 @@ export default function MixedFeed() {
     load(true);
   }, [load]);
 
-  // Pastga yaqinlashganda o'zi yuklaydi — faqat dastlabki AUTO marta (footer'ga yetib borish uçun)
-  const auto = more && batches < AUTO;
-  const sentinel = useRef<HTMLDivElement>(null);
+  // körsatiladigan qatorlarga mahsulot yetmasa — keyingi qismni yuklaymiz
+  const need = rows * cols;
   useEffect(() => {
-    const el = sentinel.current;
-    if (!el || !auto) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) load(false);
-      },
-      { rootMargin: '600px 0px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [auto, load, feed.length]);
+    if (feed.length && feed.length < need && more && !loading) load(false);
+  }, [feed.length, need, more, loading, load]);
+  const visible = feed.slice(0, need);
+  const hasMore = feed.length > need || more;
 
   if (!feed.length) return null;
 
@@ -156,25 +158,19 @@ export default function MixedFeed() {
         </h2>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-x-2.5 md:gap-x-3.5 gap-y-5 md:gap-y-7">
-        {feed.map((p) => (
+        {visible.map((p) => (
           <Product key={p.id} product={p} />
         ))}
       </div>
-      <div ref={sentinel} className="flex justify-center pt-6 md:pt-10">
-        {more ? (
-          auto ? (
-            loading && (
-              <span className="w-6 h-6 rounded-full border-2 border-line border-t-ivory animate-spin" />
-            )
-          ) : (
-            <button
-              onClick={() => load(false)}
-              disabled={loading}
-              className="pill pill-ghost min-w-[200px] disabled:opacity-50"
-            >
-              {loading ? '…' : t('feed_more')}
-            </button>
-          )
+      <div className="flex justify-center pt-6 md:pt-10">
+        {hasMore ? (
+          <button
+            onClick={() => setRows((r) => r + ROWS)}
+            disabled={loading && feed.length < need}
+            className="pill pill-ghost min-w-[200px] disabled:opacity-50"
+          >
+            {loading && feed.length < need ? '…' : t('feed_more')}
+          </button>
         ) : (
           <span className="lbl text-mute">{t('feed_end')}</span>
         )}

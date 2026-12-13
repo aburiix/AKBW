@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { api } from './api';
 import type { Product } from './types';
 
 export type CartItem = {
@@ -25,6 +26,8 @@ type CartState = {
   setQty: (key: string, qty: number) => void;
   remove: (key: string) => void;
   clear: () => void;
+  /** Pastga tortib yangilaş: nom, rasm, narx va çegirmani serverdan qayta oladi (olinmaganlari özgarmaydi) */
+  refresh: () => Promise<void>;
 };
 
 export const useCart = create<CartState>()(
@@ -63,6 +66,17 @@ export const useCart = create<CartState>()(
         set({ items: get().items.map((i) => (i.key === key ? { ...i, quantity: Math.max(1, Math.min(99, qty)) } : i)) }),
       remove: (key) => set({ items: get().items.filter((i) => i.key !== key) }),
       clear: () => set({ items: [] }),
+      refresh: async () => {
+        const ids = [...new Set(get().items.map((i) => i.productId))];
+        const fresh = new Map<number, Product>();
+        await Promise.all(ids.map((id) => api.product(id).then((p) => fresh.set(id, p)).catch(() => {})));
+        set({
+          items: get().items.map((i) => {
+            const p = fresh.get(i.productId);
+            return p ? { ...i, name: p.name, image: p.product_images?.[0] ?? i.image, price: p.price, discount: p.discount ?? 0 } : i;
+          }),
+        });
+      },
     }),
     { name: 'akbw.cart', storage: createJSONStorage(() => AsyncStorage) },
   ),

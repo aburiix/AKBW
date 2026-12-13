@@ -1,11 +1,12 @@
 import { notifyError } from '@/lib/notify';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { Center, Label, Screen } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useT } from '@/lib/i18n';
 import { F, useColors, useStyles, type Palette } from '@/lib/theme';
 import { Loader } from '@/components/Loader';
+import { PullIndicator, usePullRefresh } from '@/components/PullRefresh';
 
 type Item = { id: number; title: string; message: string; createdAt: string };
 
@@ -15,15 +16,23 @@ export default function Notifications() {
   const s = useStyles(mk);
   const [items, setItems] = useState<Item[] | null>(null);
 
+  const load = useCallback(
+    () =>
+      api
+        .notifications()
+        .then((r) => setItems(r.data ?? []))
+        .catch((e) => {
+          setItems((prev) => prev ?? []);
+          notifyError(e);
+        }),
+    [],
+  );
+
   useEffect(() => {
-    api
-      .notifications()
-      .then((r) => setItems(r.data ?? []))
-      .catch((e) => {
-        setItems([]);
-        notifyError(e);
-      });
-  }, []);
+    load();
+  }, [load]);
+  // pastga tortib yangilaş — tepada AKBW logosi animatsiyasi
+  const pull = usePullRefresh(load);
 
   if (!items)
     return (
@@ -36,7 +45,9 @@ export default function Notifications() {
 
   return (
     <Screen>
+      <PullIndicator pull={pull} />
       <FlatList
+        {...pull.scrollProps}
         data={items}
         keyExtractor={(n) => String(n.id)}
         contentContainerStyle={{ padding: 16, gap: 10, flexGrow: 1 }}
