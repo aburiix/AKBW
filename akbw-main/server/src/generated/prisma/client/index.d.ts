@@ -19,6 +19,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model PushToken
+ * Ilova o'rnatilgan telefon (Expo push token). Kirmagan mijoz ham — umumiy e'lonlar uchun; kirsa userId bog'lanadi.
+ */
+export type PushToken = $Result.DefaultSelection<Prisma.$PushTokenPayload>
+/**
  * Model FamilyMember
  * Oila a'zosi: kim (jins, tug'ilgan oy/yil) va o'lchamlari. VIP menejer o'lchasa — measured_by/measured_at.
  */
@@ -580,6 +585,16 @@ export class PrismaClient<
     * ```
     */
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.pushToken`: Exposes CRUD operations for the **PushToken** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PushTokens
+    * const pushTokens = await prisma.pushToken.findMany()
+    * ```
+    */
+  get pushToken(): Prisma.PushTokenDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.familyMember`: Exposes CRUD operations for the **FamilyMember** model.
@@ -1428,6 +1443,7 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
+    PushToken: 'PushToken',
     FamilyMember: 'FamilyMember',
     Verify: 'Verify',
     Admins: 'Admins',
@@ -1483,7 +1499,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "familyMember" | "verify" | "admins" | "access" | "products" | "productStock" | "productTranslations" | "categories" | "styles" | "categoryTranslations" | "sizes" | "sizeTranslations" | "colors" | "colorTranslations" | "reviews" | "coupons" | "orders" | "orderItem" | "notifications" | "helpChat" | "helpChatMessages" | "askForChat" | "askForChatMessages" | "transactions" | "factories" | "workers" | "factoryNotifications" | "adresses" | "senderConfig" | "shipment" | "importSettings" | "tryOn" | "assistantThread" | "assistantMessage" | "assistantMemory" | "factoryPayouts" | "factoryCommissionRates" | "ownerPasskey" | "ownerAudit" | "appSetting"
+      modelProps: "user" | "pushToken" | "familyMember" | "verify" | "admins" | "access" | "products" | "productStock" | "productTranslations" | "categories" | "styles" | "categoryTranslations" | "sizes" | "sizeTranslations" | "colors" | "colorTranslations" | "reviews" | "coupons" | "orders" | "orderItem" | "notifications" | "helpChat" | "helpChatMessages" | "askForChat" | "askForChatMessages" | "transactions" | "factories" | "workers" | "factoryNotifications" | "adresses" | "senderConfig" | "shipment" | "importSettings" | "tryOn" | "assistantThread" | "assistantMessage" | "assistantMemory" | "factoryPayouts" | "factoryCommissionRates" | "ownerPasskey" | "ownerAudit" | "appSetting"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1558,6 +1574,80 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      PushToken: {
+        payload: Prisma.$PushTokenPayload<ExtArgs>
+        fields: Prisma.PushTokenFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PushTokenFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushTokenPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PushTokenFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushTokenPayload>
+          }
+          findFirst: {
+            args: Prisma.PushTokenFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushTokenPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PushTokenFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushTokenPayload>
+          }
+          findMany: {
+            args: Prisma.PushTokenFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushTokenPayload>[]
+          }
+          create: {
+            args: Prisma.PushTokenCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushTokenPayload>
+          }
+          createMany: {
+            args: Prisma.PushTokenCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PushTokenCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushTokenPayload>[]
+          }
+          delete: {
+            args: Prisma.PushTokenDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushTokenPayload>
+          }
+          update: {
+            args: Prisma.PushTokenUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushTokenPayload>
+          }
+          deleteMany: {
+            args: Prisma.PushTokenDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PushTokenUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PushTokenUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushTokenPayload>[]
+          }
+          upsert: {
+            args: Prisma.PushTokenUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PushTokenPayload>
+          }
+          aggregate: {
+            args: Prisma.PushTokenAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePushToken>
+          }
+          groupBy: {
+            args: Prisma.PushTokenGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PushTokenGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PushTokenCountArgs<ExtArgs>
+            result: $Utils.Optional<PushTokenCountAggregateOutputType> | number
           }
         }
       }
@@ -4645,6 +4735,7 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     user?: UserOmit
+    pushToken?: PushTokenOmit
     familyMember?: FamilyMemberOmit
     verify?: VerifyOmit
     admins?: AdminsOmit
@@ -4778,6 +4869,7 @@ export namespace Prisma {
     assistantThreads: number
     assistantMemories: number
     familyMembers: number
+    pushTokens: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4794,6 +4886,7 @@ export namespace Prisma {
     assistantThreads?: boolean | UserCountOutputTypeCountAssistantThreadsArgs
     assistantMemories?: boolean | UserCountOutputTypeCountAssistantMemoriesArgs
     familyMembers?: boolean | UserCountOutputTypeCountFamilyMembersArgs
+    pushTokens?: boolean | UserCountOutputTypeCountPushTokensArgs
   }
 
   // Custom InputTypes
@@ -4896,6 +4989,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountFamilyMembersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FamilyMemberWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountPushTokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PushTokenWhereInput
   }
 
 
@@ -5606,6 +5706,7 @@ export namespace Prisma {
     totalEarnedBonus: number | null
     totalUsedBonus: number | null
     telegramId: string | null
+    lastPromoPushAt: Date | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -5628,6 +5729,7 @@ export namespace Prisma {
     totalEarnedBonus: number | null
     totalUsedBonus: number | null
     telegramId: string | null
+    lastPromoPushAt: Date | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -5651,6 +5753,7 @@ export namespace Prisma {
     totalUsedBonus: number
     budget_tiers: number
     telegramId: number
+    lastPromoPushAt: number
     _all: number
   }
 
@@ -5687,6 +5790,7 @@ export namespace Prisma {
     totalEarnedBonus?: true
     totalUsedBonus?: true
     telegramId?: true
+    lastPromoPushAt?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -5709,6 +5813,7 @@ export namespace Prisma {
     totalEarnedBonus?: true
     totalUsedBonus?: true
     telegramId?: true
+    lastPromoPushAt?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -5732,6 +5837,7 @@ export namespace Prisma {
     totalUsedBonus?: true
     budget_tiers?: true
     telegramId?: true
+    lastPromoPushAt?: true
     _all?: true
   }
 
@@ -5842,6 +5948,7 @@ export namespace Prisma {
     totalUsedBonus: number
     budget_tiers: $Enums.PriceTier[]
     telegramId: string | null
+    lastPromoPushAt: Date | null
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -5884,6 +5991,7 @@ export namespace Prisma {
     totalUsedBonus?: boolean
     budget_tiers?: boolean
     telegramId?: boolean
+    lastPromoPushAt?: boolean
     helpChatMessages?: boolean | User$helpChatMessagesArgs<ExtArgs>
     askForChatMessages?: boolean | User$askForChatMessagesArgs<ExtArgs>
     reviews?: boolean | User$reviewsArgs<ExtArgs>
@@ -5898,6 +6006,7 @@ export namespace Prisma {
     assistantThreads?: boolean | User$assistantThreadsArgs<ExtArgs>
     assistantMemories?: boolean | User$assistantMemoriesArgs<ExtArgs>
     familyMembers?: boolean | User$familyMembersArgs<ExtArgs>
+    pushTokens?: boolean | User$pushTokensArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5922,6 +6031,7 @@ export namespace Prisma {
     totalUsedBonus?: boolean
     budget_tiers?: boolean
     telegramId?: boolean
+    lastPromoPushAt?: boolean
     referrer?: boolean | User$referrerArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5946,6 +6056,7 @@ export namespace Prisma {
     totalUsedBonus?: boolean
     budget_tiers?: boolean
     telegramId?: boolean
+    lastPromoPushAt?: boolean
     referrer?: boolean | User$referrerArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5970,9 +6081,10 @@ export namespace Prisma {
     totalUsedBonus?: boolean
     budget_tiers?: boolean
     telegramId?: boolean
+    lastPromoPushAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "phone" | "refreshToken" | "name" | "lastName" | "gender" | "birthDate" | "region" | "district" | "email" | "profile_picture" | "createdAt" | "updatedAt" | "referralCode" | "referredBy" | "availableBonus" | "totalEarnedBonus" | "totalUsedBonus" | "budget_tiers" | "telegramId", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "phone" | "refreshToken" | "name" | "lastName" | "gender" | "birthDate" | "region" | "district" | "email" | "profile_picture" | "createdAt" | "updatedAt" | "referralCode" | "referredBy" | "availableBonus" | "totalEarnedBonus" | "totalUsedBonus" | "budget_tiers" | "telegramId" | "lastPromoPushAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     helpChatMessages?: boolean | User$helpChatMessagesArgs<ExtArgs>
     askForChatMessages?: boolean | User$askForChatMessagesArgs<ExtArgs>
@@ -5988,6 +6100,7 @@ export namespace Prisma {
     assistantThreads?: boolean | User$assistantThreadsArgs<ExtArgs>
     assistantMemories?: boolean | User$assistantMemoriesArgs<ExtArgs>
     familyMembers?: boolean | User$familyMembersArgs<ExtArgs>
+    pushTokens?: boolean | User$pushTokensArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6017,6 +6130,10 @@ export namespace Prisma {
        * «Oilam»: mijozning o'zi (is_self) va oila a'zolari — o'lcham va tavsiya uchun
        */
       familyMembers: Prisma.$FamilyMemberPayload<ExtArgs>[]
+      /**
+       * Ilova push-bildirishnomalari: mijozning telefonlari
+       */
+      pushTokens: Prisma.$PushTokenPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6045,6 +6162,10 @@ export namespace Prisma {
        * Telegram foydalanuvchi ID (do'kon boti Mini App'idan kirganda bog'lanadi) — avtomatik kirish va buyurtma xabarlari uchun
        */
       telegramId: string | null
+      /**
+       * «Siz istagan kiyimlar qo'shildi» oxirgi marta qachon yuborilgan (kuniga bittadan ko'p emas)
+       */
+      lastPromoPushAt: Date | null
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -6453,6 +6574,7 @@ export namespace Prisma {
     assistantThreads<T extends User$assistantThreadsArgs<ExtArgs> = {}>(args?: Subset<T, User$assistantThreadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     assistantMemories<T extends User$assistantMemoriesArgs<ExtArgs> = {}>(args?: Subset<T, User$assistantMemoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssistantMemoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     familyMembers<T extends User$familyMembersArgs<ExtArgs> = {}>(args?: Subset<T, User$familyMembersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    pushTokens<T extends User$pushTokensArgs<ExtArgs> = {}>(args?: Subset<T, User$pushTokensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PushTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6502,6 +6624,7 @@ export namespace Prisma {
     readonly totalUsedBonus: FieldRef<"User", 'Int'>
     readonly budget_tiers: FieldRef<"User", 'PriceTier[]'>
     readonly telegramId: FieldRef<"User", 'String'>
+    readonly lastPromoPushAt: FieldRef<"User", 'DateTime'>
   }
     
 
@@ -7234,6 +7357,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.pushTokens
+   */
+  export type User$pushTokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushToken
+     */
+    select?: PushTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushToken
+     */
+    omit?: PushTokenOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushTokenInclude<ExtArgs> | null
+    where?: PushTokenWhereInput
+    orderBy?: PushTokenOrderByWithRelationInput | PushTokenOrderByWithRelationInput[]
+    cursor?: PushTokenWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PushTokenScalarFieldEnum | PushTokenScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7249,6 +7396,1151 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PushToken
+   */
+
+  export type AggregatePushToken = {
+    _count: PushTokenCountAggregateOutputType | null
+    _avg: PushTokenAvgAggregateOutputType | null
+    _sum: PushTokenSumAggregateOutputType | null
+    _min: PushTokenMinAggregateOutputType | null
+    _max: PushTokenMaxAggregateOutputType | null
+  }
+
+  export type PushTokenAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type PushTokenSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type PushTokenMinAggregateOutputType = {
+    id: number | null
+    token: string | null
+    platform: string | null
+    lang: string | null
+    userId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PushTokenMaxAggregateOutputType = {
+    id: number | null
+    token: string | null
+    platform: string | null
+    lang: string | null
+    userId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PushTokenCountAggregateOutputType = {
+    id: number
+    token: number
+    platform: number
+    lang: number
+    userId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PushTokenAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type PushTokenSumAggregateInputType = {
+    id?: true
+  }
+
+  export type PushTokenMinAggregateInputType = {
+    id?: true
+    token?: true
+    platform?: true
+    lang?: true
+    userId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PushTokenMaxAggregateInputType = {
+    id?: true
+    token?: true
+    platform?: true
+    lang?: true
+    userId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PushTokenCountAggregateInputType = {
+    id?: true
+    token?: true
+    platform?: true
+    lang?: true
+    userId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PushTokenAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PushToken to aggregate.
+     */
+    where?: PushTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PushTokens to fetch.
+     */
+    orderBy?: PushTokenOrderByWithRelationInput | PushTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PushTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PushTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PushTokens.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PushTokens
+    **/
+    _count?: true | PushTokenCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PushTokenAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PushTokenSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PushTokenMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PushTokenMaxAggregateInputType
+  }
+
+  export type GetPushTokenAggregateType<T extends PushTokenAggregateArgs> = {
+        [P in keyof T & keyof AggregatePushToken]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePushToken[P]>
+      : GetScalarType<T[P], AggregatePushToken[P]>
+  }
+
+
+
+
+  export type PushTokenGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PushTokenWhereInput
+    orderBy?: PushTokenOrderByWithAggregationInput | PushTokenOrderByWithAggregationInput[]
+    by: PushTokenScalarFieldEnum[] | PushTokenScalarFieldEnum
+    having?: PushTokenScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PushTokenCountAggregateInputType | true
+    _avg?: PushTokenAvgAggregateInputType
+    _sum?: PushTokenSumAggregateInputType
+    _min?: PushTokenMinAggregateInputType
+    _max?: PushTokenMaxAggregateInputType
+  }
+
+  export type PushTokenGroupByOutputType = {
+    id: number
+    token: string
+    platform: string
+    lang: string
+    userId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PushTokenCountAggregateOutputType | null
+    _avg: PushTokenAvgAggregateOutputType | null
+    _sum: PushTokenSumAggregateOutputType | null
+    _min: PushTokenMinAggregateOutputType | null
+    _max: PushTokenMaxAggregateOutputType | null
+  }
+
+  type GetPushTokenGroupByPayload<T extends PushTokenGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PushTokenGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PushTokenGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PushTokenGroupByOutputType[P]>
+            : GetScalarType<T[P], PushTokenGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PushTokenSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    token?: boolean
+    platform?: boolean
+    lang?: boolean
+    userId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | PushToken$userArgs<ExtArgs>
+  }, ExtArgs["result"]["pushToken"]>
+
+  export type PushTokenSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    token?: boolean
+    platform?: boolean
+    lang?: boolean
+    userId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | PushToken$userArgs<ExtArgs>
+  }, ExtArgs["result"]["pushToken"]>
+
+  export type PushTokenSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    token?: boolean
+    platform?: boolean
+    lang?: boolean
+    userId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | PushToken$userArgs<ExtArgs>
+  }, ExtArgs["result"]["pushToken"]>
+
+  export type PushTokenSelectScalar = {
+    id?: boolean
+    token?: boolean
+    platform?: boolean
+    lang?: boolean
+    userId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PushTokenOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "token" | "platform" | "lang" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["pushToken"]>
+  export type PushTokenInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | PushToken$userArgs<ExtArgs>
+  }
+  export type PushTokenIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | PushToken$userArgs<ExtArgs>
+  }
+  export type PushTokenIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | PushToken$userArgs<ExtArgs>
+  }
+
+  export type $PushTokenPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PushToken"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      token: string
+      platform: string
+      /**
+       * ilova tili: uz | ru | en — xabar shu tilda
+       */
+      lang: string
+      userId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["pushToken"]>
+    composites: {}
+  }
+
+  type PushTokenGetPayload<S extends boolean | null | undefined | PushTokenDefaultArgs> = $Result.GetResult<Prisma.$PushTokenPayload, S>
+
+  type PushTokenCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PushTokenFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PushTokenCountAggregateInputType | true
+    }
+
+  export interface PushTokenDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PushToken'], meta: { name: 'PushToken' } }
+    /**
+     * Find zero or one PushToken that matches the filter.
+     * @param {PushTokenFindUniqueArgs} args - Arguments to find a PushToken
+     * @example
+     * // Get one PushToken
+     * const pushToken = await prisma.pushToken.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PushTokenFindUniqueArgs>(args: SelectSubset<T, PushTokenFindUniqueArgs<ExtArgs>>): Prisma__PushTokenClient<$Result.GetResult<Prisma.$PushTokenPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PushToken that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PushTokenFindUniqueOrThrowArgs} args - Arguments to find a PushToken
+     * @example
+     * // Get one PushToken
+     * const pushToken = await prisma.pushToken.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PushTokenFindUniqueOrThrowArgs>(args: SelectSubset<T, PushTokenFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PushTokenClient<$Result.GetResult<Prisma.$PushTokenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PushToken that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushTokenFindFirstArgs} args - Arguments to find a PushToken
+     * @example
+     * // Get one PushToken
+     * const pushToken = await prisma.pushToken.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PushTokenFindFirstArgs>(args?: SelectSubset<T, PushTokenFindFirstArgs<ExtArgs>>): Prisma__PushTokenClient<$Result.GetResult<Prisma.$PushTokenPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PushToken that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushTokenFindFirstOrThrowArgs} args - Arguments to find a PushToken
+     * @example
+     * // Get one PushToken
+     * const pushToken = await prisma.pushToken.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PushTokenFindFirstOrThrowArgs>(args?: SelectSubset<T, PushTokenFindFirstOrThrowArgs<ExtArgs>>): Prisma__PushTokenClient<$Result.GetResult<Prisma.$PushTokenPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PushTokens that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushTokenFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PushTokens
+     * const pushTokens = await prisma.pushToken.findMany()
+     * 
+     * // Get first 10 PushTokens
+     * const pushTokens = await prisma.pushToken.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const pushTokenWithIdOnly = await prisma.pushToken.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PushTokenFindManyArgs>(args?: SelectSubset<T, PushTokenFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PushTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PushToken.
+     * @param {PushTokenCreateArgs} args - Arguments to create a PushToken.
+     * @example
+     * // Create one PushToken
+     * const PushToken = await prisma.pushToken.create({
+     *   data: {
+     *     // ... data to create a PushToken
+     *   }
+     * })
+     * 
+     */
+    create<T extends PushTokenCreateArgs>(args: SelectSubset<T, PushTokenCreateArgs<ExtArgs>>): Prisma__PushTokenClient<$Result.GetResult<Prisma.$PushTokenPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PushTokens.
+     * @param {PushTokenCreateManyArgs} args - Arguments to create many PushTokens.
+     * @example
+     * // Create many PushTokens
+     * const pushToken = await prisma.pushToken.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PushTokenCreateManyArgs>(args?: SelectSubset<T, PushTokenCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PushTokens and returns the data saved in the database.
+     * @param {PushTokenCreateManyAndReturnArgs} args - Arguments to create many PushTokens.
+     * @example
+     * // Create many PushTokens
+     * const pushToken = await prisma.pushToken.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PushTokens and only return the `id`
+     * const pushTokenWithIdOnly = await prisma.pushToken.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PushTokenCreateManyAndReturnArgs>(args?: SelectSubset<T, PushTokenCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PushTokenPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PushToken.
+     * @param {PushTokenDeleteArgs} args - Arguments to delete one PushToken.
+     * @example
+     * // Delete one PushToken
+     * const PushToken = await prisma.pushToken.delete({
+     *   where: {
+     *     // ... filter to delete one PushToken
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PushTokenDeleteArgs>(args: SelectSubset<T, PushTokenDeleteArgs<ExtArgs>>): Prisma__PushTokenClient<$Result.GetResult<Prisma.$PushTokenPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PushToken.
+     * @param {PushTokenUpdateArgs} args - Arguments to update one PushToken.
+     * @example
+     * // Update one PushToken
+     * const pushToken = await prisma.pushToken.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PushTokenUpdateArgs>(args: SelectSubset<T, PushTokenUpdateArgs<ExtArgs>>): Prisma__PushTokenClient<$Result.GetResult<Prisma.$PushTokenPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PushTokens.
+     * @param {PushTokenDeleteManyArgs} args - Arguments to filter PushTokens to delete.
+     * @example
+     * // Delete a few PushTokens
+     * const { count } = await prisma.pushToken.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PushTokenDeleteManyArgs>(args?: SelectSubset<T, PushTokenDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PushTokens.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushTokenUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PushTokens
+     * const pushToken = await prisma.pushToken.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PushTokenUpdateManyArgs>(args: SelectSubset<T, PushTokenUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PushTokens and returns the data updated in the database.
+     * @param {PushTokenUpdateManyAndReturnArgs} args - Arguments to update many PushTokens.
+     * @example
+     * // Update many PushTokens
+     * const pushToken = await prisma.pushToken.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PushTokens and only return the `id`
+     * const pushTokenWithIdOnly = await prisma.pushToken.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PushTokenUpdateManyAndReturnArgs>(args: SelectSubset<T, PushTokenUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PushTokenPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PushToken.
+     * @param {PushTokenUpsertArgs} args - Arguments to update or create a PushToken.
+     * @example
+     * // Update or create a PushToken
+     * const pushToken = await prisma.pushToken.upsert({
+     *   create: {
+     *     // ... data to create a PushToken
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PushToken we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PushTokenUpsertArgs>(args: SelectSubset<T, PushTokenUpsertArgs<ExtArgs>>): Prisma__PushTokenClient<$Result.GetResult<Prisma.$PushTokenPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PushTokens.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushTokenCountArgs} args - Arguments to filter PushTokens to count.
+     * @example
+     * // Count the number of PushTokens
+     * const count = await prisma.pushToken.count({
+     *   where: {
+     *     // ... the filter for the PushTokens we want to count
+     *   }
+     * })
+    **/
+    count<T extends PushTokenCountArgs>(
+      args?: Subset<T, PushTokenCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PushTokenCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PushToken.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushTokenAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PushTokenAggregateArgs>(args: Subset<T, PushTokenAggregateArgs>): Prisma.PrismaPromise<GetPushTokenAggregateType<T>>
+
+    /**
+     * Group by PushToken.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PushTokenGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PushTokenGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PushTokenGroupByArgs['orderBy'] }
+        : { orderBy?: PushTokenGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PushTokenGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPushTokenGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PushToken model
+   */
+  readonly fields: PushTokenFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PushToken.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PushTokenClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends PushToken$userArgs<ExtArgs> = {}>(args?: Subset<T, PushToken$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PushToken model
+   */
+  interface PushTokenFieldRefs {
+    readonly id: FieldRef<"PushToken", 'Int'>
+    readonly token: FieldRef<"PushToken", 'String'>
+    readonly platform: FieldRef<"PushToken", 'String'>
+    readonly lang: FieldRef<"PushToken", 'String'>
+    readonly userId: FieldRef<"PushToken", 'String'>
+    readonly createdAt: FieldRef<"PushToken", 'DateTime'>
+    readonly updatedAt: FieldRef<"PushToken", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PushToken findUnique
+   */
+  export type PushTokenFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushToken
+     */
+    select?: PushTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushToken
+     */
+    omit?: PushTokenOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which PushToken to fetch.
+     */
+    where: PushTokenWhereUniqueInput
+  }
+
+  /**
+   * PushToken findUniqueOrThrow
+   */
+  export type PushTokenFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushToken
+     */
+    select?: PushTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushToken
+     */
+    omit?: PushTokenOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which PushToken to fetch.
+     */
+    where: PushTokenWhereUniqueInput
+  }
+
+  /**
+   * PushToken findFirst
+   */
+  export type PushTokenFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushToken
+     */
+    select?: PushTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushToken
+     */
+    omit?: PushTokenOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which PushToken to fetch.
+     */
+    where?: PushTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PushTokens to fetch.
+     */
+    orderBy?: PushTokenOrderByWithRelationInput | PushTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PushTokens.
+     */
+    cursor?: PushTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PushTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PushTokens.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PushTokens.
+     */
+    distinct?: PushTokenScalarFieldEnum | PushTokenScalarFieldEnum[]
+  }
+
+  /**
+   * PushToken findFirstOrThrow
+   */
+  export type PushTokenFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushToken
+     */
+    select?: PushTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushToken
+     */
+    omit?: PushTokenOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which PushToken to fetch.
+     */
+    where?: PushTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PushTokens to fetch.
+     */
+    orderBy?: PushTokenOrderByWithRelationInput | PushTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PushTokens.
+     */
+    cursor?: PushTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PushTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PushTokens.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PushTokens.
+     */
+    distinct?: PushTokenScalarFieldEnum | PushTokenScalarFieldEnum[]
+  }
+
+  /**
+   * PushToken findMany
+   */
+  export type PushTokenFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushToken
+     */
+    select?: PushTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushToken
+     */
+    omit?: PushTokenOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which PushTokens to fetch.
+     */
+    where?: PushTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PushTokens to fetch.
+     */
+    orderBy?: PushTokenOrderByWithRelationInput | PushTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PushTokens.
+     */
+    cursor?: PushTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PushTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PushTokens.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PushTokens.
+     */
+    distinct?: PushTokenScalarFieldEnum | PushTokenScalarFieldEnum[]
+  }
+
+  /**
+   * PushToken create
+   */
+  export type PushTokenCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushToken
+     */
+    select?: PushTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushToken
+     */
+    omit?: PushTokenOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushTokenInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PushToken.
+     */
+    data: XOR<PushTokenCreateInput, PushTokenUncheckedCreateInput>
+  }
+
+  /**
+   * PushToken createMany
+   */
+  export type PushTokenCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PushTokens.
+     */
+    data: PushTokenCreateManyInput | PushTokenCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PushToken createManyAndReturn
+   */
+  export type PushTokenCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushToken
+     */
+    select?: PushTokenSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushToken
+     */
+    omit?: PushTokenOmit<ExtArgs> | null
+    /**
+     * The data used to create many PushTokens.
+     */
+    data: PushTokenCreateManyInput | PushTokenCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushTokenIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PushToken update
+   */
+  export type PushTokenUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushToken
+     */
+    select?: PushTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushToken
+     */
+    omit?: PushTokenOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushTokenInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PushToken.
+     */
+    data: XOR<PushTokenUpdateInput, PushTokenUncheckedUpdateInput>
+    /**
+     * Choose, which PushToken to update.
+     */
+    where: PushTokenWhereUniqueInput
+  }
+
+  /**
+   * PushToken updateMany
+   */
+  export type PushTokenUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PushTokens.
+     */
+    data: XOR<PushTokenUpdateManyMutationInput, PushTokenUncheckedUpdateManyInput>
+    /**
+     * Filter which PushTokens to update
+     */
+    where?: PushTokenWhereInput
+    /**
+     * Limit how many PushTokens to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PushToken updateManyAndReturn
+   */
+  export type PushTokenUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushToken
+     */
+    select?: PushTokenSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushToken
+     */
+    omit?: PushTokenOmit<ExtArgs> | null
+    /**
+     * The data used to update PushTokens.
+     */
+    data: XOR<PushTokenUpdateManyMutationInput, PushTokenUncheckedUpdateManyInput>
+    /**
+     * Filter which PushTokens to update
+     */
+    where?: PushTokenWhereInput
+    /**
+     * Limit how many PushTokens to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushTokenIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PushToken upsert
+   */
+  export type PushTokenUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushToken
+     */
+    select?: PushTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushToken
+     */
+    omit?: PushTokenOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushTokenInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PushToken to update in case it exists.
+     */
+    where: PushTokenWhereUniqueInput
+    /**
+     * In case the PushToken found by the `where` argument doesn't exist, create a new PushToken with this data.
+     */
+    create: XOR<PushTokenCreateInput, PushTokenUncheckedCreateInput>
+    /**
+     * In case the PushToken was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PushTokenUpdateInput, PushTokenUncheckedUpdateInput>
+  }
+
+  /**
+   * PushToken delete
+   */
+  export type PushTokenDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushToken
+     */
+    select?: PushTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushToken
+     */
+    omit?: PushTokenOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushTokenInclude<ExtArgs> | null
+    /**
+     * Filter which PushToken to delete.
+     */
+    where: PushTokenWhereUniqueInput
+  }
+
+  /**
+   * PushToken deleteMany
+   */
+  export type PushTokenDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PushTokens to delete
+     */
+    where?: PushTokenWhereInput
+    /**
+     * Limit how many PushTokens to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PushToken.user
+   */
+  export type PushToken$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * PushToken without action
+   */
+  export type PushTokenDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PushToken
+     */
+    select?: PushTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PushToken
+     */
+    omit?: PushTokenOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PushTokenInclude<ExtArgs> | null
   }
 
 
@@ -54619,10 +55911,24 @@ export namespace Prisma {
     totalEarnedBonus: 'totalEarnedBonus',
     totalUsedBonus: 'totalUsedBonus',
     budget_tiers: 'budget_tiers',
-    telegramId: 'telegramId'
+    telegramId: 'telegramId',
+    lastPromoPushAt: 'lastPromoPushAt'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+  export const PushTokenScalarFieldEnum: {
+    id: 'id',
+    token: 'token',
+    platform: 'platform',
+    lang: 'lang',
+    userId: 'userId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PushTokenScalarFieldEnum = (typeof PushTokenScalarFieldEnum)[keyof typeof PushTokenScalarFieldEnum]
 
 
   export const FamilyMemberScalarFieldEnum: {
@@ -55597,6 +56903,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFilter<"User"> | number
     budget_tiers?: EnumPriceTierNullableListFilter<"User">
     telegramId?: StringNullableFilter<"User"> | string | null
+    lastPromoPushAt?: DateTimeNullableFilter<"User"> | Date | string | null
     helpChatMessages?: HelpChatMessagesListRelationFilter
     askForChatMessages?: AskForChatMessagesListRelationFilter
     reviews?: ReviewsListRelationFilter
@@ -55611,6 +56918,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadListRelationFilter
     assistantMemories?: AssistantMemoryListRelationFilter
     familyMembers?: FamilyMemberListRelationFilter
+    pushTokens?: PushTokenListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -55634,6 +56942,7 @@ export namespace Prisma {
     totalUsedBonus?: SortOrder
     budget_tiers?: SortOrder
     telegramId?: SortOrderInput | SortOrder
+    lastPromoPushAt?: SortOrderInput | SortOrder
     helpChatMessages?: HelpChatMessagesOrderByRelationAggregateInput
     askForChatMessages?: AskForChatMessagesOrderByRelationAggregateInput
     reviews?: ReviewsOrderByRelationAggregateInput
@@ -55648,6 +56957,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadOrderByRelationAggregateInput
     assistantMemories?: AssistantMemoryOrderByRelationAggregateInput
     familyMembers?: FamilyMemberOrderByRelationAggregateInput
+    pushTokens?: PushTokenOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -55674,6 +56984,7 @@ export namespace Prisma {
     totalEarnedBonus?: IntFilter<"User"> | number
     totalUsedBonus?: IntFilter<"User"> | number
     budget_tiers?: EnumPriceTierNullableListFilter<"User">
+    lastPromoPushAt?: DateTimeNullableFilter<"User"> | Date | string | null
     helpChatMessages?: HelpChatMessagesListRelationFilter
     askForChatMessages?: AskForChatMessagesListRelationFilter
     reviews?: ReviewsListRelationFilter
@@ -55688,6 +56999,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadListRelationFilter
     assistantMemories?: AssistantMemoryListRelationFilter
     familyMembers?: FamilyMemberListRelationFilter
+    pushTokens?: PushTokenListRelationFilter
   }, "id" | "phone" | "refreshToken" | "referralCode" | "telegramId">
 
   export type UserOrderByWithAggregationInput = {
@@ -55711,6 +57023,7 @@ export namespace Prisma {
     totalUsedBonus?: SortOrder
     budget_tiers?: SortOrder
     telegramId?: SortOrderInput | SortOrder
+    lastPromoPushAt?: SortOrderInput | SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -55742,6 +57055,74 @@ export namespace Prisma {
     totalUsedBonus?: IntWithAggregatesFilter<"User"> | number
     budget_tiers?: EnumPriceTierNullableListFilter<"User">
     telegramId?: StringNullableWithAggregatesFilter<"User"> | string | null
+    lastPromoPushAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  }
+
+  export type PushTokenWhereInput = {
+    AND?: PushTokenWhereInput | PushTokenWhereInput[]
+    OR?: PushTokenWhereInput[]
+    NOT?: PushTokenWhereInput | PushTokenWhereInput[]
+    id?: IntFilter<"PushToken"> | number
+    token?: StringFilter<"PushToken"> | string
+    platform?: StringFilter<"PushToken"> | string
+    lang?: StringFilter<"PushToken"> | string
+    userId?: StringNullableFilter<"PushToken"> | string | null
+    createdAt?: DateTimeFilter<"PushToken"> | Date | string
+    updatedAt?: DateTimeFilter<"PushToken"> | Date | string
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type PushTokenOrderByWithRelationInput = {
+    id?: SortOrder
+    token?: SortOrder
+    platform?: SortOrder
+    lang?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type PushTokenWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    token?: string
+    AND?: PushTokenWhereInput | PushTokenWhereInput[]
+    OR?: PushTokenWhereInput[]
+    NOT?: PushTokenWhereInput | PushTokenWhereInput[]
+    platform?: StringFilter<"PushToken"> | string
+    lang?: StringFilter<"PushToken"> | string
+    userId?: StringNullableFilter<"PushToken"> | string | null
+    createdAt?: DateTimeFilter<"PushToken"> | Date | string
+    updatedAt?: DateTimeFilter<"PushToken"> | Date | string
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id" | "token">
+
+  export type PushTokenOrderByWithAggregationInput = {
+    id?: SortOrder
+    token?: SortOrder
+    platform?: SortOrder
+    lang?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PushTokenCountOrderByAggregateInput
+    _avg?: PushTokenAvgOrderByAggregateInput
+    _max?: PushTokenMaxOrderByAggregateInput
+    _min?: PushTokenMinOrderByAggregateInput
+    _sum?: PushTokenSumOrderByAggregateInput
+  }
+
+  export type PushTokenScalarWhereWithAggregatesInput = {
+    AND?: PushTokenScalarWhereWithAggregatesInput | PushTokenScalarWhereWithAggregatesInput[]
+    OR?: PushTokenScalarWhereWithAggregatesInput[]
+    NOT?: PushTokenScalarWhereWithAggregatesInput | PushTokenScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"PushToken"> | number
+    token?: StringWithAggregatesFilter<"PushToken"> | string
+    platform?: StringWithAggregatesFilter<"PushToken"> | string
+    lang?: StringWithAggregatesFilter<"PushToken"> | string
+    userId?: StringNullableWithAggregatesFilter<"PushToken"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PushToken"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PushToken"> | Date | string
   }
 
   export type FamilyMemberWhereInput = {
@@ -58930,6 +60311,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -58944,6 +60326,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -58967,6 +60350,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -58980,6 +60364,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -59002,6 +60387,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -59016,6 +60402,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -59039,6 +60426,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -59052,6 +60440,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -59075,6 +60464,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
   }
 
   export type UserUpdateManyMutationInput = {
@@ -59097,6 +60487,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -59120,6 +60511,73 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PushTokenCreateInput = {
+    token: string
+    platform: string
+    lang?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user?: UserCreateNestedOneWithoutPushTokensInput
+  }
+
+  export type PushTokenUncheckedCreateInput = {
+    id?: number
+    token: string
+    platform: string
+    lang?: string
+    userId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PushTokenUpdateInput = {
+    token?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    lang?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneWithoutPushTokensNestedInput
+  }
+
+  export type PushTokenUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    lang?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PushTokenCreateManyInput = {
+    id?: number
+    token: string
+    platform: string
+    lang?: string
+    userId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PushTokenUpdateManyMutationInput = {
+    token?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    lang?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PushTokenUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    lang?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FamilyMemberCreateInput = {
@@ -62581,6 +64039,12 @@ export namespace Prisma {
     none?: FamilyMemberWhereInput
   }
 
+  export type PushTokenListRelationFilter = {
+    every?: PushTokenWhereInput
+    some?: PushTokenWhereInput
+    none?: PushTokenWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -62638,6 +64102,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type PushTokenOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     phone?: SortOrder
@@ -62659,6 +64127,7 @@ export namespace Prisma {
     totalUsedBonus?: SortOrder
     budget_tiers?: SortOrder
     telegramId?: SortOrder
+    lastPromoPushAt?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
@@ -62687,6 +64156,7 @@ export namespace Prisma {
     totalEarnedBonus?: SortOrder
     totalUsedBonus?: SortOrder
     telegramId?: SortOrder
+    lastPromoPushAt?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -62709,6 +64179,7 @@ export namespace Prisma {
     totalEarnedBonus?: SortOrder
     totalUsedBonus?: SortOrder
     telegramId?: SortOrder
+    lastPromoPushAt?: SortOrder
   }
 
   export type UserSumOrderByAggregateInput = {
@@ -62795,6 +64266,44 @@ export namespace Prisma {
     _sum?: NestedIntFilter<$PrismaModel>
     _min?: NestedIntFilter<$PrismaModel>
     _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type PushTokenCountOrderByAggregateInput = {
+    id?: SortOrder
+    token?: SortOrder
+    platform?: SortOrder
+    lang?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PushTokenAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type PushTokenMaxOrderByAggregateInput = {
+    id?: SortOrder
+    token?: SortOrder
+    platform?: SortOrder
+    lang?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PushTokenMinOrderByAggregateInput = {
+    id?: SortOrder
+    token?: SortOrder
+    platform?: SortOrder
+    lang?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PushTokenSumOrderByAggregateInput = {
+    id?: SortOrder
   }
 
   export type BoolFilter<$PrismaModel = never> = {
@@ -65581,6 +67090,13 @@ export namespace Prisma {
     connect?: FamilyMemberWhereUniqueInput | FamilyMemberWhereUniqueInput[]
   }
 
+  export type PushTokenCreateNestedManyWithoutUserInput = {
+    create?: XOR<PushTokenCreateWithoutUserInput, PushTokenUncheckedCreateWithoutUserInput> | PushTokenCreateWithoutUserInput[] | PushTokenUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PushTokenCreateOrConnectWithoutUserInput | PushTokenCreateOrConnectWithoutUserInput[]
+    createMany?: PushTokenCreateManyUserInputEnvelope
+    connect?: PushTokenWhereUniqueInput | PushTokenWhereUniqueInput[]
+  }
+
   export type HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput = {
     create?: XOR<HelpChatMessagesCreateWithoutSenderInput, HelpChatMessagesUncheckedCreateWithoutSenderInput> | HelpChatMessagesCreateWithoutSenderInput[] | HelpChatMessagesUncheckedCreateWithoutSenderInput[]
     connectOrCreate?: HelpChatMessagesCreateOrConnectWithoutSenderInput | HelpChatMessagesCreateOrConnectWithoutSenderInput[]
@@ -65670,6 +67186,13 @@ export namespace Prisma {
     connectOrCreate?: FamilyMemberCreateOrConnectWithoutUserInput | FamilyMemberCreateOrConnectWithoutUserInput[]
     createMany?: FamilyMemberCreateManyUserInputEnvelope
     connect?: FamilyMemberWhereUniqueInput | FamilyMemberWhereUniqueInput[]
+  }
+
+  export type PushTokenUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<PushTokenCreateWithoutUserInput, PushTokenUncheckedCreateWithoutUserInput> | PushTokenCreateWithoutUserInput[] | PushTokenUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PushTokenCreateOrConnectWithoutUserInput | PushTokenCreateOrConnectWithoutUserInput[]
+    createMany?: PushTokenCreateManyUserInputEnvelope
+    connect?: PushTokenWhereUniqueInput | PushTokenWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -65893,6 +67416,20 @@ export namespace Prisma {
     deleteMany?: FamilyMemberScalarWhereInput | FamilyMemberScalarWhereInput[]
   }
 
+  export type PushTokenUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PushTokenCreateWithoutUserInput, PushTokenUncheckedCreateWithoutUserInput> | PushTokenCreateWithoutUserInput[] | PushTokenUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PushTokenCreateOrConnectWithoutUserInput | PushTokenCreateOrConnectWithoutUserInput[]
+    upsert?: PushTokenUpsertWithWhereUniqueWithoutUserInput | PushTokenUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PushTokenCreateManyUserInputEnvelope
+    set?: PushTokenWhereUniqueInput | PushTokenWhereUniqueInput[]
+    disconnect?: PushTokenWhereUniqueInput | PushTokenWhereUniqueInput[]
+    delete?: PushTokenWhereUniqueInput | PushTokenWhereUniqueInput[]
+    connect?: PushTokenWhereUniqueInput | PushTokenWhereUniqueInput[]
+    update?: PushTokenUpdateWithWhereUniqueWithoutUserInput | PushTokenUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PushTokenUpdateManyWithWhereWithoutUserInput | PushTokenUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PushTokenScalarWhereInput | PushTokenScalarWhereInput[]
+  }
+
   export type HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput = {
     create?: XOR<HelpChatMessagesCreateWithoutSenderInput, HelpChatMessagesUncheckedCreateWithoutSenderInput> | HelpChatMessagesCreateWithoutSenderInput[] | HelpChatMessagesUncheckedCreateWithoutSenderInput[]
     connectOrCreate?: HelpChatMessagesCreateOrConnectWithoutSenderInput | HelpChatMessagesCreateOrConnectWithoutSenderInput[]
@@ -66073,6 +67610,36 @@ export namespace Prisma {
     update?: FamilyMemberUpdateWithWhereUniqueWithoutUserInput | FamilyMemberUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: FamilyMemberUpdateManyWithWhereWithoutUserInput | FamilyMemberUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: FamilyMemberScalarWhereInput | FamilyMemberScalarWhereInput[]
+  }
+
+  export type PushTokenUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PushTokenCreateWithoutUserInput, PushTokenUncheckedCreateWithoutUserInput> | PushTokenCreateWithoutUserInput[] | PushTokenUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PushTokenCreateOrConnectWithoutUserInput | PushTokenCreateOrConnectWithoutUserInput[]
+    upsert?: PushTokenUpsertWithWhereUniqueWithoutUserInput | PushTokenUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PushTokenCreateManyUserInputEnvelope
+    set?: PushTokenWhereUniqueInput | PushTokenWhereUniqueInput[]
+    disconnect?: PushTokenWhereUniqueInput | PushTokenWhereUniqueInput[]
+    delete?: PushTokenWhereUniqueInput | PushTokenWhereUniqueInput[]
+    connect?: PushTokenWhereUniqueInput | PushTokenWhereUniqueInput[]
+    update?: PushTokenUpdateWithWhereUniqueWithoutUserInput | PushTokenUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PushTokenUpdateManyWithWhereWithoutUserInput | PushTokenUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PushTokenScalarWhereInput | PushTokenScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutPushTokensInput = {
+    create?: XOR<UserCreateWithoutPushTokensInput, UserUncheckedCreateWithoutPushTokensInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPushTokensInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneWithoutPushTokensNestedInput = {
+    create?: XOR<UserCreateWithoutPushTokensInput, UserUncheckedCreateWithoutPushTokensInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPushTokensInput
+    upsert?: UserUpsertWithoutPushTokensInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPushTokensInput, UserUpdateWithoutPushTokensInput>, UserUncheckedUpdateWithoutPushTokensInput>
   }
 
   export type UserCreateNestedOneWithoutFamilyMembersInput = {
@@ -69323,6 +70890,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -69336,6 +70904,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutReferralsInput = {
@@ -69359,6 +70928,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -69371,6 +70941,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReferralsInput = {
@@ -69398,6 +70969,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -69411,6 +70983,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutReferrerInput = {
@@ -69433,6 +71006,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -69446,6 +71020,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReferrerInput = {
@@ -69620,6 +71195,33 @@ export namespace Prisma {
 
   export type FamilyMemberCreateManyUserInputEnvelope = {
     data: FamilyMemberCreateManyUserInput | FamilyMemberCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PushTokenCreateWithoutUserInput = {
+    token: string
+    platform: string
+    lang?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PushTokenUncheckedCreateWithoutUserInput = {
+    id?: number
+    token: string
+    platform: string
+    lang?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PushTokenCreateOrConnectWithoutUserInput = {
+    where: PushTokenWhereUniqueInput
+    create: XOR<PushTokenCreateWithoutUserInput, PushTokenUncheckedCreateWithoutUserInput>
+  }
+
+  export type PushTokenCreateManyUserInputEnvelope = {
+    data: PushTokenCreateManyUserInput | PushTokenCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -69861,6 +71463,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -69874,6 +71477,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReferralsInput = {
@@ -69897,6 +71501,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -69909,6 +71514,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUpsertWithWhereUniqueWithoutReferrerInput = {
@@ -69951,6 +71557,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFilter<"User"> | number
     budget_tiers?: EnumPriceTierNullableListFilter<"User">
     telegramId?: StringNullableFilter<"User"> | string | null
+    lastPromoPushAt?: DateTimeNullableFilter<"User"> | Date | string | null
   }
 
   export type AdressesUpsertWithWhereUniqueWithoutUserInput = {
@@ -70110,6 +71717,199 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"FamilyMember"> | Date | string
   }
 
+  export type PushTokenUpsertWithWhereUniqueWithoutUserInput = {
+    where: PushTokenWhereUniqueInput
+    update: XOR<PushTokenUpdateWithoutUserInput, PushTokenUncheckedUpdateWithoutUserInput>
+    create: XOR<PushTokenCreateWithoutUserInput, PushTokenUncheckedCreateWithoutUserInput>
+  }
+
+  export type PushTokenUpdateWithWhereUniqueWithoutUserInput = {
+    where: PushTokenWhereUniqueInput
+    data: XOR<PushTokenUpdateWithoutUserInput, PushTokenUncheckedUpdateWithoutUserInput>
+  }
+
+  export type PushTokenUpdateManyWithWhereWithoutUserInput = {
+    where: PushTokenScalarWhereInput
+    data: XOR<PushTokenUpdateManyMutationInput, PushTokenUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type PushTokenScalarWhereInput = {
+    AND?: PushTokenScalarWhereInput | PushTokenScalarWhereInput[]
+    OR?: PushTokenScalarWhereInput[]
+    NOT?: PushTokenScalarWhereInput | PushTokenScalarWhereInput[]
+    id?: IntFilter<"PushToken"> | number
+    token?: StringFilter<"PushToken"> | string
+    platform?: StringFilter<"PushToken"> | string
+    lang?: StringFilter<"PushToken"> | string
+    userId?: StringNullableFilter<"PushToken"> | string | null
+    createdAt?: DateTimeFilter<"PushToken"> | Date | string
+    updatedAt?: DateTimeFilter<"PushToken"> | Date | string
+  }
+
+  export type UserCreateWithoutPushTokensInput = {
+    id?: string
+    phone: string
+    refreshToken?: string | null
+    name: string
+    lastName: string
+    gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
+    profile_picture?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    referralCode?: string
+    availableBonus?: number
+    totalEarnedBonus?: number
+    totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
+    helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
+    askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
+    reviews?: ReviewsCreateNestedManyWithoutUserInput
+    orders?: OrdersCreateNestedManyWithoutUserInput
+    helpChats?: HelpChatCreateNestedManyWithoutUserInput
+    askForChats?: AskForChatCreateNestedManyWithoutUserInput
+    transactions?: TransactionsCreateNestedManyWithoutUserInput
+    referrer?: UserCreateNestedOneWithoutReferralsInput
+    referrals?: UserCreateNestedManyWithoutReferrerInput
+    adresses?: AdressesCreateNestedManyWithoutUserInput
+    tryOns?: TryOnCreateNestedManyWithoutUserInput
+    assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
+    assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutPushTokensInput = {
+    id?: string
+    phone: string
+    refreshToken?: string | null
+    name: string
+    lastName: string
+    gender: string
+    birthDate?: Date | string | null
+    region?: string | null
+    district?: string | null
+    email?: string | null
+    profile_picture?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    referralCode?: string
+    referredBy?: string | null
+    availableBonus?: number
+    totalEarnedBonus?: number
+    totalUsedBonus?: number
+    budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
+    helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
+    askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
+    reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrdersUncheckedCreateNestedManyWithoutUserInput
+    helpChats?: HelpChatUncheckedCreateNestedManyWithoutUserInput
+    askForChats?: AskForChatUncheckedCreateNestedManyWithoutUserInput
+    transactions?: TransactionsUncheckedCreateNestedManyWithoutUserInput
+    referrals?: UserUncheckedCreateNestedManyWithoutReferrerInput
+    adresses?: AdressesUncheckedCreateNestedManyWithoutUserInput
+    tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
+    assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
+    assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutPushTokensInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutPushTokensInput, UserUncheckedCreateWithoutPushTokensInput>
+  }
+
+  export type UserUpsertWithoutPushTokensInput = {
+    update: XOR<UserUpdateWithoutPushTokensInput, UserUncheckedUpdateWithoutPushTokensInput>
+    create: XOR<UserCreateWithoutPushTokensInput, UserUncheckedCreateWithoutPushTokensInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutPushTokensInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutPushTokensInput, UserUncheckedUpdateWithoutPushTokensInput>
+  }
+
+  export type UserUpdateWithoutPushTokensInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_picture?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    referralCode?: StringFieldUpdateOperationsInput | string
+    availableBonus?: IntFieldUpdateOperationsInput | number
+    totalEarnedBonus?: IntFieldUpdateOperationsInput | number
+    totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
+    askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
+    reviews?: ReviewsUpdateManyWithoutUserNestedInput
+    orders?: OrdersUpdateManyWithoutUserNestedInput
+    helpChats?: HelpChatUpdateManyWithoutUserNestedInput
+    askForChats?: AskForChatUpdateManyWithoutUserNestedInput
+    transactions?: TransactionsUpdateManyWithoutUserNestedInput
+    referrer?: UserUpdateOneWithoutReferralsNestedInput
+    referrals?: UserUpdateManyWithoutReferrerNestedInput
+    adresses?: AdressesUpdateManyWithoutUserNestedInput
+    tryOns?: TryOnUpdateManyWithoutUserNestedInput
+    assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
+    assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutPushTokensInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    birthDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    region?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_picture?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    referralCode?: StringFieldUpdateOperationsInput | string
+    referredBy?: NullableStringFieldUpdateOperationsInput | string | null
+    availableBonus?: IntFieldUpdateOperationsInput | number
+    totalEarnedBonus?: IntFieldUpdateOperationsInput | number
+    totalUsedBonus?: IntFieldUpdateOperationsInput | number
+    budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
+    telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
+    askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
+    reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrdersUncheckedUpdateManyWithoutUserNestedInput
+    helpChats?: HelpChatUncheckedUpdateManyWithoutUserNestedInput
+    askForChats?: AskForChatUncheckedUpdateManyWithoutUserNestedInput
+    transactions?: TransactionsUncheckedUpdateManyWithoutUserNestedInput
+    referrals?: UserUncheckedUpdateManyWithoutReferrerNestedInput
+    adresses?: AdressesUncheckedUpdateManyWithoutUserNestedInput
+    tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
+    assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
+    assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+  }
+
   export type UserCreateWithoutFamilyMembersInput = {
     id?: string
     phone: string
@@ -70130,6 +71930,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -70143,6 +71944,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutFamilyMembersInput = {
@@ -70166,6 +71968,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -70178,6 +71981,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutFamilyMembersInput = {
@@ -70216,6 +72020,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -70229,6 +72034,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutFamilyMembersInput = {
@@ -70252,6 +72058,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -70264,6 +72071,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AdminsCreateWithoutCreatedStaffInput = {
@@ -72629,6 +74437,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     orders?: OrdersCreateNestedManyWithoutUserInput
@@ -72642,6 +74451,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutReviewsInput = {
@@ -72665,6 +74475,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     orders?: OrdersUncheckedCreateNestedManyWithoutUserInput
@@ -72677,6 +74488,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReviewsInput = {
@@ -72781,6 +74593,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     orders?: OrdersUpdateManyWithoutUserNestedInput
@@ -72794,6 +74607,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReviewsInput = {
@@ -72817,6 +74631,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     orders?: OrdersUncheckedUpdateManyWithoutUserNestedInput
@@ -72829,6 +74644,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ProductsUpsertWithoutReviewsInput = {
@@ -72974,6 +74790,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -72987,6 +74804,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutOrdersInput = {
@@ -73010,6 +74828,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -73022,6 +74841,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutOrdersInput = {
@@ -73222,6 +75042,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -73235,6 +75056,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -73258,6 +75080,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -73270,6 +75093,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrderItemUpsertWithWhereUniqueWithoutOrderInput = {
@@ -73825,6 +75649,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -73838,6 +75663,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutHelpChatsInput = {
@@ -73861,6 +75687,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -73873,6 +75700,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutHelpChatsInput = {
@@ -73938,6 +75766,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -73951,6 +75780,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutHelpChatsInput = {
@@ -73974,6 +75804,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -73986,6 +75817,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type HelpChatMessagesUpsertWithWhereUniqueWithoutChatInput = {
@@ -74044,6 +75876,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
     orders?: OrdersCreateNestedManyWithoutUserInput
@@ -74057,6 +75890,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutHelpChatMessagesInput = {
@@ -74080,6 +75914,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
     orders?: OrdersUncheckedCreateNestedManyWithoutUserInput
@@ -74092,6 +75927,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutHelpChatMessagesInput = {
@@ -74206,6 +76042,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
     orders?: OrdersUpdateManyWithoutUserNestedInput
@@ -74219,6 +76056,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutHelpChatMessagesInput = {
@@ -74242,6 +76080,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrdersUncheckedUpdateManyWithoutUserNestedInput
@@ -74254,6 +76093,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AdminsUpsertWithoutHelpChatMessagesInput = {
@@ -74361,6 +76201,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -74374,6 +76215,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAskForChatsInput = {
@@ -74397,6 +76239,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -74409,6 +76252,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAskForChatsInput = {
@@ -74463,6 +76307,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -74476,6 +76321,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAskForChatsInput = {
@@ -74499,6 +76345,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -74511,6 +76358,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AskForChatCreateWithoutMessagesInput = {
@@ -74553,6 +76401,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
     orders?: OrdersCreateNestedManyWithoutUserInput
@@ -74566,6 +76415,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAskForChatMessagesInput = {
@@ -74589,6 +76439,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
     orders?: OrdersUncheckedCreateNestedManyWithoutUserInput
@@ -74601,6 +76452,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAskForChatMessagesInput = {
@@ -74715,6 +76567,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
     orders?: OrdersUpdateManyWithoutUserNestedInput
@@ -74728,6 +76581,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAskForChatMessagesInput = {
@@ -74751,6 +76605,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrdersUncheckedUpdateManyWithoutUserNestedInput
@@ -74763,6 +76618,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AdminsUpsertWithoutAskForChatMessagesInput = {
@@ -74841,6 +76697,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -74854,6 +76711,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTransactionsInput = {
@@ -74877,6 +76735,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -74889,6 +76748,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTransactionsInput = {
@@ -74957,6 +76817,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -74970,6 +76831,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTransactionsInput = {
@@ -74993,6 +76855,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -75005,6 +76868,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrdersUpsertWithoutTransactionsInput = {
@@ -75864,6 +77728,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -75877,6 +77742,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAdressesInput = {
@@ -75900,6 +77766,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -75912,6 +77779,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAdressesInput = {
@@ -75985,6 +77853,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -75998,6 +77867,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAdressesInput = {
@@ -76021,6 +77891,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -76033,6 +77904,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type OrdersUpsertWithWhereUniqueWithoutAddressInput = {
@@ -76400,6 +78272,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -76413,6 +78286,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTryOnsInput = {
@@ -76436,6 +78310,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -76448,6 +78323,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTryOnsInput = {
@@ -76486,6 +78362,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -76499,6 +78376,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTryOnsInput = {
@@ -76522,6 +78400,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -76534,6 +78413,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAssistantThreadsInput = {
@@ -76556,6 +78436,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -76569,6 +78450,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAssistantThreadsInput = {
@@ -76592,6 +78474,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -76604,6 +78487,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantMemories?: AssistantMemoryUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAssistantThreadsInput = {
@@ -76719,6 +78603,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -76732,6 +78617,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAssistantThreadsInput = {
@@ -76755,6 +78641,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -76767,6 +78654,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AssistantMessageUpsertWithWhereUniqueWithoutThreadInput = {
@@ -77043,6 +78931,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesCreateNestedManyWithoutSenderInput
     reviews?: ReviewsCreateNestedManyWithoutUserInput
@@ -77056,6 +78945,7 @@ export namespace Prisma {
     tryOns?: TryOnCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAssistantMemoriesInput = {
@@ -77079,6 +78969,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     askForChatMessages?: AskForChatMessagesUncheckedCreateNestedManyWithoutSenderInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
@@ -77091,6 +78982,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedCreateNestedManyWithoutUserInput
     assistantThreads?: AssistantThreadUncheckedCreateNestedManyWithoutUserInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAssistantMemoriesInput = {
@@ -77129,6 +79021,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -77142,6 +79035,7 @@ export namespace Prisma {
     tryOns?: TryOnUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAssistantMemoriesInput = {
@@ -77165,6 +79059,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -77177,6 +79072,7 @@ export namespace Prisma {
     tryOns?: TryOnUncheckedUpdateManyWithoutUserNestedInput
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type FactoriesCreateWithoutPayoutsInput = {
@@ -77792,6 +79688,7 @@ export namespace Prisma {
     totalUsedBonus?: number
     budget_tiers?: UserCreatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: string | null
+    lastPromoPushAt?: Date | string | null
   }
 
   export type AdressesCreateManyUserInput = {
@@ -77847,6 +79744,15 @@ export namespace Prisma {
     shoe_size?: string | null
     measured_by?: string | null
     measured_at?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PushTokenCreateManyUserInput = {
+    id?: number
+    token: string
+    platform: string
+    lang?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -78075,6 +79981,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUpdateManyWithoutUserNestedInput
@@ -78088,6 +79995,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReferrerInput = {
@@ -78110,6 +80018,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     helpChatMessages?: HelpChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     askForChatMessages?: AskForChatMessagesUncheckedUpdateManyWithoutSenderNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
@@ -78123,6 +80032,7 @@ export namespace Prisma {
     assistantThreads?: AssistantThreadUncheckedUpdateManyWithoutUserNestedInput
     assistantMemories?: AssistantMemoryUncheckedUpdateManyWithoutUserNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutReferrerInput = {
@@ -78145,6 +80055,7 @@ export namespace Prisma {
     totalUsedBonus?: IntFieldUpdateOperationsInput | number
     budget_tiers?: UserUpdatebudget_tiersInput | $Enums.PriceTier[]
     telegramId?: NullableStringFieldUpdateOperationsInput | string | null
+    lastPromoPushAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type AdressesUpdateWithoutUserInput = {
@@ -78315,6 +80226,32 @@ export namespace Prisma {
     shoe_size?: NullableStringFieldUpdateOperationsInput | string | null
     measured_by?: NullableStringFieldUpdateOperationsInput | string | null
     measured_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PushTokenUpdateWithoutUserInput = {
+    token?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    lang?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PushTokenUncheckedUpdateWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    lang?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PushTokenUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token?: StringFieldUpdateOperationsInput | string
+    platform?: StringFieldUpdateOperationsInput | string
+    lang?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

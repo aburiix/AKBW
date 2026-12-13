@@ -1,4 +1,5 @@
 import { stockRows, totalAvailable, viewOf } from "../services/stock.service.js";
+import { pushNewProduct } from "../services/push.service.js";
 import type { StockRow } from "../utils/stock.util.js";
 import { BRAND_SELECT, publicBrand } from "../services/brand.service.js";
 import type {
@@ -361,6 +362,9 @@ export const createProduct = async (req: Request, res: Response, next: NextFunct
                 }
             });
         });
+
+        // darhol sotuvga çiqqan bo'lsa — mos mijozlarga push (qoralama bo'lsa — jim)
+        void pushNewProduct(product.id);
 
         // "Telegram kanalga yuborish" belgilangan bo'lsa — post. Xato bo'lsa ham mahsulot saqlanadi, sabab qaytariladi.
         let channel: { ok: boolean; error?: string } | undefined;

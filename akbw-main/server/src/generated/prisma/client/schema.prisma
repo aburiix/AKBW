@@ -45,6 +45,25 @@ model User {
   budget_tiers       PriceTier[]          @default([])
   /// Telegram foydalanuvchi ID (do'kon boti Mini App'idan kirganda bog'lanadi) — avtomatik kirish va buyurtma xabarlari uchun
   telegramId         String?              @unique
+  /// Ilova push-bildirishnomalari: mijozning telefonlari
+  pushTokens         PushToken[]
+  /// «Siz istagan kiyimlar qo'shildi» oxirgi marta qachon yuborilgan (kuniga bittadan ko'p emas)
+  lastPromoPushAt    DateTime?
+}
+
+/// Ilova o'rnatilgan telefon (Expo push token). Kirmagan mijoz ham — umumiy e'lonlar uchun; kirsa userId bog'lanadi.
+model PushToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  platform  String
+  /// ilova tili: uz | ru | en — xabar shu tilda
+  lang      String   @default("uz")
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
 }
 
 /// Oila a'zosi: kim (jins, tug'ilgan oy/yil) va o'lchamlari. VIP menejer o'lchasa — measured_by/measured_at.

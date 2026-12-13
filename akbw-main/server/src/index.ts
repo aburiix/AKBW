@@ -42,6 +42,7 @@ import ownerRoutes from "./routers/owner.routes.js";
 import orderRoutes from "./routers/order.routes.js";
 import userRoutes from "./routers/user.routes.js";
 import authRoutes from "./routers/auth.routes.js";
+import pushRoutes from "./routers/push.routes.js";
 import chatRoutes from "./routers/chat.routes.js";
 import smsRoutes from "./routers/sms.routes.js";
 import BaseError from "./errors/base.errors.js";
@@ -122,6 +123,7 @@ app.get("/favicon.ico", (req: Request, res: Response) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/push", pushRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/sms", smsRoutes);
 app.use("/api/admin", adminRoutes);

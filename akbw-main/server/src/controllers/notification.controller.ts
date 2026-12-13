@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { prisma } from "../db/client.js";
+import { pushBroadcast } from "../services/push.service.js";
 
 export const getNotifications = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -29,6 +30,9 @@ export const createNotification = async (req: Request, res: Response, next: Next
                 message
             }
         });
+
+        // ilovasi bor hammaga push (telefon qulflangan bo'lsa ham keladi)
+        void pushBroadcast(String(title), String(message));
 
         return res.status(201).json({ message: "Notification created successfully", data: notification, ok: true });
     } catch (error) {

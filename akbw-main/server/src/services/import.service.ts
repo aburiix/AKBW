@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { pushNewProduct } from "./push.service.js";
 import { betaJSONSchemaOutputFormat } from "@anthropic-ai/sdk/helpers/beta/json-schema";
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
@@ -565,5 +566,7 @@ export async function publishDraft(id: number) {
     const cjk = p.translations.filter((t) => hasCjk(t.name) || hasCjk(t.description)).map((t) => t.lang);
     if (cjk.length) throw new ImportError(`Nom yoki tavsifda xitoycha matn bor (${cjk.join(", ")}) — chop etishdan oldin tarjima qiling`, 422);
     await prisma.products.update({ where: { id }, data: { status: "PUBLISHED", reject_reason: null } });
+    // sotuvga çiqdi — unga mos mijozlarga «siz istagan kiyimlar qöşildi»
+    void pushNewProduct(id);
     return { id, already: false };
 }

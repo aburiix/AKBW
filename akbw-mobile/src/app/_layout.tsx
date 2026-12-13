@@ -12,6 +12,7 @@ import { F, useColors, useThemeMode } from '@/lib/theme';
 import { installGlobalErrorHandlers } from '@/lib/notify';
 import { Toasts } from '@/components/Toasts';
 import { Intro } from '@/components/Intro';
+import { PushSetup } from '@/components/PushSetup';
 
 SplashScreen.preventAutoHideAsync();
 // Har qanday kutilmagan xato foydalanuvchiga xabar bilan ko'rsatiladi
@@ -90,6 +91,7 @@ export default function RootLayout() {
         <Stack.Screen name="tryon-history" options={{ title: t("KIYIB KO'RISH TARIXI") }} />
       </Stack>
       <Toasts />
+      <PushSetup />
       {intro && <Intro onDone={endIntro} />}
     </ThemeProvider>
     </GestureHandlerRootView>

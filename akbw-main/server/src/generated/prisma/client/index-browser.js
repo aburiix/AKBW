@@ -140,7 +140,18 @@ exports.Prisma.UserScalarFieldEnum = {
   totalEarnedBonus: 'totalEarnedBonus',
   totalUsedBonus: 'totalUsedBonus',
   budget_tiers: 'budget_tiers',
-  telegramId: 'telegramId'
+  telegramId: 'telegramId',
+  lastPromoPushAt: 'lastPromoPushAt'
+};
+
+exports.Prisma.PushTokenScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  platform: 'platform',
+  lang: 'lang',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.FamilyMemberScalarFieldEnum = {
@@ -740,6 +751,7 @@ exports.ChatStatus = exports.$Enums.ChatStatus = {
 
 exports.Prisma.ModelName = {
   User: 'User',
+  PushToken: 'PushToken',
   FamilyMember: 'FamilyMember',
   Verify: 'Verify',
   Admins: 'Admins',

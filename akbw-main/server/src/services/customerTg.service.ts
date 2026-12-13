@@ -1,4 +1,5 @@
 import { prisma } from "../db/client.js";
+import { pushToUser, type PushText } from "./push.service.js";
 
 /**
  * Mijozga do'kon boti orqali Telegram xabari (ilovadagi bildirishnoma kabi):
@@ -40,14 +41,47 @@ const SHIPMENT_TEXT: Record<string, (id: number, track?: string | null) => strin
   CANCELLED: (id) => `✖️ <b>Buyurtma #${id} yetkazilişi bekor qilindi</b>\n\nTafsilotlar uçun «Yordam» bölimiga yozing.`,
 };
 
+/** Ilova push matni (qisqa, HTML'siz) — mijoz tilida */
+type L = "uz" | "ru" | "en";
+const ORDER_PUSH: Record<string, Record<L, (id: number) => PushText>> = {
+  PAID: {
+    uz: (id) => ({ title: `Buyurtma #${id} to'landi ✅`, body: "Rahmat! Tayyorlaşni boşladik." }),
+    ru: (id) => ({ title: `Заказ #${id} оплачен ✅`, body: "Спасибо! Начали собирать заказ." }),
+    en: (id) => ({ title: `Order #${id} paid ✅`, body: "Thank you! We've started preparing it." }),
+  },
+  CANCELLED: {
+    uz: (id) => ({ title: `Buyurtma #${id} bekor qilindi`, body: "Savollar bölsa — «Yordam» bölimiga yozing." }),
+    ru: (id) => ({ title: `Заказ #${id} отменён`, body: "Есть вопросы — напишите в «Помощь»." }),
+    en: (id) => ({ title: `Order #${id} cancelled`, body: "Questions? Write to Help." }),
+  },
+};
+const SHIPMENT_PUSH: Record<string, Record<L, (id: number) => PushText>> = {
+  SENT: {
+    uz: (id) => ({ title: `Buyurtma #${id} yölga çiqdi 🚚`, body: "BTS orqali yetkazilmoqda." }),
+    ru: (id) => ({ title: `Заказ #${id} в пути 🚚`, body: "Доставляется через BTS." }),
+    en: (id) => ({ title: `Order #${id} is on its way 🚚`, body: "Delivering via BTS." }),
+  },
+  DELIVERED: {
+    uz: (id) => ({ title: `Buyurtma #${id} yetib keldi 🎉`, body: "Xaridingiz uçun rahmat! Baho qoldiring." }),
+    ru: (id) => ({ title: `Заказ #${id} доставлен 🎉`, body: "Спасибо за покупку! Оставьте отзыв." }),
+    en: (id) => ({ title: `Order #${id} delivered 🎉`, body: "Thanks for shopping! Leave a review." }),
+  },
+  CANCELLED: ORDER_PUSH.CANCELLED!,
+};
+
 export async function notifyOrderState(orderId: number, state: string) {
   const make = ORDER_TEXT[state];
   if (!make) return;
   const o = await prisma.orders
-    .findUnique({ where: { id: orderId }, select: { user: { select: { telegramId: true } } } })
+    .findUnique({ where: { id: orderId }, select: { user_id: true, user: { select: { telegramId: true } } } })
     .catch(() => null);
-  const chat = o?.user?.telegramId;
-  if (chat) await send(chat, make(orderId), "/orders");
+  if (!o) return;
+  const chat = o.user?.telegramId;
+  const push = ORDER_PUSH[state];
+  await Promise.all([
+    chat ? send(chat, make(orderId), "/orders") : null,
+    push ? pushToUser(o.user_id, (l) => push[l](orderId), "/orders") : null,
+  ]);
 }
 
 export async function notifyShipmentState(shipmentId: number, state: string) {
@@ -56,9 +90,14 @@ export async function notifyShipmentState(shipmentId: number, state: string) {
   const s = await prisma.shipment
     .findUnique({
       where: { id: shipmentId },
-      select: { orderId: true, tracking_number: true, order: { select: { user: { select: { telegramId: true } } } } },
+      select: { orderId: true, tracking_number: true, order: { select: { user_id: true, user: { select: { telegramId: true } } } } },
     })
     .catch(() => null);
-  const chat = s?.order?.user?.telegramId;
-  if (chat) await send(chat, make(s!.orderId, s!.tracking_number), "/orders");
+  if (!s) return;
+  const chat = s.order?.user?.telegramId;
+  const push = SHIPMENT_PUSH[state];
+  await Promise.all([
+    chat ? send(chat, make(s.orderId, s.tracking_number), "/orders") : null,
+    push && s.order ? pushToUser(s.order.user_id, (l) => push[l](s.orderId), "/orders") : null,
+  ]);
 }
