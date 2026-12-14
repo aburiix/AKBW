@@ -14,7 +14,7 @@ export function BrandLogo({ name, logo, size = 52 }: { name: string; logo?: stri
         height: size,
         borderRadius: size / 2,
         padding: ring,
-        backgroundImage: 'conic-gradient(from 210deg, #E6C58A, #8A6243, #E6C58A, #5b3d27, #E6C58A)',
+        backgroundImage: 'conic-gradient(from 210deg, #C9AD96, #8A6243, #C9AD96, #5b3d27, #C9AD96)',
         backgroundColor: c.star,
       }}>
       <View
@@ -29,7 +29,7 @@ export function BrandLogo({ name, logo, size = 52 }: { name: string; logo?: stri
         {logo ? (
           <Image source={httpsUrl(logo)} style={{ width: '100%', height: '100%' }} contentFit="cover" />
         ) : (
-          <Text style={{ fontFamily: F.serif, fontSize: size * 0.38, color: '#EFE8DB' }}>{name.trim().charAt(0).toUpperCase()}</Text>
+          <Text style={{ fontFamily: F.serif, fontSize: size * 0.38, color: '#F8ECDC' }}>{name.trim().charAt(0).toUpperCase()}</Text>
         )}
       </View>
     </View>

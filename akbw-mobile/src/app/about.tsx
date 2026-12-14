@@ -24,8 +24,8 @@ export default function About() {
   return (
     <Screen>
       <ScrollView contentContainerStyle={{ paddingBottom: 48 }}>
-        <View style={[s.hero, { backgroundImage: c.heroBg }]}>
-          <Wordmark size={40} color="#EFE8DB" />
+        <View style={[s.hero, { backgroundImage: c.panelBg }]}>
+          <Wordmark size={40} color={c.text} />
           <Text style={s.heroSub}>{A.hero_subtitle}</Text>
         </View>
 
@@ -71,7 +71,7 @@ export default function About() {
           ))}
         </View>
 
-        <View style={[s.quote, { backgroundImage: c.heroBg }]}>
+        <View style={[s.quote, { backgroundImage: c.panelBg }]}>
           <Text style={s.quoteText}>{A.bottom_quote}</Text>
           <Text style={s.heroText}>{A.bottom_description}</Text>
         </View>
@@ -88,8 +88,8 @@ export default function About() {
 const mk = (c: Palette) =>
   StyleSheet.create({
     hero: { margin: 16, borderRadius: 28, borderWidth: 1, borderColor: c.line, paddingVertical: 48, alignItems: 'center', gap: 14, overflow: 'hidden' },
-    heroSub: { fontFamily: F.serif, fontSize: 22, color: '#EFE8DB', textAlign: 'center', paddingHorizontal: 20 },
-    heroText: { fontSize: 14, lineHeight: 21, color: 'rgba(239,232,219,0.7)', textAlign: 'center' },
+    heroSub: { fontFamily: F.serif, fontSize: 22, color: c.text, textAlign: 'center', paddingHorizontal: 20 },
+    heroText: { fontSize: 14, lineHeight: 21, color: c.mute, textAlign: 'center' },
     block: { marginHorizontal: 16, marginTop: 24, gap: 12 },
     h: { fontFamily: F.serif, fontSize: 24, lineHeight: 27, color: c.text },
     p: { fontSize: 16, lineHeight: 25, color: c.mute },
@@ -97,5 +97,5 @@ const mk = (c: Palette) =>
     card: { backgroundColor: c.s1, borderRadius: 20, borderWidth: 1, borderColor: c.line, padding: 18, gap: 8 },
     cardTitle: { fontFamily: F.serif, fontSize: 22, color: c.text },
     quote: { marginHorizontal: 16, marginTop: 24, borderRadius: 28, borderWidth: 1, borderColor: c.line, padding: 28, gap: 12, overflow: 'hidden' },
-    quoteText: { fontFamily: F.serif, fontSize: 24, lineHeight: 29, color: '#EFE8DB', textAlign: 'center' },
+    quoteText: { fontFamily: F.serif, fontSize: 24, lineHeight: 29, color: c.text, textAlign: 'center' },
   });

@@ -42,7 +42,7 @@ export function PickerField({
         </Text>
       </Pressable>
       <Modal visible={open} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setOpen(false)}>
-        <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: 16 }}>
+        <View style={{ flex: 1, backgroundColor: c.bg, backgroundImage: c.glow, paddingTop: 16 }}>
           <View style={s.head}>
             <Text style={s.headTitle}>{label}</Text>
             <Text style={s.close} onPress={() => setOpen(false)}>

@@ -27,61 +27,69 @@ export type Palette = {
   ok: string;
   sale: string;
   info: string;
-  glow: string; // sahifa tepasidagi iliq nur
+  glow: string; // sahifa foni: markazdan çetga radial gradient
   glass: string; // shisha panel foni
-  heroBg: string; // banner radial gradienti
+  heroBg: string;
+  panelBg: string; // bosh sahifa «AKBW haqida» paneli — rejimga qarab (tungi: shokolad, kunduzgi: krem) // banner radial gradienti
   onImage: string; // rasm ustidagi matn (doim och)
   shade: string; // rasm ustidagi qoraytirish
 };
 
+// AKBW rang tizimi (2026-12-14, brend topşirig'i): faqat iliq jigarrang va krem; sof #000 / #fff yöq.
+// Tungi ↔ kunduzgi — bitta palitra teskari: fon markazi #4a2d19 ↔ #fbf4ec, çetlari #0b0806 ↔ #e3d0bb,
+// matn/logo #f8ecdc ↔ #2b1a0f, ikkinçi matn #ece6df 70–85% ↔ #4a3020, çiziq/urğu #c9ad96 ↔ #8c6a4f.
+// Fon tekis emas: `glow` — markazdan çetga radial gradient (Screen va ildiz ekranlar).
+// Urğu rangi faqat ingiçka çiziq va mayda bezakda. Holat ranglari (çegirma, tasdiq) — iliq tuslarga moslangan.
 export const DARK: Palette = {
   scheme: 'dark',
-  bg: '#0E0D0B',
-  s1: '#161512',
-  s2: '#1D1B18',
-  s3: '#26231F',
-  text: '#F6F0E6',
-  mute: 'rgba(246,240,230,0.62)',
-  mute2: 'rgba(246,240,230,0.40)',
-  line: 'rgba(246,240,230,0.10)',
-  line2: 'rgba(246,240,230,0.20)',
-  ivory: '#EFE8DB',
-  onIvory: '#13110F',
-  bronze: '#8A6243',
-  star: '#E6C58A',
-  ok: '#A9C49A',
-  sale: '#E0896F',
-  info: '#9FB4C9',
-  glow: 'radial-gradient(80% 50% at 50% -10%, rgba(138,98,67,0.30), transparent 70%)',
-  glass: 'rgba(22,21,18,0.82)',
-  heroBg: 'radial-gradient(70% 70% at 70% 30%, #6E4A2E, #24180F 60%, #120D09)',
-  onImage: '#EFE8DB',
-  shade: 'rgba(14,13,11,0.75)',
+  bg: '#0B0806', // çet rangi (pastki panel, oyna foni gradient bilan qöşiladi)
+  s1: 'rgba(248,236,220,0.05)',
+  s2: 'rgba(248,236,220,0.08)',
+  s3: 'rgba(248,236,220,0.12)',
+  text: '#F8ECDC',
+  mute: 'rgba(236,230,223,0.82)',
+  mute2: 'rgba(236,230,223,0.66)',
+  line: 'rgba(201,173,150,0.22)',
+  line2: 'rgba(201,173,150,0.42)',
+  ivory: '#F8ECDC',
+  onIvory: '#2B1A0F',
+  bronze: '#C9AD96',
+  star: '#C9AD96',
+  ok: '#C4B07A',
+  sale: '#D49478',
+  info: '#C9AD96',
+  glow: 'radial-gradient(130% 85% at 50% 38%, #4A2D19 0%, #26170D 48%, #0B0806 100%)',
+  glass: 'rgba(18,12,8,0.84)',
+  heroBg: 'radial-gradient(70% 70% at 70% 30%, #6A4428, #4A2D19 38%, #0B0806)',
+  panelBg: 'radial-gradient(70% 70% at 70% 30%, #6A4428, #4A2D19 38%, #0B0806)',
+  onImage: '#F8ECDC',
+  shade: 'rgba(11,8,6,0.75)',
 };
 
 export const LIGHT: Palette = {
   scheme: 'light',
-  bg: '#F6F4F0',
-  s1: '#FBFAF7',
-  s2: '#F0EDE7',
-  s3: '#E6E2DA',
-  text: '#13110F',
-  mute: 'rgba(19,17,15,0.62)',
-  mute2: 'rgba(19,17,15,0.42)',
-  line: 'rgba(19,17,15,0.09)',
-  line2: 'rgba(19,17,15,0.18)',
-  ivory: '#13110F',
-  onIvory: '#F6F0E6',
-  bronze: '#8A6243',
-  star: '#8A6243',
-  ok: '#4F7A3F',
-  sale: '#A94A33',
-  info: '#3E6488',
-  glow: 'radial-gradient(80% 50% at 50% -10%, rgba(138,98,67,0.16), transparent 70%)',
-  glass: 'rgba(251,250,247,0.86)',
-  heroBg: 'radial-gradient(70% 70% at 70% 30%, #6E4A2E, #24180F 60%, #120D09)',
-  onImage: '#EFE8DB',
-  shade: 'rgba(14,13,11,0.70)',
+  bg: '#E3D0BB',
+  s1: 'rgba(251,244,236,0.62)',
+  s2: 'rgba(140,106,79,0.08)',
+  s3: 'rgba(140,106,79,0.14)',
+  text: '#2B1A0F',
+  mute: '#4A3020',
+  mute2: 'rgba(74,48,32,0.72)',
+  line: 'rgba(140,106,79,0.24)',
+  line2: 'rgba(140,106,79,0.45)',
+  ivory: '#2B1A0F',
+  onIvory: '#FBF4EC',
+  bronze: '#8C6A4F',
+  star: '#8C6A4F',
+  ok: '#6B6230',
+  sale: '#A0523A',
+  info: '#8C6A4F',
+  glow: 'radial-gradient(130% 85% at 50% 38%, #FBF4EC 0%, #F1E4D5 50%, #E3D0BB 100%)',
+  glass: 'rgba(251,244,236,0.86)',
+  heroBg: 'radial-gradient(70% 70% at 70% 30%, #6A4428, #4A2D19 38%, #0B0806)',
+  panelBg: 'radial-gradient(75% 70% at 50% 30%, #FBF4EC, #F1E4D5 45%, #E3D0BB)',
+  onImage: '#F8ECDC',
+  shade: 'rgba(43,26,15,0.70)',
 };
 
 export const F = {

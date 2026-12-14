@@ -90,7 +90,7 @@ export default function TryOn() {
   const imgW = width - 32;
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: c.bg }} contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 40 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.bg, backgroundImage: c.glow }} contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 40 }}>
       <Text style={s.title}>{t("Kiyib ko'rish")}</Text>
       <Text style={s.lead}>
         {t("O'zingizning to'liq bo'y rasmingizni yuklang — AI {n} ustingizga kiygizib ko'rsatadi.", {

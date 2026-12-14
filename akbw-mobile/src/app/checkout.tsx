@@ -149,13 +149,13 @@ export default function Checkout() {
 
   if (items.length === 0)
     return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: c.bg }}>
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: c.bg, backgroundImage: c.glow }}>
         <Text style={{ color: c.mute }}>{t("Savat bo'sh")}</Text>
       </View>
     );
 
   return (
-    <View style={{ flex: 1, backgroundColor: c.bg }}>
+    <View style={{ flex: 1, backgroundColor: c.bg, backgroundImage: c.glow }}>
       <ScrollView contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 40 }}>
         <Text style={s.h}>{t("Yetkazib berish manzili")}</Text>
         <Text style={s.note}>{t("Buyurtma BTS orqali siz tanlagan filialga yetkaziladi.")}</Text>

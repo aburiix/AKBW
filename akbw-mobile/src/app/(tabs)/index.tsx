@@ -30,10 +30,10 @@ const STYLES = [
 /** «Kim uchun?» doiralari — katalogni shu filtr bilan ochadi (sayt bilan bir xil) */
 const WHO_CIRCLES = [
   { key: 'women', title: 'Ayollar', sub: null, params: { who: 'women' }, bg: 'radial-gradient(80% 80% at 35% 30%, #E2B4A2, #A87664 60%, #5A3A30)' },
-  { key: 'men', title: 'Erkaklar', sub: null, params: { who: 'men' }, bg: 'radial-gradient(80% 80% at 35% 30%, #55524E, #2A2826 60%, #141312)' },
+  { key: 'men', title: 'Erkaklar', sub: null, params: { who: 'men' }, bg: 'radial-gradient(80% 80% at 35% 30%, #6A5446, #34241A 60%, #160F0A)' },
   { key: 'kids', title: 'Bolalar', sub: '2–12 yosh', params: { who: 'kids' }, bg: 'radial-gradient(80% 80% at 35% 30%, #F1DC9C, #C9AC62 60%, #7A6532)' },
-  { key: 'teen', title: "O'smirlar", sub: '12–17 yosh', params: { who: 'kids', age: 'teen' }, bg: 'radial-gradient(80% 80% at 35% 30%, #B9C9DD, #7F94AE 60%, #44536A)' },
-  { key: 'baby', title: 'Chaqaloqlar', sub: '0–2 yosh', params: { who: 'baby' }, bg: 'radial-gradient(80% 80% at 35% 30%, #FBF6EC, #DCD3C2 60%, #9C937F)' },
+  { key: 'teen', title: "O'smirlar", sub: '12–17 yosh', params: { who: 'kids', age: 'teen' }, bg: 'radial-gradient(80% 80% at 35% 30%, #E4C3A0, #A9805C 60%, #5E3F27)' },
+  { key: 'baby', title: 'Chaqaloqlar', sub: '0–2 yosh', params: { who: 'baby' }, bg: 'radial-gradient(80% 80% at 35% 30%, #FBF4EC, #E3D0BB 60%, #A88C72)' },
 ] as const;
 
 const BUDGETS = [
@@ -46,10 +46,10 @@ const BUDGETS = [
 const openCatalog = (params: Record<string, string>) => router.navigate({ pathname: '/catalog', params: { ...params, k: String(Date.now()) } });
 
 const SEASONS = [
-  { name: 'Bahor', icon: '✿', bg: 'radial-gradient(90% 80% at 70% 20%, #7C8466, #2A2C22 65%, #151610)' },
-  { name: 'Yoz', icon: '☀', bg: 'radial-gradient(90% 80% at 70% 20%, #C9A46A, #4A3520 65%, #1A130C)' },
-  { name: 'Kuz', icon: '❦', bg: 'radial-gradient(90% 80% at 70% 20%, #8A6243, #3A2416 65%, #150E09)' },
-  { name: 'Qish', icon: '❄', bg: 'radial-gradient(90% 80% at 70% 20%, #8FA3B8, #2A3440 65%, #10141A)' },
+  { name: 'Bahor', icon: '✿\uFE0E', bg: 'radial-gradient(90% 80% at 70% 20%, #9A8A5E, #3A3120 65%, #16120B)' },
+  { name: 'Yoz', icon: '☀\uFE0E', bg: 'radial-gradient(90% 80% at 70% 20%, #C9A46A, #4A3520 65%, #1A130C)' },
+  { name: 'Kuz', icon: '❦\uFE0E', bg: 'radial-gradient(90% 80% at 70% 20%, #8A6243, #3A2416 65%, #150E09)' },
+  { name: 'Qish', icon: '❄\uFE0E', bg: 'radial-gradient(90% 80% at 70% 20%, #D9CBB9, #5A4A3C 65%, #1A130E)' },
 ];
 
 /** Cheksiz lenta: katalogdan bir sahifada nechta mahsulot olinadi (bir yuklashda 2 sahifa) */
@@ -271,14 +271,14 @@ export default function Home() {
             </View>
 
             {/* Tanishtiruv paneli — AKBW nima? (saytdagi bilan bir xil) */}
-            <View style={[s.hero, { backgroundImage: c.heroBg }]}>
+            <View style={[s.hero, { backgroundImage: c.panelBg }]}>
               {/* Juftlik ortida AKBW shisha logosi — töliq (yon tomonlari kesilmaydi), foni matnga yumşoq ötadi */}
               <View style={s.heroMedia}>
-                <Image source={require('../../../assets/img/hero-glass-logo-fade.png')} style={s.heroLogo} contentFit="cover" />
+                <Image source={require('../../../assets/img/hero-logo-mid.png')} style={s.heroLogo} contentFit="cover" />
                 <Image source={intro.image ? { uri: intro.image } : require('../../../assets/img/welcome-right.png')} style={s.heroImg} contentFit="contain" contentPosition="bottom" />
               </View>
               <View style={s.heroText}>
-                <Label color="rgba(239,232,219,0.6)">{intro[lang as 'uz' | 'ru' | 'en']?.kicker || t('AKBW haqida')}</Label>
+                <Label color={c.mute2}>{intro[lang as 'uz' | 'ru' | 'en']?.kicker || t('AKBW haqida')}</Label>
                 <Text style={s.heroTitle}>{intro[lang as 'uz' | 'ru' | 'en']?.title || t('Kiyim-kechak uchun bitta platforma')}</Text>
                 <Text style={s.heroSub}>
                   {intro[lang as 'uz' | 'ru' | 'en']?.text ||
@@ -290,14 +290,14 @@ export default function Home() {
                   {INTRO_POINTS.map((p, i) => (
                     <View key={p.text} style={s.heroPoint}>
                       <View style={s.heroPointIcon}>
-                        <Text style={{ color: '#C8986A', fontSize: 12 }}>{p.icon}</Text>
+                        <Text style={{ color: c.bronze, fontSize: 12 }}>{p.icon}</Text>
                       </View>
                       <Text style={s.heroPointText}>{intro[lang as 'uz' | 'ru' | 'en']?.points?.[i] || t(p.text)}</Text>
                     </View>
                   ))}
                 </View>
                 <Pressable onPress={() => router.navigate('/catalog')} style={({ pressed }) => [s.pillIvory, { marginTop: 4 }, pressed && { opacity: 0.8 }]}>
-                  <Text style={[btnText(), { color: '#13110F' }]}>{t("Mahsulotlarga o'tish →")}</Text>
+                  <Text style={[btnText(), { color: c.onIvory }]}>{t("Mahsulotlarga o'tish →")}</Text>
                 </Pressable>
               </View>
             </View>
@@ -341,10 +341,10 @@ export default function Home() {
                   return (
                     <Pressable key={b.tier} onPress={() => openCatalog({ tier: b.tier })} style={({ pressed }) => [s.budget, premium && s.budgetPremium, pressed && { opacity: 0.8 }]}>
                       <View style={{ flex: 1, gap: 4 }}>
-                        <Text style={[s.budgetTitle, premium && { color: c.star }]}>{t(b.title)}</Text>
-                        <Text style={{ color: premium ? 'rgba(239,232,219,0.6)' : c.mute, fontSize: 12 }}>{t(b.text)}</Text>
+                        <Text style={[s.budgetTitle, premium && { color: '#F8ECDC' }]}>{t(b.title)}</Text>
+                        <Text style={{ color: premium ? 'rgba(236,230,223,0.78)' : c.mute, fontSize: 12 }}>{t(b.text)}</Text>
                       </View>
-                      <Text style={{ color: premium ? c.star : c.mute, fontSize: 20 }}>›</Text>
+                      <Text style={{ color: premium ? '#C9AD96' : c.mute, fontSize: 20 }}>›</Text>
                     </Pressable>
                   );
                 })}
@@ -450,26 +450,27 @@ const mk = (c: Palette) =>
     header: { alignItems: 'center', paddingVertical: 12 },
     hero: { marginHorizontal: 16, borderRadius: 28, overflow: 'hidden', borderWidth: 1, borderColor: c.line, minHeight: 560 },
     heroMedia: { height: 380, overflow: 'hidden' },
-    // hero-glass-logo-fade.png — tepasi va pasti şaffof eriydi (panel bilan orasida çiziq yöq)
+    // hero-logo-mid.png — faqat harflar (şaffof fon), bitta örta bronza rang: tungi va kunduzgi panelda ham bilinib turadi
     heroLogo: { position: 'absolute', top: 14, left: 0, right: 0, aspectRatio: 812 / 680 },
     heroImg: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '86%' },
     heroText: { padding: 22, paddingTop: 6, gap: 13 },
     heroPoint: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-    heroPointIcon: { width: 26, height: 26, borderRadius: 13, borderWidth: 1, borderColor: 'rgba(239,232,219,0.2)', alignItems: 'center', justifyContent: 'center' },
-    heroPointText: { color: 'rgba(239,232,219,0.85)', fontSize: 13.5 },
-    heroTitle: { fontFamily: F.serif, fontSize: 30, lineHeight: 34, color: '#EFE8DB' },
-    heroSub: { color: 'rgba(239,232,219,0.6)', fontSize: 14, lineHeight: 21 },
-    pillIvory: { height: DS.btn, paddingHorizontal: 20, borderRadius: 999, backgroundColor: '#EFE8DB', alignItems: 'center', justifyContent: 'center' },
+    heroPointIcon: { width: 26, height: 26, borderRadius: 13, borderWidth: 1, borderColor: c.line2, alignItems: 'center', justifyContent: 'center' },
+    heroPointText: { color: c.text, fontSize: 13.5 },
+    heroTitle: { fontFamily: F.serif, fontSize: 30, lineHeight: 34, color: c.text },
+    heroSub: { color: c.mute, fontSize: 14, lineHeight: 21 },
+    pillIvory: { height: DS.btn, paddingHorizontal: 20, borderRadius: 999, backgroundColor: c.ivory, alignItems: 'center', justifyContent: 'center' },
     seasons: { flexDirection: 'row', gap: 8, paddingHorizontal: 16, paddingTop: 22 },
     season: { flex: 1, aspectRatio: 0.78, borderRadius: 18, overflow: 'hidden', borderWidth: 1, borderColor: c.line, padding: 10, justifyContent: 'space-between' },
-    seasonIcon: { color: '#EFE8DB', fontSize: 18, opacity: 0.85 },
-    seasonName: { fontFamily: F.serif, fontSize: 20, color: '#EFE8DB' },
+    seasonIcon: { color: '#F8ECDC', fontSize: 18, opacity: 0.85 },
+    seasonName: { fontFamily: F.serif, fontSize: 20, color: '#F8ECDC' },
     who: { width: 84, alignItems: 'center', gap: 6 },
     whoCircle: { width: 84, height: 84, borderRadius: 42, borderWidth: 1, borderColor: c.line },
     whoName: { fontFamily: F.serif, fontSize: 16, color: c.text, textAlign: 'center' },
     whoSub: { fontSize: 11, color: c.mute2, marginTop: -3 },
     budget: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 18, borderRadius: 20, borderWidth: 1, borderColor: c.line, backgroundColor: c.s1 },
-    budgetPremium: { borderColor: 'rgba(230,197,138,0.4)', backgroundImage: 'radial-gradient(90% 140% at 85% 0%, #7a5a33, #2b1f13 60%, #15100a)' },
+    // Premium — har ikki rejimda tungi palitra (krem matn, shokolad → çet), çiziq — urğu rangi
+    budgetPremium: { borderColor: 'rgba(201,173,150,0.45)', backgroundImage: 'radial-gradient(90% 140% at 85% 0%, #6A4428, #4A2D19 35%, #0B0806)' },
     budgetTitle: { fontFamily: F.serif, fontSize: 22, color: c.text },
     about: { marginTop: 48, marginHorizontal: 16, borderRadius: 28, overflow: 'hidden', borderWidth: 1, borderColor: c.line, backgroundColor: c.s1 },
     review: { backgroundColor: c.s1, borderRadius: 18, borderWidth: 1, borderColor: c.line, padding: 20, gap: 14, minHeight: 190, justifyContent: 'space-between' },

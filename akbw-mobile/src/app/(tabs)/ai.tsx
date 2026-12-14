@@ -259,7 +259,7 @@ export default function Assistant() {
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: c.bg }}
+      style={{ flex: 1, backgroundColor: c.bg, backgroundImage: c.glow }}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}>
       <View style={[s.header, { paddingTop: insets.top + 6 }]}>
@@ -337,7 +337,7 @@ export default function Assistant() {
       )}
 
       <Modal visible={history} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setHistory(false)}>
-        <View style={{ flex: 1, backgroundColor: c.bg, padding: 16 }}>
+        <View style={{ flex: 1, backgroundColor: c.bg, backgroundImage: c.glow, padding: 16 }}>
           <View style={[s.header, { paddingTop: 0, paddingHorizontal: 0 }]}>
             <Text style={s.brandSmall}>{t('Suhbatlar')}</Text>
             <Text style={s.headBtn} onPress={() => setHistory(false)}>
@@ -441,7 +441,7 @@ function Bubble({ m, tool }: { m: Msg; tool: string | null }) {
 
 const mk = (c: Palette) =>
   StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 16, backgroundColor: c.bg },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 16, backgroundColor: c.bg, backgroundImage: c.glow },
   brand: { fontFamily: F.display, fontSize: 32, letterSpacing: 3, color: c.text },
   brandSmall: { fontFamily: F.display, fontSize: 20, letterSpacing: 2, color: c.text },
   lead: { fontSize: 16, color: c.mute, textAlign: 'center', lineHeight: 23 },

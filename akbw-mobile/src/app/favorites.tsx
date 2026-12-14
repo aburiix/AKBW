@@ -14,7 +14,7 @@ export default function Favorites() {
   // pastga tortib yangilaş: narx / rasm serverdan qayta olinadi
   const pull = usePullRefresh(() => useFavorites.getState().refresh());
   return (
-    <View style={{ flex: 1, backgroundColor: c.bg }}>
+    <View style={{ flex: 1, backgroundColor: c.bg, backgroundImage: c.glow }}>
       <PullIndicator pull={pull} />
       <FlatList
         {...pull.scrollProps}

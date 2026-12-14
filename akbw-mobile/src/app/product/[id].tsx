@@ -125,7 +125,7 @@ export default function ProductScreen() {
         options={{
           headerRight: () => (
             <Pressable hitSlop={10} onPress={() => fav.toggle(p)} style={s.heart} accessibilityLabel={t('Sevimlilar')}>
-              <Text style={{ fontSize: 18, color: liked ? c.sale : '#EFE8DB' }}>{liked ? '♥' : '♡'}</Text>
+              <Text style={{ fontSize: 18, color: liked ? c.sale : '#F8ECDC' }}>{liked ? '♥' : '♡'}</Text>
             </Pressable>
           ),
         }}
@@ -204,7 +204,7 @@ export default function ProductScreen() {
                   paddingVertical: 2,
                   borderRadius: 999,
                   overflow: 'hidden',
-                  color: p.brand.seller_type === 'PERSON' ? '#fcd34d' : '#6ee7b7',
+                  color: p.brand.seller_type === 'PERSON' ? '#E2C79A' : '#C4B07A',
                   backgroundColor: p.brand.seller_type === 'PERSON' ? 'rgba(245,158,11,0.15)' : 'rgba(16,185,129,0.15)',
                 }}>
                 {p.brand.seller_type === 'PERSON' ? t('Jismoniy shaxs') : '✓ ' + t('Rasmiy brend')}
@@ -380,7 +380,7 @@ const mk = (c: Palette) =>
     heart: { width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(14,13,11,0.55)', alignItems: 'center', justifyContent: 'center' },
     dots: { position: 'absolute', bottom: 14, alignSelf: 'center', flexDirection: 'row', gap: 6 },
     dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(239,232,219,0.45)' },
-    dotOn: { backgroundColor: '#EFE8DB', width: 18 },
+    dotOn: { backgroundColor: '#F8ECDC', width: 18 },
     name: { fontFamily: F.serif, fontSize: 28, color: c.text, lineHeight: 31 },
     price: { fontSize: 20, color: c.text },
     old: { fontSize: 14, color: c.mute2, textDecorationLine: 'line-through' },

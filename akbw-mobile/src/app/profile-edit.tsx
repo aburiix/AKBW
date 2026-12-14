@@ -220,7 +220,7 @@ const mk = (c: Palette) =>
       height: 112,
       borderRadius: 56,
       overflow: 'hidden',
-      backgroundImage: c.heroBg,
+      backgroundImage: c.panelBg,
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1,
@@ -228,7 +228,7 @@ const mk = (c: Palette) =>
     },
     dateInput: { flex: 1, textAlign: 'center', paddingHorizontal: 8 },
     error: { color: c.sale, fontSize: 14, marginLeft: 8 },
-    avatarLetter: { color: '#EFE8DB', fontSize: 44, fontFamily: F.serif },
+    avatarLetter: { color: c.text, fontSize: 44, fontFamily: F.serif },
     input: {
       height: DS.input,
       borderRadius: 999,

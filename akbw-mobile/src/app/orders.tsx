@@ -81,7 +81,7 @@ export default function Orders() {
   return (
     <>
       <FlatList
-        style={{ backgroundColor: c.bg }}
+        style={{ backgroundColor: c.bg, backgroundImage: c.glow }}
         data={orders ?? []}
         keyExtractor={(o) => String(o.id)}
         contentContainerStyle={{ padding: 16, gap: 12 }}
@@ -153,7 +153,7 @@ const mk = (c: Palette) =>
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   id: { fontFamily: F.serif, fontSize: 22, color: c.text },
   badge: { borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4 },
-  badgeText: { color: '#0E0D0B', fontSize: 11, fontWeight: '600' },
+  badgeText: { color: '#0B0806', fontSize: 11, fontWeight: '600' },
   date: { fontSize: 12, color: c.mute, marginTop: -6 },
   item: { flexDirection: 'row', gap: 10, alignItems: 'center' },
   img: { width: 48, height: 60, borderRadius: 8, backgroundColor: c.s2 },
@@ -163,7 +163,7 @@ const mk = (c: Palette) =>
   total: { fontSize: 18, color: c.text },
   hint: { fontSize: 12, color: c.mute },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
-  sheet: { backgroundColor: c.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 40, gap: 10 },
+  sheet: { backgroundColor: c.bg, backgroundImage: c.glow, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 40, gap: 10 },
   sheetTitle: { fontFamily: F.serif, fontSize: 24, color: c.text, textAlign: 'center' },
   sheetSum: { fontSize: 16, color: c.mute, textAlign: 'center', marginBottom: 6 },
 });

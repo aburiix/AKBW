@@ -38,7 +38,7 @@ const st = StyleSheet.create({
     borderLeftWidth: 4,
     paddingVertical: 12,
     paddingHorizontal: 14,
-    shadowColor: '#000',
+    shadowColor: '#0B0806',
     shadowOpacity: 0.18,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },

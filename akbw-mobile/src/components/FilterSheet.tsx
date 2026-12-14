@@ -181,7 +181,7 @@ export function FilterSheet({
         setDraftTotal(null);
       }}
       onRequestClose={onClose}>
-      <View style={{ flex: 1, backgroundColor: c.bg }}>
+      <View style={{ flex: 1, backgroundColor: c.bg, backgroundImage: c.glow }}>
         <View style={s.head}>
           <Pressable hitSlop={10} onPress={() => setDraft(EMPTY_FILTERS)}>
             <Text style={[chipText(), { color: c.mute }]}>{t("Tozalash")}</Text>

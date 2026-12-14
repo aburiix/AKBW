@@ -145,7 +145,7 @@ function Card({
     <Animated.View style={[s.card, { borderColor: line, backgroundColor: bg }, back && s.backCard, style]}>
       <Image source={item.image} style={StyleSheet.absoluteFill} contentFit="cover" />
       <View style={[s.tag, back && { opacity: 0 }]}>
-        <Text style={[label(10), { color: '#EFE8DB', textAlign: 'center' }]} numberOfLines={1}>
+        <Text style={[label(10), { color: '#F8ECDC', textAlign: 'center' }]} numberOfLines={1}>
           {item.label}
         </Text>
       </View>

@@ -100,7 +100,7 @@ export default function BrandScreen() {
     <View style={{ gap: 16, marginBottom: 4 }}>
       <View style={s.hero}>
         <BrandLogo name={brand.name} logo={brand.logo} size={84} />
-        <Label color="#E6C58A" style={{ marginTop: 16 }}>
+        <Label color="#C9AD96" style={{ marginTop: 16 }}>
           {'✓ ' + t('AKBW hamkori')}
         </Label>
         <Text style={s.title}>{brand.name}</Text>
@@ -182,7 +182,7 @@ const mk = (c: Palette) =>
       paddingVertical: 26,
       backgroundImage: 'radial-gradient(120% 140% at 15% 0%, #6e4a2e 0%, #24180f 45%, #120d09 100%)',
     },
-    title: { fontFamily: F.serif, fontSize: 28, lineHeight: 32, color: '#EFE8DB', marginTop: 6 },
+    title: { fontFamily: F.serif, fontSize: 28, lineHeight: 32, color: '#F8ECDC', marginTop: 6 },
     desc: { color: 'rgba(239,232,219,0.65)', fontSize: 14, lineHeight: 21, marginTop: 8 },
     stats: { flexDirection: 'row', gap: 8, marginTop: 20 },
     stat: {
@@ -195,6 +195,6 @@ const mk = (c: Palette) =>
       paddingHorizontal: 6,
       alignItems: 'center',
     },
-    statValue: { fontFamily: F.serif, fontSize: 20, color: '#EFE8DB' },
+    statValue: { fontFamily: F.serif, fontSize: 20, color: '#F8ECDC' },
     statLabel: { fontSize: 11, color: 'rgba(239,232,219,0.5)', marginTop: 2 },
   });

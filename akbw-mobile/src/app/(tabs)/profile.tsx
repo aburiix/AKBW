@@ -164,17 +164,17 @@ export default function Profile() {
       <Screen>
         <PullIndicator pull={pull} top={insets.top} />
         <ScrollView contentContainerStyle={{ paddingTop: insets.top + 20, paddingBottom: tabSpace + 24 }} {...pull.scrollProps}>
-          <View style={[s.hero, { backgroundImage: c.heroBg }]}>
-            <Wordmark size={34} color="#EFE8DB" />
+          <View style={[s.hero, { backgroundImage: c.panelBg }]}>
+            <Wordmark size={34} color={c.text} />
             <Text style={s.heroTitle}>{t('Shaxsiy kabinet')}</Text>
             <Text style={s.heroText}>{t("Buyurtmalar, saqlangan ma'lumotlar, kiyib ko'rish va AKBW AI uchun profilingizga kiring.")}</Text>
             <Pressable onPress={() => router.push('/login')} style={({ pressed }) => [s.heroBtn, pressed && { opacity: 0.8 }]}>
-              <Text style={[btnText(), { color: '#13110F' }]}>{t('Kirish')}</Text>
+              <Text style={[btnText(), { color: c.onIvory }]}>{t('Kirish')}</Text>
             </Pressable>
             <Pressable
               onPress={() => router.push({ pathname: '/login', params: { mode: 'register' } })}
               style={({ pressed }) => [s.heroBtnGhost, pressed && { opacity: 0.7 }]}>
-              <Text style={[btnText(), { color: '#EFE8DB' }]}>{t("Ro'yxatdan o'tish")}</Text>
+              <Text style={[btnText(), { color: c.text }]}>{t("Ro'yxatdan o'tish")}</Text>
             </Pressable>
           </View>
 
@@ -249,15 +249,15 @@ export default function Profile() {
         <FamilySection />
 
         {!!user?.referralCode && (
-          <Pressable onPress={invite} style={({ pressed }) => [s.invite, { backgroundImage: c.heroBg }, pressed && { opacity: 0.85 }]}>
+          <Pressable onPress={invite} style={({ pressed }) => [s.invite, { backgroundImage: c.panelBg }, pressed && { opacity: 0.85 }]}>
             <View style={{ flex: 1, gap: 6 }}>
-              <Text style={[label(10), { color: 'rgba(239,232,219,0.6)' }]}>AKBW Club</Text>
+              <Text style={[label(10), { color: c.mute2 }]}>AKBW Club</Text>
               <Text style={s.inviteTitle}>{t("Do'stlarni taklif qiling")}</Text>
-              <Text style={{ color: 'rgba(239,232,219,0.7)', fontSize: 14 }}>
-                {t('Taklif kodingiz')}: <Text style={{ color: '#EFE8DB', fontWeight: '600', fontSize: 11 }} selectable>{user.referralCode}</Text>
+              <Text style={{ color: c.mute, fontSize: 14 }}>
+                {t('Taklif kodingiz')}: <Text style={{ color: c.text, fontWeight: '600', fontSize: 11 }} selectable>{user.referralCode}</Text>
               </Text>
             </View>
-            <Text style={[chipText(), { color: '#EFE8DB' }]}>{t('Ulashish')} ↗</Text>
+            <Text style={[chipText(), { color: c.text }]}>{t('Ulashish')} ↗</Text>
           </Pressable>
         )}
 
@@ -353,23 +353,23 @@ function Row({
 const mk = (c: Palette) =>
   StyleSheet.create({
     hero: { marginHorizontal: 16, borderRadius: 28, overflow: 'hidden', borderWidth: 1, borderColor: c.line, padding: 24, gap: 14, alignItems: 'center' },
-    heroTitle: { fontFamily: F.serif, fontSize: 32, color: '#EFE8DB', marginTop: 6 },
-    heroText: { textAlign: 'center', color: 'rgba(239,232,219,0.65)', fontSize: 14, lineHeight: 21 },
-    heroBtn: { alignSelf: 'stretch', height: DS.btnPrimary, borderRadius: 999, backgroundColor: '#EFE8DB', alignItems: 'center', justifyContent: 'center', marginTop: 6 },
-    heroBtnGhost: { alignSelf: 'stretch', height: DS.btn, borderRadius: 999, borderWidth: 1, borderColor: 'rgba(239,232,219,0.35)', alignItems: 'center', justifyContent: 'center' },
+    heroTitle: { fontFamily: F.serif, fontSize: 32, color: c.text, marginTop: 6 },
+    heroText: { textAlign: 'center', color: c.mute, fontSize: 14, lineHeight: 21 },
+    heroBtn: { alignSelf: 'stretch', height: DS.btnPrimary, borderRadius: 999, backgroundColor: c.ivory, alignItems: 'center', justifyContent: 'center', marginTop: 6 },
+    heroBtnGhost: { alignSelf: 'stretch', height: DS.btn, borderRadius: 999, borderWidth: 1, borderColor: c.line2, alignItems: 'center', justifyContent: 'center' },
     head: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 16, paddingVertical: 12 },
     avatar: {
       width: 64,
       height: 64,
       borderRadius: 32,
-      backgroundImage: c.heroBg,
+      backgroundImage: c.panelBg,
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1,
       borderColor: c.line2,
       overflow: 'hidden',
     },
-    avatarText: { color: '#EFE8DB', fontSize: 24, fontFamily: F.serif },
+    avatarText: { color: c.text, fontSize: 24, fontFamily: F.serif },
     name: { fontFamily: F.serif, fontSize: 22, lineHeight: 26, color: c.text },
     editBtn: { height: DS.btnCompact, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: c.line2, justifyContent: 'center' },
     stats: { flexDirection: 'row', gap: 8, marginHorizontal: 16, marginTop: 16 },
@@ -394,7 +394,7 @@ const mk = (c: Palette) =>
     rowValue: { fontSize: 14, color: c.mute, maxWidth: 160 },
     badge: { minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 6, backgroundColor: c.ivory, alignItems: 'center', justifyContent: 'center' },
     invite: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 16, marginTop: 26, padding: 20, borderRadius: 24, borderWidth: 1, borderColor: c.line, overflow: 'hidden' },
-    inviteTitle: { fontFamily: F.serif, fontSize: 22, color: '#EFE8DB' },
+    inviteTitle: { fontFamily: F.serif, fontSize: 22, color: c.text },
     dangerBtn: { height: DS.btn, marginTop: 12, borderRadius: 999, borderWidth: 1, borderColor: c.sale, alignItems: 'center', justifyContent: 'center' },
     version: { textAlign: 'center', color: c.mute2, fontSize: 11, marginTop: 26, letterSpacing: 1 },
   });

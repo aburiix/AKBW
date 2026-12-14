@@ -70,8 +70,8 @@ export default function Legal() {
     <Screen>
       <Stack.Screen options={{ title: title.toUpperCase() }} />
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 56, gap: 14 }}>
-        <View style={[s.hero, { backgroundImage: c.heroBg }]}>
-          <Label color="rgba(239,232,219,0.6)">AKBW</Label>
+        <View style={[s.hero, { backgroundImage: c.panelBg }]}>
+          <Label color={c.mute2}>AKBW</Label>
           <Text style={s.heroTitle}>{title}</Text>
           <Text style={s.heroSub}>{subtitle}</Text>
         </View>
@@ -110,8 +110,8 @@ export default function Legal() {
 const mk = (c: Palette) =>
   StyleSheet.create({
     hero: { borderRadius: 28, borderWidth: 1, borderColor: c.line, padding: 24, gap: 10, overflow: 'hidden' },
-    heroTitle: { fontFamily: F.serif, fontSize: 32, lineHeight: 36, color: '#EFE8DB' },
-    heroSub: { fontSize: 14, lineHeight: 21, color: 'rgba(239,232,219,0.7)' },
+    heroTitle: { fontFamily: F.serif, fontSize: 32, lineHeight: 36, color: c.text },
+    heroSub: { fontSize: 14, lineHeight: 21, color: c.mute },
     card: { backgroundColor: c.s1, borderRadius: 22, borderWidth: 1, borderColor: c.line, padding: 18, gap: 10 },
     h: { fontFamily: F.serif, fontSize: 20, lineHeight: 25, color: c.text },
     p: { fontSize: 14, lineHeight: 21, color: c.mute },
