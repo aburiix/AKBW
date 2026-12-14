@@ -28,12 +28,13 @@ const STYLES = [
 ];
 
 /** «Kim uchun?» doiralari — katalogni shu filtr bilan ochadi (sayt bilan bir xil) */
+// Kim uçun — har biriga ilgakdagi kiyim rasmi (AKBW palitrasida chizilgan, assets/img/who-*.jpg)
 const WHO_CIRCLES = [
-  { key: 'women', title: 'Ayollar', sub: null, params: { who: 'women' }, bg: 'radial-gradient(80% 80% at 35% 30%, #E2B4A2, #A87664 60%, #5A3A30)' },
-  { key: 'men', title: 'Erkaklar', sub: null, params: { who: 'men' }, bg: 'radial-gradient(80% 80% at 35% 30%, #6A5446, #34241A 60%, #160F0A)' },
-  { key: 'kids', title: 'Bolalar', sub: '2–12 yosh', params: { who: 'kids' }, bg: 'radial-gradient(80% 80% at 35% 30%, #F1DC9C, #C9AC62 60%, #7A6532)' },
-  { key: 'teen', title: "O'smirlar", sub: '12–17 yosh', params: { who: 'kids', age: 'teen' }, bg: 'radial-gradient(80% 80% at 35% 30%, #E4C3A0, #A9805C 60%, #5E3F27)' },
-  { key: 'baby', title: 'Chaqaloqlar', sub: '0–2 yosh', params: { who: 'baby' }, bg: 'radial-gradient(80% 80% at 35% 30%, #FBF4EC, #E3D0BB 60%, #A88C72)' },
+  { key: 'women', title: 'Ayollar', sub: null, params: { who: 'women' }, img: require('../../../assets/img/who-ayollar.jpg') },
+  { key: 'men', title: 'Erkaklar', sub: null, params: { who: 'men' }, img: require('../../../assets/img/who-erkaklar.jpg') },
+  { key: 'kids', title: 'Bolalar', sub: '2–12 yosh', params: { who: 'kids' }, img: require('../../../assets/img/who-bolalar.jpg') },
+  { key: 'teen', title: "O'smirlar", sub: '12–17 yosh', params: { who: 'kids', age: 'teen' }, img: require('../../../assets/img/who-osmirlar.jpg') },
+  { key: 'baby', title: 'Chaqaloqlar', sub: '0–2 yosh', params: { who: 'baby' }, img: require('../../../assets/img/who-chaqaloqlar.jpg') },
 ] as const;
 
 const BUDGETS = [
@@ -45,11 +46,12 @@ const BUDGETS = [
 /** Katalogni filtr bilan ochish; k — har bosishda yangi, aks holda qayta bosish e'tiborsiz qoladi */
 const openCatalog = (params: Record<string, string>) => router.navigate({ pathname: '/catalog', params: { ...params, k: String(Date.now()) } });
 
+// Fasl rasmlari — AKBW palitrasida chizilgan (assets/img/season-*.jpg), pasti matn uchun qoraytirilgan
 const SEASONS = [
-  { name: 'Bahor', icon: '✿\uFE0E', bg: 'radial-gradient(90% 80% at 70% 20%, #9A8A5E, #3A3120 65%, #16120B)' },
-  { name: 'Yoz', icon: '☀\uFE0E', bg: 'radial-gradient(90% 80% at 70% 20%, #C9A46A, #4A3520 65%, #1A130C)' },
-  { name: 'Kuz', icon: '❦\uFE0E', bg: 'radial-gradient(90% 80% at 70% 20%, #8A6243, #3A2416 65%, #150E09)' },
-  { name: 'Qish', icon: '❄\uFE0E', bg: 'radial-gradient(90% 80% at 70% 20%, #D9CBB9, #5A4A3C 65%, #1A130E)' },
+  { name: 'Bahor', img: require('../../../assets/img/season-bahor.jpg') },
+  { name: 'Yoz', img: require('../../../assets/img/season-yoz.jpg') },
+  { name: 'Kuz', img: require('../../../assets/img/season-kuz.jpg') },
+  { name: 'Qish', img: require('../../../assets/img/season-qish.jpg') },
 ];
 
 /** Cheksiz lenta: katalogdan bir sahifada nechta mahsulot olinadi (bir yuklashda 2 sahifa) */
@@ -305,10 +307,10 @@ export default function Home() {
             {/* Fasllar — 4 ta fasl, banner ostida bir qatorda */}
             <View style={s.seasons}>
               {SEASONS.map((f) => (
-                <Pressable key={f.name} onPress={() => router.navigate('/catalog')} style={({ pressed }) => [s.season, { backgroundImage: f.bg }, pressed && { opacity: 0.85 }]}>
-                  <Text style={s.seasonIcon}>{f.icon}</Text>
+                <Pressable key={f.name} onPress={() => router.navigate('/catalog')} style={({ pressed }) => [s.season, pressed && { opacity: 0.85 }]}>
+                  <Image source={f.img} style={StyleSheet.absoluteFill} contentFit="cover" />
                   <View style={{ gap: 4 }}>
-                    <Text style={[label(8.5), { color: 'rgba(239,232,219,0.6)' }]}>{t('Fasl')}</Text>
+                    <Text style={[label(8.5), { color: 'rgba(248,236,220,0.72)' }]}>{t('Fasl')}</Text>
                     <Text style={s.seasonName}>{t(f.name)}</Text>
                   </View>
                 </Pressable>
@@ -324,7 +326,7 @@ export default function Home() {
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 14 }}>
                 {WHO_CIRCLES.map((w) => (
                   <Pressable key={w.key} onPress={() => openCatalog(w.params)} style={({ pressed }) => [s.who, pressed && { opacity: 0.8 }]}>
-                    <View style={[s.whoCircle, { backgroundImage: w.bg }]} />
+                    <Image source={w.img} style={s.whoCircle} contentFit="cover" />
                     <Text style={s.whoName}>{t(w.title)}</Text>
                     {!!w.sub && <Text style={s.whoSub}>{t(w.sub)}</Text>}
                   </Pressable>
@@ -461,11 +463,10 @@ const mk = (c: Palette) =>
     heroSub: { color: c.mute, fontSize: 14, lineHeight: 21 },
     pillIvory: { height: DS.btn, paddingHorizontal: 20, borderRadius: 999, backgroundColor: c.ivory, alignItems: 'center', justifyContent: 'center' },
     seasons: { flexDirection: 'row', gap: 8, paddingHorizontal: 16, paddingTop: 22 },
-    season: { flex: 1, aspectRatio: 0.78, borderRadius: 18, overflow: 'hidden', borderWidth: 1, borderColor: c.line, padding: 10, justifyContent: 'space-between' },
-    seasonIcon: { color: '#F8ECDC', fontSize: 18, opacity: 0.85 },
+    season: { flex: 1, aspectRatio: 0.78, borderRadius: 18, overflow: 'hidden', borderWidth: 1, borderColor: c.line, padding: 10, justifyContent: 'flex-end', backgroundColor: '#2B1A0F' },
     seasonName: { fontFamily: F.serif, fontSize: 20, color: '#F8ECDC' },
     who: { width: 84, alignItems: 'center', gap: 6 },
-    whoCircle: { width: 84, height: 84, borderRadius: 42, borderWidth: 1, borderColor: c.line },
+    whoCircle: { width: 84, height: 84, borderRadius: 42, borderWidth: 1, borderColor: c.line2, overflow: 'hidden' },
     whoName: { fontFamily: F.serif, fontSize: 16, color: c.text, textAlign: 'center' },
     whoSub: { fontSize: 11, color: c.mute2, marginTop: -3 },
     budget: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 18, borderRadius: 20, borderWidth: 1, borderColor: c.line, backgroundColor: c.s1 },
